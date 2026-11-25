@@ -137,8 +137,8 @@ private fun StampCard(edit: EditOptions, update: ((EditOptions) -> EditOptions) 
 }
 
 /**
- * The Enhance tab: Natural Enhance strength (0 to 100%) with a live before / after preview, the output size
- * (original, 2x or 4x with Lanczos resampling), then the output format.
+ * The Enhance tab: Pixel clarity and Beautify switches (either, both or neither), one strength (0 to 100%) with a
+ * live before / after preview, the output size (original, 2x or 4x with Lanczos resampling), then the format.
  */
 @Composable
 internal fun EnhanceOptionsCards(state: ImageToolUiState, actions: ImageToolActions, modifier: Modifier = Modifier) {
@@ -155,6 +155,20 @@ internal fun EnhanceOptionsCards(state: ImageToolUiState, actions: ImageToolActi
                 stringResource(R.string.image_enhance_explain),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            SwitchRow(
+                label = stringResource(R.string.image_enhance_clarity),
+                checked = enhance.clarity,
+                onChecked = { on -> update { it.copy(clarity = on) } },
+                supporting = stringResource(R.string.image_enhance_clarity_hint),
+                modifier = Modifier.testTag("enhance_clarity"),
+            )
+            SwitchRow(
+                label = stringResource(R.string.image_enhance_beautify),
+                checked = enhance.beautify,
+                onChecked = { on -> update { it.copy(beautify = on) } },
+                supporting = stringResource(R.string.image_enhance_beautify_hint),
+                modifier = Modifier.testTag("enhance_beautify"),
             )
             Text(stringResource(R.string.image_enhance_strength, (strength * PERCENT).roundToInt()))
             Slider(

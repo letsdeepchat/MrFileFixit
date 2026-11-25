@@ -112,8 +112,8 @@
     <string name="image_stamp_size">Keep the file between 20 and 50 KB</string>
     <string name="image_stamp_size_hint">Saved as JPEG, the way exam portals ask for it.</string>
     <!-- Natural Enhance -->
-    <string name="image_enhance_title">Natural Enhance</string>
-    <string name="image_enhance_explain">Recovers lost detail and sharpens edges without halos, adds clarity so flat or hazy photos look crisp, reduces noise, softens small blemishes and balances contrast and colour. Skin keeps its natural tone: it is never whitened. Drag the divider above to compare before and after.</string>
+    <string name="image_enhance_title">Enhance</string>
+    <string name="image_enhance_explain">Turn on Pixel clarity, Beautify or both. Drag the divider above to compare before and after, or tap the expand button to zoom in full screen.</string>
     <string name="image_enhance_strength">Strength: %1$d%%</string>
     <string name="image_enhance_scale">Output size</string>
     <string name="image_enhance_scale_original">Original size</string>
@@ -140,4 +140,13 @@
     <string name="image_erase_brush_large">Large</string>
     <string name="image_erase_undo">Undo</string>
     <string name="image_erase_note">Works best on plain or repeating backgrounds such as walls, sky, paper or grass. Paint a little beyond the edges of the object.</string>
+    <string name="image_strip_picker_location">Android\'s photo picker hides a photo\'s GPS location from apps, so it may be there even if it is not shown. To check and remove location too, pick the photo from Files instead.</string>
+    <string name="image_strip_pick_files">Pick from Files</string>
+    <string name="image_aspect_custom">Custom</string>
+    <string name="image_crop_custom_hint">Drag the corners or edges to frame exactly what you want to keep. Drag inside to move the frame.</string>
+    <string name="image_resize_frame">Framing</string>
+    <string name="image_enhance_clarity">Pixel clarity</string>
+    <string name="image_enhance_clarity_hint">Recovers detail and sharpens edges without halos, reduces noise and balances contrast. Skin keeps its natural tone.</string>
+    <string name="image_enhance_beautify">Beautify</string>
+    <string name="image_enhance_beautify_hint">Portrait look: smooths skin while keeping eyes, hair and outlines sharp, balances exposure and adds a warm colour grade.</string>
 </resources>

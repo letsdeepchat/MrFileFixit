@@ -94,14 +94,31 @@ data class EditOptions(
     }
 }
 
-/** The Enhance tab: Natural Enhance at [strength] (0..1), optionally upscaled 2x or 4x first. */
-data class EnhanceOptions(val strength: Float = NaturalEnhance.DEFAULT_STRENGTH, val scale: Int = 1) {
-    fun toEffects(): ImageEffects = ImageEffects(
-        enhance = NaturalEnhance(
-            strength = strength.coerceIn(0f, 1f),
-            scale = scale.takeIf { it in NaturalEnhance.SCALES } ?: 1,
-        ),
-    )
+/**
+ * The Enhance tab: two independent switches, [clarity] (Pixel clarity, the sharpening pipeline) and [beautify]
+ * (skin smoothing, exposure and colour grade), both at [strength] (0..1), optionally upscaled 2x or 4x first.
+ */
+data class EnhanceOptions(
+    val strength: Float = NaturalEnhance.DEFAULT_STRENGTH,
+    val scale: Int = 1,
+    val clarity: Boolean = true,
+    val beautify: Boolean = false,
+) {
+    /** Nothing to do: both switches off and original size. */
+    val isNone: Boolean get() = !clarity && !beautify && scale == 1
+
+    fun toEffects(): ImageEffects = if (isNone) {
+        ImageEffects.NONE
+    } else {
+        ImageEffects(
+            enhance = NaturalEnhance(
+                strength = strength.coerceIn(0f, 1f),
+                scale = scale.takeIf { it in NaturalEnhance.SCALES } ?: 1,
+                clarity = clarity,
+                beautify = beautify,
+            ),
+        )
+    }
 }
 
 /** The background choices of Remove background, in the order the chips show them. */

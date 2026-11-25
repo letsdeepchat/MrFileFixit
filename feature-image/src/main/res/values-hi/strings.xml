@@ -112,8 +112,8 @@
     <string name="image_stamp_size">फ़ाइल 20 से 50 KB के बीच रखें</string>
     <string name="image_stamp_size_hint">JPEG में सेव होती है, जैसा परीक्षा पोर्टल माँगते हैं।</string>
     <!-- Natural Enhance -->
-    <string name="image_enhance_title">नैचुरल एन्हांस</string>
-    <string name="image_enhance_explain">खोई हुई डिटेल वापस लाता है और किनारों को बिना हेलो के तेज़ करता है, क्लैरिटी बढ़ाता है ताकि फीकी या धुंधली फ़ोटो साफ़ दिखे, नॉइज़ कम करता है, छोटे दाग-धब्बे हल्के करता है और कंट्रास्ट व रंग संतुलित करता है। त्वचा का रंग प्राकृतिक रहता है, कभी गोरा नहीं किया जाता। पहले और बाद की तुलना के लिए ऊपर डिवाइडर खींचें।</string>
+    <string name="image_enhance_title">एन्हांस</string>
+    <string name="image_enhance_explain">पिक्सेल क्लैरिटी, ब्यूटीफ़ाई या दोनों चालू करें। पहले और बाद की तुलना के लिए ऊपर का डिवाइडर खींचें, या पूरी स्क्रीन पर ज़ूम के लिए बड़ा करने वाला बटन दबाएँ।</string>
     <string name="image_enhance_strength">असर: %1$d%%</string>
     <string name="image_enhance_scale">आउटपुट साइज़</string>
     <string name="image_enhance_scale_original">मूल साइज़</string>
@@ -140,4 +140,13 @@
     <string name="image_erase_brush_large">बड़ा</string>
     <string name="image_erase_undo">वापस लें</string>
     <string name="image_erase_note">सादी या दोहराने वाली पृष्ठभूमि पर सबसे अच्छा काम करता है, जैसे दीवार, आसमान, कागज़ या घास। चीज़ के किनारों से थोड़ा बाहर तक पेंट करें।</string>
+    <string name="image_strip_picker_location">Android का फ़ोटो पिकर ऐप्स से फ़ोटो की GPS लोकेशन छिपा देता है, इसलिए लोकेशन न दिखने पर भी फ़ोटो में हो सकती है। लोकेशन जाँचने और हटाने के लिए फ़ोटो को Files से चुनें।</string>
+    <string name="image_strip_pick_files">Files से चुनें</string>
+    <string name="image_aspect_custom">कस्टम</string>
+    <string name="image_crop_custom_hint">जो हिस्सा रखना है, उसे चुनने के लिए कोनों या किनारों को खींचें। फ़्रेम खिसकाने के लिए अंदर से खींचें।</string>
+    <string name="image_resize_frame">फ़्रेमिंग</string>
+    <string name="image_enhance_clarity">पिक्सेल क्लैरिटी</string>
+    <string name="image_enhance_clarity_hint">बारीकियाँ वापस लाता है और किनारों को बिना हेलो के शार्प करता है, नॉइज़ घटाता है और कंट्रास्ट संतुलित करता है। त्वचा का रंग प्राकृतिक रहता है।</string>
+    <string name="image_enhance_beautify">ब्यूटीफ़ाई</string>
+    <string name="image_enhance_beautify_hint">पोर्ट्रेट लुक: आँखें, बाल और किनारे शार्प रखते हुए त्वचा को मुलायम करता है, एक्सपोज़र संतुलित करता है और हल्का गर्म रंग देता है।</string>
 </resources>

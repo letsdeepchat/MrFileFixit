@@ -148,11 +148,19 @@ enum class OverlayFont(val asset: String) {
 }
 
 /**
- * Natural Enhance: an optional [scale]x Lanczos upscale, then luminance-only denoise, gentle spot healing and
- * clarity at [strength] (0..1). Colours and skin tone are never changed (see NaturalEnhancer).
+ * Enhance: an optional [scale]x Lanczos upscale, then two independent parts at [strength] (0..1). [beautify]
+ * smooths skin first; [clarity] is the luminance-only denoise, spot healing and sharpening (colours and skin tone
+ * kept, see NaturalEnhancer); Beautify's exposure and warm grade come last.
  */
 @Serializable
-data class NaturalEnhance(val strength: Float = DEFAULT_STRENGTH, val scale: Int = 1) {
+data class NaturalEnhance(
+    val strength: Float = DEFAULT_STRENGTH,
+    val scale: Int = 1,
+    /** Pixel clarity: denoise, sharpen, detail recovery, clarity, auto contrast and vibrance. */
+    val clarity: Boolean = true,
+    /** Beautify: skin smoothing, balanced exposure and a warm colour grade (see Beautifier). */
+    val beautify: Boolean = false,
+) {
     init {
         require(strength in 0f..1f) { "Strength must be 0..1" }
         require(scale in SCALES) { "Scale must be one of $SCALES" }

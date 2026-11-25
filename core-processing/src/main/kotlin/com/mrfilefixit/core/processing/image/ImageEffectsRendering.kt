@@ -16,6 +16,7 @@ import com.mrfilefixit.core.domain.image.NaturalEnhance
 import com.mrfilefixit.core.domain.image.OverlayFont
 import com.mrfilefixit.core.domain.image.PhotoStamp
 import com.mrfilefixit.core.domain.image.TextOverlay
+import com.mrfilefixit.core.domain.image.enhance.Beautifier
 import com.mrfilefixit.core.domain.image.enhance.LanczosResampler
 import com.mrfilefixit.core.domain.image.enhance.LocalContrast
 import com.mrfilefixit.core.domain.image.enhance.NaturalEnhancer
@@ -75,9 +76,9 @@ internal object ImageEffectsRendering {
     }
 
     /**
-     * Enhance: a Lanczos upscale when asked for, the luminance pipeline (denoise, sharpen, spot healing, detail
-     * recovery), then large-scale clarity ([LocalContrast]) and auto contrast and vibrance ([ToneVibrance]), all
-     * band by band on the (mutable) result so a large photo is never copied as a whole pixel array twice.
+     * Enhance: a Lanczos upscale when asked for, Beautify's skin smoothing when on, the luminance pipeline
+     * (denoise, sharpen, spot healing, detail recovery), large-scale clarity ([LocalContrast]) and auto contrast and
+     * vibrance ([ToneVibrance]) when Pixel clarity is on, then Beautify's exposure and colour grade, all band by band on the (mutable) result so a large photo is never copied as a whole pixel array twice.
      */
     private suspend fun enhance(source: Bitmap, enhance: NaturalEnhance): Bitmap {
         val (targetW, targetH) = ImageEffectMath.enhancedSize(source.width, source.height, enhance)
@@ -86,29 +87,35 @@ internal object ImageEffectsRendering {
             source.isMutable -> source
             else -> mutableCopy(source)
         }
-        if (enhance.strength > 0f) {
-            val width = out.width
-            NaturalEnhancer.enhanceInBands(
-                width = width,
-                height = out.height,
-                strength = enhance.strength,
-                bandRows = BAND,
-                read = { top, count, into, offset -> out.getPixels(into, offset, width, 0, top, width, count) },
-                write = { top, count, from, offset -> out.setPixels(from, offset, width, 0, top, width, count) },
-            )
-            val tone = ToneVibrance.from(sample(out), enhance.strength)
-            val clarity = clarity(out, enhance.strength)
-            val band = IntArray(width * min(BAND, out.height))
-            var top = 0
-            while (top < out.height) {
-                coroutineContext.ensureActive()
-                val count = min(BAND, out.height - top)
-                out.getPixels(band, 0, width, 0, top, width, count)
-                clarity.apply(band, 0, top, count)
-                tone.apply(band, 0, width * count)
-                out.setPixels(band, 0, width, 0, top, width, count)
-                top += count
-            }
+        if (enhance.strength <= 0f) return out
+        val width = out.width
+        val read = { top: Int, count: Int, into: IntArray, offset: Int ->
+            out.getPixels(into, offset, width, 0, top, width, count)
+        }
+        val write = { top: Int, count: Int, from: IntArray, offset: Int ->
+            out.setPixels(from, offset, width, 0, top, width, count)
+        }
+        if (enhance.beautify) {
+            Beautifier.smoothInBands(width, out.height, enhance.strength, BAND, read, write)
+        }
+        if (enhance.clarity) {
+            NaturalEnhancer.enhanceInBands(width, out.height, enhance.strength, BAND, read, write)
+        }
+        val tone = if (enhance.clarity) ToneVibrance.from(sample(out), enhance.strength) else null
+        val clarity = if (enhance.clarity) clarity(out, enhance.strength) else null
+        val grade = if (enhance.beautify) Beautifier.Grade.from(sample(out), enhance.strength) else null
+        if (tone == null && grade == null) return out
+        val band = IntArray(width * min(BAND, out.height))
+        var top = 0
+        while (top < out.height) {
+            coroutineContext.ensureActive()
+            val count = min(BAND, out.height - top)
+            out.getPixels(band, 0, width, 0, top, width, count)
+            clarity?.apply(band, 0, top, count)
+            tone?.apply(band, 0, width * count)
+            grade?.apply(band, 0, width * count)
+            out.setPixels(band, 0, width, 0, top, width, count)
+            top += count
         }
         return out
     }
