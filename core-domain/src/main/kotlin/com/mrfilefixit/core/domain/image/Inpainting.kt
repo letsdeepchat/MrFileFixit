@@ -9,12 +9,17 @@ import kotlin.random.Random
  * synthesis (in the spirit of Efros and Leung's texture synthesis, with Ashikhmin's coherence search). The hole is
  * filled from its edge inwards; each pixel takes the colour of the known pixel whose 7 × 7 neighbourhood best
  * matches what is already around it. Candidates are the continuations of the neighbours' sources (which keeps
- * lines, edges and textures going) plus random known pixels. Plain backgrounds, walls, sky, grass, skin and
- * paper come out clean; a large object in front of a detailed scene can look smeared.
+ * lines, edges and textures going) plus random known pixels, half of them from close to the hole (the most
+ * likely match) and half from anywhere. A second pass then re-matches every filled pixel against complete
+ * neighbourhoods, which removes the seams and stray pixels a single edge-inwards pass leaves. Plain backgrounds,
+ * walls, sky, grass, skin and paper come out clean; a large object in front of a detailed scene can look smeared.
  */
 object Inpainting {
     private const val PATCH_RADIUS = 3
     private const val RANDOM_CANDIDATES = 48
+    private const val REFINE_CANDIDATES = 24
+    private const val MIN_LOCAL_RADIUS = 24
+    private const val LOCAL_TRIES = 8
     private const val NO_SOURCE = -1
 
     /**
@@ -23,17 +28,71 @@ object Inpainting {
      */
     fun fill(argb: IntArray, width: Int, height: Int, mask: BooleanArray, random: Random = Random(SEED)) {
         require(argb.size == width * height && mask.size == argb.size) { "Pixels and mask must be width × height" }
-        val knownPixels = (argb.indices).filter { !mask[it] }
-        if (knownPixels.isEmpty() || knownPixels.size == argb.size) return
+        val knownCount = mask.count { !it }
+        if (knownCount == 0 || knownCount == argb.size) return
+        // Primitive array: a boxed List<Int> of every known pixel cost up to 800,000 objects per job.
+        val knownPixels = IntArray(knownCount)
+        var k = 0
+        for (i in mask.indices) if (!mask[i]) knownPixels[k++] = i
         val original = BooleanArray(argb.size) { !mask[it] }
         val filled = original.copyOf()
         val source = IntArray(argb.size) { if (original[it]) it else NO_SOURCE }
-        fillOrder(width, height, original).forEach { p ->
-            val best = bestSource(argb, width, height, p, original, filled, source, knownPixels, random)
+        val search = Search(width, height, original, knownPixels, localRadius(mask, width), random)
+        val order = fillOrder(width, height, original)
+        order.forEach { p ->
+            val best = bestSource(argb, p, filled, source, search, RANDOM_CANDIDATES)
             argb[p] = if (best >= 0) argb[best] else averageAround(argb, width, height, p, filled)
             source[p] = best
             filled[p] = true
         }
+        // Refinement: every neighbourhood is now complete, so matches are judged on all sides of the pixel.
+        order.forEach { p ->
+            val best = bestSource(argb, p, filled, source, search, REFINE_CANDIDATES)
+            if (best >= 0) {
+                argb[p] = argb[best]
+                source[p] = best
+            }
+        }
+    }
+
+    /** Where candidates come from: the picture's known pixels, and a window around the hole for local ones. */
+    private class Search(
+        val width: Int,
+        val height: Int,
+        val original: BooleanArray,
+        val known: IntArray,
+        val localRadius: Int,
+        val random: Random,
+    ) {
+        /** A random known pixel near (x, y), or any known pixel when none turns up nearby. */
+        fun local(x: Int, y: Int): Int {
+            repeat(LOCAL_TRIES) {
+                val cx = x + random.nextInt(-localRadius, localRadius + 1)
+                val cy = y + random.nextInt(-localRadius, localRadius + 1)
+                if (cx in 0 until width && cy in 0 until height && original[cy * width + cx]) return cy * width + cx
+            }
+            return global()
+        }
+
+        fun global(): Int = known[random.nextInt(known.size)]
+    }
+
+    /** Twice the hole's larger side (at least [MIN_LOCAL_RADIUS]): the band of picture most like what is hidden. */
+    private fun localRadius(mask: BooleanArray, width: Int): Int {
+        var minX = Int.MAX_VALUE
+        var maxX = -1
+        var minY = Int.MAX_VALUE
+        var maxY = -1
+        for (i in mask.indices) {
+            if (!mask[i]) continue
+            val x = i % width
+            val y = i / width
+            if (x < minX) minX = x
+            if (x > maxX) maxX = x
+            if (y < minY) minY = y
+            if (y > maxY) maxY = y
+        }
+        return maxOf(MIN_LOCAL_RADIUS, 2 * maxOf(maxX - minX + 1, maxY - minY + 1))
     }
 
     /** Masked pixels from the edge of the hole inwards (breadth-first from the known pixels). */
@@ -63,18 +122,17 @@ object Inpainting {
         return order.copyOf(n)
     }
 
-    @Suppress("LongParameterList")
     private fun bestSource(
         argb: IntArray,
-        width: Int,
-        height: Int,
         p: Int,
-        original: BooleanArray,
         filled: BooleanArray,
         source: IntArray,
-        known: List<Int>,
-        random: Random,
+        search: Search,
+        randomCandidates: Int,
     ): Int {
+        val width = search.width
+        val height = search.height
+        val original = search.original
         val px = p % width
         val py = p / width
         var best = NO_SOURCE
@@ -102,7 +160,7 @@ object Inpainting {
                 if (sx in 0 until width && sy in 0 until height) tryCandidate(sy * width + sx)
             }
         }
-        repeat(RANDOM_CANDIDATES) { tryCandidate(known[random.nextInt(known.size)]) }
+        repeat(randomCandidates) { i -> tryCandidate(if (i % 2 == 0) search.local(px, py) else search.global()) }
         return best
     }
 

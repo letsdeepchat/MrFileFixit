@@ -20,7 +20,10 @@ data class ObjectErase(val strokes: List<EraseStroke>) {
         val mask = BooleanArray(width * height)
         val side = min(width, height).toFloat()
         strokes.forEach { stroke ->
-            val r = stroke.radius * side + growPixels
+            // The brush edge is grown by a share of its own size as well, so an object's soft edge, anti-aliased
+            // outline and contact shadow go with it instead of staying behind as a halo.
+            val brush = stroke.radius * side
+            val r = brush + max(growPixels.toFloat(), brush * GROW_SHARE)
             val xs = stroke.points.filterIndexed { i, _ -> i % 2 == 0 }.map { it * width }
             val ys = stroke.points.filterIndexed { i, _ -> i % 2 == 1 }.map { it * height }
             val count = min(xs.size, ys.size)
@@ -56,6 +59,9 @@ data class ObjectErase(val strokes: List<EraseStroke>) {
     companion object {
         /** Grows the painted area a little so the object's soft edge and shadow fringe go too. */
         const val GROW_PIXELS = 2
+
+        /** Extra growth as a share of the brush radius (on top of what was painted). */
+        const val GROW_SHARE = 0.2f
         private const val HALF = 0.5f
     }
 }

@@ -29,12 +29,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -107,7 +109,11 @@ internal fun EraseOptionsCard(state: ImageToolUiState, actions: ImageToolActions
     }
 }
 
-/** The photo at its own aspect ratio, so a touch maps straight to a spot on the picture, with the strokes on top. */
+/**
+ * The photo with the strokes on top. Touches are mapped through the rectangle the photo is actually drawn in
+ * ([fittedRect], the same maths as ContentScale.Fit), not through the canvas box, so the mask lands exactly where
+ * the finger was even for panoramas or tall screenshots whose shape the box cannot match.
+ */
 @Composable
 private fun PaintArea(
     uri: String,
@@ -118,6 +124,7 @@ private fun PaintArea(
 ) {
     var current by remember { mutableStateOf<List<Offset>>(emptyList()) }
     val currentRadius by rememberUpdatedState(radius)
+    val currentAspect by rememberUpdatedState(aspect)
     val emit by rememberUpdatedState(onStroke)
     val paint = MaterialTheme.colorScheme.error.copy(alpha = PAINT_ALPHA)
     Box(
@@ -139,14 +146,15 @@ private fun PaintArea(
                     .matchParentSize()
                     .pointerInput(Unit) {
                         detectTapGestures { point ->
-                            emit(EraseStroke(normalised(point, size).let { listOf(it.x, it.y) }, currentRadius))
+                            val at = normalised(point, fittedRect(size, currentAspect))
+                            emit(EraseStroke(listOf(at.x, at.y), currentRadius))
                         }
                     }
                     .pointerInput(Unit) {
                         detectDragGestures(
-                            onDragStart = { point -> current = listOf(normalised(point, size)) },
+                            onDragStart = { point -> current = listOf(normalised(point, fittedRect(size, currentAspect))) },
                             onDrag = { change, _ ->
-                                val next = normalised(change.position, size)
+                                val next = normalised(change.position, fittedRect(size, currentAspect))
                                 val last = current.lastOrNull()
                                 if (last == null || hypot(next.x - last.x, next.y - last.y) > MIN_STEP) {
                                     current = current + next
@@ -163,11 +171,14 @@ private fun PaintArea(
                         )
                     },
             ) {
-                strokes.forEach { stroke ->
-                    val points = stroke.points.chunked(2).filter { it.size == 2 }.map { Offset(it[0], it[1]) }
-                    drawStroke(points, stroke.radius, paint)
+                val image = fittedRect(IntSize(size.width.toInt(), size.height.toInt()), aspect)
+                clipRect(image.left, image.top, image.right, image.bottom) {
+                    strokes.forEach { stroke ->
+                        val points = stroke.points.chunked(2).filter { it.size == 2 }.map { Offset(it[0], it[1]) }
+                        drawStroke(points, stroke.radius, paint, image)
+                    }
+                    if (current.isNotEmpty()) drawStroke(current, radius, paint, image)
                 }
-                if (current.isNotEmpty()) drawStroke(current, radius, paint)
             }
         }
     }
@@ -176,15 +187,31 @@ private fun PaintArea(
 private fun ImageToolActions.editErase(transform: (EraseOptions) -> EraseOptions) =
     onOptions { it.copy(erase = transform(it.erase)) }
 
-private fun normalised(point: Offset, size: IntSize): Offset = Offset(
-    (point.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f),
-    (point.y / size.height.coerceAtLeast(1)).coerceIn(0f, 1f),
+/** Where a picture of [aspect] (width / height) is drawn inside [box] when scaled to fit and centred. */
+internal fun fittedRect(box: IntSize, aspect: Float): Rect {
+    val w = box.width.toFloat().coerceAtLeast(1f)
+    val h = box.height.toFloat().coerceAtLeast(1f)
+    val safe = aspect.takeIf { it.isFinite() && it > 0f } ?: (w / h)
+    return if (w / h > safe) {
+        val drawnW = h * safe
+        Rect((w - drawnW) / 2f, 0f, (w + drawnW) / 2f, h)
+    } else {
+        val drawnH = w / safe
+        Rect(0f, (h - drawnH) / 2f, w, (h + drawnH) / 2f)
+    }
+}
+
+/** A touch at [point] as a share (0..1) of the picture drawn in [image]; touches beside it clamp to its edge. */
+internal fun normalised(point: Offset, image: Rect): Offset = Offset(
+    ((point.x - image.left) / image.width.coerceAtLeast(1f)).coerceIn(0f, 1f),
+    ((point.y - image.top) / image.height.coerceAtLeast(1f)).coerceIn(0f, 1f),
 )
 
-private fun DrawScope.drawStroke(points: List<Offset>, radius: Float, color: Color) {
-    val side = min(size.width, size.height)
+private fun DrawScope.drawStroke(points: List<Offset>, radius: Float, color: Color, image: Rect) {
+    // Same radius rule as ObjectErase.rasterize: a share of the picture's shorter side.
+    val side = min(image.width, image.height)
     val r = radius * side
-    val scaled = points.map { Offset(it.x * size.width, it.y * size.height) }
+    val scaled = points.map { Offset(image.left + it.x * image.width, image.top + it.y * image.height) }
     if (scaled.isEmpty()) return
     if (scaled.size == 1) {
         drawCircle(color, r, scaled.first())
