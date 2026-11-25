@@ -61,6 +61,8 @@ import com.mrfilefixit.core.ui.components.BeforeAfterCard
 import com.mrfilefixit.core.ui.components.CenteredEmptyState
 import com.mrfilefixit.core.ui.components.CropBox
 import com.mrfilefixit.core.ui.components.ErrorCard
+import com.mrfilefixit.core.ui.components.ExpandPreviewButton
+import com.mrfilefixit.core.ui.components.FreeCropBox
 import com.mrfilefixit.core.ui.components.FullLabelTabRow
 import com.mrfilefixit.core.ui.components.ImageFacts
 import com.mrfilefixit.core.ui.components.JobProgressCard
@@ -81,8 +83,6 @@ import com.mrfilefixit.core.ui.components.windowHeight
 import com.mrfilefixit.core.ui.format.formatBytes
 import com.mrfilefixit.core.ui.navigation.ReportInnerScreen
 import com.mrfilefixit.core.ui.navigation.rememberGuardedBack
-import com.mrfilefixit.core.ui.permission.AppPermission
-import com.mrfilefixit.core.ui.permission.rememberPermissionGate
 import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
@@ -105,7 +105,9 @@ internal class ImageToolActions(
 private const val ASPECT_4_3 = 4f / 3f
 private const val ASPECT_3_4 = 3f / 4f
 private const val ASPECT_16_9 = 16f / 9f
-private val CROP_ASPECTS = listOf<Float?>(null, 1f, ASPECT_4_3, ASPECT_3_4, ASPECT_16_9)
+/** Not a real aspect: the free-form "Custom" frame. */
+private const val CROP_CUSTOM = 0f
+private val CROP_ASPECTS = listOf<Float?>(null, CROP_CUSTOM, 1f, ASPECT_4_3, ASPECT_3_4, ASPECT_16_9)
 
 /**
  * Image tools: a scrollable tab per tool, a centred upload card until images are picked, then the
@@ -132,7 +134,7 @@ internal fun ImageToolScreen(
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(MAX_PICK)) { uris ->
         actions.onPick(uris.map { it.toString() })
     }
-    val pick = rememberPermissionGate(AppPermission.PHOTOS) {
+    val pick = {
         picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
     ToolScaffold(
@@ -265,6 +267,7 @@ private fun SelectedFiles(state: ImageToolUiState, onChange: () -> Unit, modifie
                     .testTag("image_picked_preview"),
             ) {
                 UriImage(first.uri, stringResource(CoreR.string.preview_original))
+                ExpandPreviewButton(onClick = { zoom = true }, modifier = Modifier.align(Alignment.TopEnd))
             }
         }
         if (state.files.size > 1) {
@@ -304,17 +307,36 @@ private fun ToolOptions(state: ImageToolUiState, actions: ImageToolActions, modi
                 val imageAspect = info.width.toFloat() / info.height
                 // Bounded canvas: at most 45% of the screen height, so tall photos never push the
                 // aspect buttons off screen or draw over them.
-                CropBox(
-                    uri = file.uri,
-                    imageAspect = imageAspect,
-                    frameAspect = o.cropAspect ?: imageAspect,
-                    onCropChanged = { rect: NormalizedRect -> actions.onOptions { it.copy(crop = rect) } },
-                    maxHeight = windowHeight() * CROP_MAX_HEIGHT_FRACTION,
-                )
+                if (o.cropAspect == CROP_CUSTOM) {
+                    // Custom: drag any corner or edge, no fixed shape.
+                    FreeCropBox(
+                        uri = file.uri,
+                        imageAspect = imageAspect,
+                        rect = o.crop,
+                        onRectChange = { rect -> actions.onOptions { it.copy(crop = rect) } },
+                        maxHeight = windowHeight() * CROP_MAX_HEIGHT_FRACTION,
+                    )
+                } else {
+                    CropBox(
+                        uri = file.uri,
+                        imageAspect = imageAspect,
+                        frameAspect = o.cropAspect ?: imageAspect,
+                        onCropChanged = { rect: NormalizedRect -> actions.onOptions { it.copy(crop = rect) } },
+                        maxHeight = windowHeight() * CROP_MAX_HEIGHT_FRACTION,
+                    )
+                }
             }
             SectionHeader(stringResource(R.string.image_aspect), Modifier.padding(top = Dimens.SpaceS))
             ChipRow(CROP_ASPECTS, o.cropAspect, { aspectLabel(it) }) { a ->
-                actions.onOptions { it.copy(cropAspect = a) }
+                // Custom starts from the whole photo; the fixed shapes report their own frame.
+                actions.onOptions { it.copy(cropAspect = a, crop = if (a == CROP_CUSTOM) NormalizedRect.FULL else it.crop) }
+            }
+            if (o.cropAspect == CROP_CUSTOM) {
+                Text(
+                    stringResource(R.string.image_crop_custom_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
         ImageTool.ROTATE -> SectionCard(modifier) {
@@ -412,6 +434,23 @@ private fun ResizeOptions(state: ImageToolUiState, actions: ImageToolActions, mo
                         .testTag("preset_${preset.id}"),
                 )
             }
+        }
+        val frame = state.resizeFrame
+        val file = state.files.singleOrNull()
+        val info = state.firstInfo
+        val preset = state.activePreset
+        if (frame != null && file != null && info != null && preset != null) {
+            // The preset's shape over the photo: drag it, or its corners, to choose what the passport or exam box keeps.
+            SectionHeader(stringResource(R.string.image_resize_frame), Modifier.padding(top = Dimens.SpaceS))
+            FreeCropBox(
+                uri = file.uri,
+                imageAspect = info.width.toFloat() / info.height,
+                rect = frame,
+                onRectChange = { rect -> actions.onOptions { it.copy(crop = rect) } },
+                lockAspect = preset.width.toFloat() / preset.height,
+                maxHeight = windowHeight() * CROP_MAX_HEIGHT_FRACTION,
+                modifier = Modifier.testTag("resize_frame"),
+            )
         }
         state.activePreset?.spec?.let { spec ->
             Text(
@@ -662,6 +701,7 @@ private fun toolLabel(tool: ImageTool): String = stringResource(
 @Composable
 private fun aspectLabel(aspect: Float?): String = when (aspect) {
     null -> stringResource(R.string.image_aspect_free)
+    CROP_CUSTOM -> stringResource(R.string.image_aspect_custom)
     1f -> "1:1"
     ASPECT_4_3 -> "4:3"
     ASPECT_3_4 -> "3:4"

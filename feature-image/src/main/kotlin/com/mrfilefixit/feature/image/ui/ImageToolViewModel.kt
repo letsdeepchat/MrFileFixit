@@ -17,6 +17,7 @@ import com.mrfilefixit.core.domain.file.ShareOutputUseCase
 import com.mrfilefixit.core.domain.file.TempFileStore
 import com.mrfilefixit.core.domain.image.BatchImageUseCase
 import com.mrfilefixit.core.domain.image.BatchOutcome
+import com.mrfilefixit.core.domain.image.CropMath
 import com.mrfilefixit.core.domain.image.EncodeTarget
 import com.mrfilefixit.core.domain.image.ImageBatchSpec
 import com.mrfilefixit.core.domain.image.ImageEffects
@@ -48,6 +49,7 @@ import com.mrfilefixit.feature.image.work.ImageBatchScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.UUID
 import javax.inject.Inject
+import kotlin.math.abs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -140,7 +142,24 @@ data class ImageToolUiState(
             (tool != ImageTool.STRIP_EXIF || options.removeMetadata.isNotEmpty()) &&
             (tool != ImageTool.ERASE || (files.size == 1 && options.erase.isReady))
     val activePreset: ResizePreset? get() = presets.firstOrNull { it.id == options.presetId }
+
+    /**
+     * Resize with a preset on one photo: the part of the photo kept, in the preset's shape. The user drags it; until
+     * then (or when [ImageOptions.crop] has another shape, such as a crop drawn on the Crop tab) it is the largest
+     * centred frame. Null when no preset is chosen or the photo's size is not known yet.
+     */
+    val resizeFrame: NormalizedRect?
+        get() {
+            val preset = activePreset ?: return null
+            val info = firstInfo ?: return null
+            if (files.size != 1 || info.width <= 0 || info.height <= 0) return null
+            val lock = (preset.width.toFloat() / preset.height) / (info.width.toFloat() / info.height)
+            val crop = options.crop
+            return if (abs(crop.width / crop.height - lock) <= lock * FRAME_SHAPE_TOLERANCE) crop else CropMath.initial(lock)
+        }
 }
+
+private const val FRAME_SHAPE_TOLERANCE = 0.02f
 
 /**
  * [beforeUri] is the first image scaled to preview size; [afterUri] the same with the tab's effects applied, or
@@ -479,9 +498,15 @@ class ImageToolViewModel @Inject constructor(
         }
     }
 
-    private fun resizeSpec(o: ImageOptions, examSpec: DocumentSpec?, quality: EncodeTarget): ImageBatchSpec =
+    private fun resizeSpec(
+        o: ImageOptions,
+        examSpec: DocumentSpec?,
+        quality: EncodeTarget,
+        frame: NormalizedRect?,
+    ): ImageBatchSpec =
         ImageBatchSpec(
-            listOf(
+            listOfNotNull(
+                frame?.takeIf { it != NormalizedRect.FULL }?.let { ImageOp.Crop(it) },
                 ImageOp.Resize(
                     o.width.toIntOrNull()?.coerceIn(1, limits.maxDimension) ?: DEFAULT_SIDE,
                     o.height.toIntOrNull()?.coerceIn(1, limits.maxDimension) ?: DEFAULT_SIDE,
@@ -507,7 +532,7 @@ class ImageToolViewModel @Inject constructor(
         val quality = EncodeTarget.Quality(o.quality.coerceIn(1, MAX_QUALITY))
         val examSpec = s.activePreset?.spec
         return when (s.tool) {
-            ImageTool.RESIZE -> resizeSpec(o, examSpec, quality)
+            ImageTool.RESIZE -> resizeSpec(o, examSpec, quality, s.resizeFrame)
             ImageTool.CROP -> ImageBatchSpec(listOf(ImageOp.Crop(o.crop)), OutputSpec(o.format, quality), "-cropped")
             ImageTool.ROTATE -> ImageBatchSpec(
                 listOf(ImageOp.Rotate(o.degrees)),
