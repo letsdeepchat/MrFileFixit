@@ -9,7 +9,14 @@ class CropMathTest {
 
     @Test
     fun `free-form corner drag changes width and height independently`() {
-        val r = CropMath.drag(half, CropHandle.BOTTOM_RIGHT, dx = 0.1f, dy = -0.2f, lockNormalized = null, minSide = 0.05f)
+        val r = CropMath.drag(
+            half,
+            CropHandle.BOTTOM_RIGHT,
+            dx = 0.1f,
+            dy = -0.2f,
+            lockNormalized = null,
+            minSide = 0.05f,
+        )
         assertEquals(0.85f, r.right, TOL)
         assertEquals(0.55f, r.bottom, TOL)
         assertEquals(0.25f, r.left, TOL)
@@ -44,7 +51,14 @@ class CropMathTest {
         assertEquals(lock, start.width / start.height, TOL)
         repeat(20) { i ->
             val handle = CropHandle.entries.filter { it != CropHandle.MOVE }[i % 8]
-            val r = CropMath.drag(start, handle, dx = 0.07f * (i - 10), dy = -0.05f * (i - 10), lockNormalized = lock, minSide = 0.05f)
+            val r = CropMath.drag(
+                start,
+                handle,
+                dx = 0.07f * (i - 10),
+                dy = -0.05f * (i - 10),
+                lockNormalized = lock,
+                minSide = 0.05f,
+            )
             assertEquals(lock, r.width / r.height, 1e-3f, "handle $handle")
             assertTrue(r.left >= 0f && r.top >= 0f && r.right <= 1f && r.bottom <= 1f)
         }

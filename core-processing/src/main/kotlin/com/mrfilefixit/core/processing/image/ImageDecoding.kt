@@ -85,7 +85,11 @@ internal class ImageDecoding @Inject constructor(
     private fun readExif(uri: String): ExifInterface? {
         val fromDescriptor = try {
             resolver.openFileDescriptor(uri.toUri(), "r")?.use { pfd ->
-                if (pfd.statSize > limits.maxFileBytes) null else ExifInterface(pfd.fileDescriptor).takeIf { it.hasAny() }
+                if (pfd.statSize > limits.maxFileBytes) {
+                    null
+                } else {
+                    ExifInterface(pfd.fileDescriptor).takeIf { it.hasAny() }
+                }
             }
         } catch (_: IOException) {
             null

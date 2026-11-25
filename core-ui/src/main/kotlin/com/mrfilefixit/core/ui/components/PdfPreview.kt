@@ -367,7 +367,8 @@ private fun PageThumbnail(
  */
 @Composable
 fun PdfPageDialog(source: PdfPageSource, index: Int, onDismiss: () -> Unit) {
-    var page by rememberSaveable(source) { mutableIntStateOf(index.coerceIn(0, (source.pageCount - 1).coerceAtLeast(0))) }
+    val lastPage = (source.pageCount - 1).coerceAtLeast(0)
+    var page by rememberSaveable(source) { mutableIntStateOf(index.coerceIn(0, lastPage)) }
     val widthPx = with(LocalDensity.current) { LocalConfiguration.current.screenWidthDp.dp.roundToPx() } * 2
     val image by produceState<ImageBitmap?>(null, source, page) { value = source.render(page, widthPx) }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {

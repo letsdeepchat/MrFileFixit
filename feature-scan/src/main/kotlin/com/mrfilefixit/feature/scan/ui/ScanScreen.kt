@@ -498,7 +498,11 @@ private fun ScanOutputs(
                         .clip(RoundedCornerShape(Dimens.SpaceXs))
                         .border(
                             if (i == index) 2.dp else 1.dp,
-                            if (i == index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                            if (i == index) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.outlineVariant
+                            },
                             RoundedCornerShape(Dimens.SpaceXs),
                         )
                         .clickable(onClickLabel = label) { selected = i }

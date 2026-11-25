@@ -24,6 +24,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -74,7 +75,10 @@ fun FreeCropBox(
     ) {
         Box(
             Modifier
-                .aspectRatio(imageAspect.coerceIn(MIN_ASPECT, MAX_ASPECT), matchHeightConstraintsFirst = imageAspect < 1f)
+                .aspectRatio(
+                    imageAspect.coerceIn(MIN_ASPECT, MAX_ASPECT),
+                    matchHeightConstraintsFirst = imageAspect < 1f,
+                )
                 .semantics { contentDescription = description }
                 .testTag("free_crop_box"),
         ) {
@@ -86,7 +90,7 @@ fun FreeCropBox(
                         val slop = HANDLE_TOUCH.dp.toPx()
                         detectDragGestures(
                             onDragStart = { point ->
-                                val image = fittedImageRect(Size(size.width.toFloat(), size.height.toFloat()), imageAspect)
+                                val image = fittedImageRect(boxSize(), imageAspect)
                                 active = hitHandle(point, current.toFrame(image), slop, lock != null, anchorTopLeft)
                             },
                             onDragEnd = { active = null },
@@ -94,7 +98,7 @@ fun FreeCropBox(
                             onDrag = { change, drag ->
                                 val handle = active ?: return@detectDragGestures
                                 change.consume()
-                                val image = fittedImageRect(Size(size.width.toFloat(), size.height.toFloat()), imageAspect)
+                                val image = fittedImageRect(boxSize(), imageAspect)
                                 val dx = drag.x / image.width
                                 val dy = drag.y / image.height
                                 emit(CropMath.drag(current, handle, dx, dy, lock?.let { it / imageAspect }, MIN_SIDE))
@@ -129,6 +133,9 @@ fun FreeCropBox(
         }
     }
 }
+
+private fun PointerInputScope.boxSize() =
+    Size(size.width.toFloat(), size.height.toFloat())
 
 /** Where a picture of [aspect] (width / height) sits inside [box] when scaled to fit and centred. */
 internal fun fittedImageRect(box: Size, aspect: Float): Rect {

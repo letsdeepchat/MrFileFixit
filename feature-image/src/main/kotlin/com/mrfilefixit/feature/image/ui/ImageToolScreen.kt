@@ -105,6 +105,7 @@ internal class ImageToolActions(
 private const val ASPECT_4_3 = 4f / 3f
 private const val ASPECT_3_4 = 3f / 4f
 private const val ASPECT_16_9 = 16f / 9f
+
 /** Not a real aspect: the free-form "Custom" frame. */
 private const val CROP_CUSTOM = 0f
 private val CROP_ASPECTS = listOf<Float?>(null, CROP_CUSTOM, 1f, ASPECT_4_3, ASPECT_3_4, ASPECT_16_9)
@@ -329,7 +330,9 @@ private fun ToolOptions(state: ImageToolUiState, actions: ImageToolActions, modi
             SectionHeader(stringResource(R.string.image_aspect), Modifier.padding(top = Dimens.SpaceS))
             ChipRow(CROP_ASPECTS, o.cropAspect, { aspectLabel(it) }) { a ->
                 // Custom starts from the whole photo; the fixed shapes report their own frame.
-                actions.onOptions { it.copy(cropAspect = a, crop = if (a == CROP_CUSTOM) NormalizedRect.FULL else it.crop) }
+                actions.onOptions {
+                    it.copy(cropAspect = a, crop = if (a == CROP_CUSTOM) NormalizedRect.FULL else it.crop)
+                }
             }
             if (o.cropAspect == CROP_CUSTOM) {
                 Text(
@@ -440,7 +443,8 @@ private fun ResizeOptions(state: ImageToolUiState, actions: ImageToolActions, mo
         val info = state.firstInfo
         val preset = state.activePreset
         if (frame != null && file != null && info != null && preset != null) {
-            // The preset's shape over the photo: drag it, or its corners, to choose what the passport or exam box keeps.
+            // The preset's shape over the photo: drag it, or its corners, to choose what the passport or exam
+            // box keeps.
             SectionHeader(stringResource(R.string.image_resize_frame), Modifier.padding(top = Dimens.SpaceS))
             FreeCropBox(
                 uri = file.uri,

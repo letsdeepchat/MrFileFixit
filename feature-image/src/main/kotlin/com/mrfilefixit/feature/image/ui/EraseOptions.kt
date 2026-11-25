@@ -152,7 +152,9 @@ private fun PaintArea(
                     }
                     .pointerInput(Unit) {
                         detectDragGestures(
-                            onDragStart = { point -> current = listOf(normalised(point, fittedRect(size, currentAspect))) },
+                            onDragStart = { point ->
+                                current = listOf(normalised(point, fittedRect(size, currentAspect)))
+                            },
                             onDrag = { change, _ ->
                                 val next = normalised(change.position, fittedRect(size, currentAspect))
                                 val last = current.lastOrNull()

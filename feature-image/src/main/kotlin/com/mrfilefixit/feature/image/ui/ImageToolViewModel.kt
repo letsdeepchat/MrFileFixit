@@ -155,7 +155,8 @@ data class ImageToolUiState(
             if (files.size != 1 || info.width <= 0 || info.height <= 0) return null
             val lock = (preset.width.toFloat() / preset.height) / (info.width.toFloat() / info.height)
             val crop = options.crop
-            return if (abs(crop.width / crop.height - lock) <= lock * FRAME_SHAPE_TOLERANCE) crop else CropMath.initial(lock)
+            val sameShape = abs(crop.width / crop.height - lock) <= lock * FRAME_SHAPE_TOLERANCE
+            return if (sameShape) crop else CropMath.initial(lock)
         }
 }
 

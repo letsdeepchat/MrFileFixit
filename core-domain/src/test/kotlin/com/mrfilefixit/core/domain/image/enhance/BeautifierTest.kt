@@ -11,7 +11,8 @@ class BeautifierTest {
     private val w = 64
     private val h = 64
 
-    private fun rgb(r: Int, g: Int, b: Int) = (0xFF shl 24) or (r.coerceIn(0, 255) shl 16) or (g.coerceIn(0, 255) shl 8) or b.coerceIn(0, 255)
+    private fun rgb(r: Int, g: Int, b: Int) =
+        (0xFF shl 24) or (r.coerceIn(0, 255) shl 16) or (g.coerceIn(0, 255) shl 8) or b.coerceIn(0, 255)
 
     private fun red(p: Int) = (p shr 16) and 0xFF
 

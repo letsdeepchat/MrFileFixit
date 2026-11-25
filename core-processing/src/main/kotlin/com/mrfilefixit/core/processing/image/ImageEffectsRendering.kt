@@ -78,7 +78,8 @@ internal object ImageEffectsRendering {
     /**
      * Enhance: a Lanczos upscale when asked for, Beautify's skin smoothing when on, the luminance pipeline
      * (denoise, sharpen, spot healing, detail recovery), large-scale clarity ([LocalContrast]) and auto contrast and
-     * vibrance ([ToneVibrance]) when Pixel clarity is on, then Beautify's exposure and colour grade, all band by band on the (mutable) result so a large photo is never copied as a whole pixel array twice.
+     * vibrance ([ToneVibrance]) when Pixel clarity is on, then Beautify's exposure and colour grade, all band by
+     * band on the (mutable) result so a large photo is never copied as a whole pixel array twice.
      */
     private suspend fun enhance(source: Bitmap, enhance: NaturalEnhance): Bitmap {
         val (targetW, targetH) = ImageEffectMath.enhancedSize(source.width, source.height, enhance)
