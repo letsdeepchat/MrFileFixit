@@ -7,6 +7,7 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.net.Uri
 import androidx.core.graphics.createBitmap
+import androidx.exifinterface.media.ExifInterface
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.mrfilefixit.core.domain.dispatchers.DispatcherProvider
@@ -17,6 +18,7 @@ import com.mrfilefixit.core.domain.image.ImageFilter
 import com.mrfilefixit.core.domain.image.ImageFormat
 import com.mrfilefixit.core.domain.image.ImageOp
 import com.mrfilefixit.core.domain.image.ImageRequest
+import com.mrfilefixit.core.domain.image.MetadataGroup
 import com.mrfilefixit.core.domain.image.NaturalEnhance
 import com.mrfilefixit.core.domain.image.OutputSpec
 import com.mrfilefixit.core.domain.image.OverlayFont
@@ -36,6 +38,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -115,6 +119,75 @@ class ImageProcessorTest {
         assertTrue("output is never 0 B", file.length() > 0)
         assertEquals(file.length(), image.file.sizeBytes)
         return image
+    }
+
+    /** A camera-like JPEG: GPS, phone, capture time and camera settings in EXIF. */
+    private fun cameraPhoto(): FileRef {
+        val source = photo(640, 480)
+        val file = File(source.path())
+        ExifInterface(file).apply {
+            setAttribute(ExifInterface.TAG_MAKE, "samsung")
+            setAttribute(ExifInterface.TAG_MODEL, "SM-S918B")
+            setAttribute(ExifInterface.TAG_DATETIME_ORIGINAL, "2026:11:20 18:04:11")
+            setAttribute(ExifInterface.TAG_DATETIME, "2026:11:20 18:04:11")
+            setAttribute(ExifInterface.TAG_F_NUMBER, "1.8")
+            setLatLong(18.52, 73.85)
+            saveAttributes()
+        }
+        return source.copy(sizeBytes = file.length())
+    }
+
+    private fun FileRef.path(): String = requireNotNull(Uri.parse(uri).path)
+
+    @Test
+    fun cameraMetadataIsDetected() {
+        val info = (runBlocking { processor.readInfo(cameraPhoto()) } as Result.Success).value
+        assertTrue(info.hasMetadata)
+        assertEquals("samsung SM-S918B", info.metadata.device)
+        assertEquals("2026:11:20 18:04:11", info.metadata.takenAt)
+        assertTrue(info.metadata.hasLocation)
+        assertTrue(info.metadata.hasOther)
+    }
+
+    @Test
+    fun removingEverythingLeavesNoTagsInTheSavedFile() {
+        val out = ok(runOriginal(cameraPhoto(), MetadataGroup.ALL))
+        val exif = ExifInterface(out.file.path)
+        listOf(
+            ExifInterface.TAG_MAKE,
+            ExifInterface.TAG_MODEL,
+            ExifInterface.TAG_DATETIME_ORIGINAL,
+            ExifInterface.TAG_DATETIME,
+            ExifInterface.TAG_GPS_LATITUDE,
+            ExifInterface.TAG_GPS_LONGITUDE,
+            ExifInterface.TAG_F_NUMBER,
+        ).forEach { assertNull(it, exif.getAttribute(it)) }
+        assertNull(exif.latLong)
+        assertFalse(File(out.file.path).readBytes().toString(Charsets.ISO_8859_1).contains("SM-S918B"))
+    }
+
+    @Test
+    fun eachSwitchRemovesOnlyItsOwnGroup() {
+        val out = ok(runOriginal(cameraPhoto(), setOf(MetadataGroup.LOCATION, MetadataGroup.DEVICE)))
+        val exif = ExifInterface(out.file.path)
+        assertNull(exif.latLong)
+        assertNull(exif.getAttribute(ExifInterface.TAG_MODEL))
+        assertNull(exif.getAttribute(ExifInterface.TAG_MAKE))
+        assertEquals("2026:11:20 18:04:11", exif.getAttribute(ExifInterface.TAG_DATETIME_ORIGINAL))
+        assertEquals("1.8", exif.getAttribute(ExifInterface.TAG_F_NUMBER))
+    }
+
+    private fun runOriginal(source: FileRef, remove: Set<MetadataGroup>): AppResult<ProcessedImage> = runBlocking {
+        processor.process(
+            ImageRequest(
+                source,
+                dir.path,
+                "clean",
+                emptyList(),
+                OutputSpec(ImageFormat.JPEG, EncodeTarget.Original),
+                removeMetadata = remove,
+            ),
+        )
     }
 
     @Test

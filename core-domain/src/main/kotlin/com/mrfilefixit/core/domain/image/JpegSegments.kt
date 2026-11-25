@@ -37,6 +37,31 @@ object JpegSegments {
     private const val DONE = -1
     private const val FAILED = -2
 
+    private const val APP13 = 0xED
+    private val PHOTOSHOP_TAG = "Photoshop 3.0".toByteArray(Charsets.US_ASCII)
+
+    /**
+     * True when the header of a JPEG (the bytes before the first scan; a prefix of the file is enough) carries an
+     * IPTC block (APP13 "Photoshop 3.0"), which news and stock tools use for captions, creator, city and country.
+     */
+    fun hasIptc(header: ByteArray): Boolean {
+        if (!isJpeg(header)) return false
+        var pos = 2
+        while (pos + 3 < header.size && header.u(pos) == MARKER) {
+            val marker = header.u(pos + 1)
+            if (marker == SOS || marker == EOI) return false
+            if (marker == MARKER) {
+                pos++
+                continue
+            }
+            val length = (header.u(pos + 2) shl 8) or header.u(pos + 3)
+            if (length < 2) return false
+            if (marker == APP13 && startsWith(header, pos + 4, PHOTOSHOP_TAG)) return true
+            pos += 2 + length
+        }
+        return false
+    }
+
     fun isJpeg(bytes: ByteArray): Boolean =
         bytes.size >= 4 && bytes.u(0) == MARKER && bytes.u(1) == SOI
 

@@ -1,6 +1,10 @@
 package com.mrfilefixit.feature.image.ui
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -11,6 +15,7 @@ import com.mrfilefixit.core.domain.image.MetadataSummary
 import com.mrfilefixit.core.ui.components.SectionCard
 import com.mrfilefixit.core.ui.components.SectionHeader
 import com.mrfilefixit.core.ui.components.SwitchRow
+import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.feature.image.R
 
 /**
@@ -42,7 +47,40 @@ internal fun MetadataOptionsCard(state: ImageToolUiState, actions: ImageToolActi
             style = MaterialTheme.typography.bodySmall,
             color = if (remove.isEmpty()) colors.error else colors.onSurfaceVariant,
         )
+        val first = state.files.firstOrNull()
+        if (first != null && !summary.hasLocation && isPhotoPickerUri(first.uri)) {
+            PickerLocationNote(onPickFiles = actions.onPick)
+        }
     }
+}
+
+/**
+ * Android's photo picker removes GPS location from every photo before an app receives it, so "Not in this photo"
+ * for location may only mean the picker hid it. Picking through Files (Downloads, DCIM via "Phone storage") gives
+ * the file exactly as stored, so its location can be found and removed.
+ */
+@Composable
+private fun PickerLocationNote(onPickFiles: (List<String>) -> Unit) {
+    val files = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        if (uris.isNotEmpty()) onPickFiles(uris.map { it.toString() })
+    }
+    Text(
+        stringResource(R.string.image_strip_picker_location),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.testTag("strip_picker_note"),
+    )
+    OutlinedButton(
+        onClick = { files.launch(arrayOf("image/*")) },
+        modifier = Modifier.heightIn(min = Dimens.MinTouchTarget).testTag("strip_pick_files"),
+    ) { Text(stringResource(R.string.image_strip_pick_files)) }
+}
+
+/** URIs handed out by the system photo picker (Android 13+ and the Play services back-port). */
+internal fun isPhotoPickerUri(uri: String): Boolean {
+    val authority = uri.substringAfter("://", "").substringBefore('/')
+    val path = uri.substringAfter("://", "").substringAfter('/', "")
+    return "photopicker" in authority || (authority == "media" && path.startsWith("picker"))
 }
 
 private fun groupLabel(group: MetadataGroup): Int = when (group) {

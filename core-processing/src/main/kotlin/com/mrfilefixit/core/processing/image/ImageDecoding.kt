@@ -9,9 +9,12 @@ import android.os.Build
 import androidx.core.net.toUri
 import androidx.exifinterface.media.ExifInterface
 import com.mrfilefixit.core.domain.image.ImageFormat
+import com.mrfilefixit.core.domain.image.JpegSegments
 import com.mrfilefixit.core.domain.image.MetadataGroup
 import com.mrfilefixit.core.domain.image.MetadataSummary
 import com.mrfilefixit.core.domain.image.NormalizedRect
+import com.mrfilefixit.core.domain.image.XmpFacts
+import com.mrfilefixit.core.domain.image.merge
 import com.mrfilefixit.core.domain.result.Result
 import com.mrfilefixit.core.domain.security.InputLimits
 import com.mrfilefixit.core.processing.io.CorruptImageException
@@ -59,20 +62,70 @@ internal class ImageDecoding @Inject constructor(
         }
         val dimensionCheck = limits.checkDimensions(options.outWidth, options.outHeight)
         if (dimensionCheck is Result.Failure) throw InputRejectedException(dimensionCheck.error)
-        val exif = try {
-            resolver.openLimited(uri, limits.maxFileBytes).use { ExifInterface(it) }
-        } catch (_: IOException) {
-            null
-        }
+        val exif = readExif(uri)
+        val format = ImageFormat.fromMimeType(mime)
+        val metadata = (exif?.let(::summaryOf) ?: MetadataSummary.NONE)
+            .merge(XmpFacts.parse(exif?.xmpPacket()))
+            .let { if (format == ImageFormat.JPEG && hasIptc(uri)) it.copy(hasOther = true) else it }
         return RawImageInfo(
             width = options.outWidth,
             height = options.outHeight,
             mimeType = mime,
             exifRotation = exif?.rotationDegrees ?: 0,
             flipped = exif?.isFlipped ?: false,
-            hasExif = exif?.let { e -> METADATA_TAGS.any(e::hasAttribute) } ?: false,
-            metadata = exif?.let(::summaryOf) ?: MetadataSummary.NONE,
+            hasExif = (exif?.let { e -> METADATA_TAGS.any(e::hasAttribute) } ?: false) || !metadata.isEmpty,
+            metadata = metadata,
         )
+    }
+
+    /**
+     * EXIF through a file descriptor when the provider gives one: ExifInterface can then seek, which HEIC, WebP and
+     * some PNG files need (from a plain stream their metadata reads as empty). Falls back to a bounded stream.
+     */
+    private fun readExif(uri: String): ExifInterface? {
+        val fromDescriptor = try {
+            resolver.openFileDescriptor(uri.toUri(), "r")?.use { pfd ->
+                if (pfd.statSize > limits.maxFileBytes) null else ExifInterface(pfd.fileDescriptor).takeIf { it.hasAny() }
+            }
+        } catch (_: IOException) {
+            null
+        } catch (_: SecurityException) {
+            null
+        } catch (_: IllegalArgumentException) {
+            null
+        }
+        return fromDescriptor ?: try {
+            resolver.openLimited(uri, limits.maxFileBytes).use { ExifInterface(it) }
+        } catch (_: IOException) {
+            null
+        }
+    }
+
+    private fun ExifInterface.hasAny(): Boolean =
+        METADATA_TAGS.any(::hasAttribute) || ALL_SUMMARY_TAGS.any(::hasAttribute) || hasAttribute(ExifInterface.TAG_XMP)
+
+    private fun ExifInterface.xmpPacket(): String? =
+        getAttributeBytes(ExifInterface.TAG_XMP)?.takeIf { it.size <= MAX_XMP_BYTES }?.toString(Charsets.UTF_8)
+
+    /** Reads at most [max] bytes (InputStream.readNBytes needs Android 13). */
+    private fun java.io.InputStream.readUpTo(max: Int): ByteArray {
+        val buffer = ByteArray(max)
+        var filled = 0
+        while (filled < max) {
+            val n = read(buffer, filled, max - filled)
+            if (n < 0) break
+            filled += n
+        }
+        return buffer.copyOf(filled)
+    }
+
+    /** IPTC lives in a JPEG APP13 block before the first scan; only the first [IPTC_SCAN_BYTES] are read. */
+    private fun hasIptc(uri: String): Boolean = try {
+        resolver.openLimited(uri, limits.maxFileBytes).use { stream ->
+            JpegSegments.hasIptc(stream.readUpTo(IPTC_SCAN_BYTES))
+        }
+    } catch (_: IOException) {
+        false
     }
 
     /**
@@ -156,6 +209,10 @@ internal class ImageDecoding @Inject constructor(
 
     private companion object {
         const val HEAP_FRACTION = 4
+        const val MAX_XMP_BYTES = 1 shl 20
+        const val IPTC_SCAN_BYTES = 256 * 1024
+
+        val ALL_SUMMARY_TAGS = MetadataGroup.entries.flatMap { it.tags }
         const val BYTES_PER_PIXEL = 4L
 
         /** Tags whose presence means the export would carry metadata worth stripping. */

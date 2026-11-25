@@ -100,3 +100,67 @@ internal object MetadataTags {
         "BrightnessValue", "SubjectDistance", "SubjectDistanceRange", "SensingMethod", "SceneType",
     )
 }
+
+/** Combines what two metadata sources report (EXIF and XMP, say): anything either one has counts. */
+fun MetadataSummary.merge(other: MetadataSummary): MetadataSummary = MetadataSummary(
+    device = device ?: other.device,
+    takenAt = takenAt ?: other.takenAt,
+    hasLocation = hasLocation || other.hasLocation,
+    hasOther = hasOther || other.hasOther,
+)
+
+/**
+ * Reads the facts "Remove metadata" reports from an XMP packet (Adobe's XML metadata, which editors and many phones
+ * write next to EXIF and which can repeat the GPS position, camera and capture time). Plain string search: no XML
+ * parser runs on untrusted input, and only the names below are looked at.
+ */
+object XmpFacts {
+    private val LOCATION = listOf(
+        "exif:GPSLatitude",
+        "exif:GPSLongitude",
+        "drone-dji:GpsLatitude",
+        "Iptc4xmpExt:LocationShown",
+    )
+    private val MAKE = listOf("tiff:Make")
+    private val MODEL = listOf("tiff:Model", "aux:Lens", "exifEX:LensModel")
+    private val DATE = listOf(
+        "exif:DateTimeOriginal",
+        "xmp:CreateDate",
+        "photoshop:DateCreated",
+        "exif:DateTimeDigitized",
+    )
+
+    /** What [xmp] reveals. [MetadataSummary.hasOther] is true for any non-empty packet, since it always goes. */
+    fun parse(xmp: String?): MetadataSummary {
+        if (xmp.isNullOrBlank()) return MetadataSummary.NONE
+        return MetadataSummary(
+            device = MetadataSummary.deviceName(firstValue(xmp, MAKE), firstValue(xmp, MODEL)),
+            takenAt = firstValue(xmp, DATE),
+            hasLocation = LOCATION.any { has(xmp, it) },
+            hasOther = true,
+        )
+    }
+
+    private fun has(xmp: String, name: String): Boolean = "$name=\"" in xmp || "<$name>" in xmp || "<$name " in xmp
+
+    /** The value of the first of [names] present, as an attribute (`name="v"`) or a simple element (`<name>v<`). */
+    internal fun firstValue(xmp: String, names: List<String>): String? = names.firstNotNullOfOrNull { name ->
+        attribute(xmp, name) ?: element(xmp, name)
+    }?.trim()?.takeIf { it.isNotEmpty() && it.length <= MAX_VALUE }
+
+    private fun attribute(xmp: String, name: String): String? {
+        val start = xmp.indexOf("$name=\"").takeIf { it >= 0 } ?: return null
+        val from = start + name.length + 2
+        val end = xmp.indexOf('"', from).takeIf { it > from } ?: return null
+        return xmp.substring(from, end)
+    }
+
+    private fun element(xmp: String, name: String): String? {
+        val start = xmp.indexOf("<$name>").takeIf { it >= 0 } ?: return null
+        val from = start + name.length + 2
+        val end = xmp.indexOf('<', from).takeIf { it > from } ?: return null
+        return xmp.substring(from, end)
+    }
+
+    private const val MAX_VALUE = 120
+}
