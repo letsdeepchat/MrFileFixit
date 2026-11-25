@@ -45,23 +45,17 @@
     <!-- Settings and support screen -->
     <string name="settings_support_title">सपोर्ट और भुगतान</string>
     <string name="settings_support_body">वैकल्पिक, ताकि हर टूल मुफ़्त रहे</string>
-    <string name="support_title">डेवलपर को सपोर्ट करें</string>
-    <string name="support_intro">Mr File Fixit मुफ़्त है, इसमें कोई विज्ञापन, प्रीमियम या साइन-इन नहीं है। अगर इससे आपका समय बचा हो, तो आप ऐप की क्वालिटी सुधारने और नए फ़ीचर जोड़ने के लिए डेवलपर को सपोर्ट कर सकते हैं। यह पूरी तरह वैकल्पिक है: हर टूल हमेशा मुफ़्त रहेगा।</string>
+    <string name="support_intro">Mr File Fixit मुफ़्त है, इसमें कोई विज्ञापन, प्रीमियम या साइन-इन नहीं है। अगर इससे आपका समय बचा हो, तो आप डेवलपर को सपोर्ट कर सकते हैं। यह पूरी तरह स्वैच्छिक है।</string>
+    <string name="support_free_note">हर टूल 100% मुफ़्त और अनलॉक रहेगा, चाहे आप सपोर्ट करें या नहीं।</string>
     <string name="support_upi_title">UPI (भारत)</string>
-    <string name="support_upi_scan">इस QR कोड को किसी दूसरे फ़ोन पर किसी भी UPI ऐप से स्कैन करें, जैसे Google Pay, PhonePe, Paytm या BHIM।</string>
-    <string name="support_qr_cd">%1$s को दान करने के लिए UPI QR कोड</string>
-    <string name="support_payee">प्राप्तकर्ता: %1$s</string>
-    <string name="support_upi_id">UPI ID: %1$s</string>
-    <string name="support_copy_upi">UPI ID कॉपी करें</string>
-    <string name="support_copied">UPI ID कॉपी हो गई। GPay, PhonePe या Paytm खोलें और पेस्ट करके भुगतान करें।</string>
-    <string name="support_share_qr">QR कोड शेयर करें</string>
     <string name="support_paypal_title">PayPal (भारत के बाहर)</string>
-    <string name="support_paypal_body">आपके ब्राउज़र में paypal.me/MrFileFixit खुलेगा, जहाँ आप राशि और मुद्रा चुनते हैं।</string>
-    <string name="support_paypal_button">PayPal से दान करें</string>
-    <string name="support_no_browser">PayPal खोलने के लिए कोई ब्राउज़र नहीं मिला।</string>
-    <string name="support_privacy">भुगतान आपके UPI ऐप में या PayPal पर होता है। Mr File Fixit आपकी भुगतान जानकारी कभी नहीं देखता और दान का कोई रिकॉर्ड नहीं रखता।</string>
+    <string name="support_payee_name">प्राप्तकर्ता का नाम: %1$s</string>
+    <string name="support_upi_id_label">UPI ID</string>
+    <string name="support_paypal_id_label">PayPal ID</string>
+    <string name="support_copy_upi">UPI ID कॉपी करें</string>
+    <string name="support_copy_paypal">PayPal ID कॉपी करें</string>
+    <string name="support_upi_copied">UPI ID कॉपी हो गई। भुगतान के लिए इसे अपने UPI ऐप में पेस्ट करें।</string>
+    <string name="support_paypal_copied">PayPal ID कॉपी हो गई। भेजने के लिए इसे PayPal ऐप में पेस्ट करें।</string>
+    <string name="support_privacy">भुगतान केवल आपके अपने UPI या PayPal ऐप में होता है। Mr File Fixit भुगतान की जानकारी कभी नहीं देखता और कुछ भी रिकॉर्ड नहीं करता।</string>
     <string name="support_thanks">एक मुफ़्त और निजी ऐप को चलाए रखने के लिए धन्यवाद!</string>
-    <string name="support_save_qr">QR गैलरी में सेव करें</string>
-    <string name="support_qr_saved">QR कोड Pictures/MrFileFixit में सेव हो गया। GPay या PhonePe में Scan QR पर टैप करें और गैलरी से अपलोड करें।</string>
-    <string name="support_upi_tip">सुझाव: UPI ID कॉपी करें या QR कोड सेव करें और सीधे GPay, PhonePe या Paytm में भुगतान करें।</string>
 </resources>
