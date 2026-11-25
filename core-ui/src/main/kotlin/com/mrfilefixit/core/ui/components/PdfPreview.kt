@@ -15,17 +15,24 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.OpenInFull
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -34,9 +41,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -187,11 +197,18 @@ fun PdfPageStrip(
             Text(stringResource(R.string.preview_unavailable), style = MaterialTheme.typography.bodyMedium)
             return@Column
         }
-        Text(
-            pluralStringResource(R.plurals.preview_page_count, source.pageCount, source.pageCount),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                pluralStringResource(R.plurals.preview_page_count, source.pageCount, source.pageCount),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
+            )
+            // Full screen from page 1, with zoom and previous / next through every page.
+            IconButton(onClick = { zoomPage = 0 }, modifier = Modifier.testTag("pdf_open_full")) {
+                Icon(Icons.Filled.OpenInFull, stringResource(R.string.preview_open_full))
+            }
+        }
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
             contentPadding = PaddingValues(end = Dimens.SpaceS),
@@ -343,35 +360,82 @@ private fun PageThumbnail(
     }
 }
 
+/**
+ * Full-screen page viewer: pinch to zoom around the fingers, drag to pan, double-tap to reset, and previous / next
+ * to page through the whole document. Pages render one at a time at twice the screen width, so zoomed text stays
+ * readable without holding the document in memory.
+ */
 @Composable
-private fun PdfPageDialog(source: PdfPageSource, index: Int, onDismiss: () -> Unit) {
+fun PdfPageDialog(source: PdfPageSource, index: Int, onDismiss: () -> Unit) {
+    var page by rememberSaveable(source) { mutableIntStateOf(index.coerceIn(0, (source.pageCount - 1).coerceAtLeast(0))) }
     val widthPx = with(LocalDensity.current) { LocalConfiguration.current.screenWidthDp.dp.roundToPx() } * 2
-    val image by produceState<ImageBitmap?>(null, source, index) { value = source.render(index, widthPx) }
+    val image by produceState<ImageBitmap?>(null, source, page) { value = source.render(page, widthPx) }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(color = Color.Black, modifier = Modifier.fillMaxSize()) {
-            Box(Modifier.fillMaxSize()) {
-                ZoomableContent(Modifier.fillMaxSize()) {
-                    image?.let {
-                        Image(
-                            it,
-                            stringResource(R.string.preview_page, index + 1),
-                            Modifier.fillMaxSize(),
-                            contentScale = ContentScale.Fit,
-                        )
+        Surface(color = Color.Black, modifier = Modifier.fillMaxSize().testTag("pdf_lightbox")) {
+            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = Dimens.SpaceS),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(R.string.preview_page_of, page + 1, source.pageCount),
+                        color = Color.White,
+                        style = MaterialTheme.typography.titleSmall,
+                        modifier = Modifier.weight(1f).padding(start = Dimens.SpaceS),
+                    )
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Filled.Close, stringResource(R.string.action_close), tint = Color.White)
                     }
                 }
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(Dimens.SpaceS),
-                ) {
-                    Icon(
-                        Icons.Filled.Close,
-                        stringResource(R.string.action_close),
-                        tint = Color.White,
-                    )
+                // Keyed by page, so each page starts unzoomed.
+                key(page) {
+                    ZoomableContent(Modifier.weight(1f).fillMaxWidth()) {
+                        image?.let {
+                            Image(
+                                it,
+                                stringResource(R.string.preview_page, page + 1),
+                                Modifier.fillMaxSize(),
+                                contentScale = ContentScale.Fit,
+                            )
+                        }
+                    }
                 }
+                if (source.pageCount > 1) {
+                    Row(
+                        Modifier.fillMaxWidth().padding(horizontal = Dimens.SpaceS),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        IconButton(
+                            onClick = { page-- },
+                            enabled = page > 0,
+                            modifier = Modifier.testTag("pdf_lightbox_previous"),
+                        ) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                                stringResource(R.string.preview_previous_page),
+                                tint = Color.White,
+                            )
+                        }
+                        IconButton(
+                            onClick = { page++ },
+                            enabled = page < source.pageCount - 1,
+                            modifier = Modifier.testTag("pdf_lightbox_next"),
+                        ) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                stringResource(R.string.preview_next_page),
+                                tint = Color.White,
+                            )
+                        }
+                    }
+                }
+                Text(
+                    stringResource(R.string.preview_zoom_hint),
+                    color = Color.White,
+                    style = MaterialTheme.typography.bodySmall,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(Dimens.SpaceS),
+                )
             }
         }
     }

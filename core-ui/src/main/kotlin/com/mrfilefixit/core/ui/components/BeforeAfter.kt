@@ -2,13 +2,17 @@ package com.mrfilefixit.core.ui.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,8 +20,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -29,6 +35,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -64,6 +71,7 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -112,6 +120,7 @@ fun BeforeAfterCard(
         else -> mode
     }
     var fullScreen by remember { mutableStateOf(false) }
+    val openLabel = stringResource(R.string.preview_open_full)
     SectionCard(modifier.testTag("before_after_card")) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             SectionHeader(stringResource(R.string.preview_title), Modifier.weight(1f))
@@ -146,7 +155,15 @@ fun BeforeAfterCard(
                 Modifier
                     .aspectRatio(aspect.coerceIn(MIN_ASPECT, MAX_ASPECT), matchHeightConstraintsFirst = aspect < 1f)
                     .clip(RoundedCornerShape(Dimens.ButtonCorner))
-                    .checkerboard(),
+                    .checkerboard()
+                    // Tapping the picture opens it full screen too; on the slider a tap moves the divider instead.
+                    .then(
+                        if (effectiveMode == CompareMode.SLIDER) {
+                            Modifier
+                        } else {
+                            Modifier.clickable(onClickLabel = openLabel) { fullScreen = true }
+                        },
+                    ),
             ) {
                 when (effectiveMode) {
                     CompareMode.SLIDER -> SplitCompare(beforeUri, afterUri ?: beforeUri)
@@ -170,8 +187,13 @@ fun BeforeAfterCard(
         if (showFacts) FactsTable(before, after.takeIf { afterUri != null })
     }
     if (fullScreen) {
-        val uri = if (effectiveMode == CompareMode.BEFORE || afterUri == null) beforeUri else afterUri
-        ZoomableImageDialog(uri = uri, onDismiss = { fullScreen = false })
+        ImageLightbox(
+            beforeUri = beforeUri,
+            afterUri = afterUri,
+            initialMode = effectiveMode,
+            allowSlider = sameShape,
+            onDismiss = { fullScreen = false },
+        )
     }
 }
 
@@ -277,10 +299,17 @@ private fun CornerLabel(text: String, alignment: Alignment) {
 
 /** Loads [uri] at the size it is drawn (capped), through the shared thumbnail cache. */
 @Composable
-fun UriImage(uri: String, contentDescription: String?, modifier: Modifier = Modifier) {
+fun UriImage(
+    uri: String,
+    contentDescription: String?,
+    modifier: Modifier = Modifier,
+    maxDecodePx: Int = MAX_DECODE_PX,
+    oversample: Float = 1f,
+) {
     val context = LocalContext.current
     BoxWithConstraints(modifier.fillMaxSize()) {
-        val px = with(LocalDensity.current) { maxOf(maxWidth, maxHeight).roundToPx() }.coerceIn(1, MAX_DECODE_PX)
+        val px = with(LocalDensity.current) { (maxOf(maxWidth, maxHeight).toPx() * oversample).roundToInt() }
+            .coerceIn(1, maxDecodePx)
         val image: ImageBitmap? by produceState(ThumbnailCache.get(uri, px)?.asImageBitmap(), uri, px) {
             value = ThumbnailCache.load(context, uri, px)?.asImageBitmap()
         }
@@ -318,40 +347,128 @@ private fun FactsRow(label: String, original: String, result: String, header: Bo
     }
 }
 
-/** Full-screen picture with pinch-to-zoom (1x to 5x), drag to pan and double-tap to reset. */
+/** Full-screen picture with pinch-to-zoom, drag to pan and double-tap to reset. */
 @Composable
-fun ZoomableImageDialog(uri: String, onDismiss: () -> Unit) {
+fun ZoomableImageDialog(uri: String, onDismiss: () -> Unit) = ImageLightbox(beforeUri = uri, onDismiss = onDismiss)
+
+/**
+ * The app's one full-screen viewer for pictures. Pinch zooms around the fingers (1x to [MAX_ZOOM]x), drag pans
+ * within the picture, double-tap resets. The picture is decoded at twice the screen size (up to
+ * [LIGHTBOX_DECODE_PX]) so zoomed detail stays sharp. With an [afterUri] the Slider / Before / After choice
+ * comes along; the slider's divider moves with a slider control under the picture, so one-finger drags stay pans.
+ */
+@Composable
+fun ImageLightbox(
+    beforeUri: String,
+    onDismiss: () -> Unit,
+    afterUri: String? = null,
+    initialMode: CompareMode = CompareMode.AFTER,
+    allowSlider: Boolean = true,
+) {
+    var mode by rememberSaveable { mutableStateOf(if (afterUri == null) CompareMode.BEFORE else initialMode) }
+    if (mode == CompareMode.SLIDER && !allowSlider) mode = CompareMode.AFTER
+    var fraction by rememberSaveable { mutableFloatStateOf(HALF) }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(color = Color.Black, modifier = Modifier.fillMaxSize()) {
-            Box(Modifier.fillMaxSize()) {
-                ZoomableContent(Modifier.fillMaxSize()) { UriImage(uri, stringResource(R.string.preview_title)) }
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(Dimens.SpaceS),
+        Surface(color = Color.Black, modifier = Modifier.fillMaxSize().testTag("lightbox")) {
+            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = Dimens.SpaceS),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(Icons.Filled.Close, stringResource(R.string.action_close), tint = Color.White)
+                    if (afterUri != null) {
+                        val modes = if (allowSlider) CompareMode.entries else listOf(CompareMode.BEFORE, CompareMode.AFTER)
+                        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
+                            modes.forEach { m ->
+                                FilterChip(
+                                    selected = mode == m,
+                                    onClick = { mode = m },
+                                    label = { Text(modeLabel(m), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                    modifier = Modifier
+                                        .heightIn(min = Dimens.MinTouchTarget)
+                                        .testTag("lightbox_${m.name.lowercase()}"),
+                                )
+                            }
+                        }
+                    } else {
+                        Spacer(Modifier.weight(1f))
+                    }
+                    IconButton(onClick = onDismiss, modifier = Modifier.testTag("lightbox_close")) {
+                        Icon(Icons.Filled.Close, stringResource(R.string.action_close), tint = Color.White)
+                    }
+                }
+                ZoomableContent(Modifier.weight(1f).fillMaxWidth()) {
+                    val hiRes = Modifier.fillMaxSize()
+                    when {
+                        afterUri == null || mode == CompareMode.BEFORE ->
+                            LightboxImage(beforeUri, stringResource(R.string.preview_before), hiRes)
+                        mode == CompareMode.AFTER -> LightboxImage(afterUri, stringResource(R.string.preview_after), hiRes)
+                        else -> Box(hiRes) {
+                            LightboxImage(afterUri, stringResource(R.string.preview_after), Modifier.fillMaxSize())
+                            Box(
+                                Modifier
+                                    .fillMaxSize()
+                                    .drawWithContent {
+                                        clipRect(right = size.width * fraction) { this@drawWithContent.drawContent() }
+                                    },
+                            ) { LightboxImage(beforeUri, stringResource(R.string.preview_before), Modifier.fillMaxSize()) }
+                        }
+                    }
+                }
+                if (afterUri != null && mode == CompareMode.SLIDER) {
+                    Slider(
+                        value = fraction,
+                        onValueChange = { fraction = it },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = Dimens.ScreenPadding)
+                            .testTag("lightbox_divider"),
+                    )
                 }
                 Text(
                     stringResource(R.string.preview_zoom_hint),
                     color = Color.White,
                     style = MaterialTheme.typography.bodySmall,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .padding(Dimens.SpaceM),
+                    modifier = Modifier.fillMaxWidth().padding(Dimens.SpaceM),
                 )
             }
         }
     }
 }
 
-/** Pinch, pan and double-tap-to-reset for any content; panning stops at the content's edges. */
+@Composable
+private fun LightboxImage(uri: String, description: String, modifier: Modifier) =
+    UriImage(uri, description, modifier, maxDecodePx = LIGHTBOX_DECODE_PX, oversample = LIGHTBOX_OVERSAMPLE)
+
+/** A round "open full screen" button for the top-right corner of any preview. */
+@Composable
+fun ExpandPreviewButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(
+        onClick = onClick,
+        shape = CircleShape,
+        color = Color.Black.copy(alpha = LABEL_SCRIM),
+        contentColor = Color.White,
+        modifier = modifier
+            .padding(Dimens.SpaceXs)
+            .size(Dimens.MinTouchTarget)
+            .testTag("preview_expand"),
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(Icons.Filled.OpenInFull, stringResource(R.string.preview_open_full), Modifier.size(EXPAND_ICON))
+        }
+    }
+}
+
+/**
+ * Pinch, pan and double-tap-to-reset for any content. Zoom keeps the point under the fingers in place, and panning
+ * stops at the content's edges. State lives in plain floats read only in the graphics layer, so gestures redraw
+ * without recomposing the content.
+ */
 @Composable
 fun ZoomableContent(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     var scale by remember { mutableFloatStateOf(1f) }
-    var offset by remember { mutableStateOf(Offset.Zero) }
+    var offsetX by remember { mutableFloatStateOf(0f) }
+    var offsetY by remember { mutableFloatStateOf(0f) }
     Box(
         modifier
             .clipToBounds()
@@ -360,19 +477,23 @@ fun ZoomableContent(modifier: Modifier = Modifier, content: @Composable () -> Un
                 detectTapGestures(
                     onDoubleTap = {
                         scale = 1f
-                        offset = Offset.Zero
+                        offsetX = 0f
+                        offsetY = 0f
                     },
                 )
             }
             .pointerInput(Unit) {
-                detectTransformGestures { _, pan, zoom, _ ->
-                    scale = (scale * zoom).coerceIn(1f, MAX_ZOOM)
-                    val maxX = (scale - 1f) * size.width / 2f
-                    val maxY = (scale - 1f) * size.height / 2f
-                    offset = Offset(
-                        (offset.x + pan.x).coerceIn(-maxX, maxX),
-                        (offset.y + pan.y).coerceIn(-maxY, maxY),
-                    )
+                detectTransformGestures { centroid, pan, zoom, _ ->
+                    val newScale = (scale * zoom).coerceIn(1f, MAX_ZOOM)
+                    val applied = newScale / scale
+                    // Keep the content point under the centroid fixed: offsets are measured from the centre.
+                    val cx = centroid.x - size.width / 2f
+                    val cy = centroid.y - size.height / 2f
+                    val maxX = (newScale - 1f) * size.width / 2f
+                    val maxY = (newScale - 1f) * size.height / 2f
+                    offsetX = ((offsetX - cx) * applied + cx + pan.x).coerceIn(-maxX, maxX)
+                    offsetY = ((offsetY - cy) * applied + cy + pan.y).coerceIn(-maxY, maxY)
+                    scale = newScale
                 }
             },
     ) {
@@ -382,8 +503,8 @@ fun ZoomableContent(modifier: Modifier = Modifier, content: @Composable () -> Un
                 .graphicsLayer {
                     scaleX = scale
                     scaleY = scale
-                    translationX = offset.x
-                    translationY = offset.y
+                    translationX = offsetX
+                    translationY = offsetY
                 },
         ) { content() }
     }
@@ -408,7 +529,10 @@ private const val MIN_ASPECT = 0.25f
 private const val MAX_ASPECT = 4f
 private const val MAX_HEIGHT_SHARE = 0.6f
 private const val MAX_DECODE_PX = 2048
-private const val MAX_ZOOM = 5f
+private const val MAX_ZOOM = 6f
+private const val LIGHTBOX_DECODE_PX = 4096
+private const val LIGHTBOX_OVERSAMPLE = 2f
+private val EXPAND_ICON = 20.dp
 private const val SAME_SHAPE_TOLERANCE = 0.02f
 private const val LABEL_SCRIM = 0.55f
 private val DIVIDER_WIDTH = 3.dp
