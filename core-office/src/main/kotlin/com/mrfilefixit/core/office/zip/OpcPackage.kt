@@ -29,7 +29,16 @@ class OpcPackage(file: File, private val limits: OfficeLimits = OfficeLimits.DEF
             throw OfficeLimitException("Too many zip entries")
         }
         names = entries.map { it.name.trimStart('/') }.toSet()
+        // Parts are only ever read in memory, never extracted, but a name that climbs out of the package (zip-slip)
+        // is never legitimate in an OPC file, so such a package is rejected outright.
+        if (names.any(::escapesPackage)) {
+            zip.close()
+            throw OfficeFormatException("Part path escapes package")
+        }
     }
+
+    private fun escapesPackage(name: String): Boolean =
+        '\\' in name || '\u0000' in name || name.split('/').any { it == ".." }
 
     fun has(partName: String): Boolean = partName.trimStart('/') in names
 

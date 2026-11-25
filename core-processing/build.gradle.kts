@@ -17,6 +17,12 @@ dependencies {
     implementation(libs.androidx.exifinterface)
     implementation(libs.androidx.heifwriter)
     implementation(libs.pdfbox.android)
+    // Lift pdfbox-android's transitive Bouncy Castle 1.72 past its known CVEs (used only for PDF encryption).
+    constraints {
+        implementation(libs.bouncycastle.bcprov) { because("CVE-2024-29857, CVE-2024-30171, CVE-2024-30172") }
+        implementation(libs.bouncycastle.bcpkix) { because("keep the Bouncy Castle modules on one version") }
+        implementation(libs.bouncycastle.bcutil) { because("keep the Bouncy Castle modules on one version") }
+    }
     implementation(libs.mlkit.text.recognition)
     implementation(libs.mlkit.text.recognition.devanagari)
     implementation(libs.mlkit.text.recognition.chinese)

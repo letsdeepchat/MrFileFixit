@@ -35,7 +35,8 @@ object Csv {
         var quoted = false
         var i = 0
         fun endField() {
-            row += cellOf(field.toString())
+            // Like the XLSX reader, columns past the limit are dropped, so a 2-million-column line stays small.
+            if (row.size < limits.maxSheetColumns) row += cellOf(field.toString())
             field.clear()
         }
         fun endRow() {
@@ -58,6 +59,7 @@ object Csv {
                 c == '\n' || c == '\r' -> endRow()
                 else -> field.append(c)
             }
+            if (field.length > limits.maxCellChars) throw OfficeLimitException("Cell too long")
             i++
         }
         if (field.isNotEmpty() || row.isNotEmpty()) endRow()

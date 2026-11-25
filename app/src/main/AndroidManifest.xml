@@ -28,19 +28,16 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" tools:node="remove" />
 
     <!--
-      Camera and photos, asked for at runtime right before a tool needs them (Scan asks for the camera; picking
-      images asks for photo access), with a clear explanation if the user says no. READ_MEDIA_IMAGES is Android 13+;
-      Android 12 and older use READ_EXTERNAL_STORAGE instead. The camera is optional hardware: phones without one
-      can still install the app and use every tool on existing files.
+      No camera and no photo-library permission. Images come in through Android's Photo Picker and files through
+      the Storage Access Framework, which need no permission. The document scanner runs inside Google Play services
+      with its own camera access, and "Quick photo" uses the system camera app. Removed in case a library adds them;
+      CI fails if any reappears in the merged manifest.
     -->
-    <uses-feature android:name="android.hardware.camera" android:required="false" />
-    <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <!-- Android 14+ "Select photos": partial access counts as allowed, so the user is never forced to share all. -->
-    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
-    <uses-permission
-        android:name="android.permission.READ_EXTERNAL_STORAGE"
-        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.CAMERA" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" tools:node="remove" />
 
     <!-- No write or all-files access: output goes through MediaStore, FileProvider or "Save as". -->
     <uses-permission

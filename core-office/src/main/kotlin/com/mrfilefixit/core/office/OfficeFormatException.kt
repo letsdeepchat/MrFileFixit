@@ -24,6 +24,13 @@ data class OfficeLimits(
     val maxSheetRows: Int = 100_000,
     val maxSheetColumns: Int = 1_000,
     val maxBlocks: Int = 200_000,
+    /**
+     * Characters of document text in total (about 2 bytes each in memory, held more than once while laid out).
+     * A 63 KB DOCX can expand to one 63 MiB run, which ran a 256 MB heap out of memory in fuzzing.
+     */
+    val maxTextChars: Long = 4_000_000,
+    /** Characters in one CSV field; an unterminated quote otherwise swallows the whole file into one cell. */
+    val maxCellChars: Int = 32_767,
 ) {
     companion object {
         const val MIB = 1024L * 1024L

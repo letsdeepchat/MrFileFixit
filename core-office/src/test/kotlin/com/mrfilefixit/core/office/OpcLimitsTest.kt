@@ -46,6 +46,25 @@ class OpcLimitsTest {
         }
     }
 
+    @Test
+    fun `a part name that climbs out of the package is refused`() {
+        val file = packageWith("../../evil.xml", 10)
+        assertThrows<OfficeFormatException> { OpcPackage(file).close() }
+    }
+
+    @Test
+    fun `a csv line with millions of columns keeps only the column limit`() {
+        val sheet = com.mrfilefixit.core.office.xlsx.Csv.read(",".repeat(2_000_000), "s")
+        assertEquals(OfficeLimits.DEFAULT.maxSheetColumns, sheet.rows.single().size)
+    }
+
+    @Test
+    fun `an unterminated csv quote stops at the cell limit`() {
+        assertThrows<OfficeLimitException> {
+            com.mrfilefixit.core.office.xlsx.Csv.read("\"" + "x".repeat(100_000), "s")
+        }
+    }
+
     private companion object {
         const val CHUNK = 64 * 1024
     }

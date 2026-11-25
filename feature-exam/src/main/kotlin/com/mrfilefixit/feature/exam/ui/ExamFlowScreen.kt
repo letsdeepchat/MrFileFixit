@@ -63,8 +63,6 @@ import com.mrfilefixit.core.ui.components.boundsText
 import com.mrfilefixit.core.ui.components.displayName
 import com.mrfilefixit.core.ui.format.formatIsoDate
 import com.mrfilefixit.core.ui.format.formatNumber
-import com.mrfilefixit.core.ui.permission.AppPermission
-import com.mrfilefixit.core.ui.permission.rememberPermissionGate
 import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
@@ -335,7 +333,7 @@ private fun SlotCard(key: SlotKey, slot: SlotUiState, actions: ExamFlowActions, 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         uri?.let { actions.onPick(key, it.toString()) }
     }
-    val pick = rememberPermissionGate(AppPermission.PHOTOS) {
+    val pick = {
         picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
     SectionCard(modifier) {

@@ -33,22 +33,19 @@ Signing in the console so Google holds the app signing key.
 | Permission | Why |
 | --- | --- |
 | `ACCESS_NETWORK_STATE` (merged from ML Kit and WorkManager) | Only reads whether a network exists. It cannot send anything. |
-| `CAMERA` | Asked for at runtime right before the document scanner opens. Photos stay on the phone. |
-| `READ_MEDIA_IMAGES` (Android 13+) | Asked for at runtime right before an image is picked for a tool. |
-| `READ_EXTERNAL_STORAGE` (`maxSdkVersion="32"`) | The Android 12-and-older equivalent of `READ_MEDIA_IMAGES`. |
 
-Removed on purpose: `INTERNET`, `FOREGROUND_SERVICE` (and its `DATA_SYNC` / `MEDIA_PROCESSING` types),
+Removed on purpose: `INTERNET`, `CAMERA`, `READ_MEDIA_IMAGES`, `READ_MEDIA_VISUAL_USER_SELECTED`,
+`READ_EXTERNAL_STORAGE`, `ACCESS_MEDIA_LOCATION`, `FOREGROUND_SERVICE` (and its `DATA_SYNC` / `MEDIA_PROCESSING` types),
 `POST_NOTIFICATIONS`, `WRITE_EXTERNAL_STORAGE`, `MANAGE_EXTERNAL_STORAGE`, `READ_MEDIA_VIDEO`, `READ_MEDIA_AUDIO`,
 `com.android.vending.BILLING` and `AD_ID`. Without `INTERNET` the app cannot open a network connection at all. CI
-fails if any of them reappears in the merged manifest, or if `READ_EXTERNAL_STORAGE` loses its `maxSdkVersion`.
+fails if any of them reappears in the merged manifest.
 
 ### Photo and Video Permissions declaration
 
-Since 1.0.9 the app declares `READ_MEDIA_IMAGES`, so Play Console asks for the **Photo and Video Permissions**
-declaration (App content). Google allows the permission only for apps whose core purpose needs broad photo access;
-others are expected to use the photo picker. Describe the image tools (resize, compress, exam photo/signature
-fixer, scan to PDF) as the core use. If review rejects it, remove `READ_MEDIA_IMAGES` and `READ_EXTERNAL_STORAGE`
-from the manifest: every picker keeps working, because the app still opens images through the system photo picker.
+Not needed since 1.1.0. The app declares no photo or video permission: every image comes in through the system
+Photo Picker, which grants access to the picked items only, and documents through the Storage Access Framework. If
+Play Console still shows the declaration, it is for an older bundle on some track; once 1.1.0 replaces it everywhere
+the requirement goes away.
 
 ### Foreground services
 
@@ -94,9 +91,9 @@ The "In-app purchases" label on the store listing is set by Play Console, not on
 the `BILLING` permission. Roll out 1.0.8 or later to every track, then wait for the listing to refresh (can take a
 day or more).
 
-The UPI section offers **Copy UPI ID**, **Save QR to Gallery** (PNG in `Pictures/MrFileFixit` via MediaStore) and
-**Share QR code**. There is no `upi://pay` button: the UPI ID is a personal one, and Google Pay and PhonePe reject
-such links from a third-party app with a false "You have exceeded the bank limit" error.
+Since 1.1.0 the screen is copy-only: a UPI card (payee name, UPI ID `deepakchaudhari705@okicici`, **Copy UPI ID**)
+and a PayPal card (payee name, PayPal ID `@MrFileFixit`, **Copy PayPal ID**). There is no QR code, no clickable
+link, no browser, `upi://` or payment intent, and no Save or Share QR. The user pastes the ID into their own app.
 
 **Policy risk, accepted by the owner:** Google Play's Payments policy asks apps to use Google Play billing for
 in-app payments to the developer and exempts only tax-exempt charitable donations. Links to the developer's own
