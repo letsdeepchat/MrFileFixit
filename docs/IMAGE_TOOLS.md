@@ -5,12 +5,14 @@ image or a batch; batches above `BatchPolicy.INLINE_LIMIT` run in WorkManager so
 
 | Tab | What it does |
 | --- | --- |
-| Resize, Crop, Rotate, Compress | Unchanged. |
+| Resize | Exam and common presets are listed before a photo is picked. With one photo and a preset, a frame in the preset's shape is shown on the photo: drag it or pull its corners to choose what ends up in the resized picture. |
+| Crop | Fixed shapes (1:1, 4:3, 3:4, 16:9) or **Custom**, a free-form frame with corner and edge handles (`CropMath`, `FreeCropBox`). |
+| Rotate, Compress | Rotate turns in 90° steps and flips, so it has no framing step. |
 | Convert | JPG, PNG, WebP and HEIC output (HEIC needs a hardware encoder). HEIC, WebP, PNG and JPG input. **PDF** puts every picked image into one PDF, a page per image at the image's own size. |
 | Edit | A look (original, high-contrast black and white, document), brightness, contrast and saturation, a line of text in a chosen font and colour, and the exam name and date bar. Live before/after preview. |
-| Enhance | Natural Enhance: denoise, clarity, gentle spot healing, auto contrast and vibrance, with a 0–100% strength slider and optional 2x or 4x Lanczos upscaling. Live before/after preview. |
+| Enhance | Two switches that work on their own or together: **Pixel clarity** (Natural Enhance: denoise, clarity, gentle spot healing, auto contrast and vibrance) and **Beautify** (skin smoothing, balanced exposure and a light warm grade). A 0–100% strength slider and optional 2x or 4x Lanczos upscaling. Live before/after preview. |
 | Remove background | Cuts out the person (ML Kit selfie segmentation, bundled model) and puts white, exam blue, a see-through background, any colour or a picked photo behind them. Live before/after preview. |
-| Remove metadata | Unchanged. |
+| Remove metadata | Lists what the photo carries (EXIF, GPS, XMP, comments) and removes it losslessly; the result is read back to check that nothing is left. |
 | Text (OCR) | Opens the OCR screen ([OCR.md](OCR.md)). |
 
 ## Edit
@@ -67,6 +69,21 @@ original size, or 2x or 4x with Lanczos-3 resampling (`LanczosResampler`, in ban
 side is capped at 3072 px. While the tool is open, a live before/after preview is computed on a 1024 px copy a
 moment after each change. Drag the split line to compare, or tap to open full screen with pinch-to-zoom.
 
+### Beautify
+
+Beautify (`core-domain/.../image/enhance/Beautifier.kt`) is the portrait half of Enhance and has its own switch.
+
+1. **Skin smoothing.** Each channel is blurred (two box passes, radius about 1/220 of the short side, 2 to 10 px)
+   and mixed back only on skin-coloured pixels and only where the pixel is close to its blur, so eyes, lashes,
+   lips, hair and outlines stay sharp. A fifth of the fine texture is always kept.
+2. **Balanced exposure.** A gamma curve moves the median brightness toward a pleasant mid level (gamma clamped to
+   0.7–1.4), deep shadows are lifted a little and a soft S-curve adds depth.
+3. **Colour grade.** A light warm tone, at most 7 levels more red and less blue in mid tones and highlights.
+
+It runs band by band with a 20-row halo, so a large photo uses little memory and gives exactly the same result as
+the whole picture at once (`BeautifierTest`). With both switches on, smoothing runs first, then Pixel clarity,
+then the grade.
+
 This is classic signal processing, not an AI model. The app has no network access to download one.
 
 Tests: `LocalContrastTest` checks that a hazy picture gains local contrast without changing its brightness, that
@@ -107,7 +124,7 @@ mask scaling, blending, see-through, the no-person check and JSON round trips) a
 ## Previews
 
 Every image tool shows the picked photo right away, with its size, format and exact byte count. After a run, a
-before/after card shows both versions, and each opens full screen with pinch-to-zoom. A finished run belongs to
+before/after card shows both versions. The expand icon on any preview opens it full screen: pinch to zoom, drag to move, double-tap to reset. PDF previews page through every page there. A finished run belongs to
 the tab that made it: switching tabs shows that tool's own options, and the results come back on their own tab
 (`ImageToolUiState.shownJob`, tested in `ImageToolUiStateTest`). PDF results are shown as
 rendered pages (`PdfRenderer`). Every output is checked to be non-empty before it is offered for saving

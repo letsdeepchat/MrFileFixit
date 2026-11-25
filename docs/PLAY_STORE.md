@@ -13,6 +13,8 @@ device. This page lists what the Play Console asks for and the answers that matc
 | Format | Android App Bundle (`./gradlew :app:bundleRelease`) |
 | Shrinking | R8 full mode with resource shrinking |
 | Debuggable | No (release build type) |
+| Version | 1.1.0 (versionCode 12) |
+| Languages | English, Hindi, Tamil, Telugu, Malayalam, Kannada, Chinese (Simplified), Spanish, Arabic (right to left), Korean |
 
 ### Upload key
 
@@ -163,6 +165,8 @@ your device and hands the pages back to the app ([Google privacy policy](https:/
   AFCAT preset was removed). Avoid C-DAC and regional hosts. The current text is in the project's
   `store-assets/full-description-*.txt`.
 * Don't use exam bodies' logos or emblems in the icon, screenshots or feature graphic.
+* Translations: the app ships ten languages. All but English and Hindi are machine translations and should be
+  checked by a native speaker before they are used for store listings in those languages.
 
 ## Before the first upload
 

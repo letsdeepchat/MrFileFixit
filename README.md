@@ -7,6 +7,10 @@ All processing happens on the device. No uploads, no backend, no logging of file
 Every feature is free: no ads, no accounts, no sign-in, no premium tier and no usage limits. Users who find it
 helpful can donate by UPI or PayPal from Settings → Support. That is optional and unlocks nothing.
 
+The app is available in English, हिन्दी, தமிழ், తెలుగు, മലയാളം, ಕನ್ನಡ, 中文 (简体), Español, العربية (right to left)
+and 한국어. The language follows the phone or can be picked in Settings and on Home; the choice is kept across
+restarts. Translations other than English and Hindi are machine-made and native-speaker review is recommended.
+
 > **Disclaimer.** Exam profiles bundled with the app are community-maintained samples. They are **not official**.
 > Always verify the photo and signature requirements against the official notification of your exam before submitting.
 
