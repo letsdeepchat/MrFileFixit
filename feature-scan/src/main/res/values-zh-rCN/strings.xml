@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="scan_title">扫描和 OCR</string>
+    <string name="scan_intro">把纸张变成清晰的 PDF，或读取图片和 PDF 中的文字。</string>
+    <plurals name="scan_pages">
+        <item quantity="other">已扫描 %1$d 页</item>
+    </plurals>
+    <string name="scan_pdf">扫描的 PDF</string>
+    <string name="scan_page">第 %1$d 页</string>
+    <plurals name="scan_ocr_files">
+        <item quantity="other">%1$d 个待识别文字的文件</item>
+    </plurals>
+    <string name="scan_script">文字语言</string>
+    <string name="scan_script_LATIN">英语 / 拉丁文字</string>
+    <string name="scan_script_DEVANAGARI">印地语 / 天城文</string>
+    <string name="scan_script_AUTO">自动检测</string>
+    <string name="scan_script_CHINESE">中文</string>
+    <string name="scan_script_JAPANESE">日语</string>
+    <string name="scan_script_KOREAN">韩语</string>
+    <string name="scan_open_ocr">可搜索 PDF、Word 和更多语言</string>
+    <string name="scan_recognize">识别文字</string>
+    <plurals name="scan_text_result">
+        <item quantity="other">识别的文字（%1$d 页）</item>
+    </plurals>
+    <string name="scan_no_text">未找到文字。</string>
+    <string name="scan_copy">复制文字</string>
+    <string name="scan_copied">文字已复制</string>
+    <string name="scan_share_text">分享文字</string>
+    <string name="scan_importing">正在保存扫描件…</string>
+    <string name="scan_camera_title">用相机扫描</string>
+    <string name="scan_camera_subtitle">自动检测文档边缘、透视裁剪并增强</string>
+    <string name="scan_storage_title">从存储中提取文字</string>
+    <string name="scan_storage_subtitle">选择现有的 JPG、PNG 或 PDF 来提取文字</string>
+    <string name="scan_privacy">所有处理都在本设备上完成。你的文档永远不会离开手机。</string>
+    <string name="scan_filter_title">增强扫描件</string>
+    <string name="scan_filter_DOCUMENT_CLEAN">文档清晰</string>
+    <string name="scan_filter_MAGIC_COLOR">魔术色彩</string>
+    <string name="scan_filter_GRAYSCALE">灰度</string>
+    <string name="scan_filter_ORIGINAL">原图</string>
+    <string name="scan_enhancing">正在增强页面…</string>
+    <string name="scan_camera_settings_hint">如果相机没有打开，请允许 Google Play 服务使用相机：扫描仪由它运行。然后重试。</string>
+    <string name="scan_camera_settings">打开 Play 服务设置</string>
+    <string name="scan_quick_photo">快速拍照（立即拍摄，不检测边缘）</string>
+    <string name="scan_shutter_tip">扫描仪一直提示“保持稳定”？点按它的圆形快门按钮即可立即拍摄，或改用快速拍照。</string>
+</resources>

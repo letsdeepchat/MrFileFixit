@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="ocr_title">వచన గుర్తింపు (OCR)</string>
+    <string name="ocr_pick_title">చిత్రాలు లేదా PDFలు ఎంచుకోండి</string>
+    <string name="ocr_pick_hint">JPG, PNG, WebP లేదా PDF. వచనం ఈ ఫోన్‌లోనే చదవబడుతుంది; ఏదీ అప్‌లోడ్ కాదు.</string>
+    <string name="ocr_change_files">ఫైల్‌లు మార్చు</string>
+    <plurals name="ocr_files">
+        <item quantity="one">%d ఫైల్</item>
+        <item quantity="other">%d ఫైల్‌లు</item>
+    </plurals>
+    <string name="ocr_language">భాష</string>
+    <string name="ocr_script_AUTO">స్వయంచాలక గుర్తింపు</string>
+    <string name="ocr_script_LATIN">ఆంగ్లం మరియు లాటిన్</string>
+    <string name="ocr_script_DEVANAGARI">హిందీ మరియు దేవనాగరి</string>
+    <string name="ocr_script_CHINESE">చైనీస్</string>
+    <string name="ocr_script_JAPANESE">జపనీస్</string>
+    <string name="ocr_script_KOREAN">కొరియన్</string>
+    <string name="ocr_script_hint_AUTO">మొదటి పేజీలో అంతర్నిర్మిత అన్ని భాషలను ప్రయత్నించి ఉత్తమమైనదాన్ని ఉంచుతుంది. ఒక పేజీలో లిపులు కలిసి ఉంటే భాషను మీరే ఎంచుకోండి.</string>
+    <string name="ocr_script_hint_LATIN">ఆంగ్లం, ఫ్రెంచ్, జర్మన్, స్పానిష్, పోర్చుగీస్, ఇటాలియన్, డచ్, పోలిష్, టర్కిష్, ఇండోనేషియన్, మలయ్, స్వాహిలి మరియు లాటిన్ అక్షరాలతో రాసే ఇతర భాషలు.</string>
+    <string name="ocr_script_hint_DEVANAGARI">దేవనాగరిలో రాసే హిందీ, మరాఠీ, నేపాలీ, సంస్కృతం. పేజీలోని ఆంగ్ల పదాలు కూడా చదవబడతాయి.</string>
+    <string name="ocr_script_hint_CHINESE">సరళీకృత మరియు సాంప్రదాయ చైనీస్, పేజీలోని ఆంగ్ల పదాలతో.</string>
+    <string name="ocr_script_hint_JAPANESE">జపనీస్ కాంజి, హిరగానా, కటకానా, పేజీలోని ఆంగ్ల పదాలతో.</string>
+    <string name="ocr_script_hint_KOREAN">కొరియన్ హంగుల్, పేజీలోని ఆంగ్ల పదాలతో.</string>
+    <string name="ocr_models_note">అన్ని భాషా మోడల్‌లు యాప్‌లో అంతర్నిర్మితం, కాబట్టి గుర్తింపు ఆఫ్‌లైన్‌లో పనిచేస్తుంది, డౌన్‌లోడ్ అవసరం లేదు.</string>
+    <string name="ocr_recognize">వచనాన్ని గుర్తించు</string>
+    <plurals name="ocr_result_title">
+        <item quantity="one">%d పేజీ నుండి వచనం</item>
+        <item quantity="other">%d పేజీల నుండి వచనం</item>
+    </plurals>
+    <string name="ocr_detected">ఉపయోగించిన భాష: %1$s</string>
+    <string name="ocr_no_text">వచనం కనుగొనబడలేదు. ఎక్కువ వెలుతురుతో స్పష్టమైన ఫోటో ప్రయత్నించండి, లేదా భాషను మీరే ఎంచుకోండి.</string>
+    <string name="ocr_copy">వచనాన్ని కాపీ చేయి</string>
+    <string name="ocr_share_text">వచనాన్ని షేర్ చేయి</string>
+    <string name="ocr_copied">వచనం కాపీ అయింది</string>
+    <string name="ocr_export_title">ఇలా సేవ్ చేయి</string>
+    <string name="ocr_export_SEARCHABLE_PDF">శోధించదగిన PDF</string>
+    <string name="ocr_export_TXT">టెక్స్ట్ ఫైల్</string>
+    <string name="ocr_export_DOCX">Word</string>
+    <string name="ocr_export_TEXT_PDF">వచనం మాత్రమే PDF</string>
+    <string name="ocr_export_hint">శోధించదగిన PDF అసలు పేజీలను ఉంచి దాచిన వచనాన్ని జోడిస్తుంది, కాబట్టి ఏ PDF రీడర్‌లోనైనా శోధించవచ్చు, ఎంచుకోవచ్చు, కాపీ చేయవచ్చు.</string>
+    <string name="ocr_export_ready">%1$s · %2$s</string>
+    <string name="ocr_share">షేర్ చేయి</string>
+</resources>

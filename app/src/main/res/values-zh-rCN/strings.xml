@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="nav_home">首页</string>
+    <string name="nav_exam">考试表格</string>
+    <string name="nav_pdf">PDF 工具</string>
+    <string name="nav_image">图片工具</string>
+    <string name="nav_scan">扫描</string>
+    <string name="nav_resume">简历和个人资料</string>
+    <string name="nav_resume_short">简历</string>
+    <string name="nav_exam_short">考试</string>
+    <string name="nav_pdf_short">PDF</string>
+    <string name="nav_image_short">图片</string>
+    <string name="nav_settings">设置</string>
+    <string name="home_title">你想修复什么？</string>
+    <string name="home_offline_note">一切都在你的手机上运行。你的文件从不上传。</string>
+    <string name="home_exam_body">按考试规定调整照片和签名的尺寸并压缩</string>
+    <string name="home_pdf_body">合并、拆分、压缩、加密等</string>
+    <string name="home_image_body">调整尺寸、裁剪、转换和压缩图片</string>
+    <string name="home_scan_body">将文档扫描为 PDF 并复制文字</string>
+    <string name="home_resume_body">15 个模板的 ATS 简历，以及婚恋和作品集个人资料，可导出 PDF 或 Word</string>
+    <string name="settings_theme">主题</string>
+    <string name="settings_theme_system">跟随系统</string>
+    <string name="settings_theme_light">浅色</string>
+    <string name="settings_theme_dark">深色</string>
+    <string name="settings_dynamic_color">使用壁纸颜色</string>
+    <string name="settings_language">语言</string>
+    <string name="settings_language_system">手机语言</string>
+    <string name="settings_privacy_title">隐私</string>
+    <string name="settings_privacy_body">Mr File Fixit 免费，无广告、无账号、无需登录。你的文件会这样处理：</string>
+    <string name="privacy_offline_title" formatted="false">100% 在设备上处理</string>
+    <string name="privacy_offline_body">图片压缩、裁剪、PDF 工具、扫描和文字识别都在你手机自己的处理器上运行。</string>
+    <string name="privacy_network_title">不会发送任何内容</string>
+    <string name="privacy_network_body">本应用没有联网权限，Android 系统本身就会阻止它发送任何内容。没有广告、统计或服务器，你的文档、照片和提取的文字永远不会离开手机。</string>
+    <string name="privacy_cache_title">临时文件会被清除</string>
+    <string name="privacy_cache_body">工作副本保存在应用的私有缓存中，离开工具时即删除。应用关闭时留下的内容会在下次启动时清除。</string>
+    <string name="privacy_metadata_title">元数据会被移除</string>
+    <string name="privacy_metadata_body">导出图片时会去除位置、相机信息和其他 EXIF 数据。</string>
+    <string name="settings_version">版本 %1$s</string>
+    <string name="home_support_title">支持与付款</string>
+    <string name="home_support_body">支持开发者，让所有工具保持免费并开发高级功能</string>
+    <string name="settings_support_title">支持与付款</string>
+    <string name="settings_support_body">自愿，让每个工具都保持免费</string>
+    <string name="support_title">支持开发者</string>
+    <string name="support_intro">Mr File Fixit 免费，无广告、无高级版、无需登录。如果它帮你节省了时间，你可以支持开发者。完全自愿。</string>
+    <string name="support_free_note" formatted="false">无论是否支持，每个工具都保持 100% 免费且全部解锁。</string>
+    <string name="support_upi_title">UPI（印度）</string>
+    <string name="support_paypal_title">PayPal（印度以外）</string>
+    <string name="support_payee_name">收款人：%1$s</string>
+    <string name="support_upi_id_label">UPI ID</string>
+    <string name="support_paypal_id_label">PayPal ID</string>
+    <string name="support_copy_upi">复制 UPI ID</string>
+    <string name="support_copy_paypal">复制 PayPal ID</string>
+    <string name="support_upi_copied">已复制 UPI ID。在你的 UPI 应用中粘贴即可付款。</string>
+    <string name="support_paypal_copied">已复制 PayPal ID。在 PayPal 应用中粘贴即可发送。</string>
+    <string name="support_privacy">付款只在你自己的 UPI 或 PayPal 应用中进行。Mr File Fixit 不会看到付款信息，也不会记录任何内容。</string>
+    <string name="support_thanks">感谢你支持一款免费、私密的应用！</string>
+</resources>

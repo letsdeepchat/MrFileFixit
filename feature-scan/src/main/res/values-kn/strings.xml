@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="scan_title">ಸ್ಕ್ಯಾನ್ &amp; OCR</string>
+    <string name="scan_intro">ಕಾಗದವನ್ನು ಸ್ವಚ್ಛ PDF ಆಗಿ ಮಾಡಿ, ಅಥವಾ ಚಿತ್ರ ಅಥವಾ PDF ನಲ್ಲಿರುವ ಪಠ್ಯ ಓದಿ.</string>
+    <plurals name="scan_pages">
+        <item quantity="one">%1$d ಸ್ಕ್ಯಾನ್ ಮಾಡಿದ ಪುಟ</item>
+        <item quantity="other">%1$d ಸ್ಕ್ಯಾನ್ ಮಾಡಿದ ಪುಟಗಳು</item>
+    </plurals>
+    <string name="scan_pdf">ಸ್ಕ್ಯಾನ್ ಮಾಡಿದ PDF</string>
+    <string name="scan_page">ಪುಟ %1$d</string>
+    <plurals name="scan_ocr_files">
+        <item quantity="one">ಪಠ್ಯ ಗುರುತಿಸುವಿಕೆಗೆ %1$d ಫೈಲ್</item>
+        <item quantity="other">ಪಠ್ಯ ಗುರುತಿಸುವಿಕೆಗೆ %1$d ಫೈಲ್‌ಗಳು</item>
+    </plurals>
+    <string name="scan_script">ಪಠ್ಯದ ಭಾಷೆ</string>
+    <string name="scan_script_LATIN">ಇಂಗ್ಲಿಷ್ / ಲ್ಯಾಟಿನ್</string>
+    <string name="scan_script_DEVANAGARI">ಹಿಂದಿ / ದೇವನಾಗರಿ</string>
+    <string name="scan_script_AUTO">ಸ್ವಯಂ ಪತ್ತೆ</string>
+    <string name="scan_script_CHINESE">ಚೈನೀಸ್</string>
+    <string name="scan_script_JAPANESE">ಜಪಾನೀಸ್</string>
+    <string name="scan_script_KOREAN">ಕೊರಿಯನ್</string>
+    <string name="scan_open_ocr">ಹುಡುಕಬಹುದಾದ PDF, Word ಮತ್ತು ಹೆಚ್ಚಿನ ಭಾಷೆಗಳು</string>
+    <string name="scan_recognize">ಪಠ್ಯ ಗುರುತಿಸಿ</string>
+    <plurals name="scan_text_result">
+        <item quantity="one">ಗುರುತಿಸಿದ ಪಠ್ಯ (%1$d ಪುಟ)</item>
+        <item quantity="other">ಗುರುತಿಸಿದ ಪಠ್ಯ (%1$d ಪುಟಗಳು)</item>
+    </plurals>
+    <string name="scan_no_text">ಯಾವುದೇ ಪಠ್ಯ ಸಿಗಲಿಲ್ಲ.</string>
+    <string name="scan_copy">ಪಠ್ಯ ನಕಲಿಸಿ</string>
+    <string name="scan_copied">ಪಠ್ಯ ನಕಲಿಸಲಾಗಿದೆ</string>
+    <string name="scan_share_text">ಪಠ್ಯ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="scan_importing">ಸ್ಕ್ಯಾನ್ ಉಳಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="scan_camera_title">ಕ್ಯಾಮೆರಾದಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</string>
+    <string name="scan_camera_subtitle">ದಾಖಲೆಯ ಅಂಚುಗಳ ಸ್ವಯಂ ಪತ್ತೆ, ದೃಷ್ಟಿಕೋನ ತಿದ್ದುಪಡಿ ಮತ್ತು ಸುಧಾರಣೆ</string>
+    <string name="scan_storage_title">ಸಂಗ್ರಹಣೆಯಿಂದ ಪಠ್ಯ ತೆಗೆಯಿರಿ</string>
+    <string name="scan_storage_subtitle">ಪಠ್ಯ ತೆಗೆಯಲು ಇರುವ JPG, PNG ಅಥವಾ PDF ಆರಿಸಿ</string>
+    <string name="scan_privacy">ಎಲ್ಲವೂ ಈ ಸಾಧನದಲ್ಲೇ ಪ್ರಕ್ರಿಯೆಗೊಳ್ಳುತ್ತದೆ. ನಿಮ್ಮ ದಾಖಲೆಗಳು ಎಂದಿಗೂ ಫೋನ್ ಬಿಟ್ಟು ಹೋಗುವುದಿಲ್ಲ.</string>
+    <string name="scan_filter_title">ಸ್ಕ್ಯಾನ್ ಸುಧಾರಿಸಿ</string>
+    <string name="scan_filter_DOCUMENT_CLEAN">ಸ್ವಚ್ಛ ದಾಖಲೆ</string>
+    <string name="scan_filter_MAGIC_COLOR">ಮ್ಯಾಜಿಕ್ ಬಣ್ಣ</string>
+    <string name="scan_filter_GRAYSCALE">ಬೂದುಬಣ್ಣ</string>
+    <string name="scan_filter_ORIGINAL">ಮೂಲ</string>
+    <string name="scan_enhancing">ಪುಟಗಳನ್ನು ಸುಧಾರಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="scan_camera_settings_hint">ಕ್ಯಾಮೆರಾ ತೆರೆಯದಿದ್ದರೆ, ಸ್ಕ್ಯಾನರ್ ನಡೆಸುವ Google Play ಸೇವೆಗಳಿಗೆ ಕ್ಯಾಮೆರಾ ಅನುಮತಿಸಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="scan_camera_settings">Play ಸೇವೆಗಳ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
+    <string name="scan_quick_photo">ತ್ವರಿತ ಫೋಟೋ (ತಕ್ಷಣ, ಅಂಚು ಪತ್ತೆ ಇಲ್ಲದೆ)</string>
+    <string name="scan_shutter_tip">ಸ್ಕ್ಯಾನರ್ “ಸ್ಥಿರವಾಗಿ ಹಿಡಿಯಿರಿ” ಎಂದು ಕಾಯುತ್ತಿದೆಯೇ? ತಕ್ಷಣ ತೆಗೆಯಲು ಅದರ ದುಂಡಗಿನ ಶಟರ್ ಬಟನ್ ಟ್ಯಾಪ್ ಮಾಡಿ, ಅಥವಾ ತ್ವರಿತ ಫೋಟೋ ತೆಗೆಯಿರಿ.</string>
+</resources>

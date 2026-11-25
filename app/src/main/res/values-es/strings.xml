@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_exam">Formularios de examen</string>
+    <string name="nav_pdf">Herramientas PDF</string>
+    <string name="nav_image">Herramientas de imagen</string>
+    <string name="nav_scan">Escanear</string>
+    <string name="nav_resume">Currículum y biodata</string>
+    <string name="nav_resume_short">Currículum</string>
+    <string name="nav_exam_short">Exámenes</string>
+    <string name="nav_pdf_short">PDF</string>
+    <string name="nav_image_short">Imágenes</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="home_title">¿Qué quieres arreglar?</string>
+    <string name="home_offline_note">Todo funciona en tu teléfono. Tus archivos nunca se suben.</string>
+    <string name="home_exam_body">Cambia el tamaño y comprime la foto y la firma según las reglas del examen</string>
+    <string name="home_pdf_body">Une, divide, comprime, protege y más</string>
+    <string name="home_image_body">Cambia el tamaño, recorta, convierte y comprime imágenes</string>
+    <string name="home_scan_body">Escanea documentos a PDF y copia texto</string>
+    <string name="home_resume_body">Currículums ATS con 15 plantillas, además de biodata matrimonial y de portafolio, en PDF o Word</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Predeterminado del sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_dynamic_color">Usar colores del fondo de pantalla</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_system">Idioma del teléfono</string>
+    <string name="settings_privacy_title">Privacidad</string>
+    <string name="settings_privacy_body">Mr File Fixit es gratis, sin anuncios, sin cuentas y sin inicio de sesión. Esto es lo que pasa con tus archivos:</string>
+    <string name="privacy_offline_title" formatted="false">Procesamiento 100% en el dispositivo</string>
+    <string name="privacy_offline_body">La compresión y el recorte de imágenes, las herramientas PDF, el escaneo y el reconocimiento de texto funcionan con el propio procesador de tu teléfono.</string>
+    <string name="privacy_network_title">No se envía nada a ningún sitio</string>
+    <string name="privacy_network_body">La app no tiene permiso de internet, así que el propio Android le impide enviar nada. No hay anuncios, analíticas ni servidores, y tus documentos, fotos y textos extraídos nunca salen de tu teléfono.</string>
+    <string name="privacy_cache_title">Los archivos temporales se borran</string>
+    <string name="privacy_cache_body">Las copias de trabajo se guardan en la caché privada de la app y se eliminan al salir de una herramienta. Lo que quede al cerrar la app se borra la próxima vez que se abre.</string>
+    <string name="privacy_metadata_title">Se eliminan los metadatos</string>
+    <string name="privacy_metadata_body">La ubicación, los datos de la cámara y otros datos EXIF se quitan de las imágenes al exportarlas.</string>
+    <string name="settings_version">Versión %1$s</string>
+    <string name="home_support_title">Apoyo y pago</string>
+    <string name="home_support_body">Apoya al desarrollador para mantener todas las herramientas gratis y crear funciones avanzadas</string>
+    <string name="settings_support_title">Apoyo y pago</string>
+    <string name="settings_support_body">Opcional, para que todas las herramientas sigan gratis</string>
+    <string name="support_title">Apoya al desarrollador</string>
+    <string name="support_intro">Mr File Fixit es gratis, sin anuncios, sin premium y sin inicio de sesión. Si te ahorró tiempo, puedes apoyar al desarrollador. Es totalmente voluntario.</string>
+    <string name="support_free_note" formatted="false">Todas las herramientas siguen 100% gratis y desbloqueadas, apoyes o no.</string>
+    <string name="support_upi_title">UPI (India)</string>
+    <string name="support_paypal_title">PayPal (fuera de la India)</string>
+    <string name="support_payee_name">Beneficiario: %1$s</string>
+    <string name="support_upi_id_label">ID de UPI</string>
+    <string name="support_paypal_id_label">ID de PayPal</string>
+    <string name="support_copy_upi">Copiar ID de UPI</string>
+    <string name="support_copy_paypal">Copiar ID de PayPal</string>
+    <string name="support_upi_copied">ID de UPI copiado. Pégalo en tu app de UPI para pagar.</string>
+    <string name="support_paypal_copied">ID de PayPal copiado. Pégalo en la app de PayPal para enviar.</string>
+    <string name="support_privacy">Los pagos se hacen solo en tu propia app de UPI o PayPal. Mr File Fixit nunca ve datos de pago y no registra nada.</string>
+    <string name="support_thanks">¡Gracias por mantener viva una app gratuita y privada!</string>
+</resources>

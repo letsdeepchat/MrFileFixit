@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="scan_title">ஸ்கேன் &amp; OCR</string>
+    <string name="scan_intro">காகிதத்தைத் தெளிவான PDF ஆக மாற்றவும், அல்லது படம் அல்லது PDF-இல் உள்ள உரையைப் படிக்கவும்.</string>
+    <plurals name="scan_pages">
+        <item quantity="one">%1$d ஸ்கேன் செய்த பக்கம்</item>
+        <item quantity="other">%1$d ஸ்கேன் செய்த பக்கங்கள்</item>
+    </plurals>
+    <string name="scan_pdf">ஸ்கேன் செய்த PDF</string>
+    <string name="scan_page">பக்கம் %1$d</string>
+    <plurals name="scan_ocr_files">
+        <item quantity="one">உரை அறிதலுக்கு %1$d கோப்பு</item>
+        <item quantity="other">உரை அறிதலுக்கு %1$d கோப்புகள்</item>
+    </plurals>
+    <string name="scan_script">உரையின் மொழி</string>
+    <string name="scan_script_LATIN">ஆங்கிலம் / லத்தீன்</string>
+    <string name="scan_script_DEVANAGARI">இந்தி / தேவநாகரி</string>
+    <string name="scan_script_AUTO">தானாகக் கண்டறி</string>
+    <string name="scan_script_CHINESE">சீனம்</string>
+    <string name="scan_script_JAPANESE">ஜப்பானியம்</string>
+    <string name="scan_script_KOREAN">கொரியன்</string>
+    <string name="scan_open_ocr">தேடக்கூடிய PDF, Word மற்றும் கூடுதல் மொழிகள்</string>
+    <string name="scan_recognize">உரையை அறி</string>
+    <plurals name="scan_text_result">
+        <item quantity="one">அறிந்த உரை (%1$d பக்கம்)</item>
+        <item quantity="other">அறிந்த உரை (%1$d பக்கங்கள்)</item>
+    </plurals>
+    <string name="scan_no_text">உரை எதுவும் கிடைக்கவில்லை.</string>
+    <string name="scan_copy">உரையை நகலெடு</string>
+    <string name="scan_copied">உரை நகலெடுக்கப்பட்டது</string>
+    <string name="scan_share_text">உரையைப் பகிர்</string>
+    <string name="scan_importing">ஸ்கேனைச் சேமிக்கிறது…</string>
+    <string name="scan_camera_title">கேமராவால் ஸ்கேன் செய்</string>
+    <string name="scan_camera_subtitle">ஆவண ஓரங்களைத் தானாகக் கண்டறிதல், கோணத் திருத்தம் மற்றும் மேம்பாடு</string>
+    <string name="scan_storage_title">சேமிப்பகத்திலிருந்து உரையைப் பிரித்தெடு</string>
+    <string name="scan_storage_subtitle">உரையைப் பிரித்தெடுக்க ஏற்கனவே உள்ள JPG, PNG அல்லது PDF-ஐத் தேர்ந்தெடுக்கவும்</string>
+    <string name="scan_privacy">அனைத்தும் இந்தச் சாதனத்திலேயே செயலாக்கப்படும். உங்கள் ஆவணங்கள் ஒருபோதும் போனை விட்டு வெளியேறாது.</string>
+    <string name="scan_filter_title">ஸ்கேனை மேம்படுத்து</string>
+    <string name="scan_filter_DOCUMENT_CLEAN">தெளிவான ஆவணம்</string>
+    <string name="scan_filter_MAGIC_COLOR">மேஜிக் வண்ணம்</string>
+    <string name="scan_filter_GRAYSCALE">சாம்பல் நிறம்</string>
+    <string name="scan_filter_ORIGINAL">அசல்</string>
+    <string name="scan_enhancing">பக்கங்களை மேம்படுத்துகிறது…</string>
+    <string name="scan_camera_settings_hint">கேமரா திறக்கவில்லை என்றால், ஸ்கேனரை இயக்கும் Google Play சேவைகளுக்குக் கேமராவை அனுமதித்து மீண்டும் முயலவும்.</string>
+    <string name="scan_camera_settings">Play சேவைகள் அமைப்புகளைத் திற</string>
+    <string name="scan_quick_photo">விரைவுப் புகைப்படம் (உடனடி, ஓரக் கண்டறிதல் இல்லை)</string>
+    <string name="scan_shutter_tip">ஸ்கேனர் “அசையாமல் பிடி” என்று காத்திருக்கிறதா? உடனே எடுக்க அதன் வட்ட ஷட்டர் பொத்தானைத் தட்டவும், அல்லது விரைவுப் புகைப்படம் எடுக்கவும்.</string>
+</resources>

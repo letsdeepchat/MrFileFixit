@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="exam_title">ಪರೀಕ್ಷಾ ಫಾರ್ಮ್‌ಗಳು</string>
+    <string name="exam_picker_empty">ಫೋಟೋ ಮತ್ತು ಸಹಿ ನಿಯಮಗಳನ್ನು ನೋಡಲು ಒಂದು ಪರೀಕ್ಷೆ ಆರಿಸಿ.</string>
+    <string name="exam_category_SSC">SSC</string>
+    <string name="exam_category_UPSC">UPSC</string>
+    <string name="exam_category_STATE_PSC">ರಾಜ್ಯ PSC</string>
+    <string name="exam_category_OTHER">ಇತರೆ</string>
+    <string name="exam_source">ಮೂಲ: %1$s</string>
+    <string name="exam_doc_PHOTO">ಫೋಟೋ</string>
+    <string name="exam_doc_SIGNATURE">ಸಹಿ</string>
+    <string name="exam_doc_LEFT_THUMB">ಎಡ ಹೆಬ್ಬೆರಳಿನ ಗುರುತು</string>
+    <string name="exam_doc_DECLARATION">ಕೈಬರಹದ ಘೋಷಣೆ</string>
+    <string name="exam_doc_OTHER">ದಾಖಲೆ</string>
+    <string name="exam_your_file">ಈಗ ನಿಮ್ಮ ಫೈಲ್</string>
+    <string name="exam_fix_button">ಹೊಂದುವಂತೆ ಸರಿಪಡಿಸಿ</string>
+    <string name="exam_result_heading">ಅಪ್‌ಲೋಡ್‌ಗೆ ಸಿದ್ಧ</string>
+    <string name="exam_result_failed_heading">ಕೆಲವು ಪರಿಶೀಲನೆಗಳು ಇನ್ನೂ ವಿಫಲವಾಗುತ್ತಿವೆ</string>
+    <string name="exam_padded_note">ಪೂರ್ಣ ಗುಣಮಟ್ಟದಲ್ಲೂ ಚಿತ್ರ ಕನಿಷ್ಠ ಗಾತ್ರಕ್ಕಿಂತ ಕಡಿಮೆ ಇತ್ತು, ಆದ್ದರಿಂದ ಫೈಲ್‌ಗೆ ಖಾಲಿ ಪ್ಯಾಡಿಂಗ್ ಸೇರಿಸಲಾಗಿದೆ. ಚಿತ್ರ ಬದಲಾಗಿಲ್ಲ.</string>
+    <string name="exam_composite_title">ಫೋಟೋ ಮತ್ತು ಸಹಿ ಒಂದೇ ಚಿತ್ರದಲ್ಲಿ</string>
+    <string name="exam_composite_body">ಈ ಪರೀಕ್ಷೆ ಸಹಿಯ ಮೇಲೆ ಫೋಟೋ ಇರುವ ಒಂದೇ ಚಿತ್ರವನ್ನು ಕೇಳುತ್ತದೆ. ಮೊದಲು ಎರಡನ್ನೂ ಸಿದ್ಧಪಡಿಸಿ.</string>
+    <string name="exam_composite_button">ಸಂಯೋಜಿತ ಚಿತ್ರ ಮಾಡಿ</string>
+    <string name="exam_crop_hint">ಸ್ಥಾನ ಹೊಂದಿಸಲು ಎಳೆಯಿರಿ ಮತ್ತು ಪಿಂಚ್ ಮಾಡಿ. ಚೌಕಟ್ಟು ಅಗತ್ಯ ಆಕಾರದಲ್ಲಿದೆ.</string>
+    <string name="exam_saved">ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="cd_exam_verified_badge">ಪರಿಶೀಲನಾ ಸ್ಥಿತಿ: %1$s</string>
+    <string name="exam_category_all">ಎಲ್ಲಾ</string>
+    <string name="exam_category_BANKING">ಬ್ಯಾಂಕಿಂಗ್</string>
+    <string name="exam_category_RAILWAYS">ರೈಲ್ವೆ</string>
+    <string name="exam_category_DEFENCE">ರಕ್ಷಣೆ</string>
+    <string name="exam_category_ENTRANCE">NTA / ಪ್ರವೇಶ ಪರೀಕ್ಷೆ</string>
+    <string name="exam_category_TEACHING">ಬೋಧನೆ</string>
+    <string name="exam_search_hint">ಪರೀಕ್ಷೆಗಳನ್ನು ಹುಡುಕಿ (ಉದಾ. SSC, UPSC, GATE)</string>
+    <plurals name="exam_count">
+        <item quantity="one">%1$d ಪರೀಕ್ಷೆ</item>
+        <item quantity="other">%1$d ಪರೀಕ್ಷೆಗಳು</item>
+    </plurals>
+    <string name="exam_no_matches">“%1$s” ಗೆ ಹೊಂದುವ ಪರೀಕ್ಷೆಗಳಿಲ್ಲ.</string>
+    <string name="exam_no_matches_category">ಈ ವರ್ಗದಲ್ಲಿ ಇನ್ನೂ ಪರೀಕ್ಷೆಗಳಿಲ್ಲ.</string>
+    <string name="exam_clear_filters">ಹುಡುಕಾಟ ಮತ್ತು ಫಿಲ್ಟರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="exam_chip_photo">ಫೋಟೋ (%1$s)</string>
+    <string name="exam_chip_sign">ಸಹಿ (%1$s)</string>
+    <string name="exam_chip_docs">ದಾಖಲೆಗಳು (%1$s)</string>
+    <plurals name="exam_chip_extra">
+        <item quantity="one">+%1$d ಇನ್ನೊಂದು ಅಪ್‌ಲೋಡ್</item>
+        <item quantity="other">+%1$d ಇನ್ನಷ್ಟು ಅಪ್‌ಲೋಡ್‌ಗಳು</item>
+    </plurals>
+    <string name="exam_up_to_kb">%1$s KB ವರೆಗೆ</string>
+    <string name="exam_doc_POSTCARD_PHOTO">ಅಂಚೆ ಕಾರ್ಡ್ ಗಾತ್ರದ ಫೋಟೋ</string>
+    <string name="exam_tab_photo">ಫೋಟೋ</string>
+    <string name="exam_tab_signature">ಸಹಿ</string>
+    <string name="exam_tab_other">ಇತರ ದಾಖಲೆಗಳು</string>
+    <string name="exam_tab_left_thumb">ಎಡ ಹೆಬ್ಬೆರಳಿನ ಗುರುತು</string>
+    <string name="exam_tab_declaration">ಕೈಬರಹದ ಘೋಷಣೆ</string>
+    <string name="exam_tab_certificates">ಪ್ರಮಾಣಪತ್ರಗಳು</string>
+    <string name="exam_prepare_files">ಈ ಪರೀಕ್ಷೆಗೆ ಫೈಲ್‌ಗಳನ್ನು ಸಿದ್ಧಪಡಿಸಿ</string>
+    <string name="exam_prepare_files_hint">ಈ ಪರೀಕ್ಷೆಯ ಪಿಕ್ಸೆಲ್ ಮತ್ತು KB ಮಿತಿಗಳನ್ನು ಮೊದಲೇ ಹೊಂದಿಸಿ ಚಿತ್ರ ಉಪಕರಣಗಳನ್ನು ತೆರೆಯುತ್ತದೆ.</string>
+    <string name="exam_req_dimensions">ಆಯಾಮಗಳು</string>
+    <string name="exam_dimensions_value">%1$s × %2$s px</string>
+    <string name="exam_dimensions_bounds">%1$s × %2$s</string>
+    <string name="exam_req_size">ಫೈಲ್ ಗಾತ್ರ</string>
+    <string name="exam_req_format">ಫಾರ್ಮ್ಯಾಟ್</string>
+    <string name="exam_req_background">ಹಿನ್ನೆಲೆ</string>
+    <string name="exam_req_ink">ಶಾಯಿ</string>
+    <string name="exam_req_notes">ಟಿಪ್ಪಣಿಗಳು</string>
+    <string name="exam_choose_for">%1$s ಆರಿಸಿ</string>
+    <string name="exam_no_certificates">ಈ ಪರೀಕ್ಷೆ ಇಲ್ಲಿ ಪ್ರಮಾಣಪತ್ರ ಅಪ್‌ಲೋಡ್‌ಗಳನ್ನು ಕೇಳುವುದಿಲ್ಲ. ನಂತರದ ಹಂತದಲ್ಲಿ ಕೇಳುವ ದಾಖಲೆಗಳಿಗಾಗಿ ಸೂಚನೆಯನ್ನು ನೋಡಿ.</string>
+    <string name="exam_compress_pdf">ಹೊಂದುವಂತೆ PDF ಸಂಕುಚಿಸಿ</string>
+</resources>

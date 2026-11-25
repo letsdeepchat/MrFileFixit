@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="scan_title">المسح الضوئي والتعرف على النص</string>
+    <string name="scan_intro">حوّل الورق إلى ملف PDF نظيف، أو اقرأ النص في صورة أو ملف PDF.</string>
+    <plurals name="scan_pages">
+        <item quantity="zero">%1$d صفحة ممسوحة</item>
+        <item quantity="one">صفحة ممسوحة واحدة (%1$d)</item>
+        <item quantity="two">صفحتان ممسوحتان (%1$d)</item>
+        <item quantity="few">%1$d صفحات ممسوحة</item>
+        <item quantity="many">%1$d صفحة ممسوحة</item>
+        <item quantity="other">%1$d صفحة ممسوحة</item>
+    </plurals>
+    <string name="scan_pdf">PDF ممسوح</string>
+    <string name="scan_page">الصفحة %1$d</string>
+    <plurals name="scan_ocr_files">
+        <item quantity="zero">%1$d ملف للتعرف على النص</item>
+        <item quantity="one">ملف واحد (%1$d) للتعرف على النص</item>
+        <item quantity="two">ملفان (%1$d) للتعرف على النص</item>
+        <item quantity="few">%1$d ملفات للتعرف على النص</item>
+        <item quantity="many">%1$d ملفًا للتعرف على النص</item>
+        <item quantity="other">%1$d ملف للتعرف على النص</item>
+    </plurals>
+    <string name="scan_script">لغة النص</string>
+    <string name="scan_script_LATIN">الإنجليزية / اللاتينية</string>
+    <string name="scan_script_DEVANAGARI">الهندية / الديفاناغارية</string>
+    <string name="scan_script_AUTO">اكتشاف تلقائي</string>
+    <string name="scan_script_CHINESE">الصينية</string>
+    <string name="scan_script_JAPANESE">اليابانية</string>
+    <string name="scan_script_KOREAN">الكورية</string>
+    <string name="scan_open_ocr">PDF قابل للبحث وWord ولغات أكثر</string>
+    <string name="scan_recognize">التعرف على النص</string>
+    <plurals name="scan_text_result">
+        <item quantity="zero">النص المتعرَّف عليه (%1$d صفحة)</item>
+        <item quantity="one">النص المتعرَّف عليه (صفحة واحدة، %1$d)</item>
+        <item quantity="two">النص المتعرَّف عليه (صفحتان، %1$d)</item>
+        <item quantity="few">النص المتعرَّف عليه (%1$d صفحات)</item>
+        <item quantity="many">النص المتعرَّف عليه (%1$d صفحة)</item>
+        <item quantity="other">النص المتعرَّف عليه (%1$d صفحة)</item>
+    </plurals>
+    <string name="scan_no_text">لم يُعثر على نص.</string>
+    <string name="scan_copy">نسخ النص</string>
+    <string name="scan_copied">تم نسخ النص</string>
+    <string name="scan_share_text">مشاركة النص</string>
+    <string name="scan_importing">جارٍ حفظ المسح…</string>
+    <string name="scan_camera_title">المسح بالكاميرا</string>
+    <string name="scan_camera_subtitle">اكتشاف حواف المستند تلقائيًا وتصحيح المنظور والتحسين</string>
+    <string name="scan_storage_title">استخراج النص من التخزين</string>
+    <string name="scan_storage_subtitle">اختر ملف JPG أو PNG أو PDF موجودًا لاستخراج النص</string>
+    <string name="scan_privacy">تتم كل المعالجة محليًا على هذا الجهاز. لا تغادر مستنداتك هاتفك أبدًا.</string>
+    <string name="scan_filter_title">تحسين المسح</string>
+    <string name="scan_filter_DOCUMENT_CLEAN">مستند نظيف</string>
+    <string name="scan_filter_MAGIC_COLOR">ألوان سحرية</string>
+    <string name="scan_filter_GRAYSCALE">تدرج رمادي</string>
+    <string name="scan_filter_ORIGINAL">الأصلي</string>
+    <string name="scan_enhancing">جارٍ تحسين الصفحات…</string>
+    <string name="scan_camera_settings_hint">إذا لم تُفتح الكاميرا، فاسمح بالكاميرا لخدمات Google Play: فهي التي تشغّل الماسح. ثم حاول مرة أخرى.</string>
+    <string name="scan_camera_settings">فتح إعدادات خدمات Play</string>
+    <string name="scan_quick_photo">صورة سريعة (فورية، دون اكتشاف الحواف)</string>
+    <string name="scan_shutter_tip">هل ينتظر الماسح عند «ثبّت الهاتف»؟ انقر زر الالتقاط الدائري للالتقاط فورًا، أو التقط صورة سريعة بدلًا من ذلك.</string>
+</resources>

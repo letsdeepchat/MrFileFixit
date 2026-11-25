@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -129,7 +130,8 @@ fun BeforeAfterCard(
             }
         }
         if (afterUri != null) {
-            Row(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
+            // Wraps instead of clipping when a translation is long.
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
                 val modes = if (sameShape) CompareMode.entries else listOf(CompareMode.BEFORE, CompareMode.AFTER)
                 modes.forEach { m ->
                     FilterChip(
@@ -376,7 +378,8 @@ fun ImageLightbox(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (afterUri != null) {
-                        val modes = if (allowSlider) CompareMode.entries else listOf(CompareMode.BEFORE, CompareMode.AFTER)
+                        val modes =
+                            if (allowSlider) CompareMode.entries else listOf(CompareMode.BEFORE, CompareMode.AFTER)
                         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
                             modes.forEach { m ->
                                 FilterChip(
@@ -401,7 +404,8 @@ fun ImageLightbox(
                     when {
                         afterUri == null || mode == CompareMode.BEFORE ->
                             LightboxImage(beforeUri, stringResource(R.string.preview_before), hiRes)
-                        mode == CompareMode.AFTER -> LightboxImage(afterUri, stringResource(R.string.preview_after), hiRes)
+                        mode == CompareMode.AFTER ->
+                            LightboxImage(afterUri, stringResource(R.string.preview_after), hiRes)
                         else -> Box(hiRes) {
                             LightboxImage(afterUri, stringResource(R.string.preview_after), Modifier.fillMaxSize())
                             Box(
@@ -410,7 +414,10 @@ fun ImageLightbox(
                                     .drawWithContent {
                                         clipRect(right = size.width * fraction) { this@drawWithContent.drawContent() }
                                     },
-                            ) { LightboxImage(beforeUri, stringResource(R.string.preview_before), Modifier.fillMaxSize()) }
+                            ) {
+                                val label = stringResource(R.string.preview_before)
+                                LightboxImage(beforeUri, label, Modifier.fillMaxSize())
+                            }
                         }
                     }
                 }

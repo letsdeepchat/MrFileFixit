@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="exam_title">시험 양식</string>
+    <string name="exam_picker_empty">시험을 선택하면 사진과 서명 규정을 볼 수 있습니다.</string>
+    <string name="exam_category_SSC">SSC</string>
+    <string name="exam_category_UPSC">UPSC</string>
+    <string name="exam_category_STATE_PSC">주 공무원위원회</string>
+    <string name="exam_category_OTHER">기타</string>
+    <string name="exam_source">출처: %1$s</string>
+    <string name="exam_doc_PHOTO">사진</string>
+    <string name="exam_doc_SIGNATURE">서명</string>
+    <string name="exam_doc_LEFT_THUMB">왼손 엄지 지문</string>
+    <string name="exam_doc_DECLARATION">자필 서약서</string>
+    <string name="exam_doc_OTHER">서류</string>
+    <string name="exam_your_file">현재 파일</string>
+    <string name="exam_fix_button">규격에 맞추기</string>
+    <string name="exam_result_heading">업로드 준비 완료</string>
+    <string name="exam_result_failed_heading">일부 검사가 아직 실패합니다</string>
+    <string name="exam_padded_note">최고 화질에서도 이미지가 최소 크기보다 작아서 파일에 빈 패딩을 추가했습니다. 사진 자체는 바뀌지 않았습니다.</string>
+    <string name="exam_composite_title">사진과 서명을 한 이미지로</string>
+    <string name="exam_composite_body">이 시험은 사진 아래에 서명이 있는 이미지 하나를 요구합니다. 먼저 둘 다 준비하세요.</string>
+    <string name="exam_composite_button">합친 이미지 만들기</string>
+    <string name="exam_crop_hint">드래그하고 손가락으로 확대/축소해 위치를 맞추세요. 프레임은 요구되는 모양입니다.</string>
+    <string name="exam_saved">저장됨</string>
+    <string name="cd_exam_verified_badge">확인 상태: %1$s</string>
+    <string name="exam_category_all">전체</string>
+    <string name="exam_category_BANKING">은행</string>
+    <string name="exam_category_RAILWAYS">철도</string>
+    <string name="exam_category_DEFENCE">국방</string>
+    <string name="exam_category_ENTRANCE">NTA / 입학시험</string>
+    <string name="exam_category_TEACHING">교원</string>
+    <string name="exam_search_hint">시험 검색(예: SSC, UPSC, GATE)</string>
+    <plurals name="exam_count">
+        <item quantity="other">시험 %1$d개</item>
+    </plurals>
+    <string name="exam_no_matches">“%1$s”와(과) 일치하는 시험이 없습니다.</string>
+    <string name="exam_no_matches_category">이 분류에는 아직 시험이 없습니다.</string>
+    <string name="exam_clear_filters">검색어와 필터 지우기</string>
+    <string name="exam_chip_photo">사진(%1$s)</string>
+    <string name="exam_chip_sign">서명(%1$s)</string>
+    <string name="exam_chip_docs">서류(%1$s)</string>
+    <plurals name="exam_chip_extra">
+        <item quantity="other">업로드 %1$d개 더</item>
+    </plurals>
+    <string name="exam_up_to_kb">최대 %1$s KB</string>
+    <string name="exam_doc_POSTCARD_PHOTO">엽서 크기 사진</string>
+    <string name="exam_tab_photo">사진</string>
+    <string name="exam_tab_signature">서명</string>
+    <string name="exam_tab_other">기타 서류</string>
+    <string name="exam_tab_left_thumb">왼손 엄지 지문</string>
+    <string name="exam_tab_declaration">자필 서약서</string>
+    <string name="exam_tab_certificates">증명서</string>
+    <string name="exam_prepare_files">이 시험용 파일 준비</string>
+    <string name="exam_prepare_files_hint">이 시험의 픽셀 및 KB 제한이 설정된 상태로 이미지 도구를 엽니다.</string>
+    <string name="exam_req_dimensions">크기</string>
+    <string name="exam_dimensions_value">%1$s × %2$s px</string>
+    <string name="exam_dimensions_bounds">%1$s × %2$s</string>
+    <string name="exam_req_size">파일 크기</string>
+    <string name="exam_req_format">형식</string>
+    <string name="exam_req_background">배경</string>
+    <string name="exam_req_ink">잉크</string>
+    <string name="exam_req_notes">참고</string>
+    <string name="exam_choose_for">%1$s 선택</string>
+    <string name="exam_no_certificates">이 시험은 여기서 증명서 업로드를 요구하지 않습니다. 이후 단계에서 요구하는 서류는 공고를 확인하세요.</string>
+    <string name="exam_compress_pdf">규격에 맞게 PDF 압축</string>
+</resources>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="exam_title">പരീക്ഷാ ഫോമുകൾ</string>
+    <string name="exam_picker_empty">ഫോട്ടോ, ഒപ്പ് നിയമങ്ങൾ കാണാൻ ഒരു പരീക്ഷ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="exam_category_SSC">SSC</string>
+    <string name="exam_category_UPSC">UPSC</string>
+    <string name="exam_category_STATE_PSC">സംസ്ഥാന PSC</string>
+    <string name="exam_category_OTHER">മറ്റുള്ളവ</string>
+    <string name="exam_source">ഉറവിടം: %1$s</string>
+    <string name="exam_doc_PHOTO">ഫോട്ടോ</string>
+    <string name="exam_doc_SIGNATURE">ഒപ്പ്</string>
+    <string name="exam_doc_LEFT_THUMB">ഇടത് തള്ളവിരലടയാളം</string>
+    <string name="exam_doc_DECLARATION">കൈയെഴുത്ത് സത്യപ്രസ്താവന</string>
+    <string name="exam_doc_OTHER">രേഖ</string>
+    <string name="exam_your_file">ഇപ്പോൾ നിങ്ങളുടെ ഫയൽ</string>
+    <string name="exam_fix_button">അനുയോജ്യമാക്കുക</string>
+    <string name="exam_result_heading">അപ്‌ലോഡിന് തയ്യാർ</string>
+    <string name="exam_result_failed_heading">ചില പരിശോധനകൾ ഇപ്പോഴും പരാജയപ്പെടുന്നു</string>
+    <string name="exam_padded_note">പൂർണ്ണ ഗുണനിലവാരത്തിലും ചിത്രം കുറഞ്ഞ വലുപ്പത്തിൽ താഴെയായിരുന്നു, അതിനാൽ ഫയലിൽ ശൂന്യമായ പാഡിംഗ് ചേർത്തു. ചിത്രത്തിന് മാറ്റമില്ല.</string>
+    <string name="exam_composite_title">ഫോട്ടോയും ഒപ്പും ഒരു ചിത്രത്തിൽ</string>
+    <string name="exam_composite_body">ഈ പരീക്ഷ ഒപ്പിന് മുകളിൽ ഫോട്ടോയുള്ള ഒരൊറ്റ ചിത്രം ആവശ്യപ്പെടുന്നു. ആദ്യം രണ്ടും തയ്യാറാക്കുക.</string>
+    <string name="exam_composite_button">സംയോജിത ചിത്രം ഉണ്ടാക്കുക</string>
+    <string name="exam_crop_hint">സ്ഥാനം ക്രമീകരിക്കാൻ വലിക്കുകയും പിഞ്ച് ചെയ്യുകയും ചെയ്യുക. ഫ്രെയിം ആവശ്യമായ ആകൃതിയിലാണ്.</string>
+    <string name="exam_saved">സേവ് ചെയ്തു</string>
+    <string name="cd_exam_verified_badge">പരിശോധനാ നില: %1$s</string>
+    <string name="exam_category_all">എല്ലാം</string>
+    <string name="exam_category_BANKING">ബാങ്കിംഗ്</string>
+    <string name="exam_category_RAILWAYS">റെയിൽവേ</string>
+    <string name="exam_category_DEFENCE">പ്രതിരോധം</string>
+    <string name="exam_category_ENTRANCE">NTA / പ്രവേശന പരീക്ഷ</string>
+    <string name="exam_category_TEACHING">അധ്യാപനം</string>
+    <string name="exam_search_hint">പരീക്ഷകൾ തിരയുക (ഉദാ. SSC, UPSC, GATE)</string>
+    <plurals name="exam_count">
+        <item quantity="one">%1$d പരീക്ഷ</item>
+        <item quantity="other">%1$d പരീക്ഷകൾ</item>
+    </plurals>
+    <string name="exam_no_matches">“%1$s” എന്നതുമായി പൊരുത്തപ്പെടുന്ന പരീക്ഷകളില്ല.</string>
+    <string name="exam_no_matches_category">ഈ വിഭാഗത്തിൽ ഇതുവരെ പരീക്ഷകളില്ല.</string>
+    <string name="exam_clear_filters">തിരയലും ഫിൽട്ടറുകളും മായ്ക്കുക</string>
+    <string name="exam_chip_photo">ഫോട്ടോ (%1$s)</string>
+    <string name="exam_chip_sign">ഒപ്പ് (%1$s)</string>
+    <string name="exam_chip_docs">രേഖകൾ (%1$s)</string>
+    <plurals name="exam_chip_extra">
+        <item quantity="one">+%1$d അപ്‌ലോഡ് കൂടി</item>
+        <item quantity="other">+%1$d അപ്‌ലോഡുകൾ കൂടി</item>
+    </plurals>
+    <string name="exam_up_to_kb">%1$s KB വരെ</string>
+    <string name="exam_doc_POSTCARD_PHOTO">പോസ്റ്റ്കാർഡ് വലുപ്പ ഫോട്ടോ</string>
+    <string name="exam_tab_photo">ഫോട്ടോ</string>
+    <string name="exam_tab_signature">ഒപ്പ്</string>
+    <string name="exam_tab_other">മറ്റ് രേഖകൾ</string>
+    <string name="exam_tab_left_thumb">ഇടത് തള്ളവിരലടയാളം</string>
+    <string name="exam_tab_declaration">കൈയെഴുത്ത് സത്യപ്രസ്താവന</string>
+    <string name="exam_tab_certificates">സർട്ടിഫിക്കറ്റുകൾ</string>
+    <string name="exam_prepare_files">ഈ പരീക്ഷയ്ക്കുള്ള ഫയലുകൾ തയ്യാറാക്കുക</string>
+    <string name="exam_prepare_files_hint">ഈ പരീക്ഷയുടെ പിക്സൽ, KB പരിധികൾ മുൻകൂട്ടി സജ്ജമാക്കി ചിത്ര ടൂളുകൾ തുറക്കുന്നു.</string>
+    <string name="exam_req_dimensions">അളവുകൾ</string>
+    <string name="exam_dimensions_value">%1$s × %2$s px</string>
+    <string name="exam_dimensions_bounds">%1$s × %2$s</string>
+    <string name="exam_req_size">ഫയൽ വലുപ്പം</string>
+    <string name="exam_req_format">ഫോർമാറ്റ്</string>
+    <string name="exam_req_background">പശ്ചാത്തലം</string>
+    <string name="exam_req_ink">മഷി</string>
+    <string name="exam_req_notes">കുറിപ്പുകൾ</string>
+    <string name="exam_choose_for">%1$s തിരഞ്ഞെടുക്കുക</string>
+    <string name="exam_no_certificates">ഈ പരീക്ഷ ഇവിടെ സർട്ടിഫിക്കറ്റ് അപ്‌ലോഡുകൾ ആവശ്യപ്പെടുന്നില്ല. പിന്നീടുള്ള ഘട്ടത്തിൽ ആവശ്യപ്പെടുന്ന രേഖകൾക്കായി അറിയിപ്പ് പരിശോധിക്കുക.</string>
+    <string name="exam_compress_pdf">അനുയോജ്യമാക്കാൻ PDF കംപ്രസ് ചെയ്യുക</string>
+</resources>

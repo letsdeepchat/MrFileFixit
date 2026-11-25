@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="exam_title">Formularios de examen</string>
+    <string name="exam_picker_empty">Elige un examen para ver sus reglas de foto y firma.</string>
+    <string name="exam_category_SSC">SSC</string>
+    <string name="exam_category_UPSC">UPSC</string>
+    <string name="exam_category_STATE_PSC">PSC estatal</string>
+    <string name="exam_category_OTHER">Otros</string>
+    <string name="exam_source">Fuente: %1$s</string>
+    <string name="exam_doc_PHOTO">Fotografía</string>
+    <string name="exam_doc_SIGNATURE">Firma</string>
+    <string name="exam_doc_LEFT_THUMB">Huella del pulgar izquierdo</string>
+    <string name="exam_doc_DECLARATION">Declaración manuscrita</string>
+    <string name="exam_doc_OTHER">Documento</string>
+    <string name="exam_your_file">Tu archivo ahora</string>
+    <string name="exam_fix_button">Ajustar</string>
+    <string name="exam_result_heading">Listo para subir</string>
+    <string name="exam_result_failed_heading">Algunas comprobaciones siguen fallando</string>
+    <string name="exam_padded_note">La imagen estaba por debajo del tamaño mínimo incluso con calidad máxima, así que se añadió relleno vacío al archivo. La imagen en sí no cambia.</string>
+    <string name="exam_composite_title">Foto y firma en una imagen</string>
+    <string name="exam_composite_body">Este examen pide una sola imagen con la foto encima de la firma. Prepara ambas primero.</string>
+    <string name="exam_composite_button">Crear imagen combinada</string>
+    <string name="exam_crop_hint">Arrastra y pellizca para colocar. El marco tiene la forma requerida.</string>
+    <string name="exam_saved">Guardado</string>
+    <string name="cd_exam_verified_badge">Estado de verificación: %1$s</string>
+    <string name="exam_category_all">Todos</string>
+    <string name="exam_category_BANKING">Banca</string>
+    <string name="exam_category_RAILWAYS">Ferrocarriles</string>
+    <string name="exam_category_DEFENCE">Defensa</string>
+    <string name="exam_category_ENTRANCE">NTA / Acceso</string>
+    <string name="exam_category_TEACHING">Docencia</string>
+    <string name="exam_search_hint">Buscar exámenes (p. ej. SSC, UPSC, GATE)</string>
+    <plurals name="exam_count">
+        <item quantity="one">%1$d examen</item>
+        <item quantity="many">%1$d exámenes</item>
+        <item quantity="other">%1$d exámenes</item>
+    </plurals>
+    <string name="exam_no_matches">Ningún examen coincide con «%1$s».</string>
+    <string name="exam_no_matches_category">Aún no hay exámenes en esta categoría.</string>
+    <string name="exam_clear_filters">Borrar búsqueda y filtros</string>
+    <string name="exam_chip_photo">Foto (%1$s)</string>
+    <string name="exam_chip_sign">Firma (%1$s)</string>
+    <string name="exam_chip_docs">Docs (%1$s)</string>
+    <plurals name="exam_chip_extra">
+        <item quantity="one">+%1$d subida más</item>
+        <item quantity="many">+%1$d subidas más</item>
+        <item quantity="other">+%1$d subidas más</item>
+    </plurals>
+    <string name="exam_up_to_kb">Hasta %1$s KB</string>
+    <string name="exam_doc_POSTCARD_PHOTO">Fotografía tamaño postal</string>
+    <string name="exam_tab_photo">Foto</string>
+    <string name="exam_tab_signature">Firma</string>
+    <string name="exam_tab_other">Otros documentos</string>
+    <string name="exam_tab_left_thumb">Huella del pulgar izquierdo</string>
+    <string name="exam_tab_declaration">Declaración manuscrita</string>
+    <string name="exam_tab_certificates">Certificados</string>
+    <string name="exam_prepare_files">Preparar archivos para este examen</string>
+    <string name="exam_prepare_files_hint">Abre Herramientas de imagen con los límites de píxeles y KB de este examen ya configurados.</string>
+    <string name="exam_req_dimensions">Dimensiones</string>
+    <string name="exam_dimensions_value">%1$s × %2$s px</string>
+    <string name="exam_dimensions_bounds">%1$s × %2$s</string>
+    <string name="exam_req_size">Tamaño del archivo</string>
+    <string name="exam_req_format">Formato</string>
+    <string name="exam_req_background">Fondo</string>
+    <string name="exam_req_ink">Tinta</string>
+    <string name="exam_req_notes">Notas</string>
+    <string name="exam_choose_for">Elegir %1$s</string>
+    <string name="exam_no_certificates">Este examen no pide aquí la subida de certificados. Consulta la convocatoria por si se piden documentos más adelante.</string>
+    <string name="exam_compress_pdf">Comprimir PDF para ajustarlo</string>
+</resources>

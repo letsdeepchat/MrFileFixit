@@ -27,7 +27,7 @@ android {
 
     androidResources {
         // Only ship the locales we translate, which also shrinks the APK.
-        localeFilters += listOf("en", "hi")
+        localeFilters += listOf("en", "hi", "ta", "te", "ml", "kn", "zh-rCN", "es", "ar", "ko")
     }
 
     signingConfigs {
@@ -39,6 +39,14 @@ android {
                 keyAlias = secret("MFF_KEY_ALIAS")
                 keyPassword = secret("MFF_KEY_PASSWORD")
             }
+        }
+    }
+
+    // The in-app language picker switches language without Play's on-demand language download, so every
+    // language ships in the base APK instead of per-language splits.
+    bundle {
+        language {
+            enableSplit = false
         }
     }
 

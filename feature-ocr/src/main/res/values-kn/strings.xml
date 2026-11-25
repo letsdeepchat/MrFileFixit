@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="ocr_title">ಪಠ್ಯ ಗುರುತಿಸುವಿಕೆ (OCR)</string>
+    <string name="ocr_pick_title">ಚಿತ್ರಗಳು ಅಥವಾ PDF ಗಳನ್ನು ಆರಿಸಿ</string>
+    <string name="ocr_pick_hint">JPG, PNG, WebP ಅಥವಾ PDF. ಪಠ್ಯವನ್ನು ಈ ಫೋನ್‌ನಲ್ಲೇ ಓದಲಾಗುತ್ತದೆ; ಏನನ್ನೂ ಅಪ್‌ಲೋಡ್ ಮಾಡುವುದಿಲ್ಲ.</string>
+    <string name="ocr_change_files">ಫೈಲ್‌ಗಳನ್ನು ಬದಲಿಸಿ</string>
+    <plurals name="ocr_files">
+        <item quantity="one">%d ಫೈಲ್</item>
+        <item quantity="other">%d ಫೈಲ್‌ಗಳು</item>
+    </plurals>
+    <string name="ocr_language">ಭಾಷೆ</string>
+    <string name="ocr_script_AUTO">ಸ್ವಯಂ ಪತ್ತೆ</string>
+    <string name="ocr_script_LATIN">ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಲ್ಯಾಟಿನ್</string>
+    <string name="ocr_script_DEVANAGARI">ಹಿಂದಿ ಮತ್ತು ದೇವನಾಗರಿ</string>
+    <string name="ocr_script_CHINESE">ಚೈನೀಸ್</string>
+    <string name="ocr_script_JAPANESE">ಜಪಾನೀಸ್</string>
+    <string name="ocr_script_KOREAN">ಕೊರಿಯನ್</string>
+    <string name="ocr_script_hint_AUTO">ಮೊದಲ ಪುಟದಲ್ಲಿ ಅಂತರ್ನಿರ್ಮಿತ ಎಲ್ಲಾ ಭಾಷೆಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ ಉತ್ತಮವಾದುದನ್ನು ಇರಿಸಿಕೊಳ್ಳುತ್ತದೆ. ಪುಟದಲ್ಲಿ ಲಿಪಿಗಳು ಮಿಶ್ರವಾಗಿದ್ದರೆ ಭಾಷೆಯನ್ನು ನೀವೇ ಆರಿಸಿ.</string>
+    <string name="ocr_script_hint_LATIN">ಇಂಗ್ಲಿಷ್, ಫ್ರೆಂಚ್, ಜರ್ಮನ್, ಸ್ಪ್ಯಾನಿಷ್, ಪೋರ್ಚುಗೀಸ್, ಇಟಾಲಿಯನ್, ಡಚ್, ಪೋಲಿಷ್, ಟರ್ಕಿಷ್, ಇಂಡೋನೇಷಿಯನ್, ಮಲಯ್, ಸ್ವಾಹಿಲಿ ಮತ್ತು ಲ್ಯಾಟಿನ್ ಅಕ್ಷರಗಳಲ್ಲಿ ಬರೆಯುವ ಇತರ ಭಾಷೆಗಳು.</string>
+    <string name="ocr_script_hint_DEVANAGARI">ದೇವನಾಗರಿಯಲ್ಲಿ ಬರೆಯುವ ಹಿಂದಿ, ಮರಾಠಿ, ನೇಪಾಳಿ ಮತ್ತು ಸಂಸ್ಕೃತ. ಪುಟದಲ್ಲಿನ ಇಂಗ್ಲಿಷ್ ಪದಗಳನ್ನೂ ಓದುತ್ತದೆ.</string>
+    <string name="ocr_script_hint_CHINESE">ಸರಳೀಕೃತ ಮತ್ತು ಸಾಂಪ್ರದಾಯಿಕ ಚೈನೀಸ್, ಪುಟದಲ್ಲಿನ ಇಂಗ್ಲಿಷ್ ಪದಗಳೊಂದಿಗೆ.</string>
+    <string name="ocr_script_hint_JAPANESE">ಜಪಾನೀಸ್ ಕಾಂಜಿ, ಹಿರಗಾನ ಮತ್ತು ಕಟಕಾನ, ಪುಟದಲ್ಲಿನ ಇಂಗ್ಲಿಷ್ ಪದಗಳೊಂದಿಗೆ.</string>
+    <string name="ocr_script_hint_KOREAN">ಕೊರಿಯನ್ ಹಂಗುಲ್, ಪುಟದಲ್ಲಿನ ಇಂಗ್ಲಿಷ್ ಪದಗಳೊಂದಿಗೆ.</string>
+    <string name="ocr_models_note">ಎಲ್ಲಾ ಭಾಷಾ ಮಾದರಿಗಳು ಆ್ಯಪ್‌ನಲ್ಲೇ ಅಂತರ್ನಿರ್ಮಿತವಾಗಿವೆ, ಹಾಗಾಗಿ ಗುರುತಿಸುವಿಕೆ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಮತ್ತು ಡೌನ್‌ಲೋಡ್ ಬೇಕಿಲ್ಲ.</string>
+    <string name="ocr_recognize">ಪಠ್ಯ ಗುರುತಿಸಿ</string>
+    <plurals name="ocr_result_title">
+        <item quantity="one">%d ಪುಟದಿಂದ ಪಠ್ಯ</item>
+        <item quantity="other">%d ಪುಟಗಳಿಂದ ಪಠ್ಯ</item>
+    </plurals>
+    <string name="ocr_detected">ಬಳಸಿದ ಭಾಷೆ: %1$s</string>
+    <string name="ocr_no_text">ಯಾವುದೇ ಪಠ್ಯ ಸಿಗಲಿಲ್ಲ. ಹೆಚ್ಚು ಬೆಳಕಿನಲ್ಲಿ ಸ್ಪಷ್ಟ ಫೋಟೋ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ಭಾಷೆಯನ್ನು ನೀವೇ ಆರಿಸಿ.</string>
+    <string name="ocr_copy">ಪಠ್ಯ ನಕಲಿಸಿ</string>
+    <string name="ocr_share_text">ಪಠ್ಯ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="ocr_copied">ಪಠ್ಯ ನಕಲಿಸಲಾಗಿದೆ</string>
+    <string name="ocr_export_title">ಹೀಗೆ ಉಳಿಸಿ</string>
+    <string name="ocr_export_SEARCHABLE_PDF">ಹುಡುಕಬಹುದಾದ PDF</string>
+    <string name="ocr_export_TXT">ಪಠ್ಯ ಫೈಲ್</string>
+    <string name="ocr_export_DOCX">Word</string>
+    <string name="ocr_export_TEXT_PDF">ಪಠ್ಯ ಮಾತ್ರ PDF</string>
+    <string name="ocr_export_hint">ಹುಡುಕಬಹುದಾದ PDF ಮೂಲ ಪುಟಗಳನ್ನು ಉಳಿಸಿ ಅಡಗಿದ ಪಠ್ಯವನ್ನು ಸೇರಿಸುತ್ತದೆ, ಹಾಗಾಗಿ ಯಾವುದೇ PDF ರೀಡರ್‌ನಲ್ಲಿ ಹುಡುಕಬಹುದು, ಆಯ್ಕೆಮಾಡಬಹುದು ಮತ್ತು ನಕಲಿಸಬಹುದು.</string>
+    <string name="ocr_export_ready">%1$s · %2$s</string>
+    <string name="ocr_share">ಹಂಚಿಕೊಳ್ಳಿ</string>
+</resources>

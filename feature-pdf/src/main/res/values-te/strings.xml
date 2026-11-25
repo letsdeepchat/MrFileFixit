@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="pdf_title">PDF టూల్స్</string>
+    <string name="pdf_tool_MERGE">PDFలను విలీనం చేయి</string>
+    <string name="pdf_tool_SPLIT">PDFను విభజించు</string>
+    <string name="pdf_tool_ROTATE">పేజీలను తిప్పు</string>
+    <string name="pdf_tool_DELETE">పేజీలను తొలగించు</string>
+    <string name="pdf_tool_COMPRESS">PDF కంప్రెస్</string>
+    <string name="pdf_tool_IMAGES_TO_PDF">చిత్రాలను PDFగా</string>
+    <string name="pdf_tool_TO_IMAGES">PDFను JPGగా</string>
+    <string name="pdf_tool_WATERMARK">వాటర్‌మార్క్ జోడించు</string>
+    <string name="pdf_tool_PAGE_NUMBERS">పేజీ సంఖ్యలు జోడించు</string>
+    <string name="pdf_tool_PROTECT">పాస్‌వర్డ్ జోడించు</string>
+    <string name="pdf_tool_UNLOCK">పాస్‌వర్డ్ తీసివేయి</string>
+    <plurals name="pdf_pages_count">
+        <item quantity="one">%1$d పేజీ</item>
+        <item quantity="other">%1$d పేజీలు</item>
+    </plurals>
+    <string name="pdf_encrypted">పాస్‌వర్డ్‌తో రక్షించబడింది</string>
+    <string name="pdf_pages_label">పేజీలు</string>
+    <string name="pdf_pages_hint" tools:ignore="TypographyDashes">ఉదాహరణకు 1-3, 5, 8-</string>
+    <string name="pdf_order_hint">కొత్త క్రమం, ఉదా. 3, 1, 2</string>
+    <string name="pdf_split_hint" tools:ignore="TypographyDashes">పరిధులు, ఒక్కోదానికి ఒక ఫైల్: 1-3, 4-6</string>
+    <string name="pdf_rotate_by">తిప్పే కోణం</string>
+    <string name="pdf_compress_level">కంప్రెషన్</string>
+    <string name="pdf_compress_LOW">తేలిక (ఉత్తమ నాణ్యత)</string>
+    <string name="pdf_compress_MEDIUM">మధ్యస్థం</string>
+    <string name="pdf_compress_HIGH">బలమైన (అతి చిన్న ఫైల్)</string>
+    <string name="pdf_compress_note">వచనం ఎంచుకోదగినదిగానే ఉంటుంది: PDFలోని చిత్రాలు మాత్రమే చిన్నవి అవుతాయి. ఫైల్‌ను తగ్గించడానికి అదొక్కటే మార్గమైతే బలమైనది పేజీలను చిత్రాలుగా మార్చవచ్చు. ఫలితం ఎప్పుడూ అసలు కంటే పెద్దది కాదు.</string>
+    <string name="pdf_compress_grayscale">చిత్రాలను గ్రేస్కేల్‌గా మార్చు</string>
+    <string name="pdf_compress_grayscale_hint">రంగు స్కాన్‌లలో ఎక్కువ స్థలం ఆదా అవుతుంది</string>
+    <string name="pdf_page_size">పేజీ పరిమాణం</string>
+    <string name="pdf_page_size_A4">A4</string>
+    <string name="pdf_page_size_LETTER">Letter</string>
+    <string name="pdf_page_size_LEGAL">Legal</string>
+    <string name="pdf_page_size_FIT_IMAGE">చిత్రం పరిమాణంలోనే</string>
+    <string name="pdf_dpi">రిజల్యూషన్ (dpi): %1$d</string>
+    <string name="pdf_watermark_text">వాటర్‌మార్క్ వచనం</string>
+    <string name="pdf_watermark_latin_only">ఆంగ్ల అక్షరాలు, సంఖ్యలు ఉపయోగించండి. స్టాంప్‌లలో ఇతర లిపులకు ఇంకా మద్దతు లేదు.</string>
+    <string name="pdf_watermark_diagonal">వికర్ణం</string>
+    <string name="pdf_opacity">అపారదర్శకత: %1$d%%</string>
+    <string name="pdf_position">స్థానం</string>
+    <string name="pdf_position_BOTTOM_CENTER">కింద మధ్యలో</string>
+    <string name="pdf_position_BOTTOM_RIGHT">కింద కుడివైపు</string>
+    <string name="pdf_position_TOP_RIGHT">పైన కుడివైపు</string>
+    <string name="pdf_number_style">శైలి</string>
+    <string name="pdf_password">పాస్‌వర్డ్</string>
+    <string name="pdf_password_confirm">పాస్‌వర్డ్ నిర్ధారించండి</string>
+    <string name="pdf_password_mismatch">పాస్‌వర్డ్‌లు సరిపోలడం లేదు.</string>
+    <string name="pdf_password_note">పాస్‌వర్డ్ ఎప్పుడూ సేవ్ కాదు. మీరు మర్చిపోతే, ఫైల్ తెరవలేము.</string>
+    <plurals name="pdf_result_files">
+        <item quantity="one">%1$d ఫైల్ సిద్ధం</item>
+        <item quantity="other">%1$d ఫైల్‌లు సిద్ధం</item>
+    </plurals>
+    <string name="pdf_share_all">అన్నీ షేర్ చేయి</string>
+    <string name="cd_show_password">పాస్‌వర్డ్ చూపు</string>
+    <string name="cd_hide_password">పాస్‌వర్డ్ దాచు</string>
+    <string name="pdf_pick_tool_detail">ప్రారంభించడానికి ఒక టూల్ ఎంచుకోండి.</string>
+    <string name="pdf_group_ORGANIZE">అమర్చు</string>
+    <string name="pdf_group_CONVERT">మార్చు</string>
+    <string name="pdf_group_OPTIMIZE">ఆప్టిమైజ్</string>
+    <string name="pdf_group_SECURITY">భద్రత</string>
+    <string name="pdf_desc_MERGE">ఏ క్రమంలోనైనా ఫైల్‌లను కలపండి</string>
+    <string name="pdf_desc_SPLIT">ఒక PDFను అనేకంగా విభజించండి</string>
+    <string name="pdf_desc_ROTATE">పేజీలను సరైన దిశలో తిప్పండి</string>
+    <string name="pdf_desc_DELETE">అవసరం లేని పేజీలను తీసివేయండి</string>
+    <string name="pdf_desc_IMAGES_TO_PDF">ఫోటోలు, స్కాన్‌లు ఒకే PDFలో</string>
+    <string name="pdf_desc_TO_IMAGES">ప్రతి పేజీని JPGగా సేవ్ చేయండి</string>
+    <string name="pdf_desc_COMPRESS">అప్‌లోడ్ పరిమితులకు సరిపోయేలా PDFను తగ్గించండి</string>
+    <string name="pdf_desc_WATERMARK">ప్రతి పేజీపై వచనాన్ని ముద్రించండి</string>
+    <string name="pdf_desc_PAGE_NUMBERS">పేజీలకు సంఖ్యలు వేయండి</string>
+    <string name="pdf_desc_PROTECT">పాస్‌వర్డ్‌తో లాక్ చేయండి</string>
+    <string name="pdf_desc_UNLOCK">తెలిసిన పాస్‌వర్డ్‌ను తీసివేయండి</string>
+    <string name="pdf_upload_merge_title">PDF పత్రాలను ఎంచుకోవడానికి నొక్కండి</string>
+    <string name="pdf_upload_merge_subtitle">మీకు నచ్చిన క్రమంలో కలపడానికి రెండు లేదా అంతకంటే ఎక్కువ ఫైల్‌లను ఎంచుకోండి</string>
+    <string name="pdf_upload_images_title">చిత్రాలను ఎంచుకోవడానికి నొక్కండి</string>
+    <string name="pdf_upload_images_subtitle">JPG, PNG లేదా WebP • ప్రతి చిత్రం ఒక పేజీ</string>
+    <string name="pdf_upload_single_title">ఒక PDF ఎంచుకోవడానికి నొక్కండి</string>
+    <string name="pdf_upload_single_subtitle">గరిష్టంగా 50 MB • PDF ఫార్మాట్ మాత్రమే</string>
+    <plurals name="pdf_files_selected">
+        <item quantity="one">%1$d ఫైల్ ఎంచుకోబడింది</item>
+        <item quantity="other">%1$d ఫైల్‌లు ఎంచుకోబడ్డాయి</item>
+    </plurals>
+    <string name="pdf_merge_need_two">విలీనం చేయడానికి కనీసం రెండు PDFలు జోడించండి.</string>
+    <string name="pdf_unlock_first">ఈ PDF పాస్‌వర్డ్‌తో రక్షించబడింది. ముందుగా పాస్‌వర్డ్ తీసివేయండి.</string>
+    <plurals name="pdf_run_merge">
+        <item quantity="one">%1$d PDFను విలీనం చేయి</item>
+        <item quantity="other">%1$d PDFలను విలీనం చేయి</item>
+    </plurals>
+    <plurals name="pdf_run_images">
+        <item quantity="one">%1$d చిత్రం నుండి PDF తయారు చేయి</item>
+        <item quantity="other">%1$d చిత్రాల నుండి PDF తయారు చేయి</item>
+    </plurals>
+    <plurals name="pdf_run_split">
+        <item quantity="one">%1$d ఫైల్‌గా విభజించు</item>
+        <item quantity="other">%1$d ఫైల్‌లుగా విభజించు</item>
+    </plurals>
+    <string name="cd_first_page">మొదటి పేజీ ప్రివ్యూ</string>
+    <string name="pdf_split_method">విభజన పద్ధతి</string>
+    <string name="pdf_split_CUSTOM">అనుకూల పరిధి</string>
+    <string name="pdf_split_EVERY_N">ప్రతి N పేజీలకు</string>
+    <string name="pdf_split_SINGLE_PAGES">ఒక్కో పేజీ</string>
+    <string name="pdf_split_every_label">ఒక్కో ఫైల్‌కు పేజీలు</string>
+    <string name="pdf_split_single_note">ప్రతి పేజీ దాని సొంత PDFగా సేవ్ అవుతుంది.</string>
+    <plurals name="pdf_split_preview">
+        <item quantity="one">మీకు %1$d ఫైల్ వస్తుంది</item>
+        <item quantity="other">మీకు %1$d ఫైల్‌లు వస్తాయి</item>
+    </plurals>
+    <string name="pdf_range">%1$d–%2$d</string>
+    <string name="pdf_split_file">ఫైల్ %1$d · పేజీలు %2$s</string>
+    <plurals name="pdf_split_more">
+        <item quantity="one">మరియు మరో %1$d ఫైల్</item>
+        <item quantity="other">మరియు మరో %1$d ఫైల్‌లు</item>
+    </plurals>
+    <string name="pdf_orientation">దిశ</string>
+    <string name="pdf_orientation_AUTO">ఆటో</string>
+    <string name="pdf_orientation_PORTRAIT">నిలువు</string>
+    <string name="pdf_orientation_LANDSCAPE">అడ్డం</string>
+    <string name="pdf_margins">మార్జిన్‌లు</string>
+    <string name="pdf_margin_NONE">ఏదీ లేదు</string>
+    <string name="pdf_margin_SMALL">చిన్నది (5 మి.మీ)</string>
+    <string name="pdf_margin_BIG">పెద్దది (10 మి.మీ)</string>
+    <plurals name="pdf_images_header">
+        <item quantity="one">%1$d పేజీ · క్రమం మార్చడానికి ఎక్కువసేపు నొక్కండి</item>
+        <item quantity="other">%1$d పేజీలు · క్రమం మార్చడానికి ఎక్కువసేపు నొక్కండి</item>
+    </plurals>
+    <string name="pdf_page_number">పేజీ %1$d</string>
+    <string name="pdf_target_hint">పరీక్ష పరిమితి: %1$d–%2$d KB. దాన్ని అందుకునే తేలికైన స్థాయితో ప్రారంభించండి.</string>
+    <string name="pdf_target_met">%1$s · పరీక్ష పరిమితిలో ఉంది</string>
+    <string name="pdf_target_missed">%1$s · %2$d KB పరిమితి కంటే ఎక్కువ, బలమైన స్థాయి ప్రయత్నించండి</string>
+    <string name="pdf_tool_WORD_TO_PDF">Wordను PDFగా</string>
+    <string name="pdf_tool_PDF_TO_WORD">PDFను Wordగా</string>
+    <string name="pdf_tool_PPT_TO_PDF">PowerPointను PDFగా</string>
+    <string name="pdf_tool_PDF_TO_PPT">PDFను PowerPointగా</string>
+    <string name="pdf_tool_EXCEL_TO_PDF">Excelను PDFగా</string>
+    <string name="pdf_tool_PDF_TO_EXCEL">PDFను Excelగా</string>
+    <string name="pdf_desc_WORD_TO_PDF">DOCX లేదా DOCను PDFగా</string>
+    <string name="pdf_desc_PDF_TO_WORD">వచనం, శీర్షికలు, చిత్రాలతో సవరించదగిన DOCX</string>
+    <string name="pdf_desc_PPT_TO_PDF">PPTX లేదా PPT, ఒక్కో స్లయిడ్‌కు ఒక పేజీ</string>
+    <string name="pdf_desc_PDF_TO_PPT">పేజీల్లాగే కనిపించే స్లయిడ్‌లు, సవరించదగిన వచనంతో</string>
+    <string name="pdf_desc_EXCEL_TO_PDF">XLSX, XLS లేదా CSV ముద్రించదగిన పట్టికలుగా</string>
+    <string name="pdf_desc_PDF_TO_EXCEL">ప్రతి పేజీలోని పట్టికలు XLSX లేదా CSVగా</string>
+    <string name="pdf_ocr">వచన గుర్తింపు (OCR)</string>
+    <string name="pdf_desc_ocr">స్కాన్‌లు, ఫోటోల నుండి వచనం చదవండి, PDFను శోధించదగినదిగా చేయండి</string>
+    <string name="pdf_upload_word_title">Word ఫైల్ ఎంచుకోవడానికి నొక్కండి</string>
+    <string name="pdf_upload_word_subtitle">DOCX లేదా DOC</string>
+    <string name="pdf_upload_ppt_title">PowerPoint ఫైల్ ఎంచుకోవడానికి నొక్కండి</string>
+    <string name="pdf_upload_ppt_subtitle">PPTX లేదా PPT</string>
+    <string name="pdf_upload_excel_title">స్ప్రెడ్‌షీట్ ఎంచుకోవడానికి నొక్కండి</string>
+    <string name="pdf_upload_excel_subtitle">XLSX, XLS లేదా CSV</string>
+    <string name="pdf_convert_pages_hint" tools:ignore="TypographyDashes">అన్ని పేజీల కోసం ఖాళీగా వదిలేయండి, లేదా ఉదా. 1-3, 5</string>
+    <string name="pdf_sheet_output">ఇలా సేవ్ చేయి</string>
+    <string name="pdf_sheet_output_XLSX">Excel (.xlsx)</string>
+    <string name="pdf_sheet_output_CSV">CSV (.csv)</string>
+    <string name="pdf_convert_note_to_pdf">వచనం, శీర్షికలు, జాబితాలు, పట్టికలు, చిత్రాలు ఉంచబడతాయి. చార్ట్‌లు, SmartArt, తేలియాడే టెక్స్ట్ బాక్స్‌లు ఉంచబడవు. అంతా మీ ఫోన్‌లోనే ఉంటుంది.</string>
+    <string name="pdf_convert_note_from_pdf">పత్రాల నుండి సేవ్ చేసిన PDFలతో బాగా పనిచేస్తుంది. స్కాన్ చేసిన పేజీలో మార్చడానికి వచనం ఉండదు, కాబట్టి ముందుగా స్కాన్ &amp; OCR ఉపయోగించండి. అంతా మీ ఫోన్‌లోనే ఉంటుంది.</string>
+    <string name="pdf_preview_pick">పేజీలను ప్రివ్యూ చేయడానికి ఫైల్‌ను నొక్కండి.</string>
+    <string name="pdf_preview_source_note">Word, PowerPoint, Excel ఫైల్‌లను ఫోన్‌లో గీయలేము, కాబట్టి ఇవి మార్చబడిన మూల పేజీలు.</string>
+    <string name="pdf_tool_ORGANIZE">పేజీలను సంగ్రహించి క్రమం మార్చు</string>
+    <string name="pdf_desc_ORGANIZE">పేజీలను ఎంచుకుని, క్రమంలో పెట్టి, సేవ్ చేయండి</string>
+    <string name="pdf_split_pages_hint">ప్రతి పేజీ అది వెళ్లే ఫైల్‌ను చూపిస్తుంది. మసకగా ఉన్న పేజీలు వదిలివేయబడతాయి.</string>
+    <string name="pdf_split_badge">ఫైల్ %1$d</string>
+    <string name="pdf_organize_hint">పేజీని ఉంచడానికి లేదా వదలడానికి నొక్కండి. ఉంచిన పేజీలకు కొత్త క్రమంలో సంఖ్యలు వస్తాయి. పూర్తి స్క్రీన్‌లో చూడటానికి పేజీని ఎక్కువసేపు నొక్కండి.</string>
+    <string name="pdf_organize_badge">#%1$d</string>
+    <string name="pdf_organize_all">అన్ని పేజీలు ఉంచు</string>
+    <string name="pdf_organize_none">ఎంపిక క్లియర్ చేయి</string>
+    <string name="pdf_organize_order">కొత్త పేజీ క్రమం</string>
+    <string name="pdf_organize_earlier">ముందుకు జరుపు (పేజీ %1$d)</string>
+    <string name="pdf_organize_later">వెనక్కి జరుపు (పేజీ %1$d)</string>
+    <string name="pdf_organize_remove">పేజీ %1$d వదిలేయి</string>
+    <string name="pdf_organize_pick_one">కనీసం ఒక పేజీ ఎంచుకోండి.</string>
+    <plurals name="pdf_organize_picked">
+        <item quantity="one">%2$d లో %1$d పేజీ ఉంచబడింది</item>
+        <item quantity="other">%2$d లో %1$d పేజీలు ఉంచబడ్డాయి</item>
+    </plurals>
+    <plurals name="pdf_run_organize">
+        <item quantity="one">%1$d పేజీని కొత్త PDFగా సేవ్ చేయి</item>
+        <item quantity="other">%1$d పేజీలను కొత్త PDFగా సేవ్ చేయి</item>
+    </plurals>
+</resources>

@@ -25,9 +25,6 @@
     <string name="settings_dynamic_color">वॉलपेपर के रंग इस्तेमाल करें</string>
     <string name="settings_language">भाषा</string>
     <string name="settings_language_system">फ़ोन की भाषा</string>
-    <string name="settings_language_english">English</string>
-    <string name="settings_language_hindi">हिन्दी</string>
-    <string name="settings_language_follows_phone">ऐप आपके फ़ोन की भाषा इस्तेमाल करता है। इसे बदलने के लिए फ़ोन की सेटिंग में भाषा बदलें।</string>
     <string name="settings_privacy_title">गोपनीयता</string>
     <string name="settings_privacy_body">Mr File Fixit मुफ़्त है, इसमें कोई विज्ञापन, अकाउंट या साइन-इन नहीं है। आपकी फ़ाइलों के साथ यह होता है:</string>
     <string name="privacy_offline_title" formatted="false">100% डिवाइस पर प्रोसेसिंग</string>
@@ -45,8 +42,9 @@
     <!-- Settings and support screen -->
     <string name="settings_support_title">सपोर्ट और भुगतान</string>
     <string name="settings_support_body">वैकल्पिक, ताकि हर टूल मुफ़्त रहे</string>
+    <string name="support_title">डेवलपर का सहयोग करें</string>
     <string name="support_intro">Mr File Fixit मुफ़्त है, इसमें कोई विज्ञापन, प्रीमियम या साइन-इन नहीं है। अगर इससे आपका समय बचा हो, तो आप डेवलपर को सपोर्ट कर सकते हैं। यह पूरी तरह स्वैच्छिक है।</string>
-    <string name="support_free_note">हर टूल 100% मुफ़्त और अनलॉक रहेगा, चाहे आप सपोर्ट करें या नहीं।</string>
+    <string name="support_free_note" formatted="false">हर टूल 100% मुफ़्त और अनलॉक रहेगा, चाहे आप सपोर्ट करें या नहीं।</string>
     <string name="support_upi_title">UPI (भारत)</string>
     <string name="support_paypal_title">PayPal (भारत के बाहर)</string>
     <string name="support_payee_name">प्राप्तकर्ता का नाम: %1$s</string>

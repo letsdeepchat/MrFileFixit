@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="pdf_title">PDF கருவிகள்</string>
+    <string name="pdf_tool_MERGE">PDF-களை இணை</string>
+    <string name="pdf_tool_SPLIT">PDF-ஐப் பிரி</string>
+    <string name="pdf_tool_ROTATE">பக்கங்களைச் சுழற்று</string>
+    <string name="pdf_tool_DELETE">பக்கங்களை நீக்கு</string>
+    <string name="pdf_tool_COMPRESS">PDF-ஐச் சுருக்கு</string>
+    <string name="pdf_tool_IMAGES_TO_PDF">படங்களை PDF ஆக</string>
+    <string name="pdf_tool_TO_IMAGES">PDF-ஐ JPG ஆக</string>
+    <string name="pdf_tool_WATERMARK">வாட்டர்மார்க் சேர்</string>
+    <string name="pdf_tool_PAGE_NUMBERS">பக்க எண்கள் சேர்</string>
+    <string name="pdf_tool_PROTECT">கடவுச்சொல் சேர்</string>
+    <string name="pdf_tool_UNLOCK">கடவுச்சொல்லை நீக்கு</string>
+    <plurals name="pdf_pages_count">
+        <item quantity="one">%1$d பக்கம்</item>
+        <item quantity="other">%1$d பக்கங்கள்</item>
+    </plurals>
+    <string name="pdf_encrypted">கடவுச்சொல்லால் பாதுகாக்கப்பட்டது</string>
+    <string name="pdf_pages_label">பக்கங்கள்</string>
+    <string name="pdf_pages_hint" tools:ignore="TypographyDashes">எடுத்துக்காட்டு 1-3, 5, 8-</string>
+    <string name="pdf_order_hint">புதிய வரிசை, எ.கா. 3, 1, 2</string>
+    <string name="pdf_split_hint" tools:ignore="TypographyDashes">வரம்புகள், ஒவ்வொன்றுக்கும் ஒரு கோப்பு: 1-3, 4-6</string>
+    <string name="pdf_rotate_by">சுழற்றும் அளவு</string>
+    <string name="pdf_compress_level">சுருக்கம்</string>
+    <string name="pdf_compress_LOW">லேசானது (சிறந்த தரம்)</string>
+    <string name="pdf_compress_MEDIUM">நடுத்தரம்</string>
+    <string name="pdf_compress_HIGH">வலுவானது (மிகச் சிறிய கோப்பு)</string>
+    <string name="pdf_compress_note">உரை தேர்ந்தெடுக்கக்கூடியதாகவே இருக்கும்: PDF-க்குள் உள்ள படங்கள் மட்டுமே சிறியதாக்கப்படும். கோப்பைச் சுருக்க அதுவே ஒரே வழி என்றால், வலுவானது பக்கங்களைப் படங்களாக மாற்றலாம். முடிவு ஒருபோதும் அசலை விடப் பெரியதாக இருக்காது.</string>
+    <string name="pdf_compress_grayscale">படங்களைச் சாம்பல் நிறமாக மாற்று</string>
+    <string name="pdf_compress_grayscale_hint">வண்ண ஸ்கேன்களில் அதிக இடம் சேமிக்கும்</string>
+    <string name="pdf_page_size">பக்க அளவு</string>
+    <string name="pdf_page_size_A4">A4</string>
+    <string name="pdf_page_size_LETTER">Letter</string>
+    <string name="pdf_page_size_LEGAL">Legal</string>
+    <string name="pdf_page_size_FIT_IMAGE">படத்தின் அளவே</string>
+    <string name="pdf_dpi">தெளிவுத்திறன் (dpi): %1$d</string>
+    <string name="pdf_watermark_text">வாட்டர்மார்க் உரை</string>
+    <string name="pdf_watermark_latin_only">ஆங்கில எழுத்துகள் மற்றும் எண்களைப் பயன்படுத்தவும். பிற எழுத்துமுறைகள் முத்திரைகளில் இன்னும் ஆதரிக்கப்படவில்லை.</string>
+    <string name="pdf_watermark_diagonal">மூலைவிட்டம்</string>
+    <string name="pdf_opacity">ஒளிபுகாமை: %1$d%%</string>
+    <string name="pdf_position">நிலை</string>
+    <string name="pdf_position_BOTTOM_CENTER">கீழ் நடு</string>
+    <string name="pdf_position_BOTTOM_RIGHT">கீழ் வலது</string>
+    <string name="pdf_position_TOP_RIGHT">மேல் வலது</string>
+    <string name="pdf_number_style">பாணி</string>
+    <string name="pdf_password">கடவுச்சொல்</string>
+    <string name="pdf_password_confirm">கடவுச்சொல்லை உறுதிப்படுத்து</string>
+    <string name="pdf_password_mismatch">கடவுச்சொற்கள் பொருந்தவில்லை.</string>
+    <string name="pdf_password_note">கடவுச்சொல் ஒருபோதும் சேமிக்கப்படாது. மறந்துவிட்டால், கோப்பைத் திறக்க முடியாது.</string>
+    <plurals name="pdf_result_files">
+        <item quantity="one">%1$d கோப்பு தயார்</item>
+        <item quantity="other">%1$d கோப்புகள் தயார்</item>
+    </plurals>
+    <string name="pdf_share_all">அனைத்தையும் பகிர்</string>
+    <string name="cd_show_password">கடவுச்சொல்லைக் காட்டு</string>
+    <string name="cd_hide_password">கடவுச்சொல்லை மறை</string>
+    <string name="pdf_pick_tool_detail">தொடங்க ஒரு கருவியைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="pdf_group_ORGANIZE">ஒழுங்கமை</string>
+    <string name="pdf_group_CONVERT">மாற்று</string>
+    <string name="pdf_group_OPTIMIZE">மேம்படுத்து</string>
+    <string name="pdf_group_SECURITY">பாதுகாப்பு</string>
+    <string name="pdf_desc_MERGE">எந்த வரிசையிலும் கோப்புகளை இணைக்கவும்</string>
+    <string name="pdf_desc_SPLIT">ஒரு PDF-ஐப் பலவாகப் பிரிக்கவும்</string>
+    <string name="pdf_desc_ROTATE">பக்கங்களைச் சரியான திசையில் திருப்பவும்</string>
+    <string name="pdf_desc_DELETE">தேவையற்ற பக்கங்களை நீக்கவும்</string>
+    <string name="pdf_desc_IMAGES_TO_PDF">புகைப்படங்களும் ஸ்கேன்களும் ஒரே PDF-இல்</string>
+    <string name="pdf_desc_TO_IMAGES">ஒவ்வொரு பக்கத்தையும் JPG ஆகச் சேமிக்கவும்</string>
+    <string name="pdf_desc_COMPRESS">பதிவேற்ற வரம்புகளுக்குப் பொருந்த PDF-ஐச் சுருக்கவும்</string>
+    <string name="pdf_desc_WATERMARK">ஒவ்வொரு பக்கத்திலும் உரையை முத்திரையிடவும்</string>
+    <string name="pdf_desc_PAGE_NUMBERS">பக்கங்களுக்கு எண்ணிடவும்</string>
+    <string name="pdf_desc_PROTECT">கடவுச்சொல்லால் பூட்டவும்</string>
+    <string name="pdf_desc_UNLOCK">தெரிந்த கடவுச்சொல்லை நீக்கவும்</string>
+    <string name="pdf_upload_merge_title">PDF ஆவணங்களைத் தேர்ந்தெடுக்கத் தட்டவும்</string>
+    <string name="pdf_upload_merge_subtitle">விருப்ப வரிசையில் இணைக்க இரண்டு அல்லது அதற்கு மேற்பட்ட கோப்புகளைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="pdf_upload_images_title">படங்களைத் தேர்ந்தெடுக்கத் தட்டவும்</string>
+    <string name="pdf_upload_images_subtitle">JPG, PNG அல்லது WebP • ஒவ்வொரு படமும் ஒரு பக்கம்</string>
+    <string name="pdf_upload_single_title">ஒரு PDF-ஐத் தேர்ந்தெடுக்கத் தட்டவும்</string>
+    <string name="pdf_upload_single_subtitle">அதிகபட்சம் 50 MB • PDF வடிவம் மட்டும்</string>
+    <plurals name="pdf_files_selected">
+        <item quantity="one">%1$d கோப்பு தேர்ந்தெடுக்கப்பட்டது</item>
+        <item quantity="other">%1$d கோப்புகள் தேர்ந்தெடுக்கப்பட்டன</item>
+    </plurals>
+    <string name="pdf_merge_need_two">இணைக்க குறைந்தது இரண்டு PDF-களைச் சேர்க்கவும்.</string>
+    <string name="pdf_unlock_first">இந்த PDF கடவுச்சொல்லால் பாதுகாக்கப்பட்டுள்ளது. முதலில் கடவுச்சொல்லை நீக்கவும்.</string>
+    <plurals name="pdf_run_merge">
+        <item quantity="one">%1$d PDF-ஐ இணை</item>
+        <item quantity="other">%1$d PDF-களை இணை</item>
+    </plurals>
+    <plurals name="pdf_run_images">
+        <item quantity="one">%1$d படத்திலிருந்து PDF உருவாக்கு</item>
+        <item quantity="other">%1$d படங்களிலிருந்து PDF உருவாக்கு</item>
+    </plurals>
+    <plurals name="pdf_run_split">
+        <item quantity="one">%1$d கோப்பாகப் பிரி</item>
+        <item quantity="other">%1$d கோப்புகளாகப் பிரி</item>
+    </plurals>
+    <string name="cd_first_page">முதல் பக்க முன்னோட்டம்</string>
+    <string name="pdf_split_method">பிரிக்கும் முறை</string>
+    <string name="pdf_split_CUSTOM">தனிப்பயன் வரம்பு</string>
+    <string name="pdf_split_EVERY_N">ஒவ்வொரு N பக்கங்களுக்கும்</string>
+    <string name="pdf_split_SINGLE_PAGES">தனிப் பக்கங்கள்</string>
+    <string name="pdf_split_every_label">ஒரு கோப்பிற்கான பக்கங்கள்</string>
+    <string name="pdf_split_single_note">ஒவ்வொரு பக்கமும் தனி PDF ஆகச் சேமிக்கப்படும்.</string>
+    <plurals name="pdf_split_preview">
+        <item quantity="one">உங்களுக்கு %1$d கோப்பு கிடைக்கும்</item>
+        <item quantity="other">உங்களுக்கு %1$d கோப்புகள் கிடைக்கும்</item>
+    </plurals>
+    <string name="pdf_range">%1$d–%2$d</string>
+    <string name="pdf_split_file">கோப்பு %1$d · பக்கங்கள் %2$s</string>
+    <plurals name="pdf_split_more">
+        <item quantity="one">மேலும் %1$d கோப்பு</item>
+        <item quantity="other">மேலும் %1$d கோப்புகள்</item>
+    </plurals>
+    <string name="pdf_orientation">திசை</string>
+    <string name="pdf_orientation_AUTO">தானியங்கு</string>
+    <string name="pdf_orientation_PORTRAIT">செங்குத்து</string>
+    <string name="pdf_orientation_LANDSCAPE">கிடைமட்டம்</string>
+    <string name="pdf_margins">ஓரங்கள்</string>
+    <string name="pdf_margin_NONE">இல்லை</string>
+    <string name="pdf_margin_SMALL">சிறியது (5 மி.மீ)</string>
+    <string name="pdf_margin_BIG">பெரியது (10 மி.மீ)</string>
+    <plurals name="pdf_images_header">
+        <item quantity="one">%1$d பக்கம் · வரிசையை மாற்ற நீண்ட நேரம் அழுத்தவும்</item>
+        <item quantity="other">%1$d பக்கங்கள் · வரிசையை மாற்ற நீண்ட நேரம் அழுத்தவும்</item>
+    </plurals>
+    <string name="pdf_page_number">பக்கம் %1$d</string>
+    <string name="pdf_target_hint">தேர்வு வரம்பு: %1$d–%2$d KB. அதை எட்டும் லேசான நிலையிலிருந்து தொடங்கவும்.</string>
+    <string name="pdf_target_met">%1$s · தேர்வு வரம்பிற்குள்</string>
+    <string name="pdf_target_missed">%1$s · %2$d KB வரம்பை மீறுகிறது, வலுவான நிலையை முயற்சிக்கவும்</string>
+    <string name="pdf_tool_WORD_TO_PDF">Word-ஐ PDF ஆக</string>
+    <string name="pdf_tool_PDF_TO_WORD">PDF-ஐ Word ஆக</string>
+    <string name="pdf_tool_PPT_TO_PDF">PowerPoint-ஐ PDF ஆக</string>
+    <string name="pdf_tool_PDF_TO_PPT">PDF-ஐ PowerPoint ஆக</string>
+    <string name="pdf_tool_EXCEL_TO_PDF">Excel-ஐ PDF ஆக</string>
+    <string name="pdf_tool_PDF_TO_EXCEL">PDF-ஐ Excel ஆக</string>
+    <string name="pdf_desc_WORD_TO_PDF">DOCX அல்லது DOC-ஐ PDF ஆக</string>
+    <string name="pdf_desc_PDF_TO_WORD">உரை, தலைப்புகள், படங்களுடன் திருத்தக்கூடிய DOCX</string>
+    <string name="pdf_desc_PPT_TO_PDF">PPTX அல்லது PPT, ஒரு ஸ்லைடுக்கு ஒரு பக்கம்</string>
+    <string name="pdf_desc_PDF_TO_PPT">பக்கங்களைப் போன்ற ஸ்லைடுகள், திருத்தக்கூடிய உரையுடன்</string>
+    <string name="pdf_desc_EXCEL_TO_PDF">XLSX, XLS அல்லது CSV அச்சிடக்கூடிய அட்டவணைகளாக</string>
+    <string name="pdf_desc_PDF_TO_EXCEL">ஒவ்வொரு பக்கத்திலும் உள்ள அட்டவணைகள் XLSX அல்லது CSV ஆக</string>
+    <string name="pdf_ocr">உரை அறிதல் (OCR)</string>
+    <string name="pdf_desc_ocr">ஸ்கேன்கள் மற்றும் புகைப்படங்களிலிருந்து உரையைப் படிக்கவும், PDF-ஐத் தேடக்கூடியதாக்கவும்</string>
+    <string name="pdf_upload_word_title">Word கோப்பைத் தேர்ந்தெடுக்கத் தட்டவும்</string>
+    <string name="pdf_upload_word_subtitle">DOCX அல்லது DOC</string>
+    <string name="pdf_upload_ppt_title">PowerPoint கோப்பைத் தேர்ந்தெடுக்கத் தட்டவும்</string>
+    <string name="pdf_upload_ppt_subtitle">PPTX அல்லது PPT</string>
+    <string name="pdf_upload_excel_title">விரிதாளைத் தேர்ந்தெடுக்கத் தட்டவும்</string>
+    <string name="pdf_upload_excel_subtitle">XLSX, XLS அல்லது CSV</string>
+    <string name="pdf_convert_pages_hint" tools:ignore="TypographyDashes">அனைத்துப் பக்கங்களுக்கும் காலியாக விடவும், அல்லது எ.கா. 1-3, 5</string>
+    <string name="pdf_sheet_output">இவ்வாறு சேமி</string>
+    <string name="pdf_sheet_output_XLSX">Excel (.xlsx)</string>
+    <string name="pdf_sheet_output_CSV">CSV (.csv)</string>
+    <string name="pdf_convert_note_to_pdf">உரை, தலைப்புகள், பட்டியல்கள், அட்டவணைகள், படங்கள் வைக்கப்படும். விளக்கப்படங்கள், SmartArt, மிதக்கும் உரைப் பெட்டிகள் வைக்கப்படாது. அனைத்தும் உங்கள் போனிலேயே இருக்கும்.</string>
+    <string name="pdf_convert_note_from_pdf">ஆவணங்களிலிருந்து சேமிக்கப்பட்ட PDF-களுடன் சிறப்பாக வேலை செய்யும். ஸ்கேன் செய்த பக்கத்தில் மாற்ற உரை இல்லை, எனவே முதலில் ஸ்கேன் &amp; OCR-ஐப் பயன்படுத்தவும். அனைத்தும் உங்கள் போனிலேயே இருக்கும்.</string>
+    <string name="pdf_preview_pick">பக்கங்களை முன்னோட்டமிட ஒரு கோப்பைத் தட்டவும்.</string>
+    <string name="pdf_preview_source_note">Word, PowerPoint, Excel கோப்புகளை போனில் வரைய முடியாது, எனவே இவை மாற்றப்பட்ட மூலப் பக்கங்கள்.</string>
+    <string name="pdf_tool_ORGANIZE">பக்கங்களைப் பிரித்தெடுத்து மறுவரிசைப்படுத்து</string>
+    <string name="pdf_desc_ORGANIZE">பக்கங்களைத் தேர்ந்தெடுத்து, வரிசைப்படுத்தி, சேமிக்கவும்</string>
+    <string name="pdf_split_pages_hint">ஒவ்வொரு பக்கமும் அது செல்லும் கோப்பைக் காட்டுகிறது. மங்கிய பக்கங்கள் விடப்படும்.</string>
+    <string name="pdf_split_badge">கோப்பு %1$d</string>
+    <string name="pdf_organize_hint">பக்கத்தை வைக்க அல்லது விட அதைத் தட்டவும். வைத்த பக்கங்கள் புதிய வரிசையில் எண்ணிடப்படும். முழுத் திரையில் பார்க்க பக்கத்தை நீண்ட நேரம் அழுத்தவும்.</string>
+    <string name="pdf_organize_badge">#%1$d</string>
+    <string name="pdf_organize_all">அனைத்துப் பக்கங்களையும் வை</string>
+    <string name="pdf_organize_none">தேர்வை அழி</string>
+    <string name="pdf_organize_order">புதிய பக்க வரிசை</string>
+    <string name="pdf_organize_earlier">முன்னே நகர்த்து (பக்கம் %1$d)</string>
+    <string name="pdf_organize_later">பின்னே நகர்த்து (பக்கம் %1$d)</string>
+    <string name="pdf_organize_remove">பக்கம் %1$d ஐ விடு</string>
+    <string name="pdf_organize_pick_one">குறைந்தது ஒரு பக்கத்தைத் தேர்ந்தெடுக்கவும்.</string>
+    <plurals name="pdf_organize_picked">
+        <item quantity="one">%2$d இல் %1$d பக்கம் வைக்கப்பட்டது</item>
+        <item quantity="other">%2$d இல் %1$d பக்கங்கள் வைக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="pdf_run_organize">
+        <item quantity="one">%1$d பக்கத்தைப் புதிய PDF ஆகச் சேமி</item>
+        <item quantity="other">%1$d பக்கங்களைப் புதிய PDF ஆகச் சேமி</item>
+    </plurals>
+</resources>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="exam_title">نماذج الامتحانات</string>
+    <string name="exam_picker_empty">اختر امتحانًا لعرض قواعد الصورة والتوقيع الخاصة به.</string>
+    <string name="exam_category_SSC">SSC</string>
+    <string name="exam_category_UPSC">UPSC</string>
+    <string name="exam_category_STATE_PSC">لجان الخدمة العامة في الولايات</string>
+    <string name="exam_category_OTHER">أخرى</string>
+    <string name="exam_source">المصدر: %1$s</string>
+    <string name="exam_doc_PHOTO">صورة شخصية</string>
+    <string name="exam_doc_SIGNATURE">التوقيع</string>
+    <string name="exam_doc_LEFT_THUMB">بصمة الإبهام الأيسر</string>
+    <string name="exam_doc_DECLARATION">إقرار بخط اليد</string>
+    <string name="exam_doc_OTHER">مستند</string>
+    <string name="exam_your_file">ملفك الآن</string>
+    <string name="exam_fix_button">ضبط ليتوافق</string>
+    <string name="exam_result_heading">جاهز للرفع</string>
+    <string name="exam_result_failed_heading">بعض الفحوصات ما زالت غير ناجحة</string>
+    <string name="exam_padded_note">كانت الصورة أصغر من الحد الأدنى للحجم حتى بأعلى جودة، لذا أُضيفت حشوة فارغة إلى الملف. الصورة نفسها لم تتغير.</string>
+    <string name="exam_composite_title">الصورة والتوقيع في صورة واحدة</string>
+    <string name="exam_composite_body">يطلب هذا الامتحان صورة واحدة تكون فيها الصورة الشخصية فوق التوقيع. جهّز الاثنين أولًا.</string>
+    <string name="exam_composite_button">إنشاء صورة مدمجة</string>
+    <string name="exam_crop_hint">اسحب واقرص لتحديد الموضع. الإطار بالشكل المطلوب.</string>
+    <string name="exam_saved">تم الحفظ</string>
+    <string name="cd_exam_verified_badge">حالة التحقق: %1$s</string>
+    <string name="exam_category_all">الكل</string>
+    <string name="exam_category_BANKING">البنوك</string>
+    <string name="exam_category_RAILWAYS">السكك الحديدية</string>
+    <string name="exam_category_DEFENCE">الدفاع</string>
+    <string name="exam_category_ENTRANCE">NTA / القبول</string>
+    <string name="exam_category_TEACHING">التدريس</string>
+    <string name="exam_search_hint">ابحث عن الامتحانات (مثل SSC وUPSC وGATE)</string>
+    <plurals name="exam_count">
+        <item quantity="zero">%1$d امتحان</item>
+        <item quantity="one">امتحان واحد (%1$d)</item>
+        <item quantity="two">امتحانان (%1$d)</item>
+        <item quantity="few">%1$d امتحانات</item>
+        <item quantity="many">%1$d امتحانًا</item>
+        <item quantity="other">%1$d امتحان</item>
+    </plurals>
+    <string name="exam_no_matches">لا توجد امتحانات تطابق «%1$s».</string>
+    <string name="exam_no_matches_category">لا توجد امتحانات في هذه الفئة بعد.</string>
+    <string name="exam_clear_filters">مسح البحث وعوامل التصفية</string>
+    <string name="exam_chip_photo">الصورة (%1$s)</string>
+    <string name="exam_chip_sign">التوقيع (%1$s)</string>
+    <string name="exam_chip_docs">المستندات (%1$s)</string>
+    <plurals name="exam_chip_extra">
+        <item quantity="zero">+%1$d ملف آخر للرفع</item>
+        <item quantity="one">+%1$d ملف آخر للرفع</item>
+        <item quantity="two">+%1$d ملفان آخران للرفع</item>
+        <item quantity="few">+%1$d ملفات أخرى للرفع</item>
+        <item quantity="many">+%1$d ملفًا آخر للرفع</item>
+        <item quantity="other">+%1$d ملف آخر للرفع</item>
+    </plurals>
+    <string name="exam_up_to_kb">حتى %1$s ك.ب</string>
+    <string name="exam_doc_POSTCARD_PHOTO">صورة بحجم البطاقة البريدية</string>
+    <string name="exam_tab_photo">الصورة</string>
+    <string name="exam_tab_signature">التوقيع</string>
+    <string name="exam_tab_other">مستندات أخرى</string>
+    <string name="exam_tab_left_thumb">بصمة الإبهام الأيسر</string>
+    <string name="exam_tab_declaration">إقرار بخط اليد</string>
+    <string name="exam_tab_certificates">الشهادات</string>
+    <string name="exam_prepare_files">تجهيز الملفات لهذا الامتحان</string>
+    <string name="exam_prepare_files_hint">يفتح أدوات الصور مع ضبط حدود البكسل والكيلوبايت لهذا الامتحان مسبقًا.</string>
+    <string name="exam_req_dimensions">الأبعاد</string>
+    <string name="exam_dimensions_value">%1$s × %2$s بكسل</string>
+    <string name="exam_dimensions_bounds">%1$s × %2$s</string>
+    <string name="exam_req_size">حجم الملف</string>
+    <string name="exam_req_format">الصيغة</string>
+    <string name="exam_req_background">الخلفية</string>
+    <string name="exam_req_ink">الحبر</string>
+    <string name="exam_req_notes">ملاحظات</string>
+    <string name="exam_choose_for">اختيار %1$s</string>
+    <string name="exam_no_certificates">لا يطلب هذا الامتحان رفع شهادات هنا. راجع الإعلان لمعرفة أي مستندات تُطلب في مرحلة لاحقة.</string>
+    <string name="exam_compress_pdf">ضغط PDF ليتوافق</string>
+</resources>

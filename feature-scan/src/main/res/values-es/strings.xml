@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="scan_title">Escanear y OCR</string>
+    <string name="scan_intro">Convierte papel en un PDF limpio o lee el texto de una imagen o PDF.</string>
+    <plurals name="scan_pages">
+        <item quantity="one">%1$d página escaneada</item>
+        <item quantity="many">%1$d páginas escaneadas</item>
+        <item quantity="other">%1$d páginas escaneadas</item>
+    </plurals>
+    <string name="scan_pdf">PDF escaneado</string>
+    <string name="scan_page">Página %1$d</string>
+    <plurals name="scan_ocr_files">
+        <item quantity="one">%1$d archivo para reconocer texto</item>
+        <item quantity="many">%1$d archivos para reconocer texto</item>
+        <item quantity="other">%1$d archivos para reconocer texto</item>
+    </plurals>
+    <string name="scan_script">Idioma del texto</string>
+    <string name="scan_script_LATIN">Inglés / latino</string>
+    <string name="scan_script_DEVANAGARI">Hindi / devanagari</string>
+    <string name="scan_script_AUTO">Detección automática</string>
+    <string name="scan_script_CHINESE">Chino</string>
+    <string name="scan_script_JAPANESE">Japonés</string>
+    <string name="scan_script_KOREAN">Coreano</string>
+    <string name="scan_open_ocr">PDF con búsqueda, Word y más idiomas</string>
+    <string name="scan_recognize">Reconocer texto</string>
+    <plurals name="scan_text_result">
+        <item quantity="one">Texto reconocido (%1$d página)</item>
+        <item quantity="many">Texto reconocido (%1$d páginas)</item>
+        <item quantity="other">Texto reconocido (%1$d páginas)</item>
+    </plurals>
+    <string name="scan_no_text">No se encontró texto.</string>
+    <string name="scan_copy">Copiar texto</string>
+    <string name="scan_copied">Texto copiado</string>
+    <string name="scan_share_text">Compartir texto</string>
+    <string name="scan_importing">Guardando escaneo…</string>
+    <string name="scan_camera_title">Escanear con la cámara</string>
+    <string name="scan_camera_subtitle">Detecta los bordes, corrige la perspectiva y mejora</string>
+    <string name="scan_storage_title">Extraer texto del almacenamiento</string>
+    <string name="scan_storage_subtitle">Elige un JPG, PNG o PDF existente para extraer texto</string>
+    <string name="scan_privacy">Todo se procesa localmente en este dispositivo. Tus documentos nunca salen de tu teléfono.</string>
+    <string name="scan_filter_title">Mejorar escaneo</string>
+    <string name="scan_filter_DOCUMENT_CLEAN">Documento limpio</string>
+    <string name="scan_filter_MAGIC_COLOR">Color mágico</string>
+    <string name="scan_filter_GRAYSCALE">Escala de grises</string>
+    <string name="scan_filter_ORIGINAL">Original</string>
+    <string name="scan_enhancing">Mejorando páginas…</string>
+    <string name="scan_camera_settings_hint">Si la cámara no se abrió, permite la cámara a los servicios de Google Play: ellos ejecutan el escáner. Luego inténtalo de nuevo.</string>
+    <string name="scan_camera_settings">Abrir ajustes de servicios de Play</string>
+    <string name="scan_quick_photo">Foto rápida (instantánea, sin detectar bordes)</string>
+    <string name="scan_shutter_tip">¿El escáner espera con «mantén firme»? Toca su botón redondo para capturar al instante, o haz una foto rápida.</string>
+</resources>

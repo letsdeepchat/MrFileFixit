@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="scan_title">స్కాన్ &amp; OCR</string>
+    <string name="scan_intro">కాగితాన్ని శుభ్రమైన PDFగా మార్చండి, లేదా చిత్రం లేదా PDFలోని వచనాన్ని చదవండి.</string>
+    <plurals name="scan_pages">
+        <item quantity="one">%1$d స్కాన్ చేసిన పేజీ</item>
+        <item quantity="other">%1$d స్కాన్ చేసిన పేజీలు</item>
+    </plurals>
+    <string name="scan_pdf">స్కాన్ చేసిన PDF</string>
+    <string name="scan_page">పేజీ %1$d</string>
+    <plurals name="scan_ocr_files">
+        <item quantity="one">వచన గుర్తింపు కోసం %1$d ఫైల్</item>
+        <item quantity="other">వచన గుర్తింపు కోసం %1$d ఫైల్‌లు</item>
+    </plurals>
+    <string name="scan_script">వచన భాష</string>
+    <string name="scan_script_LATIN">ఆంగ్లం / లాటిన్</string>
+    <string name="scan_script_DEVANAGARI">హిందీ / దేవనాగరి</string>
+    <string name="scan_script_AUTO">స్వయంచాలక గుర్తింపు</string>
+    <string name="scan_script_CHINESE">చైనీస్</string>
+    <string name="scan_script_JAPANESE">జపనీస్</string>
+    <string name="scan_script_KOREAN">కొరియన్</string>
+    <string name="scan_open_ocr">శోధించదగిన PDF, Word మరియు మరిన్ని భాషలు</string>
+    <string name="scan_recognize">వచనాన్ని గుర్తించు</string>
+    <plurals name="scan_text_result">
+        <item quantity="one">గుర్తించిన వచనం (%1$d పేజీ)</item>
+        <item quantity="other">గుర్తించిన వచనం (%1$d పేజీలు)</item>
+    </plurals>
+    <string name="scan_no_text">వచనం కనుగొనబడలేదు.</string>
+    <string name="scan_copy">వచనాన్ని కాపీ చేయి</string>
+    <string name="scan_copied">వచనం కాపీ అయింది</string>
+    <string name="scan_share_text">వచనాన్ని షేర్ చేయి</string>
+    <string name="scan_importing">స్కాన్ సేవ్ అవుతోంది…</string>
+    <string name="scan_camera_title">కెమెరాతో స్కాన్ చేయి</string>
+    <string name="scan_camera_subtitle">పత్రం అంచులను స్వయంచాలకంగా గుర్తించి, కోణం సరిచేసి, మెరుగుపరుస్తుంది</string>
+    <string name="scan_storage_title">నిల్వ నుండి వచనం సంగ్రహించు</string>
+    <string name="scan_storage_subtitle">వచనం సంగ్రహించడానికి ఉన్న JPG, PNG లేదా PDF ఎంచుకోండి</string>
+    <string name="scan_privacy">అంతా ఈ పరికరంలోనే ప్రాసెస్ అవుతుంది. మీ పత్రాలు ఎప్పుడూ ఫోన్‌ను వదలవు.</string>
+    <string name="scan_filter_title">స్కాన్‌ను మెరుగుపరచు</string>
+    <string name="scan_filter_DOCUMENT_CLEAN">శుభ్రమైన పత్రం</string>
+    <string name="scan_filter_MAGIC_COLOR">మ్యాజిక్ రంగు</string>
+    <string name="scan_filter_GRAYSCALE">గ్రేస్కేల్</string>
+    <string name="scan_filter_ORIGINAL">అసలు</string>
+    <string name="scan_enhancing">పేజీలు మెరుగుపడుతున్నాయి…</string>
+    <string name="scan_camera_settings_hint">కెమెరా తెరవకపోతే, స్కానర్‌ను నడిపే Google Play సేవలకు కెమెరాను అనుమతించి, మళ్లీ ప్రయత్నించండి.</string>
+    <string name="scan_camera_settings">Play సేవల సెట్టింగ్‌లు తెరువు</string>
+    <string name="scan_quick_photo">త్వరిత ఫోటో (వెంటనే, అంచుల గుర్తింపు లేకుండా)</string>
+    <string name="scan_shutter_tip">స్కానర్ “స్థిరంగా పట్టుకోండి” వద్ద వేచి ఉందా? వెంటనే తీయడానికి దాని గుండ్రని షట్టర్ బటన్ నొక్కండి, లేదా త్వరిత ఫోటో తీయండి.</string>
+</resources>

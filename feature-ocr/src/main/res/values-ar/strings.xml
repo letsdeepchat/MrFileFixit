@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="ocr_title">التعرف على النص (OCR)</string>
+    <string name="ocr_pick_title">اختر صورًا أو ملفات PDF</string>
+    <string name="ocr_pick_hint">JPG أو PNG أو WebP أو PDF. يُقرأ النص على هذا الهاتف ولا يُرفع أي شيء.</string>
+    <string name="ocr_change_files">تغيير الملفات</string>
+    <plurals name="ocr_files">
+        <item quantity="zero">%d ملف</item>
+        <item quantity="one">ملف واحد (%d)</item>
+        <item quantity="two">ملفان (%d)</item>
+        <item quantity="few">%d ملفات</item>
+        <item quantity="many">%d ملفًا</item>
+        <item quantity="other">%d ملف</item>
+    </plurals>
+    <string name="ocr_language">اللغة</string>
+    <string name="ocr_script_AUTO">اكتشاف تلقائي</string>
+    <string name="ocr_script_LATIN">الإنجليزية واللاتينية</string>
+    <string name="ocr_script_DEVANAGARI">الهندية والديفاناغارية</string>
+    <string name="ocr_script_CHINESE">الصينية</string>
+    <string name="ocr_script_JAPANESE">اليابانية</string>
+    <string name="ocr_script_KOREAN">الكورية</string>
+    <string name="ocr_script_hint_AUTO">يجرّب كل اللغات المدمجة على الصفحة الأولى ويحتفظ بأفضل نتيجة. اختر اللغة بنفسك إذا كانت الصفحة تخلط بين أنظمة كتابة.</string>
+    <string name="ocr_script_hint_LATIN">الإنجليزية والفرنسية والألمانية والإسبانية والبرتغالية والإيطالية والهولندية والبولندية والتركية والإندونيسية والماليزية والسواحلية ولغات أخرى تُكتب بالحروف اللاتينية.</string>
+    <string name="ocr_script_hint_DEVANAGARI">الهندية والماراثية والنيبالية والسنسكريتية المكتوبة بالديفاناغارية. تُقرأ الكلمات الإنجليزية في الصفحة أيضًا.</string>
+    <string name="ocr_script_hint_CHINESE">الصينية المبسطة والتقليدية، مع الكلمات الإنجليزية في الصفحة.</string>
+    <string name="ocr_script_hint_JAPANESE">الكانجي والهيراغانا والكاتاكانا اليابانية، مع الكلمات الإنجليزية في الصفحة.</string>
+    <string name="ocr_script_hint_KOREAN">الهانغول الكورية، مع الكلمات الإنجليزية في الصفحة.</string>
+    <string name="ocr_models_note">كل نماذج اللغات مدمجة في التطبيق، لذا يعمل التعرف دون اتصال ولا يحتاج إلى تنزيل أبدًا.</string>
+    <string name="ocr_recognize">التعرف على النص</string>
+    <plurals name="ocr_result_title">
+        <item quantity="zero">نص من %d صفحة</item>
+        <item quantity="one">نص من صفحة واحدة (%d)</item>
+        <item quantity="two">نص من صفحتين (%d)</item>
+        <item quantity="few">نص من %d صفحات</item>
+        <item quantity="many">نص من %d صفحة</item>
+        <item quantity="other">نص من %d صفحة</item>
+    </plurals>
+    <string name="ocr_detected">اللغة المستخدمة: %1$s</string>
+    <string name="ocr_no_text">لم يُعثر على نص. جرّب صورة أوضح بإضاءة أكثر، أو اختر اللغة بنفسك.</string>
+    <string name="ocr_copy">نسخ النص</string>
+    <string name="ocr_share_text">مشاركة النص</string>
+    <string name="ocr_copied">تم نسخ النص</string>
+    <string name="ocr_export_title">حفظ باسم</string>
+    <string name="ocr_export_SEARCHABLE_PDF">PDF قابل للبحث</string>
+    <string name="ocr_export_TXT">ملف نصي</string>
+    <string name="ocr_export_DOCX">Word</string>
+    <string name="ocr_export_TEXT_PDF">PDF نصي فقط</string>
+    <string name="ocr_export_hint">يحتفظ ملف PDF القابل للبحث بالصفحات الأصلية ويضيف نصًا مخفيًا، لتتمكن من البحث والتحديد والنسخ في أي قارئ PDF.</string>
+    <string name="ocr_export_ready">%1$s · %2$s</string>
+    <string name="ocr_share">مشاركة</string>
+</resources>

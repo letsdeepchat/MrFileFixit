@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_exam">نماذج الامتحانات</string>
+    <string name="nav_pdf">أدوات PDF</string>
+    <string name="nav_image">أدوات الصور</string>
+    <string name="nav_scan">مسح ضوئي</string>
+    <string name="nav_resume">السيرة الذاتية والبيانات الشخصية</string>
+    <string name="nav_resume_short">السيرة الذاتية</string>
+    <string name="nav_exam_short">الامتحانات</string>
+    <string name="nav_pdf_short">PDF</string>
+    <string name="nav_image_short">الصور</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="home_title">ماذا تريد أن تصلح؟</string>
+    <string name="home_offline_note">كل شيء يعمل على هاتفك. لا يتم رفع ملفاتك أبدًا.</string>
+    <string name="home_exam_body">تغيير حجم الصورة والتوقيع وضغطهما حسب قواعد الامتحان</string>
+    <string name="home_pdf_body">دمج وتقسيم وضغط وحماية والمزيد</string>
+    <string name="home_image_body">تغيير حجم الصور وقصها وتحويلها وضغطها</string>
+    <string name="home_scan_body">مسح المستندات إلى PDF ونسخ النص</string>
+    <string name="home_resume_body">سير ذاتية متوافقة مع ATS من 15 قالبًا، بالإضافة إلى بيانات الزواج والملف الشخصي، بصيغة PDF أو Word</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="settings_theme_system">الإعداد الافتراضي للنظام</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_dynamic_color">استخدام ألوان الخلفية</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_language_system">لغة الهاتف</string>
+    <string name="settings_privacy_title">الخصوصية</string>
+    <string name="settings_privacy_body">Mr File Fixit مجاني، بلا إعلانات ولا حسابات ولا تسجيل دخول. إليك ما يحدث لملفاتك:</string>
+    <string name="privacy_offline_title" formatted="false">معالجة 100% على الجهاز</string>
+    <string name="privacy_offline_body">ضغط الصور وقصها وأدوات PDF والمسح الضوئي والتعرف على النص كلها تعمل على معالج هاتفك نفسه.</string>
+    <string name="privacy_network_title">لا يُرسل أي شيء إلى أي مكان</string>
+    <string name="privacy_network_body">لا يملك التطبيق إذن الإنترنت، لذا يمنعه Android نفسه من إرسال أي شيء. لا توجد إعلانات أو تحليلات أو خوادم، ولا تغادر مستنداتك وصورك والنصوص المستخرجة هاتفك أبدًا.</string>
+    <string name="privacy_cache_title">يتم مسح الملفات المؤقتة</string>
+    <string name="privacy_cache_body">تُحفظ نسخ العمل في ذاكرة التخزين المؤقت الخاصة بالتطبيق وتُحذف عند مغادرة الأداة. وأي شيء يتبقى عند إغلاق التطبيق يُحذف في المرة التالية التي يبدأ فيها.</string>
+    <string name="privacy_metadata_title">تتم إزالة البيانات الوصفية</string>
+    <string name="privacy_metadata_body">تُزال بيانات الموقع وتفاصيل الكاميرا وبيانات EXIF الأخرى من الصور عند تصديرها.</string>
+    <string name="settings_version">الإصدار %1$s</string>
+    <string name="home_support_title">الدعم والدفع</string>
+    <string name="home_support_body">ادعم المطوّر لنُبقي كل الأدوات مجانية ونبني ميزات متقدمة</string>
+    <string name="settings_support_title">الدعم والدفع</string>
+    <string name="settings_support_body">اختياري، لإبقاء كل أداة مجانية</string>
+    <string name="support_title">ادعم المطوّر</string>
+    <string name="support_intro">Mr File Fixit مجاني، بلا إعلانات ولا اشتراك مميز ولا تسجيل دخول. إذا وفّر عليك الوقت، يمكنك دعم المطوّر. الأمر تطوعي تمامًا.</string>
+    <string name="support_free_note" formatted="false">تبقى كل أداة مجانية 100% ومفتوحة، سواء دعمت أم لا.</string>
+    <string name="support_upi_title">UPI (الهند)</string>
+    <string name="support_paypal_title">PayPal (خارج الهند)</string>
+    <string name="support_payee_name">اسم المستفيد: %1$s</string>
+    <string name="support_upi_id_label">معرّف UPI</string>
+    <string name="support_paypal_id_label">معرّف PayPal</string>
+    <string name="support_copy_upi">نسخ معرّف UPI</string>
+    <string name="support_copy_paypal">نسخ معرّف PayPal</string>
+    <string name="support_upi_copied">تم نسخ معرّف UPI. الصقه في تطبيق UPI للدفع.</string>
+    <string name="support_paypal_copied">تم نسخ معرّف PayPal. الصقه في تطبيق PayPal للإرسال.</string>
+    <string name="support_privacy">تتم المدفوعات فقط في تطبيق UPI أو PayPal الخاص بك. لا يرى Mr File Fixit أي تفاصيل دفع ولا يسجّل أي شيء.</string>
+    <string name="support_thanks">شكرًا لك على دعم تطبيق مجاني يحترم الخصوصية!</string>
+</resources>

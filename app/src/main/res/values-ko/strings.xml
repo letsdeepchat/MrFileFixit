@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="nav_home">홈</string>
+    <string name="nav_exam">시험 양식</string>
+    <string name="nav_pdf">PDF 도구</string>
+    <string name="nav_image">이미지 도구</string>
+    <string name="nav_scan">스캔</string>
+    <string name="nav_resume">이력서 및 바이오데이터</string>
+    <string name="nav_resume_short">이력서</string>
+    <string name="nav_exam_short">시험</string>
+    <string name="nav_pdf_short">PDF</string>
+    <string name="nav_image_short">이미지</string>
+    <string name="nav_settings">설정</string>
+    <string name="home_title">무엇을 고칠까요?</string>
+    <string name="home_offline_note">모든 작업이 휴대폰에서 실행됩니다. 파일은 절대 업로드되지 않습니다.</string>
+    <string name="home_exam_body">시험 규정에 맞게 사진과 서명의 크기를 조정하고 압축</string>
+    <string name="home_pdf_body">병합, 분할, 압축, 보호 등</string>
+    <string name="home_image_body">이미지 크기 조정, 자르기, 변환 및 압축</string>
+    <string name="home_scan_body">문서를 PDF로 스캔하고 텍스트 복사</string>
+    <string name="home_resume_body">15가지 템플릿의 ATS 이력서와 결혼용·포트폴리오 바이오데이터를 PDF 또는 Word로</string>
+    <string name="settings_theme">테마</string>
+    <string name="settings_theme_system">시스템 기본값</string>
+    <string name="settings_theme_light">라이트</string>
+    <string name="settings_theme_dark">다크</string>
+    <string name="settings_dynamic_color">배경화면 색상 사용</string>
+    <string name="settings_language">언어</string>
+    <string name="settings_language_system">휴대폰 언어</string>
+    <string name="settings_privacy_title">개인정보 보호</string>
+    <string name="settings_privacy_body">Mr File Fixit은 무료이며 광고, 계정, 로그인이 없습니다. 파일은 이렇게 처리됩니다:</string>
+    <string name="privacy_offline_title" formatted="false">100% 기기 내 처리</string>
+    <string name="privacy_offline_body">이미지 압축, 자르기, PDF 도구, 스캔, 텍스트 인식이 모두 휴대폰 자체 프로세서에서 실행됩니다.</string>
+    <string name="privacy_network_title">아무것도 전송하지 않음</string>
+    <string name="privacy_network_body">앱에 인터넷 권한이 없어서 Android가 직접 전송을 막습니다. 광고, 분석, 서버가 없으며 문서, 사진, 추출한 텍스트는 휴대폰 밖으로 나가지 않습니다.</string>
+    <string name="privacy_cache_title">임시 파일 삭제</string>
+    <string name="privacy_cache_body">작업 사본은 앱 전용 캐시에 보관되며 도구를 나가면 삭제됩니다. 앱이 닫힐 때 남은 파일은 다음 실행 시 삭제됩니다.</string>
+    <string name="privacy_metadata_title">메타데이터 제거</string>
+    <string name="privacy_metadata_body">이미지를 내보낼 때 위치, 카메라 정보 및 기타 EXIF 데이터가 제거됩니다.</string>
+    <string name="settings_version">버전 %1$s</string>
+    <string name="home_support_title">후원 및 결제</string>
+    <string name="home_support_body">모든 도구를 무료로 유지하고 고급 기능을 만들 수 있도록 개발자를 후원해 주세요</string>
+    <string name="settings_support_title">후원 및 결제</string>
+    <string name="settings_support_body">선택 사항, 모든 도구를 무료로 유지하기 위해</string>
+    <string name="support_title">개발자 후원하기</string>
+    <string name="support_intro">Mr File Fixit은 광고, 프리미엄, 로그인 없이 무료입니다. 시간을 절약하셨다면 개발자를 후원할 수 있습니다. 전적으로 자발적입니다.</string>
+    <string name="support_free_note" formatted="false">후원 여부와 관계없이 모든 도구는 100% 무료이며 잠금 해제되어 있습니다.</string>
+    <string name="support_upi_title">UPI(인도)</string>
+    <string name="support_paypal_title">PayPal(인도 외 지역)</string>
+    <string name="support_payee_name">수취인 이름: %1$s</string>
+    <string name="support_upi_id_label">UPI ID</string>
+    <string name="support_paypal_id_label">PayPal ID</string>
+    <string name="support_copy_upi">UPI ID 복사</string>
+    <string name="support_copy_paypal">PayPal ID 복사</string>
+    <string name="support_upi_copied">UPI ID를 복사했습니다. UPI 앱에 붙여넣어 결제하세요.</string>
+    <string name="support_paypal_copied">PayPal ID를 복사했습니다. PayPal 앱에 붙여넣어 송금하세요.</string>
+    <string name="support_privacy">결제는 사용자의 UPI 또는 PayPal 앱에서만 이루어집니다. Mr File Fixit은 결제 정보를 보지 않으며 아무것도 기록하지 않습니다.</string>
+    <string name="support_thanks">무료이면서 개인정보를 지키는 앱을 지원해 주셔서 감사합니다!</string>
+</resources>

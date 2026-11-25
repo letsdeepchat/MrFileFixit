@@ -1,16 +1,15 @@
 package com.mrfilefixit.app.settings
 
-import android.app.LocaleManager
+import android.app.Activity
 import android.content.Context
-import android.os.Build
-import android.os.LocaleList
-import androidx.annotation.RequiresApi
+import android.content.ContextWrapper
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
@@ -33,38 +32,22 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import com.mrfilefixit.app.R
+import com.mrfilefixit.app.locale.AppLanguage
+import com.mrfilefixit.app.locale.AppLocale
 import com.mrfilefixit.core.ui.theme.Dimens
 
-/** The app languages we ship translations for; [tag] null follows the phone. Matches res/xml/locales_config. */
-private enum class AppLanguage(val tag: String?) { SYSTEM(null), ENGLISH("en"), HINDI("hi") }
-
 /**
- * In-app language choice. Android 13+ stores a per-app language itself (the same setting as the system's
- * "App languages" screen), so nothing is persisted here and the activity is recreated with the new strings.
- * Older phones have no per-app language: the app follows the phone's language.
+ * In-app language choice, on every Android version: each language by its own name with the English name under it,
+ * so anyone can find their language whatever the app is showing now. The choice is kept (see [AppLocale]).
  */
 @Composable
 internal fun LanguageSection() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        LanguageChoices()
-    } else {
-        Text(
-            stringResource(R.string.settings_language_follows_phone),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-}
-
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
-@Composable
-private fun LanguageChoices() {
     val context = LocalContext.current
-    var current by remember { mutableStateOf(currentLanguage(context)) }
+    var current by remember { mutableStateOf(AppLocale.current(context)) }
     Column(Modifier.selectableGroup()) {
         AppLanguage.entries.forEach { language ->
-            val label = languageLabel(language)
             Row(
                 Modifier
                     .fillMaxWidth()
@@ -72,30 +55,54 @@ private fun LanguageChoices() {
                     .selectable(current == language, role = Role.RadioButton) {
                         if (current != language) {
                             current = language
-                            applyLanguage(context, language)
+                            context.findActivity()?.let { AppLocale.apply(it, language) }
                         }
                     }
                     .testTag("settings_language_${language.name.lowercase()}"),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 RadioButton(selected = current == language, onClick = null)
-                Text(label, Modifier.padding(start = Dimens.SpaceM))
+                LanguageLabel(language, Modifier.padding(start = Dimens.SpaceM))
             }
         }
     }
 }
 
 @Composable
-private fun languageLabel(language: AppLanguage): String = when (language) {
-    AppLanguage.SYSTEM -> stringResource(R.string.settings_language_system)
-    AppLanguage.ENGLISH -> stringResource(R.string.settings_language_english)
-    AppLanguage.HINDI -> stringResource(R.string.settings_language_hindi)
+private fun LanguageLabel(language: AppLanguage, modifier: Modifier = Modifier) {
+    val (native, english) = languageNames(language)
+    Column(modifier) {
+        Text(native, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        english?.let {
+            Text(
+                it,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
 }
 
-/**
- * The language switch in the Home top bar: a translate icon that opens a menu of the same choices as Settings →
- * Language. Phones before Android 13 have no per-app language, so the menu says the app follows the phone.
- */
+/** The language's own name, and its English name (null for English itself and for "Phone language"). */
+@Composable
+private fun languageNames(language: AppLanguage): Pair<String, String?> = when (language) {
+    AppLanguage.SYSTEM -> stringResource(R.string.settings_language_system) to null
+    AppLanguage.ENGLISH -> stringResource(R.string.lang_native_en) to null
+    AppLanguage.HINDI -> stringResource(R.string.lang_native_hi) to stringResource(R.string.lang_english_hi)
+    AppLanguage.TAMIL -> stringResource(R.string.lang_native_ta) to stringResource(R.string.lang_english_ta)
+    AppLanguage.TELUGU -> stringResource(R.string.lang_native_te) to stringResource(R.string.lang_english_te)
+    AppLanguage.MALAYALAM -> stringResource(R.string.lang_native_ml) to stringResource(R.string.lang_english_ml)
+    AppLanguage.KANNADA -> stringResource(R.string.lang_native_kn) to stringResource(R.string.lang_english_kn)
+    AppLanguage.CHINESE_SIMPLIFIED ->
+        stringResource(R.string.lang_native_zh) to stringResource(R.string.lang_english_zh)
+    AppLanguage.SPANISH -> stringResource(R.string.lang_native_es) to stringResource(R.string.lang_english_es)
+    AppLanguage.ARABIC -> stringResource(R.string.lang_native_ar) to stringResource(R.string.lang_english_ar)
+    AppLanguage.KOREAN -> stringResource(R.string.lang_native_ko) to stringResource(R.string.lang_english_ko)
+}
+
+/** The language switch in the Home top bar: a translate icon that opens a menu of the same choices as Settings. */
 @Composable
 internal fun LanguageMenuButton(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -104,40 +111,29 @@ internal fun LanguageMenuButton(modifier: Modifier = Modifier) {
         IconButton(onClick = { open = true }, modifier = Modifier.testTag("home_language")) {
             Icon(Icons.Filled.Translate, contentDescription = stringResource(R.string.settings_language))
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                val current = currentLanguage(context)
-                AppLanguage.entries.forEach { language ->
-                    DropdownMenuItem(
-                        text = { Text(languageLabel(language)) },
-                        leadingIcon = { RadioButton(selected = current == language, onClick = null) },
-                        onClick = {
-                            open = false
-                            if (current != language) applyLanguage(context, language)
-                        },
-                        modifier = Modifier.testTag("home_language_${language.name.lowercase()}"),
-                    )
-                }
-            } else {
+        DropdownMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            scrollState = rememberScrollState(),
+        ) {
+            val current = AppLocale.current(context)
+            AppLanguage.entries.forEach { language ->
                 DropdownMenuItem(
-                    text = { Text(stringResource(R.string.settings_language_follows_phone)) },
-                    onClick = { open = false },
+                    text = { LanguageLabel(language) },
+                    leadingIcon = { RadioButton(selected = current == language, onClick = null) },
+                    onClick = {
+                        open = false
+                        if (current != language) context.findActivity()?.let { AppLocale.apply(it, language) }
+                    },
+                    modifier = Modifier.testTag("home_language_${language.name.lowercase()}"),
                 )
             }
         }
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
-private fun currentLanguage(context: Context): AppLanguage {
-    val locales = context.getSystemService(LocaleManager::class.java)?.applicationLocales
-    val tag = if (locales == null || locales.isEmpty) null else locales[0].language
-    return AppLanguage.entries.firstOrNull { it.tag != null && it.tag == tag } ?: AppLanguage.SYSTEM
-}
-
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
-private fun applyLanguage(context: Context, language: AppLanguage) {
-    val tag = language.tag
-    context.getSystemService(LocaleManager::class.java)?.applicationLocales =
-        if (tag == null) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(tag)
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

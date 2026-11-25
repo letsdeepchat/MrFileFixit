@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="exam_title">தேர்வுப் படிவங்கள்</string>
+    <string name="exam_picker_empty">புகைப்படம் மற்றும் கையொப்ப விதிகளைப் பார்க்க ஒரு தேர்வைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="exam_category_SSC">SSC</string>
+    <string name="exam_category_UPSC">UPSC</string>
+    <string name="exam_category_STATE_PSC">மாநில PSC</string>
+    <string name="exam_category_OTHER">பிற</string>
+    <string name="exam_source">மூலம்: %1$s</string>
+    <string name="exam_doc_PHOTO">புகைப்படம்</string>
+    <string name="exam_doc_SIGNATURE">கையொப்பம்</string>
+    <string name="exam_doc_LEFT_THUMB">இடது கட்டைவிரல் ரேகை</string>
+    <string name="exam_doc_DECLARATION">கையால் எழுதிய உறுதிமொழி</string>
+    <string name="exam_doc_OTHER">ஆவணம்</string>
+    <string name="exam_your_file">இப்போது உங்கள் கோப்பு</string>
+    <string name="exam_fix_button">பொருந்தும்படி சரிசெய்</string>
+    <string name="exam_result_heading">பதிவேற்றத் தயார்</string>
+    <string name="exam_result_failed_heading">சில சோதனைகள் இன்னும் தோல்வியடைகின்றன</string>
+    <string name="exam_padded_note">முழுத் தரத்திலும் படம் குறைந்தபட்ச அளவை விடக் குறைவாக இருந்ததால், கோப்பில் வெற்று நிரப்பு சேர்க்கப்பட்டது. படம் மாறவில்லை.</string>
+    <string name="exam_composite_title">புகைப்படமும் கையொப்பமும் ஒரே படத்தில்</string>
+    <string name="exam_composite_body">இந்தத் தேர்வு கையொப்பத்திற்கு மேல் புகைப்படம் உள்ள ஒரே படத்தைக் கேட்கிறது. முதலில் இரண்டையும் தயார் செய்யவும்.</string>
+    <string name="exam_composite_button">இணைந்த படத்தை உருவாக்கு</string>
+    <string name="exam_crop_hint">நிலைப்படுத்த இழுத்து பிஞ்ச் செய்யவும். சட்டகம் தேவையான வடிவில் உள்ளது.</string>
+    <string name="exam_saved">சேமிக்கப்பட்டது</string>
+    <string name="cd_exam_verified_badge">சரிபார்ப்பு நிலை: %1$s</string>
+    <string name="exam_category_all">அனைத்தும்</string>
+    <string name="exam_category_BANKING">வங்கி</string>
+    <string name="exam_category_RAILWAYS">ரயில்வே</string>
+    <string name="exam_category_DEFENCE">பாதுகாப்பு</string>
+    <string name="exam_category_ENTRANCE">NTA / நுழைவுத் தேர்வு</string>
+    <string name="exam_category_TEACHING">ஆசிரியர்</string>
+    <string name="exam_search_hint">தேர்வுகளைத் தேடுக (எ.கா. SSC, UPSC, GATE)</string>
+    <plurals name="exam_count">
+        <item quantity="one">%1$d தேர்வு</item>
+        <item quantity="other">%1$d தேர்வுகள்</item>
+    </plurals>
+    <string name="exam_no_matches">“%1$s” உடன் பொருந்தும் தேர்வுகள் இல்லை.</string>
+    <string name="exam_no_matches_category">இந்த வகையில் இன்னும் தேர்வுகள் இல்லை.</string>
+    <string name="exam_clear_filters">தேடல் மற்றும் வடிப்பான்களை அழி</string>
+    <string name="exam_chip_photo">புகைப்படம் (%1$s)</string>
+    <string name="exam_chip_sign">கையொப்பம் (%1$s)</string>
+    <string name="exam_chip_docs">ஆவணங்கள் (%1$s)</string>
+    <plurals name="exam_chip_extra">
+        <item quantity="one">+%1$d கூடுதல் பதிவேற்றம்</item>
+        <item quantity="other">+%1$d கூடுதல் பதிவேற்றங்கள்</item>
+    </plurals>
+    <string name="exam_up_to_kb">%1$s KB வரை</string>
+    <string name="exam_doc_POSTCARD_PHOTO">அஞ்சல் அட்டை அளவுப் புகைப்படம்</string>
+    <string name="exam_tab_photo">புகைப்படம்</string>
+    <string name="exam_tab_signature">கையொப்பம்</string>
+    <string name="exam_tab_other">பிற ஆவணங்கள்</string>
+    <string name="exam_tab_left_thumb">இடது கட்டைவிரல் ரேகை</string>
+    <string name="exam_tab_declaration">கையால் எழுதிய உறுதிமொழி</string>
+    <string name="exam_tab_certificates">சான்றிதழ்கள்</string>
+    <string name="exam_prepare_files">இந்தத் தேர்விற்கான கோப்புகளைத் தயார் செய்</string>
+    <string name="exam_prepare_files_hint">இந்தத் தேர்வின் பிக்சல் மற்றும் KB வரம்புகளுடன் படக் கருவிகளைத் திறக்கும்.</string>
+    <string name="exam_req_dimensions">பரிமாணங்கள்</string>
+    <string name="exam_dimensions_value">%1$s × %2$s px</string>
+    <string name="exam_dimensions_bounds">%1$s × %2$s</string>
+    <string name="exam_req_size">கோப்பு அளவு</string>
+    <string name="exam_req_format">வடிவம்</string>
+    <string name="exam_req_background">பின்னணி</string>
+    <string name="exam_req_ink">மை</string>
+    <string name="exam_req_notes">குறிப்புகள்</string>
+    <string name="exam_choose_for">%1$s ஐத் தேர்ந்தெடு</string>
+    <string name="exam_no_certificates">இந்தத் தேர்வு இங்கே சான்றிதழ் பதிவேற்றங்களைக் கேட்கவில்லை. பிந்தைய கட்டத்தில் கேட்கப்படும் ஆவணங்களுக்கு அறிவிப்பைப் பார்க்கவும்.</string>
+    <string name="exam_compress_pdf">பொருந்தும்படி PDF-ஐச் சுருக்கு</string>
+</resources>

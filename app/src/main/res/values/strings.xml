@@ -28,9 +28,26 @@
     <string name="settings_dynamic_color">Use wallpaper colours</string>
     <string name="settings_language">Language</string>
     <string name="settings_language_system">Phone language</string>
-    <string name="settings_language_english">English</string>
-    <string name="settings_language_hindi">हिन्दी</string>
-    <string name="settings_language_follows_phone">The app uses your phone\'s language. To change it, change the phone\'s language in Settings.</string>
+    <!-- Language picker: each language by its own name, then its English name. Not translated. -->
+    <string name="lang_native_en" translatable="false">English</string>
+    <string name="lang_native_hi" translatable="false">हिन्दी</string>
+    <string name="lang_english_hi" translatable="false">Hindi</string>
+    <string name="lang_native_ta" translatable="false">தமிழ்</string>
+    <string name="lang_english_ta" translatable="false">Tamil</string>
+    <string name="lang_native_te" translatable="false">తెలుగు</string>
+    <string name="lang_english_te" translatable="false">Telugu</string>
+    <string name="lang_native_ml" translatable="false">മലയാളം</string>
+    <string name="lang_english_ml" translatable="false">Malayalam</string>
+    <string name="lang_native_kn" translatable="false">ಕನ್ನಡ</string>
+    <string name="lang_english_kn" translatable="false">Kannada</string>
+    <string name="lang_native_zh" translatable="false">中文 (简体)</string>
+    <string name="lang_english_zh" translatable="false">Chinese (Simplified)</string>
+    <string name="lang_native_es" translatable="false">Español</string>
+    <string name="lang_english_es" translatable="false">Spanish</string>
+    <string name="lang_native_ar" translatable="false">العربية</string>
+    <string name="lang_english_ar" translatable="false">Arabic</string>
+    <string name="lang_native_ko" translatable="false">한국어</string>
+    <string name="lang_english_ko" translatable="false">Korean</string>
     <string name="settings_privacy_title">Privacy</string>
     <string name="settings_privacy_body">Mr File Fixit is free, has no ads, no accounts and no sign-in. Here is what happens to your files:</string>
     <string name="privacy_offline_title" formatted="false">100% on-device processing</string>
@@ -48,8 +65,9 @@
     <!-- Settings and support screen -->
     <string name="settings_support_title">Support &amp; Payment</string>
     <string name="settings_support_body">Optional, to keep every tool free</string>
+    <string name="support_title">Support the developer</string>
     <string name="support_intro">Mr File Fixit is free, with no ads, no premium and no sign-in. If it saved you time, you can support the developer. It is completely voluntary.</string>
-    <string name="support_free_note">Every tool stays 100% free and unlocked, whether you support or not.</string>
+    <string name="support_free_note" formatted="false">Every tool stays 100% free and unlocked, whether you support or not.</string>
     <string name="support_upi_title">UPI (India)</string>
     <string name="support_paypal_title">PayPal (outside India)</string>
     <string name="support_payee_name">Payee name: %1$s</string>

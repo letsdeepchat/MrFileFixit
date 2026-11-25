@@ -8,6 +8,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -384,7 +385,7 @@ private fun TemplateCard(template: ResumeTemplate, selected: Boolean, onClick: (
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceXs)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceXs)) {
                 AssistChip(onClick = onClick, label = { Text(stringResource(R.string.resume_template_ats)) })
                 if (template.photo) {
                     AssistChip(onClick = onClick, label = { Text(stringResource(R.string.resume_template_photo)) })

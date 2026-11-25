@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="pdf_title">PDF 工具</string>
+    <string name="pdf_tool_MERGE">合并 PDF</string>
+    <string name="pdf_tool_SPLIT">拆分 PDF</string>
+    <string name="pdf_tool_ROTATE">旋转页面</string>
+    <string name="pdf_tool_DELETE">删除页面</string>
+    <string name="pdf_tool_COMPRESS">压缩 PDF</string>
+    <string name="pdf_tool_IMAGES_TO_PDF">图片转 PDF</string>
+    <string name="pdf_tool_TO_IMAGES">PDF 转 JPG</string>
+    <string name="pdf_tool_WATERMARK">添加水印</string>
+    <string name="pdf_tool_PAGE_NUMBERS">添加页码</string>
+    <string name="pdf_tool_PROTECT">添加密码</string>
+    <string name="pdf_tool_UNLOCK">移除密码</string>
+    <plurals name="pdf_pages_count">
+        <item quantity="other">%1$d 页</item>
+    </plurals>
+    <string name="pdf_encrypted">受密码保护</string>
+    <string name="pdf_pages_label">页面</string>
+    <string name="pdf_pages_hint" tools:ignore="TypographyDashes">例如 1-3, 5, 8-</string>
+    <string name="pdf_order_hint">新顺序，例如 3, 1, 2</string>
+    <string name="pdf_split_hint" tools:ignore="TypographyDashes">范围，每段一个文件：1-3, 4-6</string>
+    <string name="pdf_rotate_by">旋转角度</string>
+    <string name="pdf_compress_level">压缩程度</string>
+    <string name="pdf_compress_LOW">轻度（最佳质量）</string>
+    <string name="pdf_compress_MEDIUM">中等</string>
+    <string name="pdf_compress_HIGH">强力（文件最小）</string>
+    <string name="pdf_compress_note">文字仍可选择：只会缩小 PDF 中的图片。如果只有这样才能缩小文件，强力压缩可能会把页面转为图片。结果绝不会比原文件更大。</string>
+    <string name="pdf_compress_grayscale">将图片转为灰度</string>
+    <string name="pdf_compress_grayscale_hint">彩色扫描件可节省更多空间</string>
+    <string name="pdf_page_size">页面大小</string>
+    <string name="pdf_page_size_A4">A4</string>
+    <string name="pdf_page_size_LETTER">Letter</string>
+    <string name="pdf_page_size_LEGAL">Legal</string>
+    <string name="pdf_page_size_FIT_IMAGE">与图片相同</string>
+    <string name="pdf_dpi">分辨率 (dpi)：%1$d</string>
+    <string name="pdf_watermark_text">水印文字</string>
+    <string name="pdf_watermark_latin_only">请使用英文字母和数字。印章暂不支持其他文字。</string>
+    <string name="pdf_watermark_diagonal">斜向</string>
+    <string name="pdf_opacity">不透明度：%1$d%%</string>
+    <string name="pdf_position">位置</string>
+    <string name="pdf_position_BOTTOM_CENTER">底部居中</string>
+    <string name="pdf_position_BOTTOM_RIGHT">右下角</string>
+    <string name="pdf_position_TOP_RIGHT">右上角</string>
+    <string name="pdf_number_style">样式</string>
+    <string name="pdf_password">密码</string>
+    <string name="pdf_password_confirm">确认密码</string>
+    <string name="pdf_password_mismatch">两次输入的密码不一致。</string>
+    <string name="pdf_password_note">密码永远不会被保存。如果忘记密码，文件将无法打开。</string>
+    <plurals name="pdf_result_files">
+        <item quantity="other">%1$d 个文件已完成</item>
+    </plurals>
+    <string name="pdf_share_all">全部分享</string>
+    <string name="cd_show_password">显示密码</string>
+    <string name="cd_hide_password">隐藏密码</string>
+    <string name="pdf_pick_tool_detail">选择一个工具开始。</string>
+    <string name="pdf_group_ORGANIZE">整理</string>
+    <string name="pdf_group_CONVERT">转换</string>
+    <string name="pdf_group_OPTIMIZE">优化</string>
+    <string name="pdf_group_SECURITY">安全</string>
+    <string name="pdf_desc_MERGE">按任意顺序合并文件</string>
+    <string name="pdf_desc_SPLIT">将一个 PDF 拆成多个</string>
+    <string name="pdf_desc_ROTATE">把页面转正</string>
+    <string name="pdf_desc_DELETE">删除不需要的页面</string>
+    <string name="pdf_desc_IMAGES_TO_PDF">把照片和扫描件合成一个 PDF</string>
+    <string name="pdf_desc_TO_IMAGES">将每页保存为 JPG</string>
+    <string name="pdf_desc_COMPRESS">缩小 PDF 以符合上传限制</string>
+    <string name="pdf_desc_WATERMARK">在每页上加盖文字</string>
+    <string name="pdf_desc_PAGE_NUMBERS">为页面编号</string>
+    <string name="pdf_desc_PROTECT">用密码锁定</string>
+    <string name="pdf_desc_UNLOCK">移除已知密码</string>
+    <string name="pdf_upload_merge_title">点按选择 PDF 文档</string>
+    <string name="pdf_upload_merge_subtitle">选择两个或更多文件，按自定义顺序合并</string>
+    <string name="pdf_upload_images_title">点按选择图片</string>
+    <string name="pdf_upload_images_subtitle">JPG、PNG 或 WebP • 每张图片为一页</string>
+    <string name="pdf_upload_single_title">点按选择一个 PDF</string>
+    <string name="pdf_upload_single_subtitle">最大 50 MB • 仅限 PDF 格式</string>
+    <plurals name="pdf_files_selected">
+        <item quantity="other">已选择 %1$d 个文件</item>
+    </plurals>
+    <string name="pdf_merge_need_two">请至少添加两个 PDF 进行合并。</string>
+    <string name="pdf_unlock_first">此 PDF 受密码保护，请先移除密码。</string>
+    <plurals name="pdf_run_merge">
+        <item quantity="other">合并 %1$d 个 PDF</item>
+    </plurals>
+    <plurals name="pdf_run_images">
+        <item quantity="other">用 %1$d 张图片创建 PDF</item>
+    </plurals>
+    <plurals name="pdf_run_split">
+        <item quantity="other">拆分为 %1$d 个文件</item>
+    </plurals>
+    <string name="cd_first_page">首页预览</string>
+    <string name="pdf_split_method">拆分方式</string>
+    <string name="pdf_split_CUSTOM">自定义范围</string>
+    <string name="pdf_split_EVERY_N">每 N 页</string>
+    <string name="pdf_split_SINGLE_PAGES">单页</string>
+    <string name="pdf_split_every_label">每个文件的页数</string>
+    <string name="pdf_split_single_note">每页单独保存为一个 PDF。</string>
+    <plurals name="pdf_split_preview">
+        <item quantity="other">你将得到 %1$d 个文件</item>
+    </plurals>
+    <string name="pdf_range">%1$d–%2$d</string>
+    <string name="pdf_split_file">文件 %1$d · 第 %2$s 页</string>
+    <plurals name="pdf_split_more">
+        <item quantity="other">以及另外 %1$d 个文件</item>
+    </plurals>
+    <string name="pdf_orientation">方向</string>
+    <string name="pdf_orientation_AUTO">自动</string>
+    <string name="pdf_orientation_PORTRAIT">纵向</string>
+    <string name="pdf_orientation_LANDSCAPE">横向</string>
+    <string name="pdf_margins">页边距</string>
+    <string name="pdf_margin_NONE">无</string>
+    <string name="pdf_margin_SMALL">小 (5 毫米)</string>
+    <string name="pdf_margin_BIG">大 (10 毫米)</string>
+    <plurals name="pdf_images_header">
+        <item quantity="other">%1$d 页 · 长按可重新排序</item>
+    </plurals>
+    <string name="pdf_page_number">第 %1$d 页</string>
+    <string name="pdf_target_hint">考试限制：%1$d–%2$d KB。从能满足要求的最轻级别开始。</string>
+    <string name="pdf_target_met">%1$s · 符合考试限制</string>
+    <string name="pdf_target_missed">%1$s · 超过 %2$d KB 限制，请尝试更强的级别</string>
+    <string name="pdf_tool_WORD_TO_PDF">Word 转 PDF</string>
+    <string name="pdf_tool_PDF_TO_WORD">PDF 转 Word</string>
+    <string name="pdf_tool_PPT_TO_PDF">PowerPoint 转 PDF</string>
+    <string name="pdf_tool_PDF_TO_PPT">PDF 转 PowerPoint</string>
+    <string name="pdf_tool_EXCEL_TO_PDF">Excel 转 PDF</string>
+    <string name="pdf_tool_PDF_TO_EXCEL">PDF 转 Excel</string>
+    <string name="pdf_desc_WORD_TO_PDF">DOCX 或 DOC 转为 PDF</string>
+    <string name="pdf_desc_PDF_TO_WORD">可编辑的 DOCX，含文字、标题和图片</string>
+    <string name="pdf_desc_PPT_TO_PDF">PPTX 或 PPT，每张幻灯片一页</string>
+    <string name="pdf_desc_PDF_TO_PPT">与页面外观一致的幻灯片，文字可编辑</string>
+    <string name="pdf_desc_EXCEL_TO_PDF">XLSX、XLS 或 CSV 转为可打印表格</string>
+    <string name="pdf_desc_PDF_TO_EXCEL">将每页的表格转为 XLSX 或 CSV</string>
+    <string name="pdf_ocr">文字识别 (OCR)</string>
+    <string name="pdf_desc_ocr">读取扫描件和照片中的文字，生成可搜索 PDF</string>
+    <string name="pdf_upload_word_title">点按选择 Word 文件</string>
+    <string name="pdf_upload_word_subtitle">DOCX 或 DOC</string>
+    <string name="pdf_upload_ppt_title">点按选择 PowerPoint 文件</string>
+    <string name="pdf_upload_ppt_subtitle">PPTX 或 PPT</string>
+    <string name="pdf_upload_excel_title">点按选择电子表格</string>
+    <string name="pdf_upload_excel_subtitle">XLSX、XLS 或 CSV</string>
+    <string name="pdf_convert_pages_hint" tools:ignore="TypographyDashes">留空表示全部页面，或例如 1-3, 5</string>
+    <string name="pdf_sheet_output">另存为</string>
+    <string name="pdf_sheet_output_XLSX">Excel (.xlsx)</string>
+    <string name="pdf_sheet_output_CSV">CSV (.csv)</string>
+    <string name="pdf_convert_note_to_pdf">保留文字、标题、列表、表格和图片。不保留图表、SmartArt 和浮动文本框。一切都留在你的手机上。</string>
+    <string name="pdf_convert_note_from_pdf">最适合由文档保存的 PDF。扫描页没有可转换的文字，请先使用“扫描和 OCR”。一切都留在你的手机上。</string>
+    <string name="pdf_preview_pick">点按文件预览其页面。</string>
+    <string name="pdf_preview_source_note">Word、PowerPoint 和 Excel 文件无法在手机上绘制，因此这里显示的是被转换的源页面。</string>
+    <string name="pdf_tool_ORGANIZE">提取和重排页面</string>
+    <string name="pdf_desc_ORGANIZE">挑选页面、排序并保存</string>
+    <string name="pdf_split_pages_hint">每页显示它所属的文件。淡化的页面会被排除。</string>
+    <string name="pdf_split_badge">文件 %1$d</string>
+    <string name="pdf_organize_hint">点按页面以保留或舍弃。保留的页面按新顺序编号。长按页面可全屏查看。</string>
+    <string name="pdf_organize_badge">#%1$d</string>
+    <string name="pdf_organize_all">保留所有页面</string>
+    <string name="pdf_organize_none">清除选择</string>
+    <string name="pdf_organize_order">新的页面顺序</string>
+    <string name="pdf_organize_earlier">前移（第 %1$d 页）</string>
+    <string name="pdf_organize_later">后移（第 %1$d 页）</string>
+    <string name="pdf_organize_remove">舍弃第 %1$d 页</string>
+    <string name="pdf_organize_pick_one">请至少选择一页。</string>
+    <plurals name="pdf_organize_picked">
+        <item quantity="other">已保留 %1$d 页，共 %2$d 页</item>
+    </plurals>
+    <plurals name="pdf_run_organize">
+        <item quantity="other">将 %1$d 页保存为新 PDF</item>
+    </plurals>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="ocr_title">Reconocimiento de texto (OCR)</string>
+    <string name="ocr_pick_title">Elige imágenes o PDF</string>
+    <string name="ocr_pick_hint">JPG, PNG, WebP o PDF. El texto se lee en este teléfono; no se sube nada.</string>
+    <string name="ocr_change_files">Cambiar archivos</string>
+    <plurals name="ocr_files">
+        <item quantity="one">%d archivo</item>
+        <item quantity="many">%d archivos</item>
+        <item quantity="other">%d archivos</item>
+    </plurals>
+    <string name="ocr_language">Idioma</string>
+    <string name="ocr_script_AUTO">Detección automática</string>
+    <string name="ocr_script_LATIN">Inglés y latino</string>
+    <string name="ocr_script_DEVANAGARI">Hindi y devanagari</string>
+    <string name="ocr_script_CHINESE">Chino</string>
+    <string name="ocr_script_JAPANESE">Japonés</string>
+    <string name="ocr_script_KOREAN">Coreano</string>
+    <string name="ocr_script_hint_AUTO">Prueba todos los idiomas integrados en la primera página y se queda con el mejor. Elige tú el idioma si una página mezcla escrituras.</string>
+    <string name="ocr_script_hint_LATIN">Inglés, francés, alemán, español, portugués, italiano, neerlandés, polaco, turco, indonesio, malayo, suajili y otros idiomas escritos con letras latinas.</string>
+    <string name="ocr_script_hint_DEVANAGARI">Hindi, maratí, nepalí y sánscrito, escritos en devanagari. También se leen las palabras en inglés de la página.</string>
+    <string name="ocr_script_hint_CHINESE">Chino simplificado y tradicional, con palabras en inglés en la página.</string>
+    <string name="ocr_script_hint_JAPANESE">Kanji, hiragana y katakana japoneses, con palabras en inglés en la página.</string>
+    <string name="ocr_script_hint_KOREAN">Hangul coreano, con palabras en inglés en la página.</string>
+    <string name="ocr_models_note">Todos los modelos de idioma están integrados en la app, así que el reconocimiento funciona sin conexión y nunca necesita descargas.</string>
+    <string name="ocr_recognize">Reconocer texto</string>
+    <plurals name="ocr_result_title">
+        <item quantity="one">Texto de %d página</item>
+        <item quantity="many">Texto de %d páginas</item>
+        <item quantity="other">Texto de %d páginas</item>
+    </plurals>
+    <string name="ocr_detected">Idioma usado: %1$s</string>
+    <string name="ocr_no_text">No se encontró texto. Prueba con una foto más nítida y con más luz, o elige tú el idioma.</string>
+    <string name="ocr_copy">Copiar texto</string>
+    <string name="ocr_share_text">Compartir texto</string>
+    <string name="ocr_copied">Texto copiado</string>
+    <string name="ocr_export_title">Guardar como</string>
+    <string name="ocr_export_SEARCHABLE_PDF">PDF con búsqueda</string>
+    <string name="ocr_export_TXT">Archivo de texto</string>
+    <string name="ocr_export_DOCX">Word</string>
+    <string name="ocr_export_TEXT_PDF">PDF solo texto</string>
+    <string name="ocr_export_hint">Un PDF con búsqueda conserva las páginas originales y añade texto oculto, para buscar, seleccionar y copiar en cualquier lector de PDF.</string>
+    <string name="ocr_export_ready">%1$s · %2$s</string>
+    <string name="ocr_share">Compartir</string>
+</resources>
