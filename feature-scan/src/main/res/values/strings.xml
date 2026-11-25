@@ -43,4 +43,6 @@
     <string name="scan_enhancing">Enhancing pages…</string>
     <string name="scan_camera_settings_hint">If the camera did not open, allow the camera for Google Play services: it runs the scanner. Then try again.</string>
     <string name="scan_camera_settings">Open Play services settings</string>
+    <string name="scan_quick_photo">Quick photo (instant, no edge detection)</string>
+    <string name="scan_shutter_tip">Scanner waiting on \"hold steady\"? Tap its round shutter button to capture at once, or take a quick photo instead.</string>
 </resources>

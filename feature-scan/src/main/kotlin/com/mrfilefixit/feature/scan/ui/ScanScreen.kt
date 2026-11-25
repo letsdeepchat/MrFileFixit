@@ -3,7 +3,10 @@ package com.mrfilefixit.feature.scan.ui
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ClipData
+import android.content.Context
 import android.content.Intent
+import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.PersistableBundle
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -12,6 +15,8 @@ import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -34,6 +39,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.TextSnippet
 import androidx.compose.material.icons.filled.DocumentScanner
+import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -48,8 +54,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,6 +72,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanner
 import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions
@@ -75,22 +85,25 @@ import com.mrfilefixit.core.domain.result.AppError
 import com.mrfilefixit.core.domain.scan.ScanCapture
 import com.mrfilefixit.core.domain.scan.ScanFilter
 import com.mrfilefixit.core.ui.R as CoreR
+import com.mrfilefixit.core.ui.components.BeforeAfterCard
 import com.mrfilefixit.core.ui.components.ChoiceGrid
 import com.mrfilefixit.core.ui.components.ErrorCard
+import com.mrfilefixit.core.ui.components.ImageFacts
 import com.mrfilefixit.core.ui.components.JobProgressCard
 import com.mrfilefixit.core.ui.components.PrimaryActionButton
 import com.mrfilefixit.core.ui.components.ToolScaffold
 import com.mrfilefixit.core.ui.format.formatBytes
 import com.mrfilefixit.core.ui.navigation.ReportInnerScreen
 import com.mrfilefixit.core.ui.navigation.rememberGuardedBack
-import com.mrfilefixit.core.ui.permission.AppPermission
-import com.mrfilefixit.core.ui.permission.rememberPermissionGate
 import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.share.findActivity
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
 import com.mrfilefixit.core.ui.thumbnail.Thumbnail
 import com.mrfilefixit.feature.scan.R
+import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 internal class ScanActions(
     val onCaptured: (ScanCapture) -> Unit,
@@ -119,7 +132,7 @@ private fun scannerClient(): GmsDocumentScanner = GmsDocumentScanning.getClient(
 
 /**
  * Opens Google's document scanner (edge detection, perspective crop, clean-up, up to [MAX_SCAN_PAGES] pages). It
- * runs in Google Play services; the Scan screen asks for the camera permission first. Anything that goes wrong
+ * runs in Google Play services, which holds the camera permission itself. Anything that goes wrong
  * while starting it (no Play services, scanner module not installed yet, an activity that cannot launch it) is
  * reported on the Scan screen instead of crashing the app.
  */
@@ -168,12 +181,32 @@ internal fun ScanScreen(
                 )
             }
         }
-    // The camera permission is asked for right before the scanner opens; without it the scanner stays closed.
-    val scan = rememberPermissionGate(AppPermission.CAMERA) {
+    // The scanner and its camera run in Google Play services, which asks for camera access itself.
+    val scan = {
         startScanner(context.findActivity(), scanLauncher, actions.onScannerUnavailable)
     }
     val ocrPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         actions.onPickOcr(uris.map { it.toString() })
+    }
+    // Quick photo: the system camera's own shutter, instant, then the same clean-up filters. Kept across process
+    // death, since the camera app often pushes this one out of memory.
+    var quickPhotoUri by rememberSaveable { mutableStateOf<String?>(null) }
+    val quickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { taken ->
+        val uri = quickPhotoUri
+        if (taken && uri != null) actions.onCaptured(ScanCapture(pdfUri = null, pageUris = listOf(uri)))
+    }
+    val takeQuickPhoto = {
+        val target = quickPhotoTarget(context)
+        quickPhotoUri = target?.toString()
+        if (target == null) {
+            actions.onScannerUnavailable()
+        } else {
+            try {
+                quickPhoto.launch(target)
+            } catch (_: ActivityNotFoundException) {
+                actions.onScannerUnavailable()
+            }
+        }
     }
     val hasWork = state.scan !is JobState.Idle || state.ocrFiles.isNotEmpty() || state.ocr !is JobState.Idle
     // A scan or picked files make this an inner screen: Back starts over, asking first if the scan is unsaved.
@@ -225,6 +258,7 @@ internal fun ScanScreen(
                         onClick = scan,
                         modifier = Modifier.testTag("scan_camera"),
                     )
+                    QuickPhotoRow(onClick = takeQuickPhoto)
                     HeroCard(
                         icon = Icons.AutoMirrored.Filled.TextSnippet,
                         title = stringResource(R.string.scan_storage_title),
@@ -243,6 +277,54 @@ internal fun ScanScreen(
             }
         }
     }
+}
+
+/**
+ * For when the scanner keeps waiting on "hold steady" (low light, glossy paper, a busy background): the round shutter
+ * in the scanner always captures at once, and Quick photo skips edge detection entirely.
+ */
+@Composable
+private fun QuickPhotoRow(onClick: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(Dimens.SpaceXs)) {
+        Text(
+            stringResource(R.string.scan_shutter_tip),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        OutlinedButton(
+            onClick = onClick,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = Dimens.MinTouchTarget)
+                .testTag("scan_quick_photo"),
+        ) {
+            Icon(Icons.Filled.PhotoCamera, contentDescription = null)
+            Text(stringResource(R.string.scan_quick_photo), Modifier.padding(start = Dimens.SpaceS))
+        }
+    }
+}
+
+/** Width and height of the picture at [path], read from its header off the main thread. */
+@Composable
+private fun rememberImageAspect(path: String): Pair<Int, Int>? {
+    val size by produceState<Pair<Int, Int>?>(null, path) {
+        value = withContext(Dispatchers.IO) {
+            val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(path, options)
+            if (options.outWidth > 0 && options.outHeight > 0) options.outWidth to options.outHeight else null
+        }
+    }
+    return size
+}
+
+/** A fresh file under cache/jobs (the only folder FileProvider serves) for the camera app to write into. */
+private fun quickPhotoTarget(context: Context): Uri? = try {
+    val file = File(context.cacheDir, "jobs/quick-capture/photo.jpg")
+    file.parentFile?.mkdirs()
+    file.delete()
+    FileProvider.getUriForFile(context, "${context.packageName}.files", file)
+} catch (_: IllegalArgumentException) {
+    null
 }
 
 /** Large tappable entry point: gradient icon, title, one-line explanation and a chevron. */
@@ -331,7 +413,7 @@ private fun ScanSection(state: ScanUiState, actions: ScanActions) {
                     is JobState.Failed -> ErrorCard(enhanced.error, onRetry = null)
                     else -> Unit
                 }
-                state.document?.let { ScanOutputs(it.pdf, it.pages, actions) }
+                state.document?.let { ScanOutputs(it.pdf, it.pages, job.value.pages, actions) }
             }
             else -> Unit
         }
@@ -373,7 +455,12 @@ private fun filterLabel(filter: ScanFilter): String = stringResource(
 )
 
 @Composable
-private fun ScanOutputs(pdf: OutputFile?, pages: List<OutputFile>, actions: ScanActions) {
+private fun ScanOutputs(
+    pdf: OutputFile?,
+    pages: List<OutputFile>,
+    originals: List<OutputFile>,
+    actions: ScanActions,
+) {
     var pendingSave by remember { mutableStateOf<OutputFile?>(null) }
     val saver = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("*/*")) { uri ->
         val output = pendingSave
@@ -384,15 +471,42 @@ private fun ScanOutputs(pdf: OutputFile?, pages: List<OutputFile>, actions: Scan
         pluralStringResource(R.plurals.scan_pages, pages.size, pages.size),
         style = MaterialTheme.typography.titleSmall,
     )
-    // Page previews, so the effect of the filter is visible before sharing.
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
-        itemsIndexed(pages, key = { _, page -> page.path }) { index, page ->
-            Thumbnail(
-                "file://${page.path}",
-                stringResource(R.string.scan_page, index + 1),
-                Dimens.ThumbnailSize,
-                contentScale = ContentScale.Fit,
-            )
+    // The selected page large, original against the chosen filter (slider, before / after, full screen with
+    // zoom), so the clean-up can be inspected before saving or running OCR. Thumbnails pick the page.
+    var selected by rememberSaveable { mutableIntStateOf(0) }
+    val index = selected.coerceIn(0, (pages.size - 1).coerceAtLeast(0))
+    pages.getOrNull(index)?.let { page ->
+        val pageUri = "file://${page.path}"
+        val originalUri = originals.getOrNull(index)?.let { "file://${it.path}" } ?: pageUri
+        val aspect = rememberImageAspect(page.path)
+        val facts = ImageFacts(aspect?.first, aspect?.second, null, null)
+        BeforeAfterCard(
+            beforeUri = originalUri,
+            afterUri = pageUri.takeIf { it != originalUri },
+            before = facts,
+            after = facts,
+            showFacts = false,
+            modifier = Modifier.testTag("scan_preview"),
+        )
+    }
+    if (pages.size > 1) {
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
+            itemsIndexed(pages, key = { _, page -> page.path }) { i, page ->
+                val label = stringResource(R.string.scan_page, i + 1)
+                Box(
+                    Modifier
+                        .clip(RoundedCornerShape(Dimens.SpaceXs))
+                        .border(
+                            if (i == index) 2.dp else 1.dp,
+                            if (i == index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                            RoundedCornerShape(Dimens.SpaceXs),
+                        )
+                        .clickable(onClickLabel = label) { selected = i }
+                        .testTag("scan_page_$i"),
+                ) {
+                    Thumbnail("file://${page.path}", label, Dimens.ThumbnailSize, contentScale = ContentScale.Fit)
+                }
+            }
         }
     }
     val rows = listOfNotNull(pdf?.let { stringResource(R.string.scan_pdf) to it }) +
