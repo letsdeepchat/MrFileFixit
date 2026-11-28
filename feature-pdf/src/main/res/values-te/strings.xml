@@ -75,9 +75,9 @@
     <string name="pdf_upload_merge_title">PDF పత్రాలను ఎంచుకోవడానికి నొక్కండి</string>
     <string name="pdf_upload_merge_subtitle">మీకు నచ్చిన క్రమంలో కలపడానికి రెండు లేదా అంతకంటే ఎక్కువ ఫైల్‌లను ఎంచుకోండి</string>
     <string name="pdf_upload_images_title">చిత్రాలను ఎంచుకోవడానికి నొక్కండి</string>
-    <string name="pdf_upload_images_subtitle">JPG, PNG లేదా WebP • ప్రతి చిత్రం ఒక పేజీ</string>
+    <string name="pdf_upload_images_subtitle">JPG, PNG, WebP లేదా HEIC • ప్రతి చిత్రం ఒక పేజీ</string>
     <string name="pdf_upload_single_title">ఒక PDF ఎంచుకోవడానికి నొక్కండి</string>
-    <string name="pdf_upload_single_subtitle">గరిష్టంగా 50 MB • PDF ఫార్మాట్ మాత్రమే</string>
+    <string name="pdf_upload_single_subtitle">PDF ఫార్మాట్ మాత్రమే</string>
     <plurals name="pdf_files_selected">
         <item quantity="one">%1$d ఫైల్ ఎంచుకోబడింది</item>
         <item quantity="other">%1$d ఫైల్‌లు ఎంచుకోబడ్డాయి</item>
@@ -178,4 +178,6 @@
         <item quantity="one">%1$d పేజీని కొత్త PDFగా సేవ్ చేయి</item>
         <item quantity="other">%1$d పేజీలను కొత్త PDFగా సేవ్ చేయి</item>
     </plurals>
+    <string name="pdf_convert_note_excel_to_pdf">ప్రతి షీట్ దాని సెల్‌లలో కనిపించే విలువలతో ఒక పట్టిక అవుతుంది. చార్ట్‌లు, చిత్రాలు ఉంచబడవు. అంతా మీ ఫోన్‌లోనే ఉంటుంది.</string>
+    <string name="pdf_password_protected">పాస్‌వర్డ్ రక్షితం</string>
 </resources>

@@ -113,4 +113,12 @@
     <string name="preview_page_of">பக்கம் %1$d / %2$d</string>
     <string name="preview_previous_page">முந்தைய பக்கம்</string>
     <string name="preview_next_page">அடுத்த பக்கம்</string>
+    <string name="error_all_pages_removed">எல்லா பக்கங்களையும் நீக்க முடியாது. குறைந்தது ஒரு பக்கத்தைத் தேர்ந்தெடுக்காமல் விடுங்கள்.</string>
+    <string name="error_no_pages_picked">வைத்திருக்க குறைந்தது ஒரு பக்கத்தைத் தேர்ந்தெடுங்கள்.</string>
+    <string name="error_scanner_unavailable">இந்த போனில் ஆவண ஸ்கேனர் இல்லை. அதற்குப் பதிலாக விரைவு புகைப்படத்தைப் பயன்படுத்துங்கள், அல்லது சேமித்த புகைப்படத்தைத் தேர்ந்தெடுங்கள்.</string>
+    <string name="file_access_title">கோப்பு அணுகலை அனுமதிக்கவா?</string>
+    <string name="file_access_body">ஒரு புகைப்படம் அல்லது ஆவணத்தில் வேலை செய்ய, நீங்கள் தேர்ந்தெடுப்பவற்றை மட்டுமே Mr File Fixit திறக்கும். உங்கள் போனின் மற்ற கோப்புகளை அது ஒருபோதும் பார்க்காது.</string>
+    <string name="file_access_privacy">அனைத்தும் இந்த போனிலேயே நடக்கும். எதுவும் பதிவேற்றப்படாது, பகிரப்படாது: இந்த ஆப்பிற்கு இணைய அணுகல் இல்லை.</string>
+    <string name="file_access_allow">அனுமதி</string>
+    <string name="file_access_not_now">இப்போது வேண்டாம்</string>
 </resources>

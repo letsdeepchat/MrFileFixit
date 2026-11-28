@@ -38,6 +38,7 @@ import com.mrfilefixit.core.ui.navigation.ReportInnerScreen
 import com.mrfilefixit.core.ui.share.shareFile
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.feature.exam.R
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 /**
@@ -57,7 +58,7 @@ fun ExamListDetail(
     val navigator = rememberListDetailPaneScaffoldNavigator<String>()
     val scope = rememberCoroutineScope()
     val pickerViewModel: ExamPickerViewModel = hiltViewModel()
-    val pickerState by pickerViewModel.state.collectAsStateWithLifecycle()
+    val pickerState by pickerViewModel.state.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
     val selectedId = navigator.currentDestination?.contentKey
     // One pane (phones, split screen): the detail replaces the list, so it needs a visible back button.
     val singlePane = navigator.scaffoldValue[ListDetailPaneScaffoldRole.List] == PaneAdaptedValue.Hidden
@@ -117,7 +118,7 @@ private fun ExamFlowRoute(
     val viewModel = hiltViewModel<ExamFlowViewModel, ExamFlowViewModel.Factory>(key = profileId) { factory ->
         factory.create(profileId)
     }
-    val state by viewModel.state.collectAsStateWithLifecycle()
+    val state by viewModel.state.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
     val context = LocalContext.current
     val snackbar = remember { SnackbarHostState() }
     val chooserTitle = stringResource(CoreR.string.share_chooser_title)

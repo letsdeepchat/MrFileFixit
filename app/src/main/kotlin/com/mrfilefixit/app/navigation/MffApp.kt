@@ -15,7 +15,11 @@ import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.WindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,6 +48,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.window.core.layout.WindowSizeClass
 import com.mrfilefixit.app.BuildConfig
 import com.mrfilefixit.app.R
 import com.mrfilefixit.app.home.HomeScreen
@@ -111,8 +116,17 @@ fun MffApp() {
     val selected = selectedTab(destination, pagerState)
     // Six labels fit at normal text sizes. With large text (130% and up) they would be cut off, so only the selected
     // item keeps its label and the others are read out from their icons' descriptions.
-    val compactLabels = LocalDensity.current.fontScale >= LARGE_FONT_SCALE
+    val adaptiveInfo = currentWindowAdaptiveInfo()
+    val layoutType = navigationLayout(adaptiveInfo)
+    val shortRail = layoutType == NavigationSuiteType.NavigationRail &&
+        !adaptiveInfo.windowSizeClass.isHeightAtLeastBreakpoint(TALL_RAIL_DP)
+    val largeText = LocalDensity.current.fontScale >= LARGE_FONT_SCALE
+    val compactLabels = largeText || shortRail
+    // A phone held sideways with large text has room for six icons only: a label there would push the last tab off
+    // the rail, so every tab is an icon, read out by its description, and the selected one is marked by its pill.
+    val iconsOnly = largeText && shortRail
     NavigationSuiteScaffold(
+        layoutType = layoutType,
         // Exposes test tags as resource ids so UiAutomator (Baseline Profile, Macrobenchmark) can find them.
         modifier = Modifier.semantics { testTagsAsResourceId = true },
         navigationSuiteItems = {
@@ -127,17 +141,22 @@ fun MffApp() {
                         scope.showTab(pagerState, top.ordinal)
                     },
                     icon = {
-                        val description = stringResource(top.label).takeIf { compactLabels && selected != top }
+                        val description = stringResource(top.label)
+                            .takeIf { iconsOnly || (compactLabels && selected != top) }
                         Icon(top.icon, contentDescription = description)
                     },
                     alwaysShowLabel = !compactLabels,
-                    label = {
-                        Text(
-                            stringResource(top.shortLabel),
-                            style = NavLabelStyle,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+                    label = if (iconsOnly) {
+                        null
+                    } else {
+                        {
+                            Text(
+                                stringResource(top.shortLabel),
+                                style = NavLabelStyle,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     },
                     modifier = Modifier.testTag("nav_${top.name.lowercase()}"),
                 )
@@ -177,6 +196,18 @@ fun MffApp() {
             }
         }
     }
+}
+
+/**
+ * A bottom bar on phones held upright, a rail at the side whenever the window is wide. The library default keeps the
+ * bottom bar on a phone held sideways (its height is "compact"), where the bar and the top bar then leave only a thin
+ * strip for the screen; the rail gives that height back. A half-folded (tabletop) phone keeps the library's choice.
+ */
+private fun navigationLayout(info: WindowAdaptiveInfo): NavigationSuiteType = when {
+    info.windowPosture.isTabletop -> NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(info)
+    info.windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND) ->
+        NavigationSuiteType.NavigationRail
+    else -> NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(info)
 }
 
 @Composable
@@ -242,6 +273,9 @@ private fun NavHostController.openOcr(uris: List<String> = emptyList()) {
 private const val PDF_COMPRESS = "COMPRESS"
 
 private const val LARGE_FONT_SCALE = 1.3f
+
+/** Below this window height the rail shows only the selected tab's label, so all six tabs fit. */
+private const val TALL_RAIL_DP = 480
 
 /** 11 sp medium with slight tracking: readable, and short enough that every caption stays on one line. */
 private val NavLabelStyle = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.2.sp)

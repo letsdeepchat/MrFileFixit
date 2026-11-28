@@ -75,9 +75,9 @@
     <string name="pdf_upload_merge_title">PDF രേഖകൾ തിരഞ്ഞെടുക്കാൻ ടാപ്പ് ചെയ്യുക</string>
     <string name="pdf_upload_merge_subtitle">ഇഷ്ടമുള്ള ക്രമത്തിൽ ലയിപ്പിക്കാൻ രണ്ടോ അതിലധികമോ ഫയലുകൾ തിരഞ്ഞെടുക്കുക</string>
     <string name="pdf_upload_images_title">ചിത്രങ്ങൾ തിരഞ്ഞെടുക്കാൻ ടാപ്പ് ചെയ്യുക</string>
-    <string name="pdf_upload_images_subtitle">JPG, PNG അല്ലെങ്കിൽ WebP • ഓരോ ചിത്രവും ഒരു പേജ്</string>
+    <string name="pdf_upload_images_subtitle">JPG, PNG, WebP അല്ലെങ്കിൽ HEIC • ഓരോ ചിത്രവും ഒരു പേജ്</string>
     <string name="pdf_upload_single_title">ഒരു PDF തിരഞ്ഞെടുക്കാൻ ടാപ്പ് ചെയ്യുക</string>
-    <string name="pdf_upload_single_subtitle">പരമാവധി 50 MB • PDF ഫോർമാറ്റ് മാത്രം</string>
+    <string name="pdf_upload_single_subtitle">PDF ഫോർമാറ്റ് മാത്രം</string>
     <plurals name="pdf_files_selected">
         <item quantity="one">%1$d ഫയൽ തിരഞ്ഞെടുത്തു</item>
         <item quantity="other">%1$d ഫയലുകൾ തിരഞ്ഞെടുത്തു</item>
@@ -178,4 +178,6 @@
         <item quantity="one">%1$d പേജ് പുതിയ PDF ആയി സേവ് ചെയ്യുക</item>
         <item quantity="other">%1$d പേജുകൾ പുതിയ PDF ആയി സേവ് ചെയ്യുക</item>
     </plurals>
+    <string name="pdf_convert_note_excel_to_pdf">ഓരോ ഷീറ്റും അതിന്റെ സെല്ലുകളിൽ കാണുന്ന മൂല്യങ്ങളോടെ ഒരു പട്ടികയാകും. ചാർട്ടുകളും ചിത്രങ്ങളും നിലനിർത്തില്ല. എല്ലാം നിങ്ങളുടെ ഫോണിൽ തന്നെ.</string>
+    <string name="pdf_password_protected">പാസ്‌വേഡ് സംരക്ഷിതം</string>
 </resources>

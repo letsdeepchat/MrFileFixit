@@ -46,6 +46,7 @@ import com.mrfilefixit.core.ui.components.SectionHeader
 import com.mrfilefixit.core.ui.components.ToolScaffold
 import com.mrfilefixit.core.ui.components.UploadDropZone
 import com.mrfilefixit.core.ui.format.formatBytes
+import com.mrfilefixit.core.ui.permission.rememberFileAccessGate
 import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
@@ -76,7 +77,7 @@ internal fun OcrScreen(
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         actions.onPick(uris.map { it.toString() })
     }
-    val pick = { picker.launch(PICKER_TYPES) }
+    val pick = rememberFileAccessGate { picker.launch(PICKER_TYPES) }
     ToolScaffold(
         title = stringResource(R.string.ocr_title),
         modifier = modifier,

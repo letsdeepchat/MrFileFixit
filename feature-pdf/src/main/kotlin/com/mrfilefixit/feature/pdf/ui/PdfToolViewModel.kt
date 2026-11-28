@@ -141,6 +141,8 @@ data class PdfToolUiState(
     val info: PdfInfo? = null,
     /** Page count per picked PDF (by URI), for the merge list. Missing while loading. */
     val pageCounts: Map<String, Int> = emptyMap(),
+    /** Merge: files that need a password, marked in the list so the user knows which one to unlock first. */
+    val protectedFiles: Set<String> = emptySet(),
     val sizeTarget: KbTarget? = null,
     val options: PdfOptions = PdfOptions(),
     val inputError: AppError? = null,
@@ -269,9 +271,19 @@ class PdfToolViewModel @AssistedInject constructor(
     private suspend fun loadPageCount(file: FileRef) {
         getInfo(file).fold(
             onSuccess = { info ->
-                mutableState.update { it.copy(pageCounts = it.pageCounts + (file.uri to info.pageCount)) }
+                mutableState.update {
+                    if (info.encrypted) {
+                        it.copy(protectedFiles = it.protectedFiles + file.uri)
+                    } else {
+                        it.copy(pageCounts = it.pageCounts + (file.uri to info.pageCount))
+                    }
+                }
             },
-            onFailure = {},
+            onFailure = { error ->
+                if (error == AppError.PasswordRequired) {
+                    mutableState.update { it.copy(protectedFiles = it.protectedFiles + file.uri) }
+                }
+            },
         )
     }
 
@@ -353,9 +365,14 @@ class PdfToolViewModel @AssistedInject constructor(
             }
             PdfTool.ORGANIZE -> s.organizedPages.takeIf { it.isNotEmpty() }
                 ?.let { success(PdfOperation.SelectPages(first, it, dir, "$base-pages")) }
-                ?: failure(AppError.InvalidPageSelection(pageCount))
-            PdfTool.DELETE -> pages().map { remove ->
-                PdfOperation.SelectPages(first, (1..pageCount).filterNot { it in remove.toSet() }, dir, "$base-edited")
+                ?: failure(AppError.NoPagesPicked)
+            PdfTool.DELETE -> pages().flatMap { remove ->
+                val keep = (1..pageCount).filterNot { it in remove.toSet() }
+                if (keep.isEmpty()) {
+                    failure(AppError.AllPagesRemoved)
+                } else {
+                    success(PdfOperation.SelectPages(first, keep, dir, "$base-edited"))
+                }
             }
             PdfTool.ROTATE -> pages().map { PdfOperation.Rotate(first, it.toSet(), o.degrees, dir, "$base-rotated") }
             PdfTool.COMPRESS -> success(PdfOperation.Compress(first, o.level, dir, "$base-compressed", o.grayscale))

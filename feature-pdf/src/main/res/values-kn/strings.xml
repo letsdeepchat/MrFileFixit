@@ -75,9 +75,9 @@
     <string name="pdf_upload_merge_title">PDF ದಾಖಲೆಗಳನ್ನು ಆರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
     <string name="pdf_upload_merge_subtitle">ನಿಮ್ಮ ಆಯ್ಕೆಯ ಕ್ರಮದಲ್ಲಿ ವಿಲೀನಗೊಳಿಸಲು ಎರಡು ಅಥವಾ ಹೆಚ್ಚು ಫೈಲ್‌ಗಳನ್ನು ಆರಿಸಿ</string>
     <string name="pdf_upload_images_title">ಚಿತ್ರಗಳನ್ನು ಆರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
-    <string name="pdf_upload_images_subtitle">JPG, PNG ಅಥವಾ WebP • ಪ್ರತಿ ಚಿತ್ರ ಒಂದು ಪುಟ</string>
+    <string name="pdf_upload_images_subtitle">JPG, PNG, WebP ಅಥವಾ HEIC • ಪ್ರತಿ ಚಿತ್ರ ಒಂದು ಪುಟ</string>
     <string name="pdf_upload_single_title">ಒಂದು PDF ಆರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
-    <string name="pdf_upload_single_subtitle">ಗರಿಷ್ಠ 50 MB • PDF ಫಾರ್ಮ್ಯಾಟ್ ಮಾತ್ರ</string>
+    <string name="pdf_upload_single_subtitle">PDF ಫಾರ್ಮ್ಯಾಟ್ ಮಾತ್ರ</string>
     <plurals name="pdf_files_selected">
         <item quantity="one">%1$d ಫೈಲ್ ಆಯ್ಕೆಯಾಗಿದೆ</item>
         <item quantity="other">%1$d ಫೈಲ್‌ಗಳು ಆಯ್ಕೆಯಾಗಿವೆ</item>
@@ -178,4 +178,6 @@
         <item quantity="one">%1$d ಪುಟವನ್ನು ಹೊಸ PDF ಆಗಿ ಉಳಿಸಿ</item>
         <item quantity="other">%1$d ಪುಟಗಳನ್ನು ಹೊಸ PDF ಆಗಿ ಉಳಿಸಿ</item>
     </plurals>
+    <string name="pdf_convert_note_excel_to_pdf">ಪ್ರತಿ ಶೀಟ್ ಅದರ ಕೋಶಗಳಲ್ಲಿ ಕಾಣುವ ಮೌಲ್ಯಗಳೊಂದಿಗೆ ಒಂದು ಕೋಷ್ಟಕವಾಗುತ್ತದೆ. ಚಾರ್ಟ್‌ಗಳು ಮತ್ತು ಚಿತ್ರಗಳನ್ನು ಉಳಿಸುವುದಿಲ್ಲ. ಎಲ್ಲವೂ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.</string>
+    <string name="pdf_password_protected">ಪಾಸ್‌ವರ್ಡ್ ರಕ್ಷಿತ</string>
 </resources>

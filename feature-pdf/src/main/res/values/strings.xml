@@ -75,9 +75,9 @@
     <string name="pdf_upload_merge_title">Tap to select PDF documents</string>
     <string name="pdf_upload_merge_subtitle">Select two or more files to merge in custom order</string>
     <string name="pdf_upload_images_title">Tap to select images</string>
-    <string name="pdf_upload_images_subtitle">JPG, PNG or WebP • Each image becomes one page</string>
+    <string name="pdf_upload_images_subtitle">JPG, PNG, WebP or HEIC • Each image becomes one page</string>
     <string name="pdf_upload_single_title">Tap to select a PDF</string>
-    <string name="pdf_upload_single_subtitle">Max file size 50 MB • PDF format only</string>
+    <string name="pdf_upload_single_subtitle">PDF format only</string>
     <plurals name="pdf_files_selected">
         <item quantity="one">%1$d file selected</item>
         <item quantity="other">%1$d files selected</item>
@@ -178,4 +178,6 @@
         <item quantity="one">Save %1$d page as a new PDF</item>
         <item quantity="other">Save %1$d pages as a new PDF</item>
     </plurals>
+    <string name="pdf_convert_note_excel_to_pdf">Each sheet becomes a table with the values shown in its cells. Charts and pictures are not kept. Everything stays on your phone.</string>
+    <string name="pdf_password_protected">Password protected</string>
 </resources>

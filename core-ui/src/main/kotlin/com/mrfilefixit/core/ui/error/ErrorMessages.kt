@@ -37,6 +37,8 @@ fun appErrorMessage(error: AppError): String = when (error) {
     AppError.PasswordRequired -> stringResource(R.string.error_password_required)
     AppError.WrongPassword -> stringResource(R.string.error_wrong_password)
     is AppError.InvalidPageSelection -> stringResource(R.string.error_invalid_pages, error.pageCount)
+    AppError.AllPagesRemoved -> stringResource(R.string.error_all_pages_removed)
+    AppError.NoPagesPicked -> stringResource(R.string.error_no_pages_picked)
     is AppError.TargetSizeUnreachable -> stringResource(
         R.string.error_target_unreachable,
         formatBytes(error.minBytes),
@@ -47,7 +49,10 @@ fun appErrorMessage(error: AppError): String = when (error) {
     AppError.PermissionDenied -> stringResource(R.string.error_permission)
     AppError.StorageFull -> stringResource(R.string.error_storage_full)
     AppError.OutOfMemory -> stringResource(R.string.error_out_of_memory)
-    is AppError.FeatureUnavailable -> stringResource(R.string.error_feature_unavailable)
+    is AppError.FeatureUnavailable -> when (error.feature) {
+        AppError.Feature.DOCUMENT_SCANNER -> stringResource(R.string.error_scanner_unavailable)
+        else -> stringResource(R.string.error_feature_unavailable)
+    }
     AppError.AlreadyOptimized -> stringResource(R.string.error_already_optimized)
     AppError.DocumentProtected -> stringResource(R.string.error_document_protected)
     AppError.DocumentTooComplex -> stringResource(R.string.error_document_too_complex)

@@ -4,6 +4,7 @@ import com.mrfilefixit.core.domain.file.FileRef
 import com.mrfilefixit.core.domain.file.OutputFile
 import com.mrfilefixit.core.domain.image.BatchOutcome
 import com.mrfilefixit.core.domain.image.EncodeTarget
+import com.mrfilefixit.core.domain.image.FormatPolicy
 import com.mrfilefixit.core.domain.image.ImageBatchSpec
 import com.mrfilefixit.core.domain.image.ImageEffects
 import com.mrfilefixit.core.domain.image.ImageFormat
@@ -34,6 +35,12 @@ internal data class BatchJobDto(
     val effects: ImageEffects? = null,
     /** Remove metadata: the groups to take out; absent means all of them (jobs from before the choice). */
     val removeMetadata: List<String>? = null,
+    /** Absent in jobs written before tools kept each photo's own format. */
+    val formatPolicy: String = FormatPolicy.FIXED.name,
+    /** Exam sizes may pad a JPEG up to the lower bound. */
+    val allowPadding: Boolean = false,
+    /** Exam sizes have fixed pixel dimensions and must not shrink; older jobs always allowed it. */
+    val allowDownscale: Boolean = true,
 )
 
 @Serializable
@@ -72,6 +79,9 @@ internal object BatchSpecSerialization {
             suffix = spec.suffix,
             effects = spec.effects.takeUnless { it.isNone },
             removeMetadata = spec.removeMetadata.takeUnless { it == MetadataGroup.ALL }?.map { it.name },
+            formatPolicy = spec.formatPolicy.name,
+            allowPadding = (spec.output.target as? EncodeTarget.SizeRange)?.allowPadding == true,
+            allowDownscale = (spec.output.target as? EncodeTarget.SizeRange)?.allowDownscale ?: true,
         ),
     )
 
@@ -79,7 +89,12 @@ internal object BatchSpecSerialization {
         val dto = json.decodeFromString(BatchJobDto.serializer(), text)
         val target = when {
             dto.original -> EncodeTarget.Original
-            dto.maxBytes != null -> EncodeTarget.SizeRange(dto.minBytes ?: 0, dto.maxBytes, allowDownscale = true)
+            dto.maxBytes != null -> EncodeTarget.SizeRange(
+                dto.minBytes ?: 0,
+                dto.maxBytes,
+                allowPadding = dto.allowPadding,
+                allowDownscale = dto.allowDownscale,
+            )
             else -> EncodeTarget.Quality(dto.quality ?: OutputSpec.DEFAULT_QUALITY)
         }
         return dto.sources.map { FileRef(it.uri, it.name, it.mime, it.size) } to ImageBatchSpec(
@@ -91,6 +106,7 @@ internal object BatchSpecSerialization {
                 ?.mapNotNull { name -> MetadataGroup.entries.firstOrNull { it.name == name } }
                 ?.toSet()
                 ?: MetadataGroup.ALL,
+            formatPolicy = FormatPolicy.entries.firstOrNull { it.name == dto.formatPolicy } ?: FormatPolicy.FIXED,
         )
     }
 

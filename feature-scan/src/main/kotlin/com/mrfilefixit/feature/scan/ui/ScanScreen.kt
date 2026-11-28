@@ -95,6 +95,7 @@ import com.mrfilefixit.core.ui.components.ToolScaffold
 import com.mrfilefixit.core.ui.format.formatBytes
 import com.mrfilefixit.core.ui.navigation.ReportInnerScreen
 import com.mrfilefixit.core.ui.navigation.rememberGuardedBack
+import com.mrfilefixit.core.ui.permission.rememberFileAccessGate
 import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.share.findActivity
 import com.mrfilefixit.core.ui.theme.Dimens
@@ -188,6 +189,7 @@ internal fun ScanScreen(
     val ocrPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         actions.onPickOcr(uris.map { it.toString() })
     }
+    val pickForOcr = rememberFileAccessGate { ocrPicker.launch(arrayOf("image/*", "application/pdf")) }
     // Quick photo: the system camera's own shutter, instant, then the same clean-up filters. Kept across process
     // death, since the camera app often pushes this one out of memory.
     var quickPhotoUri by rememberSaveable { mutableStateOf<String?>(null) }
@@ -263,7 +265,7 @@ internal fun ScanScreen(
                         icon = Icons.AutoMirrored.Filled.TextSnippet,
                         title = stringResource(R.string.scan_storage_title),
                         subtitle = stringResource(R.string.scan_storage_subtitle),
-                        onClick = { ocrPicker.launch(arrayOf("image/*", "application/pdf")) },
+                        onClick = pickForOcr,
                         modifier = Modifier.testTag("scan_storage"),
                     )
                     state.inputError?.let { error ->

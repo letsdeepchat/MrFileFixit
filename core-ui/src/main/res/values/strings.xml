@@ -130,4 +130,12 @@
     <string name="preview_page_of">Page %1$d of %2$d</string>
     <string name="preview_previous_page">Previous page</string>
     <string name="preview_next_page">Next page</string>
+    <string name="error_all_pages_removed">You cannot delete every page. Leave at least one page unpicked.</string>
+    <string name="error_no_pages_picked">Pick at least one page to keep.</string>
+    <string name="error_scanner_unavailable">The document scanner is not available on this phone. Use Quick photo, or pick a saved photo instead.</string>
+    <string name="file_access_title">Allow file access?</string>
+    <string name="file_access_body">To work on a photo or document, Mr File Fixit opens the ones you pick. It sees only those files, never the rest of your phone.</string>
+    <string name="file_access_privacy">Everything happens on this phone. Nothing is uploaded or shared: the app has no internet access.</string>
+    <string name="file_access_allow">Allow</string>
+    <string name="file_access_not_now">Not now</string>
 </resources>

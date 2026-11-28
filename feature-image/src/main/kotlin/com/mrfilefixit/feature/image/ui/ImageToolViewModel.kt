@@ -19,6 +19,7 @@ import com.mrfilefixit.core.domain.image.BatchImageUseCase
 import com.mrfilefixit.core.domain.image.BatchOutcome
 import com.mrfilefixit.core.domain.image.CropMath
 import com.mrfilefixit.core.domain.image.EncodeTarget
+import com.mrfilefixit.core.domain.image.FormatPolicy
 import com.mrfilefixit.core.domain.image.ImageBatchSpec
 import com.mrfilefixit.core.domain.image.ImageEffects
 import com.mrfilefixit.core.domain.image.ImageFormat
@@ -235,7 +236,10 @@ class ImageToolViewModel @Inject constructor(
         mutableState.update { it.copy(presets = presets) }
         val requested = presets.firstOrNull { it.spec != null && it.id == "${route.examId}:${route.document}" }
         if (requested != null) {
-            mutableState.update { it.copy(tool = ImageTool.RESIZE) }
+            // The exam's KB limit also fills Compress, as the exam screen promises "pixel and KB limits already set".
+            // It is the safe top of the range (under both the 1000 and the 1024 reading of a KB), like Resize aims for.
+            val maxKb = requested.spec?.targetBytes?.last?.div(KIB)?.takeIf { it > 0 }?.toString().orEmpty()
+            mutableState.update { it.copy(tool = ImageTool.RESIZE, options = it.options.copy(targetKb = maxKb)) }
             onResizeEdit(ResizeEdit.Preset(requested))
         }
     }
@@ -315,6 +319,12 @@ class ImageToolViewModel @Inject constructor(
                             options = it.options.copy(crop = NormalizedRect.FULL, erase = EraseOptions()),
                         )
                     }
+                    // Say "too large" right away instead of after Process; a batch still runs and skips that file.
+                    val tooLarge = described.value.firstNotNullOfOrNull {
+                        (limits.checkFileSize(it.sizeBytes) as? Result.Failure)?.error
+                    }
+                    if (tooLarge != null) mutableState.update { it.copy(inputError = tooLarge) }
+                    if (tooLarge != null && described.value.size == 1) return@launch
                     imageProcessor.readInfo(described.value.first()).fold(
                         onSuccess = { info ->
                             mutableState.update {
@@ -523,9 +533,11 @@ class ImageToolViewModel @Inject constructor(
                 val range = examSpec.targetBytes
                 OutputSpec(ImageFormat.JPEG, EncodeTarget.SizeRange(range.first, range.last, allowPadding = true))
             } else {
-                OutputSpec(o.format, quality)
+                // Resize has no format choice: keep the photo's own (JPEG only when the phone cannot write it).
+                OutputSpec(ImageFormat.JPEG, quality)
             },
             "-resized",
+            formatPolicy = if (examSpec != null) FormatPolicy.FIXED else FormatPolicy.SOURCE,
         )
 
     private fun buildSpec(s: ImageToolUiState): ImageBatchSpec {
@@ -534,11 +546,18 @@ class ImageToolViewModel @Inject constructor(
         val examSpec = s.activePreset?.spec
         return when (s.tool) {
             ImageTool.RESIZE -> resizeSpec(o, examSpec, quality, s.resizeFrame)
-            ImageTool.CROP -> ImageBatchSpec(listOf(ImageOp.Crop(o.crop)), OutputSpec(o.format, quality), "-cropped")
+            // Crop, Rotate and Compress have no format choice either, so they keep each photo's own format.
+            ImageTool.CROP -> ImageBatchSpec(
+                listOf(ImageOp.Crop(o.crop)),
+                OutputSpec(ImageFormat.JPEG, quality),
+                "-cropped",
+                formatPolicy = FormatPolicy.SOURCE,
+            )
             ImageTool.ROTATE -> ImageBatchSpec(
                 listOf(ImageOp.Rotate(o.degrees)),
-                OutputSpec(o.format, quality),
+                OutputSpec(ImageFormat.JPEG, quality),
                 "-rotated",
+                formatPolicy = FormatPolicy.SOURCE,
             )
             ImageTool.COMPRESS -> {
                 val kb = o.targetKb.toLongOrNull()?.takeIf { it > 0 }
@@ -547,8 +566,13 @@ class ImageToolViewModel @Inject constructor(
                 } else {
                     quality
                 }
-                val format = if (o.format == ImageFormat.PNG) ImageFormat.JPEG else o.format
-                ImageBatchSpec(emptyList(), OutputSpec(format, target), "-compressed")
+                // A PNG has no quality setting, so it comes out as JPEG to get smaller.
+                ImageBatchSpec(
+                    emptyList(),
+                    OutputSpec(ImageFormat.JPEG, target),
+                    "-compressed",
+                    formatPolicy = FormatPolicy.SOURCE_LOSSY,
+                )
             }
             ImageTool.CONVERT -> ImageBatchSpec(emptyList(), OutputSpec(o.format, quality), "")
             ImageTool.EDIT -> ImageBatchSpec(

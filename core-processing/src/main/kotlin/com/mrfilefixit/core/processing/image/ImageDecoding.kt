@@ -4,6 +4,7 @@ import android.content.ContentResolver
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.BitmapRegionDecoder
+import android.graphics.ImageDecoder
 import android.graphics.Rect
 import android.os.Build
 import androidx.core.net.toUri
@@ -23,6 +24,7 @@ import com.mrfilefixit.core.processing.io.UnsupportedImageException
 import com.mrfilefixit.core.processing.io.openLimited
 import java.io.IOException
 import javax.inject.Inject
+import javax.inject.Singleton
 import kotlin.math.roundToInt
 
 /** Header facts in raw (stored) orientation. */
@@ -44,10 +46,14 @@ internal data class RawImageInfo(
  * Decodes only what is needed: headers first, then the cropped region at a power-of-two sample size.
  * Every read is bounded by [InputLimits.maxFileBytes].
  */
+@Singleton
 internal class ImageDecoding @Inject constructor(
     private val resolver: ContentResolver,
     private val limits: InputLimits,
 ) {
+    /** Sources already decoded in full once, so previews and the real run do not check them again. */
+    private val verified = LinkedHashSet<String>()
+
     /** Reads headers and enforces [InputLimits] before any pixel is decoded. */
     fun readRawInfo(uri: String): RawImageInfo {
         val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -62,6 +68,7 @@ internal class ImageDecoding @Inject constructor(
         }
         val dimensionCheck = limits.checkDimensions(options.outWidth, options.outHeight)
         if (dimensionCheck is Result.Failure) throw InputRejectedException(dimensionCheck.error)
+        verifyComplete(uri, options.outWidth, options.outHeight)
         val exif = readExif(uri)
         val format = ImageFormat.fromMimeType(mime)
         val metadata = (exif?.let(::summaryOf) ?: MetadataSummary.NONE)
@@ -76,6 +83,35 @@ internal class ImageDecoding @Inject constructor(
             hasExif = (exif?.let { e -> METADATA_TAGS.any(e::hasAttribute) } ?: false) || !metadata.isEmpty,
             metadata = metadata,
         )
+    }
+
+    /**
+     * Headers alone pass for a cut-off download or a half-copied photo, which then decodes to a mostly grey picture.
+     * A small sampled decode of the whole file catches that, so the user hears "damaged or incomplete" instead of
+     * getting a broken result. Android 8 has no decoder that reports this, so those phones skip the check.
+     */
+    private fun verifyComplete(uri: String, width: Int, height: Int) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return
+        synchronized(verified) { if (uri in verified) return }
+        val sample = maxOf(1, maxOf(width, height) / VERIFY_SIDE)
+        try {
+            val source = ImageDecoder.createSource(resolver, uri.toUri())
+            ImageDecoder.decodeBitmap(source) { decoder, _, _ ->
+                decoder.setTargetSampleSize(sample)
+                decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                decoder.memorySizePolicy = ImageDecoder.MEMORY_POLICY_LOW_RAM
+            }.recycle()
+        } catch (e: ImageDecoder.DecodeException) {
+            if (e.error == ImageDecoder.DecodeException.SOURCE_INCOMPLETE ||
+                e.error == ImageDecoder.DecodeException.SOURCE_MALFORMED_DATA
+            ) {
+                throw CorruptImageException()
+            }
+        }
+        synchronized(verified) {
+            if (verified.size >= VERIFIED_CACHE) verified.remove(verified.first())
+            verified += uri
+        }
     }
 
     /**
@@ -213,6 +249,10 @@ internal class ImageDecoding @Inject constructor(
 
     private companion object {
         const val HEAP_FRACTION = 4
+
+        /** Longest side of the throwaway decode that proves the whole file is there. */
+        const val VERIFY_SIDE = 256
+        const val VERIFIED_CACHE = 32
         const val MAX_XMP_BYTES = 1 shl 20
         const val IPTC_SCAN_BYTES = 256 * 1024
 

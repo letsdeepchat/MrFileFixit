@@ -55,4 +55,6 @@
     <string name="support_paypal_copied">ID de PayPal copiado. Pégalo en la app de PayPal para enviar.</string>
     <string name="support_privacy">Los pagos se hacen solo en tu propia app de UPI o PayPal. Mr File Fixit nunca ve datos de pago y no registra nada.</string>
     <string name="support_thanks">¡Gracias por mantener viva una app gratuita y privada!</string>
+    <string name="settings_file_access">Permitir el acceso a archivos</string>
+    <string name="settings_file_access_body">Las herramientas abren solo las fotos y archivos que eliges. Desactívalo para que se te pregunte de nuevo antes del siguiente.</string>
 </resources>

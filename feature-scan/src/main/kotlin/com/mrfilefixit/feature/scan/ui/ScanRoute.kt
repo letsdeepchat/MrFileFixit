@@ -23,6 +23,7 @@ import com.mrfilefixit.core.ui.error.ErrorSnackbarEffect
 import com.mrfilefixit.core.ui.share.shareFile
 import com.mrfilefixit.core.ui.share.shareText
 import com.mrfilefixit.feature.scan.R
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 /** The Scan tab. With pages or text on screen it is an inner screen whose back button starts over. */
@@ -32,7 +33,7 @@ fun ScanTab(
     modifier: Modifier = Modifier,
     viewModel: ScanViewModel = hiltViewModel(),
 ) {
-    val state by viewModel.state.collectAsStateWithLifecycle()
+    val state by viewModel.state.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()

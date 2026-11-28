@@ -55,4 +55,6 @@
     <string name="support_paypal_copied">PayPal ID ನಕಲಿಸಲಾಗಿದೆ. ಕಳುಹಿಸಲು PayPal ಆ್ಯಪ್‌ನಲ್ಲಿ ಅಂಟಿಸಿ.</string>
     <string name="support_privacy">ಪಾವತಿಗಳು ನಿಮ್ಮ ಸ್ವಂತ UPI ಅಥವಾ PayPal ಆ್ಯಪ್‌ನಲ್ಲಿ ಮಾತ್ರ ನಡೆಯುತ್ತವೆ. Mr File Fixit ಪಾವತಿ ವಿವರಗಳನ್ನು ನೋಡುವುದಿಲ್ಲ ಮತ್ತು ಏನನ್ನೂ ದಾಖಲಿಸುವುದಿಲ್ಲ.</string>
     <string name="support_thanks">ಉಚಿತ, ಖಾಸಗಿ ಆ್ಯಪ್ ಮುಂದುವರಿಯಲು ಸಹಾಯ ಮಾಡಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು!</string>
+    <string name="settings_file_access">ಫೈಲ್ ಪ್ರವೇಶಕ್ಕೆ ಅನುಮತಿ</string>
+    <string name="settings_file_access_body">ನೀವು ಆಯ್ಕೆಮಾಡಿದ ಫೋಟೋಗಳು ಮತ್ತು ಫೈಲ್‌ಗಳನ್ನು ಮಾತ್ರ ಟೂಲ್‌ಗಳು ತೆರೆಯುತ್ತವೆ. ಮುಂದಿನದಕ್ಕೆ ಮೊದಲು ಮತ್ತೆ ಕೇಳಲು ಇದನ್ನು ಆಫ್ ಮಾಡಿ.</string>
 </resources>

@@ -83,9 +83,9 @@
     <string name="pdf_upload_merge_title">انقر لاختيار مستندات PDF</string>
     <string name="pdf_upload_merge_subtitle">اختر ملفين أو أكثر لدمجها بالترتيب الذي تريده</string>
     <string name="pdf_upload_images_title">انقر لاختيار الصور</string>
-    <string name="pdf_upload_images_subtitle">JPG أو PNG أو WebP • كل صورة تصبح صفحة</string>
+    <string name="pdf_upload_images_subtitle">JPG أو PNG أو WebP أو HEIC • كل صورة تصبح صفحة</string>
     <string name="pdf_upload_single_title">انقر لاختيار ملف PDF</string>
-    <string name="pdf_upload_single_subtitle">الحد الأقصى 50 م.ب • صيغة PDF فقط</string>
+    <string name="pdf_upload_single_subtitle">صيغة PDF فقط</string>
     <plurals name="pdf_files_selected">
         <item quantity="zero">%1$d ملف محدد</item>
         <item quantity="one">ملف واحد محدد (%1$d)</item>
@@ -222,4 +222,6 @@
         <item quantity="many">حفظ %1$d صفحة كملف PDF جديد</item>
         <item quantity="other">حفظ %1$d صفحة كملف PDF جديد</item>
     </plurals>
+    <string name="pdf_convert_note_excel_to_pdf">تتحول كل ورقة إلى جدول بالقيم الظاهرة في خلاياها. لا يُحتفظ بالمخططات والصور. كل شيء يبقى على هاتفك.</string>
+    <string name="pdf_password_protected">محمي بكلمة مرور</string>
 </resources>

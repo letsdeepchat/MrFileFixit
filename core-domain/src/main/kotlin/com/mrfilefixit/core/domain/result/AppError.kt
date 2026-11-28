@@ -32,6 +32,12 @@ sealed interface AppError {
 
     data class InvalidPageSelection(val pageCount: Int) : AppError
 
+    /** Delete pages with every page picked: a PDF needs at least one page. */
+    data object AllPagesRemoved : AppError
+
+    /** Organize with no page left on the board. */
+    data object NoPagesPicked : AppError
+
     /** Size targeting could not reach the requested range. */
     data class TargetSizeUnreachable(
         val achievedBytes: Long,

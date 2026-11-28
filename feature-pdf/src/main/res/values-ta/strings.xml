@@ -75,9 +75,9 @@
     <string name="pdf_upload_merge_title">PDF ஆவணங்களைத் தேர்ந்தெடுக்கத் தட்டவும்</string>
     <string name="pdf_upload_merge_subtitle">விருப்ப வரிசையில் இணைக்க இரண்டு அல்லது அதற்கு மேற்பட்ட கோப்புகளைத் தேர்ந்தெடுக்கவும்</string>
     <string name="pdf_upload_images_title">படங்களைத் தேர்ந்தெடுக்கத் தட்டவும்</string>
-    <string name="pdf_upload_images_subtitle">JPG, PNG அல்லது WebP • ஒவ்வொரு படமும் ஒரு பக்கம்</string>
+    <string name="pdf_upload_images_subtitle">JPG, PNG, WebP அல்லது HEIC • ஒவ்வொரு படமும் ஒரு பக்கம்</string>
     <string name="pdf_upload_single_title">ஒரு PDF-ஐத் தேர்ந்தெடுக்கத் தட்டவும்</string>
-    <string name="pdf_upload_single_subtitle">அதிகபட்சம் 50 MB • PDF வடிவம் மட்டும்</string>
+    <string name="pdf_upload_single_subtitle">PDF வடிவம் மட்டும்</string>
     <plurals name="pdf_files_selected">
         <item quantity="one">%1$d கோப்பு தேர்ந்தெடுக்கப்பட்டது</item>
         <item quantity="other">%1$d கோப்புகள் தேர்ந்தெடுக்கப்பட்டன</item>
@@ -178,4 +178,6 @@
         <item quantity="one">%1$d பக்கத்தைப் புதிய PDF ஆகச் சேமி</item>
         <item quantity="other">%1$d பக்கங்களைப் புதிய PDF ஆகச் சேமி</item>
     </plurals>
+    <string name="pdf_convert_note_excel_to_pdf">ஒவ்வொரு ஷீட்டும் அதன் கலங்களில் தெரியும் மதிப்புகளுடன் ஒரு அட்டவணையாகும். விளக்கப்படங்கள், படங்கள் வைக்கப்படாது. அனைத்தும் உங்கள் போனிலேயே இருக்கும்.</string>
+    <string name="pdf_password_protected">கடவுச்சொல் பாதுகாப்பு</string>
 </resources>

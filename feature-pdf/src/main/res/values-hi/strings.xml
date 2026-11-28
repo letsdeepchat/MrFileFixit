@@ -75,9 +75,9 @@
     <string name="pdf_upload_merge_title">PDF दस्तावेज़ चुनने के लिए टैप करें</string>
     <string name="pdf_upload_merge_subtitle">अपने क्रम में जोड़ने के लिए दो या ज़्यादा फ़ाइलें चुनें</string>
     <string name="pdf_upload_images_title">इमेज चुनने के लिए टैप करें</string>
-    <string name="pdf_upload_images_subtitle">JPG, PNG या WebP • हर इमेज एक पेज बनेगी</string>
+    <string name="pdf_upload_images_subtitle">JPG, PNG, WebP या HEIC • हर इमेज एक पेज बनेगी</string>
     <string name="pdf_upload_single_title">PDF चुनने के लिए टैप करें</string>
-    <string name="pdf_upload_single_subtitle">अधिकतम फ़ाइल साइज़ 50 MB • केवल PDF</string>
+    <string name="pdf_upload_single_subtitle">केवल PDF</string>
     <plurals name="pdf_files_selected">
         <item quantity="one">%1$d फ़ाइल चुनी गई</item>
         <item quantity="other">%1$d फ़ाइलें चुनी गईं</item>
@@ -178,4 +178,6 @@
         <item quantity="one">%1$d पेज को नई PDF में सेव करें</item>
         <item quantity="other">%1$d पेजों को नई PDF में सेव करें</item>
     </plurals>
+    <string name="pdf_convert_note_excel_to_pdf">हर शीट एक टेबल बनती है, जिसमें सेल में दिखने वाले मान रहते हैं। चार्ट और तस्वीरें नहीं रहतीं। सब कुछ आपके फ़ोन पर ही रहता है।</string>
+    <string name="pdf_password_protected">पासवर्ड से सुरक्षित</string>
 </resources>

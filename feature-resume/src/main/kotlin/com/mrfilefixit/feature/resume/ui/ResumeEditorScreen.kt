@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -39,7 +40,12 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -78,6 +84,7 @@ import com.mrfilefixit.core.ui.components.StickyActionBar
 import com.mrfilefixit.core.ui.components.ToolScaffold
 import com.mrfilefixit.core.ui.components.windowHeight
 import com.mrfilefixit.core.ui.format.formatBytes
+import com.mrfilefixit.core.ui.permission.rememberFileAccessGate
 import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
@@ -110,6 +117,21 @@ internal fun ResumeEditorScreen(
 ) {
     val resume = state.resume ?: return
     val template = remember(resume.templateId) { ResumeTemplates.byId(resume.templateId) }
+    val listState = rememberLazyListState()
+    // Export is tapped at the bottom of the screen while the result card sits far down the list, so the list
+    // scrolls to the result (or the error) once, the moment it arrives.
+    val outcomeKey = when (val job = state.export) {
+        is JobState.Success -> job.value.path
+        is JobState.Failed -> job.error.toString()
+        else -> null
+    }
+    var scrolledTo by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(outcomeKey) {
+        if (outcomeKey != null && outcomeKey != scrolledTo) {
+            scrolledTo = outcomeKey
+            listState.animateScrollToItem(EXPORT_ITEM_OFFSET + resume.sections.size)
+        }
+    }
     ToolScaffold(
         title = stringResource(R.string.resume_editor_title),
         modifier = modifier.testTag("resume_editor"),
@@ -118,6 +140,7 @@ internal fun ResumeEditorScreen(
         snackbarHost = snackbarHost,
     ) { padding ->
         LazyColumn(
+            state = listState,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
@@ -278,7 +301,7 @@ private fun PhotoCard(state: ResumeUiState, actions: ResumeEditorActions, modifi
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) actions.onPhoto(PhotoEvent.Picked(uri.toString()))
     }
-    val pick = {
+    val pick = rememberFileAccessGate {
         picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
     SectionCard(modifier) {
@@ -586,3 +609,6 @@ private fun ResumeEditorPreview() {
         ResumeEditorScreen(ResumeUiState(page = ResumePage.EDITOR, resume = resume), PreviewActions)
     }
 }
+
+/** Items above the export result: template, style, photo, contact, the sections header, then the sections and Add. */
+private const val EXPORT_ITEM_OFFSET = 6

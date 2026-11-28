@@ -113,4 +113,12 @@
     <string name="preview_page_of">ಪುಟ %1$d / %2$d</string>
     <string name="preview_previous_page">ಹಿಂದಿನ ಪುಟ</string>
     <string name="preview_next_page">ಮುಂದಿನ ಪುಟ</string>
+    <string name="error_all_pages_removed">ಎಲ್ಲ ಪುಟಗಳನ್ನು ಅಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಕನಿಷ್ಠ ಒಂದು ಪುಟವನ್ನು ಆಯ್ಕೆ ಮಾಡದೆ ಬಿಡಿ.</string>
+    <string name="error_no_pages_picked">ಉಳಿಸಲು ಕನಿಷ್ಠ ಒಂದು ಪುಟವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="error_scanner_unavailable">ಈ ಫೋನ್‌ನಲ್ಲಿ ಡಾಕ್ಯುಮೆಂಟ್ ಸ್ಕ್ಯಾನರ್ ಲಭ್ಯವಿಲ್ಲ. ಬದಲಿಗೆ ಕ್ವಿಕ್ ಫೋಟೋ ಬಳಸಿ, ಅಥವಾ ಉಳಿಸಿದ ಫೋಟೋವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="file_access_title">ಫೈಲ್ ಪ್ರವೇಶವನ್ನು ಅನುಮತಿಸಬೇಕೆ?</string>
+    <string name="file_access_body">ಫೋಟೋ ಅಥವಾ ದಾಖಲೆಯ ಮೇಲೆ ಕೆಲಸ ಮಾಡಲು, ನೀವು ಆಯ್ಕೆಮಾಡಿದವನ್ನು ಮಾತ್ರ Mr File Fixit ತೆರೆಯುತ್ತದೆ. ನಿಮ್ಮ ಫೋನ್‌ನ ಉಳಿದ ಫೈಲ್‌ಗಳನ್ನು ಅದು ಎಂದಿಗೂ ನೋಡುವುದಿಲ್ಲ.</string>
+    <string name="file_access_privacy">ಎಲ್ಲವೂ ಈ ಫೋನ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ. ಯಾವುದನ್ನೂ ಅಪ್‌ಲೋಡ್ ಅಥವಾ ಹಂಚಿಕೊಳ್ಳುವುದಿಲ್ಲ: ಆ್ಯಪ್‌ಗೆ ಇಂಟರ್ನೆಟ್ ಪ್ರವೇಶವೇ ಇಲ್ಲ.</string>
+    <string name="file_access_allow">ಅನುಮತಿಸಿ</string>
+    <string name="file_access_not_now">ಈಗ ಬೇಡ</string>
 </resources>

@@ -20,6 +20,7 @@ import com.mrfilefixit.core.ui.R as CoreR
 import com.mrfilefixit.core.ui.error.appErrorMessage
 import com.mrfilefixit.core.ui.navigation.ReportInnerScreen
 import com.mrfilefixit.core.ui.share.shareFiles
+import kotlinx.coroutines.Dispatchers
 
 /**
  * The Resume & Biodata tab: the hub (two create actions and saved drafts), then either the resume builder or
@@ -29,8 +30,8 @@ import com.mrfilefixit.core.ui.share.shareFiles
 fun ResumeTab(modifier: Modifier = Modifier) {
     val viewModel: ResumeViewModel = hiltViewModel()
     val biodataVm: BiodataViewModel = hiltViewModel()
-    val state by viewModel.state.collectAsStateWithLifecycle()
-    val biodata by biodataVm.state.collectAsStateWithLifecycle()
+    val state by viewModel.state.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
+    val biodata by biodataVm.state.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
     val context = LocalContext.current
     val snackbar = remember { SnackbarHostState() }
     val chooser = stringResource(CoreR.string.share_chooser_title)

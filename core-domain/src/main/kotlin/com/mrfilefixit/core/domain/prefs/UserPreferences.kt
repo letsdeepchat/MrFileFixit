@@ -12,6 +12,11 @@ data class UserPreferences(
     val keepMetadata: Boolean = false,
     /** The exam disclaimer was acknowledged at least once. It is still shown on every exam screen. */
     val examDisclaimerAcknowledged: Boolean = false,
+    /**
+     * The user allowed the app to open the photos and files they pick. Until then every tool shows the app's own
+     * prompt before the picker opens. No Android permission is involved: the pickers give access to one file at a time.
+     */
+    val fileAccessAllowed: Boolean = false,
 )
 
 interface UserPreferencesRepository {
@@ -24,4 +29,6 @@ interface UserPreferencesRepository {
     suspend fun setKeepMetadata(enabled: Boolean)
 
     suspend fun acknowledgeExamDisclaimer()
+
+    suspend fun setFileAccessAllowed(allowed: Boolean)
 }

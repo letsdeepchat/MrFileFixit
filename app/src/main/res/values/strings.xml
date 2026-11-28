@@ -79,4 +79,6 @@
     <string name="support_paypal_copied">PayPal ID copied. Paste it in the PayPal app to send.</string>
     <string name="support_privacy">Payments happen only in your own UPI or PayPal app. Mr File Fixit never sees payment details and records nothing.</string>
     <string name="support_thanks">Thank you for keeping a free, private app going!</string>
+    <string name="settings_file_access">Allow file access</string>
+    <string name="settings_file_access_body">Tools open only the photos and files you pick. Turn this off to be asked again before the next one.</string>
 </resources>

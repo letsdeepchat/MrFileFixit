@@ -55,4 +55,6 @@
     <string name="support_paypal_copied">تم نسخ معرّف PayPal. الصقه في تطبيق PayPal للإرسال.</string>
     <string name="support_privacy">تتم المدفوعات فقط في تطبيق UPI أو PayPal الخاص بك. لا يرى Mr File Fixit أي تفاصيل دفع ولا يسجّل أي شيء.</string>
     <string name="support_thanks">شكرًا لك على دعم تطبيق مجاني يحترم الخصوصية!</string>
+    <string name="settings_file_access">السماح بالوصول إلى الملفات</string>
+    <string name="settings_file_access_body">تفتح الأدوات الصور والملفات التي تختارها فقط. أوقف هذا الخيار ليُطلب إذنك مرة أخرى قبل الملف التالي.</string>
 </resources>

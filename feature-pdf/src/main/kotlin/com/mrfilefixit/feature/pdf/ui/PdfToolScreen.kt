@@ -89,6 +89,7 @@ import com.mrfilefixit.core.ui.components.UriImage
 import com.mrfilefixit.core.ui.components.ZoomableImageDialog
 import com.mrfilefixit.core.ui.components.rememberListReorderState
 import com.mrfilefixit.core.ui.format.formatBytes
+import com.mrfilefixit.core.ui.permission.rememberFileAccessGate
 import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
@@ -129,12 +130,12 @@ internal fun PdfToolScreen(
     val pickImages = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { uris ->
         actions.onPick(uris.map { it.toString() })
     }
-    val pickImagesWithPermission = {
+    val pickPhotos = {
         pickImages.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
-    val pick = {
+    val pick = rememberFileAccessGate {
         when {
-            tool.acceptsImages -> pickImagesWithPermission()
+            tool.acceptsImages -> pickPhotos()
             tool.conversion != null -> pickPdf.launch(tool.pickerMimeTypes)
             tool.multipleInputs -> pickPdfs.launch(arrayOf(PDF_MIME))
             else -> pickPdf.launch(arrayOf(PDF_MIME))
@@ -577,7 +578,11 @@ private fun ConversionOptionsSection(state: PdfToolUiState, actions: PdfToolActi
             actions.onOptions { it.copy(pageSize = v) }
         }, columns = 3)
     }
-    val note = if (state.tool.officeInput) R.string.pdf_convert_note_to_pdf else R.string.pdf_convert_note_from_pdf
+    val note = when {
+        state.tool == PdfTool.EXCEL_TO_PDF -> R.string.pdf_convert_note_excel_to_pdf
+        state.tool.officeInput -> R.string.pdf_convert_note_to_pdf
+        else -> R.string.pdf_convert_note_from_pdf
+    }
     Text(
         stringResource(note),
         style = MaterialTheme.typography.bodySmall,

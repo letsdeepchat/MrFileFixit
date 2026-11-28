@@ -105,4 +105,70 @@ class SlidesAndLayoutTest {
         assertEquals(1_250.5, (north[1] as SheetCell.Number).value)
         assertEquals("Annual Summary", rows[0][0].display)
     }
+
+    @Test
+    fun `right-aligned numbers stay under their left-aligned heading`() {
+        // Excel to PDF output: "Score" starts at the column's left edge, the numbers end at its right edge.
+        val glyphs = word("Name", 72f, 100f) + word("Exam", 200f, 100f) + word("Score", 300f, 100f) +
+            word("Ravi", 72f, 116f) + word("SSC", 200f, 116f) + word("88", 360f, 116f) +
+            word("Asha", 72f, 132f) + word("UPSC", 200f, 132f) + word("92", 360f, 132f)
+        val rows = TableExtraction.sheet(PdfPageText(595f, 842f, glyphs), "Page 1").rows
+        assertEquals(listOf("Name", "Exam", "Score"), rows[0].map { it.display })
+        assertEquals(3, rows[1].size)
+        assertEquals(88.0, (rows[1][2] as SheetCell.Number).value)
+        assertEquals(92.0, (rows[2][2] as SheetCell.Number).value)
+    }
+
+    @Test
+    fun `columns that share a heading row are never merged`() {
+        // Debit and Credit are never both filled in a data row, but the heading row has both.
+        val glyphs = word("Date", 72f, 100f) + word("Debit", 200f, 100f) + word("Credit", 300f, 100f) +
+            word("1 Jan", 72f, 116f) + word("500", 200f, 116f) +
+            word("2 Jan", 72f, 132f) + word("250", 300f, 132f)
+        val rows = TableExtraction.sheet(PdfPageText(595f, 842f, glyphs), "Page 1").rows
+        assertEquals(listOf("Date", "Debit", "Credit"), rows[0].map { it.display })
+        assertEquals(SheetCell.Empty, rows[2][1])
+        assertEquals(250.0, (rows[2][2] as SheetCell.Number).value)
+    }
+
+    @Test
+    fun `pdf to word rebuilds a table between its paragraphs`() {
+        val glyphs = line("Results", 72f, 80f, size = 20f, bold = true) +
+            word("Name", 72f, 120f, bold = true) + word("Exam", 200f, 120f, bold = true) +
+            word("Score", 300f, 120f, bold = true) +
+            word("Ravi", 72f, 136f) + word("SSC", 200f, 136f) + word("88", 360f, 136f) +
+            word("Asha", 72f, 152f) + word("UPSC", 200f, 152f) + word("92", 360f, 152f) +
+            line("Both passed the first round.", 72f, 200f)
+        val doc = TextLayout.toRichDocument(listOf(PdfPageText(595f, 842f, glyphs)))
+        assertEquals(3, doc.blocks.size)
+        assertEquals("Results", (doc.blocks[0] as DocParagraph).plainText)
+        val table = doc.blocks[1] as DocTable
+        val text = table.rows.map { row -> row.cells.map { (it.blocks.single() as DocParagraph).plainText } }
+        val expected = listOf(
+            listOf("Name", "Exam", "Score"),
+            listOf("Ravi", "SSC", "88"),
+            listOf("Asha", "UPSC", "92"),
+        )
+        assertEquals(expected, text)
+        assertTrue(table.rows.first().header)
+        assertEquals("Both passed the first round.", (doc.blocks[2] as DocParagraph).plainText)
+    }
+
+    @Test
+    fun `two-column prose is not mistaken for a table`() {
+        val left = listOf(
+            "The council met on Monday to",
+            "discuss the new budget for",
+            "schools across the district.",
+        )
+        val right = listOf(
+            "Parents asked for more buses",
+            "and longer library hours on",
+            "weekends during exam season.",
+        )
+        val glyphs = left.flatMapIndexed { i, t -> line(t, 72f, 100f + i * 14f) } +
+            right.flatMapIndexed { i, t -> line(t, 320f, 100f + i * 14f) }
+        val doc = TextLayout.toRichDocument(listOf(PdfPageText(595f, 842f, glyphs)))
+        assertTrue(doc.blocks.none { it is DocTable })
+    }
 }

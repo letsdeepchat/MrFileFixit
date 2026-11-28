@@ -23,7 +23,21 @@ data class ImageBatchSpec(
     val suffix: String,
     val effects: ImageEffects = ImageEffects.NONE,
     val removeMetadata: Set<MetadataGroup> = MetadataGroup.ALL,
+    /** How [output]'s format is chosen for each file; tools without a format choice keep the photo's own. */
+    val formatPolicy: FormatPolicy = FormatPolicy.FIXED,
 )
+
+/** Where each output's format comes from. */
+enum class FormatPolicy {
+    /** Always [OutputSpec.format]: the user picked it (Convert, Edit, Enhance, Background). */
+    FIXED,
+
+    /** The source's own format when this phone can write it, else [OutputSpec.format] (Resize, Crop, Rotate). */
+    SOURCE,
+
+    /** As [SOURCE], but only a format with a quality setting, so Compress can make the file smaller. */
+    SOURCE_LOSSY,
+}
 
 data class BatchOutcome(
     val images: List<ProcessedImage>,
@@ -61,7 +75,7 @@ class BatchImageUseCase @Inject constructor(
                 outputBaseName = FilenameSanitizer.sanitize(source.displayName.substringBeforeLast('.') + spec.suffix),
                 operations = spec.operations,
                 effects = spec.effects,
-                output = outputFor(source, spec.output),
+                output = outputFor(source, spec),
                 removeMetadata = spec.removeMetadata,
             )
             val sizeCheck = limits.checkFileSize(source.sizeBytes)
@@ -83,11 +97,21 @@ class BatchImageUseCase @Inject constructor(
 
     /**
      * "Remove metadata" keeps each file's own format when this phone can write it. HEIC needs a hardware encoder
-     * many phones lack, so those photos come out as JPEG instead of failing.
+     * many phones lack, so those photos come out as JPEG instead of failing. Tools that offer no format choice keep
+     * the photo's own format the same way, so a format picked earlier in Convert never leaks into them.
      */
-    private fun outputFor(source: FileRef, output: OutputSpec): OutputSpec {
-        if (output.target != EncodeTarget.Original) return output
-        val own = ImageFormat.fromMimeType(source.mimeType) ?: return output
-        return if (processor.canEncode(own)) output.copy(format = own) else output.copy(format = ImageFormat.JPEG)
+    private fun outputFor(source: FileRef, spec: ImageBatchSpec): OutputSpec {
+        val output = spec.output
+        val own = ImageFormat.fromMimeType(source.mimeType)
+        if (output.target == EncodeTarget.Original) {
+            own ?: return output
+            return if (processor.canEncode(own)) output.copy(format = own) else output.copy(format = ImageFormat.JPEG)
+        }
+        val keep = when (spec.formatPolicy) {
+            FormatPolicy.FIXED -> false
+            FormatPolicy.SOURCE -> own != null
+            FormatPolicy.SOURCE_LOSSY -> own?.supportsQuality == true
+        }
+        return if (keep && own != null && processor.canEncode(own)) output.copy(format = own) else output
     }
 }

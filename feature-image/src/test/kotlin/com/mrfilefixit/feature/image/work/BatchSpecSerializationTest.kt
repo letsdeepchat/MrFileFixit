@@ -2,6 +2,7 @@ package com.mrfilefixit.feature.image.work
 
 import com.mrfilefixit.core.domain.file.FileRef
 import com.mrfilefixit.core.domain.image.EncodeTarget
+import com.mrfilefixit.core.domain.image.FormatPolicy
 import com.mrfilefixit.core.domain.image.ImageBatchSpec
 import com.mrfilefixit.core.domain.image.ImageEffects
 import com.mrfilefixit.core.domain.image.ImageFilter
@@ -58,5 +59,23 @@ class BatchSpecSerializationTest {
         val text = BatchSpecSerialization.encode(sources, all)
         assertFalse(text.contains("removeMetadata"))
         assertEquals(MetadataGroup.ALL, BatchSpecSerialization.decode(text).second.removeMetadata)
+    }
+
+    @Test
+    fun `format policy and exam size flags survive the trip`() {
+        val spec = ImageBatchSpec(
+            emptyList(),
+            OutputSpec(ImageFormat.JPEG, EncodeTarget.SizeRange(10_000, 50_000, allowPadding = true)),
+            "-resized",
+            formatPolicy = FormatPolicy.SOURCE,
+        )
+        val decoded = BatchSpecSerialization.decode(BatchSpecSerialization.encode(sources, spec)).second
+        assertEquals(FormatPolicy.SOURCE, decoded.formatPolicy)
+        assertEquals(spec.output.target, decoded.output.target)
+        val old = """{"sources":[{"uri":"content://a","name":"a.jpg","mime":"image/jpeg","size":10}],""" +
+            """"ops":[],"format":"JPEG","maxBytes":5000,"suffix":""}"""
+        val oldSpec = BatchSpecSerialization.decode(old).second
+        assertEquals(FormatPolicy.FIXED, oldSpec.formatPolicy)
+        assertEquals(EncodeTarget.SizeRange(0, 5000, allowDownscale = true), oldSpec.output.target)
     }
 }

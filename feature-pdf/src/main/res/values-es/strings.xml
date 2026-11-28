@@ -77,9 +77,9 @@
     <string name="pdf_upload_merge_title">Toca para elegir documentos PDF</string>
     <string name="pdf_upload_merge_subtitle">Elige dos o más archivos para unirlos en el orden que quieras</string>
     <string name="pdf_upload_images_title">Toca para elegir imágenes</string>
-    <string name="pdf_upload_images_subtitle">JPG, PNG o WebP • Cada imagen es una página</string>
+    <string name="pdf_upload_images_subtitle">JPG, PNG, WebP o HEIC • Cada imagen es una página</string>
     <string name="pdf_upload_single_title">Toca para elegir un PDF</string>
-    <string name="pdf_upload_single_subtitle">Tamaño máximo 50 MB • Solo formato PDF</string>
+    <string name="pdf_upload_single_subtitle">Solo formato PDF</string>
     <plurals name="pdf_files_selected">
         <item quantity="one">%1$d archivo seleccionado</item>
         <item quantity="many">%1$d archivos seleccionados</item>
@@ -189,4 +189,6 @@
         <item quantity="many">Guardar %1$d páginas como nuevo PDF</item>
         <item quantity="other">Guardar %1$d páginas como nuevo PDF</item>
     </plurals>
+    <string name="pdf_convert_note_excel_to_pdf">Cada hoja se convierte en una tabla con los valores que muestran sus celdas. Los gráficos y las imágenes no se conservan. Todo se queda en tu teléfono.</string>
+    <string name="pdf_password_protected">Protegido con contraseña</string>
 </resources>

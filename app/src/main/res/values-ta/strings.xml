@@ -55,4 +55,6 @@
     <string name="support_paypal_copied">PayPal ID நகலெடுக்கப்பட்டது. அனுப்ப PayPal ஆப்பில் ஒட்டவும்.</string>
     <string name="support_privacy">கட்டணங்கள் உங்கள் சொந்த UPI அல்லது PayPal ஆப்பில் மட்டுமே நடக்கும். Mr File Fixit கட்டண விவரங்களைப் பார்ப்பதில்லை, எதையும் பதிவு செய்வதில்லை.</string>
     <string name="support_thanks">இலவசமான, தனிப்பட்ட ஆப்பைத் தொடர உதவியதற்கு நன்றி!</string>
+    <string name="settings_file_access">கோப்பு அணுகலை அனுமதி</string>
+    <string name="settings_file_access_body">நீங்கள் தேர்ந்தெடுக்கும் புகைப்படங்கள், கோப்புகளை மட்டுமே கருவிகள் திறக்கும். அடுத்த முறைக்கு முன் மீண்டும் கேட்க இதை அணைக்கவும்.</string>
 </resources>

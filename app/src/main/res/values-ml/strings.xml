@@ -55,4 +55,6 @@
     <string name="support_paypal_copied">PayPal ID പകർത്തി. അയയ്ക്കാൻ PayPal ആപ്പിൽ പേസ്റ്റ് ചെയ്യുക.</string>
     <string name="support_privacy">പേയ്‌മെന്റുകൾ നിങ്ങളുടെ സ്വന്തം UPI അല്ലെങ്കിൽ PayPal ആപ്പിൽ മാത്രമേ നടക്കൂ. Mr File Fixit പേയ്‌മെന്റ് വിവരങ്ങൾ കാണുന്നില്ല, ഒന്നും രേഖപ്പെടുത്തുന്നില്ല.</string>
     <string name="support_thanks">സൗജന്യവും സ്വകാര്യവുമായ ഒരു ആപ്പ് തുടരാൻ സഹായിച്ചതിന് നന്ദി!</string>
+    <string name="settings_file_access">ഫയൽ ആക്സസ് അനുവദിക്കുക</string>
+    <string name="settings_file_access_body">നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന ഫോട്ടോകളും ഫയലുകളും മാത്രമേ ടൂളുകൾ തുറക്കൂ. അടുത്തതിന് മുമ്പ് വീണ്ടും ചോദിക്കാൻ ഇത് ഓഫാക്കുക.</string>
 </resources>

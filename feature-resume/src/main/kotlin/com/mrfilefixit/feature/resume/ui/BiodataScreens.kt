@@ -104,6 +104,7 @@ import com.mrfilefixit.core.ui.components.SwitchRow
 import com.mrfilefixit.core.ui.components.ToolScaffold
 import com.mrfilefixit.core.ui.components.windowHeight
 import com.mrfilefixit.core.ui.format.formatBytes
+import com.mrfilefixit.core.ui.permission.rememberFileAccessGate
 import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
@@ -518,7 +519,7 @@ private fun PhotosCard(state: BiodataUiState, kind: BiodataKind, actions: Biodat
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) actions.onPhoto(BiodataPhotoEvent.Picked(uri.toString()))
     }
-    val pick = {
+    val pick = rememberFileAccessGate {
         picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
     SectionCard(modifier.testTag("biodata_photos")) {

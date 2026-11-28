@@ -37,6 +37,7 @@ import com.mrfilefixit.core.ui.navigation.ReportInnerScreen
 import com.mrfilefixit.core.ui.share.shareFiles
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.feature.pdf.R
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
@@ -127,7 +128,7 @@ private fun PdfToolRoute(tool: PdfTool, sizeTarget: KbTarget?, onBack: (() -> Un
     val viewModel = hiltViewModel<PdfToolViewModel, PdfToolViewModel.Factory>(key = "${tool.name}-$sizeTarget") {
         it.create(tool, sizeTarget)
     }
-    val state by viewModel.state.collectAsStateWithLifecycle()
+    val state by viewModel.state.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
     val context = LocalContext.current
     val snackbar = remember { SnackbarHostState() }
     val chooser = stringResource(CoreR.string.share_chooser_title)

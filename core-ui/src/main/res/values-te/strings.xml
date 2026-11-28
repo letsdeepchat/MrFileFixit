@@ -113,4 +113,12 @@
     <string name="preview_page_of">పేజీ %1$d / %2$d</string>
     <string name="preview_previous_page">మునుపటి పేజీ</string>
     <string name="preview_next_page">తదుపరి పేజీ</string>
+    <string name="error_all_pages_removed">అన్ని పేజీలను తొలగించలేరు. కనీసం ఒక పేజీని ఎంచుకోకుండా వదలండి.</string>
+    <string name="error_no_pages_picked">ఉంచడానికి కనీసం ఒక పేజీని ఎంచుకోండి.</string>
+    <string name="error_scanner_unavailable">ఈ ఫోన్‌లో డాక్యుమెంట్ స్కానర్ అందుబాటులో లేదు. బదులుగా క్విక్ ఫోటో వాడండి, లేదా సేవ్ చేసిన ఫోటోను ఎంచుకోండి.</string>
+    <string name="file_access_title">ఫైల్ యాక్సెస్‌ను అనుమతించాలా?</string>
+    <string name="file_access_body">ఫోటో లేదా డాక్యుమెంట్‌పై పని చేయడానికి, మీరు ఎంచుకున్నవాటిని మాత్రమే Mr File Fixit తెరుస్తుంది. మీ ఫోన్‌లోని మిగతా ఫైల్‌లను అది ఎప్పుడూ చూడదు.</string>
+    <string name="file_access_privacy">అంతా ఈ ఫోన్‌లోనే జరుగుతుంది. ఏదీ అప్‌లోడ్ లేదా షేర్ కాదు: ఈ యాప్‌కు ఇంటర్నెట్ యాక్సెస్ లేదు.</string>
+    <string name="file_access_allow">అనుమతించు</string>
+    <string name="file_access_not_now">ఇప్పుడు కాదు</string>
 </resources>

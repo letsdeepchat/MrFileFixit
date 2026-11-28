@@ -19,6 +19,7 @@ import com.mrfilefixit.core.domain.result.AppError
 import com.mrfilefixit.core.ui.R as CoreR
 import com.mrfilefixit.core.ui.error.ErrorSnackbarEffect
 import com.mrfilefixit.core.ui.share.shareFiles
+import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.Serializable
 
 /**
@@ -45,7 +46,7 @@ fun ImageTab(
     onExit: (() -> Unit)? = null,
     viewModel: ImageToolViewModel = hiltViewModel(),
 ) {
-    val state by viewModel.state.collectAsStateWithLifecycle()
+    val state by viewModel.state.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
     val context = LocalContext.current
     val snackbar = remember { SnackbarHostState() }
     val chooser = stringResource(CoreR.string.share_chooser_title)

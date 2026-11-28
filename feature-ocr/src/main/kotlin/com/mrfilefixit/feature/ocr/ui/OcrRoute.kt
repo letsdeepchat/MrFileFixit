@@ -27,6 +27,7 @@ import com.mrfilefixit.core.ui.error.ErrorSnackbarEffect
 import com.mrfilefixit.core.ui.share.shareFile
 import com.mrfilefixit.core.ui.share.shareText
 import com.mrfilefixit.feature.ocr.R
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
@@ -44,7 +45,7 @@ fun NavGraphBuilder.ocrScreen(onBack: () -> Unit) {
 @Composable
 private fun OcrRouteContent(route: OcrRoute, onBack: () -> Unit) {
     val viewModel = hiltViewModel<OcrViewModel, OcrViewModel.Factory> { it.create(route.uris) }
-    val state by viewModel.state.collectAsStateWithLifecycle()
+    val state by viewModel.state.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()

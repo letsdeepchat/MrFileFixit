@@ -127,6 +127,25 @@ fun SettingsScreen(
             }
 
             SectionTitle(stringResource(R.string.settings_privacy_title))
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = Dimens.MinTouchTarget)
+                    .toggleable(prefs.fileAccessAllowed, role = Role.Switch) { viewModel.setFileAccessAllowed(it) }
+                    .testTag("settings_file_access"),
+                horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Dimens.SpaceXs)) {
+                    Text(stringResource(R.string.settings_file_access), style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        stringResource(R.string.settings_file_access_body),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Switch(checked = prefs.fileAccessAllowed, onCheckedChange = null)
+            }
             Text(stringResource(R.string.settings_privacy_body), style = MaterialTheme.typography.bodyMedium)
             privacyPoints.forEach { PrivacyPoint(it) }
             Text(

@@ -73,9 +73,9 @@
     <string name="pdf_upload_merge_title">点按选择 PDF 文档</string>
     <string name="pdf_upload_merge_subtitle">选择两个或更多文件，按自定义顺序合并</string>
     <string name="pdf_upload_images_title">点按选择图片</string>
-    <string name="pdf_upload_images_subtitle">JPG、PNG 或 WebP • 每张图片为一页</string>
+    <string name="pdf_upload_images_subtitle">JPG、PNG、WebP 或 HEIC • 每张图片为一页</string>
     <string name="pdf_upload_single_title">点按选择一个 PDF</string>
-    <string name="pdf_upload_single_subtitle">最大 50 MB • 仅限 PDF 格式</string>
+    <string name="pdf_upload_single_subtitle">仅限 PDF 格式</string>
     <plurals name="pdf_files_selected">
         <item quantity="other">已选择 %1$d 个文件</item>
     </plurals>
@@ -167,4 +167,6 @@
     <plurals name="pdf_run_organize">
         <item quantity="other">将 %1$d 页保存为新 PDF</item>
     </plurals>
+    <string name="pdf_convert_note_excel_to_pdf">每个工作表会变成一个表格，保留单元格中显示的值。不保留图表和图片。一切都留在你的手机上。</string>
+    <string name="pdf_password_protected">受密码保护</string>
 </resources>

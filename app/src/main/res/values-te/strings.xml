@@ -55,4 +55,6 @@
     <string name="support_paypal_copied">PayPal ID కాపీ అయింది. పంపడానికి PayPal యాప్‌లో పేస్ట్ చేయండి.</string>
     <string name="support_privacy">చెల్లింపులు మీ సొంత UPI లేదా PayPal యాప్‌లో మాత్రమే జరుగుతాయి. Mr File Fixit చెల్లింపు వివరాలను చూడదు, దేనినీ నమోదు చేయదు.</string>
     <string name="support_thanks">ఉచితమైన, ప్రైవేట్ యాప్‌ను కొనసాగించడానికి సహాయం చేసినందుకు ధన్యవాదాలు!</string>
+    <string name="settings_file_access">ఫైల్ యాక్సెస్‌ను అనుమతించు</string>
+    <string name="settings_file_access_body">మీరు ఎంచుకున్న ఫోటోలు, ఫైల్‌లను మాత్రమే టూల్స్ తెరుస్తాయి. తదుపరి దానికి ముందు మళ్లీ అడగాలంటే దీన్ని ఆఫ్ చేయండి.</string>
 </resources>
