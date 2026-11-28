@@ -13,7 +13,7 @@ device. This page lists what the Play Console asks for and the answers that matc
 | Format | Android App Bundle (`./gradlew :app:bundleRelease`) |
 | Shrinking | R8 full mode with resource shrinking |
 | Debuggable | No (release build type) |
-| Version | 1.1.0 (versionCode 12) |
+| Version | 1.1.1 (versionCode 13) |
 | Languages | English, Hindi, Tamil, Telugu, Malayalam, Kannada, Chinese (Simplified), Spanish, Arabic (right to left), Korean |
 
 ### Upload key
@@ -48,6 +48,11 @@ Not needed since 1.1.0. The app declares no photo or video permission: every ima
 Photo Picker, which grants access to the picked items only, and documents through the Storage Access Framework. If
 Play Console still shows the declaration, it is for an older bundle on some track; once 1.1.0 replaces it everywhere
 the requirement goes away.
+
+Since 1.1.1 the app asks before it opens any file: the first time a tool is about to open the photo or file picker,
+an in-app "Allow file access?" prompt explains that only the picked files are read, on the phone, with no internet.
+"Not now" keeps the picker closed. Settings → Privacy → Allow file access turns it off again. This is the app's own
+prompt, not an Android permission, so it changes nothing in the manifest or in this declaration.
 
 ### Foreground services
 
@@ -124,7 +129,8 @@ _Last updated: 29 October 2026_
 Mr File Fixit ("the app") is a free offline file tool. This policy explains what happens to your data.
 
 **What the app accesses.** Only the files, photos and scans you pick. The app has no storage permission;
-Android hands it the files you choose.
+Android hands it the files you choose. Before the first file is opened, the app asks you to allow this, and you
+can withdraw that in Settings.
 
 **Where it is processed.** On your device only. The app does not upload, store on a server or share your
 files, and it has no accounts, ads, analytics or tracking of its own.
