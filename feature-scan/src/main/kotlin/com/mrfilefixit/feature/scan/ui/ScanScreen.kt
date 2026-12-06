@@ -95,7 +95,6 @@ import com.mrfilefixit.core.ui.components.ToolScaffold
 import com.mrfilefixit.core.ui.format.formatBytes
 import com.mrfilefixit.core.ui.navigation.ReportInnerScreen
 import com.mrfilefixit.core.ui.navigation.rememberGuardedBack
-import com.mrfilefixit.core.ui.permission.rememberFileAccessGate
 import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.share.findActivity
 import com.mrfilefixit.core.ui.theme.Dimens
@@ -189,7 +188,7 @@ internal fun ScanScreen(
     val ocrPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         actions.onPickOcr(uris.map { it.toString() })
     }
-    val pickForOcr = rememberFileAccessGate { ocrPicker.launch(arrayOf("image/*", "application/pdf")) }
+    val pickForOcr = { ocrPicker.launch(arrayOf("image/*", "application/pdf")) }
     // Quick photo: the system camera's own shutter, instant, then the same clean-up filters. Kept across process
     // death, since the camera app often pushes this one out of memory.
     var quickPhotoUri by rememberSaveable { mutableStateOf<String?>(null) }
@@ -270,7 +269,10 @@ internal fun ScanScreen(
                     )
                     state.inputError?.let { error ->
                         ErrorCard(error, onRetry = null)
-                        if (error == SCANNER_UNAVAILABLE) ScannerSettingsHint()
+                        // The camera hint only helps when Play services itself is switched off. When the scanner
+                        // module is simply missing (no Play Store, old Play services), the error above already says
+                        // what to use instead, and a second, contradicting hint only confused people.
+                        if (error == SCANNER_UNAVAILABLE && playServicesDisabled(context)) ScannerSettingsHint()
                     }
                     ScanSection(state, actions)
                     if (state.canRecognize || state.ocr !is JobState.Idle) OcrSection(state, actions, onOpenOcr)
@@ -677,3 +679,8 @@ private fun ScannerSettingsHint() {
 }
 
 private const val PLAY_SERVICES = "com.google.android.gms"
+
+/** True only when Google Play services is installed but switched off, which its settings page can fix. */
+private fun playServicesDisabled(context: Context): Boolean = runCatching {
+    !context.packageManager.getApplicationInfo(PLAY_SERVICES, 0).enabled
+}.getOrDefault(false)

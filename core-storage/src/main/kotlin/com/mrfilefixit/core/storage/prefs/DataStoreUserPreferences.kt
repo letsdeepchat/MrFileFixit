@@ -24,7 +24,6 @@ private object Keys {
     val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
     val KEEP_METADATA = booleanPreferencesKey("keep_metadata")
     val DISCLAIMER = booleanPreferencesKey("exam_disclaimer_ack")
-    val FILE_ACCESS = booleanPreferencesKey("file_access_allowed")
 }
 
 @Singleton
@@ -39,7 +38,6 @@ internal class DataStoreUserPreferences @Inject constructor(
             dynamicColor = p[Keys.DYNAMIC_COLOR] ?: true,
             keepMetadata = p[Keys.KEEP_METADATA] ?: false,
             examDisclaimerAcknowledged = p[Keys.DISCLAIMER] ?: false,
-            fileAccessAllowed = p[Keys.FILE_ACCESS] ?: false,
         )
     }
 
@@ -57,9 +55,5 @@ internal class DataStoreUserPreferences @Inject constructor(
 
     override suspend fun acknowledgeExamDisclaimer() {
         store.edit { it[Keys.DISCLAIMER] = true }
-    }
-
-    override suspend fun setFileAccessAllowed(allowed: Boolean) {
-        store.edit { it[Keys.FILE_ACCESS] = allowed }
     }
 }

@@ -89,7 +89,7 @@ import com.mrfilefixit.core.ui.components.UriImage
 import com.mrfilefixit.core.ui.components.ZoomableImageDialog
 import com.mrfilefixit.core.ui.components.rememberListReorderState
 import com.mrfilefixit.core.ui.format.formatBytes
-import com.mrfilefixit.core.ui.permission.rememberFileAccessGate
+import com.mrfilefixit.core.ui.permission.rememberPhotoAccess
 import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
@@ -130,10 +130,10 @@ internal fun PdfToolScreen(
     val pickImages = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { uris ->
         actions.onPick(uris.map { it.toString() })
     }
-    val pickPhotos = {
+    val pickPhotos = rememberPhotoAccess {
         pickImages.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
-    val pick = rememberFileAccessGate {
+    val pick = {
         when {
             tool.acceptsImages -> pickPhotos()
             tool.conversion != null -> pickPdf.launch(tool.pickerMimeTypes)
@@ -323,6 +323,8 @@ private fun runLabel(state: PdfToolUiState): String = when (state.tool) {
 @Composable
 private fun runHint(state: PdfToolUiState): String? = when {
     state.tool == PdfTool.MERGE && state.files.size < 2 -> stringResource(R.string.pdf_merge_need_two)
+    state.tool == PdfTool.MERGE && state.files.any { it.uri in state.protectedFiles } ->
+        stringResource(R.string.pdf_unlock_first)
     state.info?.encrypted == true && state.tool != PdfTool.UNLOCK -> stringResource(R.string.pdf_unlock_first)
     state.tool == PdfTool.ORGANIZE && state.info != null && state.organizedPages.isEmpty() ->
         stringResource(R.string.pdf_organize_pick_one)

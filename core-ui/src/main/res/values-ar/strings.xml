@@ -5,7 +5,7 @@
     <string name="action_retry">إعادة المحاولة</string>
     <string name="action_save">حفظ</string>
     <string name="action_share">مشاركة</string>
-    <string name="action_rotate">تدوير 90°</string>
+    <string name="action_rotate">تدوير ٩٠°</string>
     <string name="action_reset">البدء من جديد</string>
     <string name="action_open_source">فتح الموقع الرسمي</string>
     <string name="action_dismiss">تجاهل</string>
@@ -68,7 +68,7 @@
     <string name="error_empty">هذا الملف فارغ.</string>
     <string name="error_password_required">ملف PDF هذا محمي بكلمة مرور. افتح قفله أولًا.</string>
     <string name="error_wrong_password">كلمة المرور غير صحيحة.</string>
-    <string name="error_invalid_pages" tools:ignore="TypographyDashes">أدخل صفحات بين 1 و%1$d، مثلًا 1-3، 5.</string>
+    <string name="error_invalid_pages" tools:ignore="TypographyDashes">أدخل صفحات بين ١ و%1$d، مثلًا ١-٣، ٥.</string>
     <string name="error_target_unreachable">تعذّر الوصول إلى %1$s–%2$s (النتيجة %3$s). جرّب صورة أخرى أو قصًا مختلفًا.</string>
     <string name="error_not_found">لم يعد الملف متاحًا. اختره مرة أخرى.</string>
     <string name="error_permission">فقد التطبيق إذن الوصول إلى هذا الملف. اختره مرة أخرى.</string>
@@ -128,9 +128,4 @@
     <string name="error_all_pages_removed">لا يمكنك حذف كل الصفحات. اترك صفحة واحدة على الأقل دون تحديد.</string>
     <string name="error_no_pages_picked">اختر صفحة واحدة على الأقل للاحتفاظ بها.</string>
     <string name="error_scanner_unavailable">ماسح المستندات غير متاح على هذا الهاتف. استخدم الصورة السريعة بدلًا منه، أو اختر صورة محفوظة.</string>
-    <string name="file_access_title">هل تسمح بالوصول إلى الملفات؟</string>
-    <string name="file_access_body">للعمل على صورة أو مستند، يفتح Mr File Fixit الملفات التي تختارها فقط. لا يرى سوى تلك الملفات، ولا يرى أبدًا بقية هاتفك.</string>
-    <string name="file_access_privacy">كل شيء يحدث على هذا الهاتف. لا يُرفع أو يُشارك أي شيء: التطبيق لا يملك اتصالًا بالإنترنت.</string>
-    <string name="file_access_allow">سماح</string>
-    <string name="file_access_not_now">ليس الآن</string>
 </resources>

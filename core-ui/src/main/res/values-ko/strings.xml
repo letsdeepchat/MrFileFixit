@@ -113,9 +113,4 @@
     <string name="error_all_pages_removed">모든 페이지를 삭제할 수는 없습니다. 최소 한 페이지는 선택하지 마세요.</string>
     <string name="error_no_pages_picked">남길 페이지를 하나 이상 선택하세요.</string>
     <string name="error_scanner_unavailable">이 휴대폰에서는 문서 스캐너를 사용할 수 없습니다. 대신 빠른 사진을 사용하거나 저장된 사진을 선택하세요.</string>
-    <string name="file_access_title">파일 접근을 허용할까요?</string>
-    <string name="file_access_body">사진이나 문서를 작업하려면 Mr File Fixit은 선택한 파일만 엽니다. 그 파일만 볼 수 있으며 휴대폰의 다른 파일은 절대 보지 않습니다.</string>
-    <string name="file_access_privacy">모든 작업은 이 휴대폰에서 이루어집니다. 아무것도 업로드되거나 공유되지 않습니다. 이 앱에는 인터넷 접근 권한이 없습니다.</string>
-    <string name="file_access_allow">허용</string>
-    <string name="file_access_not_now">나중에</string>
 </resources>

@@ -22,6 +22,28 @@ class PageSelectionTest {
     }
 
     @Test
+    fun `accepts Arabic-Indic and full-width digits`() {
+        assertEquals(success(listOf(1, 3)), PageSelection.parse("\u0661,\u0663", 5))
+        assertEquals(success(listOf(2, 3, 4)), PageSelection.parse("\uFF12-\uFF14", 5))
+    }
+
+    @Test
+    fun `accepts Arabic, Chinese and full-width separators`() {
+        assertEquals(success(listOf(1, 3)), PageSelection.parse("1\u060C 3", 5))
+        assertEquals(success(listOf(1, 3)), PageSelection.parse("1\uFF0C3", 5))
+        assertEquals(success(listOf(1, 3)), PageSelection.parse("1\u30013", 5))
+        assertEquals(success(listOf(1, 3)), PageSelection.parse("1\u061B3", 5))
+    }
+
+    @Test
+    fun `accepts en dash, em dash and full-width dash ranges`() {
+        assertEquals(success(listOf(1, 2, 3)), PageSelection.parse("1\u20133", 5))
+        assertEquals(success(listOf(1, 2, 3)), PageSelection.parse("1\u20143", 5))
+        assertEquals(success(listOf(1, 2, 3)), PageSelection.parse("1\uFF0D3", 5))
+        assertEquals(success(listOf(1..2, 3..5)), PageSelection.parseRanges("1\u20132\u060C 3\u20135", 5))
+    }
+
+    @Test
     fun `rejects out of range and garbage`() {
         assertEquals(failure(AppError.InvalidPageSelection(5)), PageSelection.parse("6", 5))
         assertEquals(failure(AppError.InvalidPageSelection(5)), PageSelection.parse("0", 5))

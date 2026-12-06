@@ -152,7 +152,9 @@ data class PdfToolUiState(
     val canRun: Boolean get() = when {
         files.isEmpty() -> false
         tool.officeInput -> true
-        tool.multipleInputs -> files.size >= if (tool == PdfTool.MERGE) 2 else 1
+        // A password-protected file is marked in the merge list; merging can't start until it is unlocked or removed.
+        tool == PdfTool.MERGE -> files.size >= 2 && files.none { it.uri in protectedFiles }
+        tool.multipleInputs -> files.isNotEmpty()
         info == null -> false
         tool == PdfTool.SPLIT -> !info.encrypted && splitPlan is Result.Success
         tool == PdfTool.ORGANIZE -> !info.encrypted && organizedPages.isNotEmpty()

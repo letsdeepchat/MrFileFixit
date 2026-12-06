@@ -119,9 +119,4 @@
     <string name="error_all_pages_removed">No puedes eliminar todas las páginas. Deja al menos una sin marcar.</string>
     <string name="error_no_pages_picked">Elige al menos una página para conservar.</string>
     <string name="error_scanner_unavailable">El escáner de documentos no está disponible en este teléfono. Usa Foto rápida o elige una foto guardada.</string>
-    <string name="file_access_title">¿Permitir el acceso a archivos?</string>
-    <string name="file_access_body">Para trabajar con una foto o un documento, Mr File Fixit abre solo los que eliges. Solo ve esos archivos, nunca el resto de tu teléfono.</string>
-    <string name="file_access_privacy">Todo ocurre en este teléfono. Nada se sube ni se comparte: la app no tiene acceso a internet.</string>
-    <string name="file_access_allow">Permitir</string>
-    <string name="file_access_not_now">Ahora no</string>
 </resources>

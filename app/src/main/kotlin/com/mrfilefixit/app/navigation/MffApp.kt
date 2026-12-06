@@ -122,9 +122,10 @@ fun MffApp() {
         !adaptiveInfo.windowSizeClass.isHeightAtLeastBreakpoint(TALL_RAIL_DP)
     val largeText = LocalDensity.current.fontScale >= LARGE_FONT_SCALE
     val compactLabels = largeText || shortRail
-    // A phone held sideways with large text has room for six icons only: a label there would push the last tab off
-    // the rail, so every tab is an icon, read out by its description, and the selected one is marked by its pill.
-    val iconsOnly = largeText && shortRail
+    // With large text even the selected tab's label no longer fits (it showed as "Ho…" at 200%), and on a phone held
+    // sideways it would push the last tab off the rail. So every tab is an icon, read out by its description, and the
+    // selected one is marked by its pill.
+    val iconsOnly = largeText
     NavigationSuiteScaffold(
         layoutType = layoutType,
         // Exposes test tags as resource ids so UiAutomator (Baseline Profile, Macrobenchmark) can find them.

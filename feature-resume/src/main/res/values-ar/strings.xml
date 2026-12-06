@@ -32,7 +32,7 @@
     <string name="resume_paper_A4">A4</string>
     <string name="resume_paper_LETTER">Letter الأمريكي</string>
     <string name="resume_photo">صورة الملف الشخصي</string>
-    <string name="resume_photo_hint">اختياري. استخدم صورة حديثة بنمط جواز السفر بخلفية فاتحة سادة ووجهك في المنتصف. أفضل المقاسات 350 × 450 أو 413 × 531 بكسل؛ وتصلح أي صورة لأنها تُقص إلى إطار 35 × 45 ويُعاد تحجيمها إلى 413 × 531.</string>
+    <string name="resume_photo_hint">اختياري. استخدم صورة حديثة بنمط جواز السفر بخلفية فاتحة سادة ووجهك في المنتصف. أفضل المقاسات ٣٥٠ × ٤٥٠ أو ٤١٣ × ٥٣١ بكسل؛ وتصلح أي صورة لأنها تُقص إلى إطار ٣٥ × ٤٥ ويُعاد تحجيمها إلى ٤١٣ × ٥٣١.</string>
     <string name="resume_photo_ats">يفضّل كثير من أصحاب العمل في الهند وخارجها السير الذاتية بلا صورة. أضف صورة فقط إذا طلبتها الوظيفة.</string>
     <string name="resume_photo_add">إضافة صورة</string>
     <string name="resume_photo_change">تغيير الصورة</string>
@@ -79,7 +79,7 @@
     <string name="resume_add_entry">إضافة بند</string>
     <string name="resume_add_skill_group">إضافة مجموعة مهارات</string>
     <string name="resume_location_short">الموقع</string>
-    <string name="resume_dates">التواريخ (مثل يونيو 2021 – الآن)</string>
+    <string name="resume_dates">التواريخ (مثل يونيو ٢٠٢١ – الآن)</string>
     <string name="resume_bullets">الإنجازات، إنجاز في كل سطر</string>
     <string name="resume_skill_group">المجموعة (مثل اللغات)</string>
     <string name="resume_skill_list">المهارات، مفصولة بفواصل</string>
@@ -139,9 +139,9 @@
     <string name="resume_template_ACADEMIC_CV">سيرة ذاتية أكاديمية</string>
     <string name="resume_template_desc_ACADEMIC_CV">البحث والمنشورات والمنح والتدريس.</string>
     <string name="resume_hub_resume_title">أنشئ سيرة ذاتية احترافية</string>
-    <string name="resume_hub_resume_body">15 قالبًا متوافقًا مع ATS. صدّرها بصيغة PDF أو Word.</string>
+    <string name="resume_hub_resume_body">١٥ قالبًا متوافقًا مع ATS. صدّرها بصيغة PDF أو Word.</string>
     <string name="resume_hub_biodata_title">أنشئ بيانات شخصية</string>
-    <string name="resume_hub_biodata_body">بيانات للزواج أو ملف أعمال إبداعي مع صورة إلى 5 صور. صدّرها بصيغة PDF أو Word.</string>
+    <string name="resume_hub_biodata_body">بيانات للزواج أو ملف أعمال إبداعي مع صورة إلى ٥ صور. صدّرها بصيغة PDF أو Word.</string>
     <string name="resume_tab_resumes">السير الذاتية</string>
     <string name="resume_tab_biodata">البيانات الشخصية</string>
     <string name="biodata_saved_empty">لا توجد بيانات شخصية محفوظة بعد. تبقى المسودات على هذا الهاتف حتى تحذفها.</string>
@@ -182,8 +182,8 @@
     <string name="biodata_list_hint">عنصر في كل سطر</string>
     <string name="biodata_date_ok">موافق</string>
     <string name="biodata_photos_title">الصور (%1$d من %2$d)</string>
-    <string name="biodata_photos_hint_marriage">أضف من صورة إلى 5 صور. الأولى هي الصورة الرئيسية بجانب بياناتك، والباقي في معرض.</string>
-    <string name="biodata_photos_hint_portfolio">أضف من صورة إلى 5 صور. الأولى صورة ملفك الشخصي، والباقي نماذج من أعمالك.</string>
+    <string name="biodata_photos_hint_marriage">أضف من صورة إلى ٥ صور. الأولى هي الصورة الرئيسية بجانب بياناتك، والباقي في معرض.</string>
+    <string name="biodata_photos_hint_portfolio">أضف من صورة إلى ٥ صور. الأولى صورة ملفك الشخصي، والباقي نماذج من أعمالك.</string>
     <string name="biodata_photo_add">إضافة صورة</string>
     <string name="biodata_photo_main">الرئيسية</string>
     <string name="biodata_photo_cd">الصورة %1$d</string>
@@ -192,9 +192,9 @@
     <string name="biodata_photo_earlier">نقل للأمام</string>
     <string name="biodata_photo_later">نقل للخلف</string>
     <string name="biodata_crop_title">ضبط إطار الصورة</string>
-    <string name="biodata_aspect_portrait">طولي 3:4</string>
+    <string name="biodata_aspect_portrait">طولي ٣:٤</string>
     <string name="biodata_aspect_square">مربع</string>
-    <string name="biodata_aspect_landscape">عرضي 4:3</string>
+    <string name="biodata_aspect_landscape">عرضي ٤:٣</string>
     <string name="biodata_aspect_original">الأصلي</string>
     <string name="biodata_crop_use">استخدام الصورة</string>
     <string name="biodata_preview_need_photo">أضف صورة واحدة على الأقل لرؤية البيانات الشخصية.</string>

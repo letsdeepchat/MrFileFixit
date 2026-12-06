@@ -113,9 +113,4 @@
     <string name="error_all_pages_removed">不能删除所有页面。请至少留下一页不选。</string>
     <string name="error_no_pages_picked">请至少选择一页保留。</string>
     <string name="error_scanner_unavailable">此手机无法使用文档扫描仪。请改用快速拍照，或选择已保存的照片。</string>
-    <string name="file_access_title">允许访问文件？</string>
-    <string name="file_access_body">为了处理照片或文档，Mr File Fixit 只打开你选择的文件。它只能看到这些文件，绝不会看到手机上的其他内容。</string>
-    <string name="file_access_privacy">一切都在这部手机上完成。不会上传或分享任何内容：此应用没有联网权限。</string>
-    <string name="file_access_allow">允许</string>
-    <string name="file_access_not_now">暂不</string>
 </resources>

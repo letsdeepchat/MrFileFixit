@@ -28,8 +28,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" tools:node="remove" />
 
     <!--
-      No camera and no photo-library permission. Images come in through Android's Photo Picker and files through
-      the Storage Access Framework, which need no permission. The document scanner runs inside Google Play services
+      No camera permission. Images come in through Android's Photo Picker and files through the Storage Access
+      Framework. The document scanner runs inside Google Play services
       with its own camera access, and "Quick photo" uses the system camera app. Removed in case a library adds them;
       CI fails if any reappears in the merged manifest.
     -->
@@ -37,12 +37,18 @@
         android:name="android.permission.CAMERA"
         tools:ignore="PermissionImpliesUnsupportedChromeOsHardware"
         tools:node="remove" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove" />
-    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" tools:node="remove" />
+
+    <!--
+      Photo access is asked with Android's own dialog before the photo picker opens, so App info lists it and the user
+      chooses there: on Android 14+ "Allow limited access" (select photos) or "Allow all", on Android 13 "Allow" for
+      photos, on older versions storage access for photos and media. Whatever the answer, the Photo Picker still hands
+      over only the photos the user taps. Videos, audio and photo location stay removed below.
+    -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
-        tools:ignore="ScopedStorage"
-        tools:node="remove" />
+        android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" tools:node="remove" />
 
     <!-- No write or all-files access: output goes through MediaStore, FileProvider or "Save as". -->

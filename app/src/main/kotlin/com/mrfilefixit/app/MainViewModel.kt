@@ -27,10 +27,6 @@ class MainViewModel @Inject constructor(
         viewModelScope.launch { repository.setDynamicColor(enabled) }
     }
 
-    fun setFileAccessAllowed(allowed: Boolean) {
-        viewModelScope.launch { repository.setFileAccessAllowed(allowed) }
-    }
-
     private companion object {
         const val STOP_TIMEOUT_MS = 5_000L
     }

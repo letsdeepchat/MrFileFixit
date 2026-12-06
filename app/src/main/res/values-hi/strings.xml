@@ -56,6 +56,4 @@
     <string name="support_paypal_copied">PayPal ID कॉपी हो गई। भेजने के लिए इसे PayPal ऐप में पेस्ट करें।</string>
     <string name="support_privacy">भुगतान केवल आपके अपने UPI या PayPal ऐप में होता है। Mr File Fixit भुगतान की जानकारी कभी नहीं देखता और कुछ भी रिकॉर्ड नहीं करता।</string>
     <string name="support_thanks">एक मुफ़्त और निजी ऐप को चलाए रखने के लिए धन्यवाद!</string>
-    <string name="settings_file_access">फ़ाइल एक्सेस की अनुमति</string>
-    <string name="settings_file_access_body">टूल सिर्फ़ वही फ़ोटो और फ़ाइलें खोलते हैं जो आप चुनते हैं। अगली बार से पहले फिर पूछे जाने के लिए इसे बंद करें।</string>
 </resources>

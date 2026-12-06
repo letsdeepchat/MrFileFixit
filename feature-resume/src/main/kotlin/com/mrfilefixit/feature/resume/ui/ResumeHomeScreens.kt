@@ -73,7 +73,6 @@ import com.mrfilefixit.core.ui.components.IconBadge
 import com.mrfilefixit.core.ui.components.SectionHeader
 import com.mrfilefixit.core.ui.components.SegmentedChoice
 import com.mrfilefixit.core.ui.components.ToolScaffold
-import com.mrfilefixit.core.ui.permission.rememberFileAccessGate
 import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
@@ -112,7 +111,7 @@ internal fun ResumeListScreen(
     val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) actions.onImport(uri.toString())
     }
-    val importResume = rememberFileAccessGate { importer.launch(arrayOf(DocumentFormat.DOCX.mimeType, OCTET_STREAM)) }
+    val importResume = { importer.launch(arrayOf(DocumentFormat.DOCX.mimeType, OCTET_STREAM)) }
     var shown by rememberSaveable { mutableStateOf(DraftKind.RESUMES) }
     var confirmDelete by remember { mutableStateOf<Pair<DraftKind, String>?>(null) }
     ToolScaffold(

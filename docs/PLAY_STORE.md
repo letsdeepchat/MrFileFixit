@@ -35,29 +35,24 @@ Signing in the console so Google holds the app signing key.
 | Permission | Why |
 | --- | --- |
 | `ACCESS_NETWORK_STATE` (merged from ML Kit and WorkManager) | Only reads whether a network exists. It cannot send anything. |
+| `READ_MEDIA_IMAGES`, `READ_MEDIA_VISUAL_USER_SELECTED` (Android 13+), `READ_EXTERNAL_STORAGE` (Android 12 and older) | Asked with Android's own dialog before the photo picker opens, so App info shows photo access and users can choose limited or full access. |
 
-Removed on purpose: `INTERNET`, `CAMERA`, `READ_MEDIA_IMAGES`, `READ_MEDIA_VISUAL_USER_SELECTED`,
-`READ_EXTERNAL_STORAGE`, `ACCESS_MEDIA_LOCATION`, `FOREGROUND_SERVICE` (and its `DATA_SYNC` / `MEDIA_PROCESSING` types),
+Removed on purpose: `INTERNET`, `CAMERA`, `ACCESS_MEDIA_LOCATION`, `FOREGROUND_SERVICE` (and its `DATA_SYNC` / `MEDIA_PROCESSING` types),
 `POST_NOTIFICATIONS`, `WRITE_EXTERNAL_STORAGE`, `MANAGE_EXTERNAL_STORAGE`, `READ_MEDIA_VIDEO`, `READ_MEDIA_AUDIO`,
 `com.android.vending.BILLING` and `AD_ID`. Without `INTERNET` the app cannot open a network connection at all. CI
 fails if any of them reappears in the merged manifest.
 
 ### Photo and Video Permissions declaration
 
-Not needed since 1.1.0. The app declares no photo or video permission: every image comes in through the system
-Photo Picker, which grants access to the picked items only, and documents through the Storage Access Framework. If
-Play Console still shows the declaration, it is for an older bundle on some track; once 1.1.0 replaces it everywhere
-the requirement goes away.
+Needed again from the release after 1.1.1, which declares `READ_MEDIA_IMAGES` and `READ_MEDIA_VISUAL_USER_SELECTED`.
+Play Console asks for it under App content > Photo and video permissions before the bundle can go to review.
 
-Since 1.1.1 the app asks before it opens any file: the first time a tool is about to open the photo or file picker,
-an in-app "Allow file access?" prompt explains that only the picked files are read, on the phone, with no internet.
-"Not now" keeps the picker closed. Settings → Privacy → Allow file access turns it off again. This is the app's own
-prompt, not an Android permission, so it changes nothing in the manifest or in this declaration.
-
-### Foreground services
-
-None. The app declares no foreground service and no foreground service permission, so Play Console asks for no
-foreground service declaration or video. Large image batches run as ordinary WorkManager background work.
+Risk: Google's policy (in force since January 2025) allows these permissions only for apps whose core purpose needs
+broad, ongoing access to photos. Apps that use photos once or now and then are expected to use the Photo Picker
+alone and drop the permissions. Mr File Fixit only edits photos the user picks, so the declaration may be rejected.
+If it is, remove the three `<uses-permission>` lines in `app/src/main/AndroidManifest.xml` (and restore their
+`tools:node="remove"` entries). `rememberPhotoAccess` then needs no change: Android denies undeclared permissions
+without showing a dialog, and the picker opens straight away.
 
 ## Data safety form
 

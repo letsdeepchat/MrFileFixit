@@ -116,9 +116,4 @@
     <string name="error_all_pages_removed">എല്ലാ പേജുകളും ഇല്ലാതാക്കാനാകില്ല. ഒരു പേജെങ്കിലും തിരഞ്ഞെടുക്കാതെ വിടുക.</string>
     <string name="error_no_pages_picked">സൂക്ഷിക്കാൻ ഒരു പേജെങ്കിലും തിരഞ്ഞെടുക്കുക.</string>
     <string name="error_scanner_unavailable">ഈ ഫോണിൽ ഡോക്യുമെന്റ് സ്കാനർ ലഭ്യമല്ല. പകരം ക്വിക്ക് ഫോട്ടോ ഉപയോഗിക്കുക, അല്ലെങ്കിൽ സേവ് ചെയ്ത ഫോട്ടോ തിരഞ്ഞെടുക്കുക.</string>
-    <string name="file_access_title">ഫയൽ ആക്സസ് അനുവദിക്കണോ?</string>
-    <string name="file_access_body">ഒരു ഫോട്ടോയിലോ ഡോക്യുമെന്റിലോ പ്രവർത്തിക്കാൻ, നിങ്ങൾ തിരഞ്ഞെടുക്കുന്നവ മാത്രമേ Mr File Fixit തുറക്കൂ. ഫോണിലെ മറ്റു ഫയലുകൾ അത് ഒരിക്കലും കാണില്ല.</string>
-    <string name="file_access_privacy">എല്ലാം ഈ ഫോണിൽ തന്നെ നടക്കും. ഒന്നും അപ്‌ലോഡ് ചെയ്യുകയോ പങ്കിടുകയോ ഇല്ല: ആപ്പിന് ഇന്റർനെറ്റ് ആക്സസ് ഇല്ല.</string>
-    <string name="file_access_allow">അനുവദിക്കുക</string>
-    <string name="file_access_not_now">ഇപ്പോൾ വേണ്ട</string>
 </resources>

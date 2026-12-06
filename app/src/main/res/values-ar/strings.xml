@@ -18,7 +18,7 @@
     <string name="home_pdf_body">دمج وتقسيم وضغط وحماية والمزيد</string>
     <string name="home_image_body">تغيير حجم الصور وقصها وتحويلها وضغطها</string>
     <string name="home_scan_body">مسح المستندات إلى PDF ونسخ النص</string>
-    <string name="home_resume_body">سير ذاتية متوافقة مع ATS من 15 قالبًا، بالإضافة إلى بيانات الزواج والملف الشخصي، بصيغة PDF أو Word</string>
+    <string name="home_resume_body">سير ذاتية متوافقة مع ATS من ١٥ قالبًا، بالإضافة إلى بيانات الزواج والملف الشخصي، بصيغة PDF أو Word</string>
     <string name="settings_theme">المظهر</string>
     <string name="settings_theme_system">الإعداد الافتراضي للنظام</string>
     <string name="settings_theme_light">فاتح</string>
@@ -28,7 +28,7 @@
     <string name="settings_language_system">لغة الهاتف</string>
     <string name="settings_privacy_title">الخصوصية</string>
     <string name="settings_privacy_body">Mr File Fixit مجاني، بلا إعلانات ولا حسابات ولا تسجيل دخول. إليك ما يحدث لملفاتك:</string>
-    <string name="privacy_offline_title" formatted="false">معالجة 100% على الجهاز</string>
+    <string name="privacy_offline_title" formatted="false">معالجة ١٠٠% على الجهاز</string>
     <string name="privacy_offline_body">ضغط الصور وقصها وأدوات PDF والمسح الضوئي والتعرف على النص كلها تعمل على معالج هاتفك نفسه.</string>
     <string name="privacy_network_title">لا يُرسل أي شيء إلى أي مكان</string>
     <string name="privacy_network_body">لا يملك التطبيق إذن الإنترنت، لذا يمنعه Android نفسه من إرسال أي شيء. لا توجد إعلانات أو تحليلات أو خوادم، ولا تغادر مستنداتك وصورك والنصوص المستخرجة هاتفك أبدًا.</string>
@@ -43,7 +43,7 @@
     <string name="settings_support_body">اختياري، لإبقاء كل أداة مجانية</string>
     <string name="support_title">ادعم المطوّر</string>
     <string name="support_intro">Mr File Fixit مجاني، بلا إعلانات ولا اشتراك مميز ولا تسجيل دخول. إذا وفّر عليك الوقت، يمكنك دعم المطوّر. الأمر تطوعي تمامًا.</string>
-    <string name="support_free_note" formatted="false">تبقى كل أداة مجانية 100% ومفتوحة، سواء دعمت أم لا.</string>
+    <string name="support_free_note" formatted="false">تبقى كل أداة مجانية ١٠٠% ومفتوحة، سواء دعمت أم لا.</string>
     <string name="support_upi_title">UPI (الهند)</string>
     <string name="support_paypal_title">PayPal (خارج الهند)</string>
     <string name="support_payee_name">اسم المستفيد: %1$s</string>
@@ -55,6 +55,4 @@
     <string name="support_paypal_copied">تم نسخ معرّف PayPal. الصقه في تطبيق PayPal للإرسال.</string>
     <string name="support_privacy">تتم المدفوعات فقط في تطبيق UPI أو PayPal الخاص بك. لا يرى Mr File Fixit أي تفاصيل دفع ولا يسجّل أي شيء.</string>
     <string name="support_thanks">شكرًا لك على دعم تطبيق مجاني يحترم الخصوصية!</string>
-    <string name="settings_file_access">السماح بالوصول إلى الملفات</string>
-    <string name="settings_file_access_body">تفتح الأدوات الصور والملفات التي تختارها فقط. أوقف هذا الخيار ليُطلب إذنك مرة أخرى قبل الملف التالي.</string>
 </resources>

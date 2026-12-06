@@ -55,6 +55,4 @@
     <string name="support_paypal_copied">PayPal ID를 복사했습니다. PayPal 앱에 붙여넣어 송금하세요.</string>
     <string name="support_privacy">결제는 사용자의 UPI 또는 PayPal 앱에서만 이루어집니다. Mr File Fixit은 결제 정보를 보지 않으며 아무것도 기록하지 않습니다.</string>
     <string name="support_thanks">무료이면서 개인정보를 지키는 앱을 지원해 주셔서 감사합니다!</string>
-    <string name="settings_file_access">파일 접근 허용</string>
-    <string name="settings_file_access_body">도구는 선택한 사진과 파일만 엽니다. 다음 파일 전에 다시 묻게 하려면 끄세요.</string>
 </resources>

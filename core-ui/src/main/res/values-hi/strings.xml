@@ -126,9 +126,4 @@
     <string name="error_all_pages_removed">सभी पेज नहीं हटाए जा सकते। कम से कम एक पेज बिना चुने छोड़ें।</string>
     <string name="error_no_pages_picked">रखने के लिए कम से कम एक पेज चुनें।</string>
     <string name="error_scanner_unavailable">इस फ़ोन पर डॉक्यूमेंट स्कैनर उपलब्ध नहीं है। इसके बजाय क्विक फ़ोटो इस्तेमाल करें, या सेव की गई फ़ोटो चुनें।</string>
-    <string name="file_access_title">फ़ाइल एक्सेस की अनुमति दें?</string>
-    <string name="file_access_body">किसी फ़ोटो या दस्तावेज़ पर काम करने के लिए Mr File Fixit सिर्फ़ वही फ़ाइलें खोलता है जो आप चुनते हैं। यह आपके फ़ोन की बाकी फ़ाइलें कभी नहीं देखता।</string>
-    <string name="file_access_privacy">सब कुछ इसी फ़ोन पर होता है। कुछ भी अपलोड या शेयर नहीं होता: ऐप के पास इंटरनेट एक्सेस ही नहीं है।</string>
-    <string name="file_access_allow">अनुमति दें</string>
-    <string name="file_access_not_now">अभी नहीं</string>
 </resources>

@@ -15,7 +15,7 @@ import com.mrfilefixit.core.domain.image.MetadataSummary
 import com.mrfilefixit.core.ui.components.SectionCard
 import com.mrfilefixit.core.ui.components.SectionHeader
 import com.mrfilefixit.core.ui.components.SwitchRow
-import com.mrfilefixit.core.ui.permission.rememberFileAccessGate
+import com.mrfilefixit.core.ui.permission.rememberPhotoAccess
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.feature.image.R
 
@@ -65,7 +65,7 @@ private fun PickerLocationNote(onPickFiles: (List<String>) -> Unit) {
     val files = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         if (uris.isNotEmpty()) onPickFiles(uris.map { it.toString() })
     }
-    val pickFiles = rememberFileAccessGate { files.launch(arrayOf("image/*")) }
+    val pickFiles = rememberPhotoAccess { files.launch(arrayOf("image/*")) }
     Text(
         stringResource(R.string.image_strip_picker_location),
         style = MaterialTheme.typography.bodySmall,

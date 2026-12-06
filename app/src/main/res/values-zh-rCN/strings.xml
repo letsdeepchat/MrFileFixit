@@ -55,6 +55,4 @@
     <string name="support_paypal_copied">已复制 PayPal ID。在 PayPal 应用中粘贴即可发送。</string>
     <string name="support_privacy">付款只在你自己的 UPI 或 PayPal 应用中进行。Mr File Fixit 不会看到付款信息，也不会记录任何内容。</string>
     <string name="support_thanks">感谢你支持一款免费、私密的应用！</string>
-    <string name="settings_file_access">允许访问文件</string>
-    <string name="settings_file_access_body">工具只会打开你选择的照片和文件。关闭此项后，下次打开前会再次询问。</string>
 </resources>
