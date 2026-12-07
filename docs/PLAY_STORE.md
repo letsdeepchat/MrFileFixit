@@ -13,7 +13,7 @@ device. This page lists what the Play Console asks for and the answers that matc
 | Format | Android App Bundle (`./gradlew :app:bundleRelease`) |
 | Shrinking | R8 full mode with resource shrinking |
 | Debuggable | No (release build type) |
-| Version | 1.1.1 (versionCode 13) |
+| Version | 1.1.2 (versionCode 14) |
 | Languages | English, Hindi, Tamil, Telugu, Malayalam, Kannada, Chinese (Simplified), Spanish, Arabic (right to left), Korean |
 
 ### Upload key
@@ -44,7 +44,7 @@ fails if any of them reappears in the merged manifest.
 
 ### Photo and Video Permissions declaration
 
-Needed again from the release after 1.1.1, which declares `READ_MEDIA_IMAGES` and `READ_MEDIA_VISUAL_USER_SELECTED`.
+Needed again from 1.1.2 (versionCode 14), which declares `READ_MEDIA_IMAGES` and `READ_MEDIA_VISUAL_USER_SELECTED`.
 Play Console asks for it under App content > Photo and video permissions before the bundle can go to review.
 
 Risk: Google's policy (in force since January 2025) allows these permissions only for apps whose core purpose needs
