@@ -6,45 +6,47 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
+import com.mrfilefixit.core.domain.result.AppError
 import com.mrfilefixit.core.ui.R as CoreR
+import com.mrfilefixit.core.ui.error.ErrorSnackbarEffect
 import com.mrfilefixit.core.ui.share.shareFile
 import com.mrfilefixit.core.ui.share.shareText
 import com.mrfilefixit.feature.scan.R
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.serialization.Serializable
 
-@Serializable
-data object ScanRoute
-
-fun NavGraphBuilder.scanScreen(onOpenOcr: (List<String>) -> Unit = {}) {
-    composable<ScanRoute> { ScanRouteContent(onOpenOcr) }
-}
-
+/** The Scan tab. With pages or text on screen it is an inner screen whose back button starts over. */
 @Composable
-private fun ScanRouteContent(onOpenOcr: (List<String>) -> Unit, viewModel: ScanViewModel = hiltViewModel()) {
-    val state by viewModel.state.collectAsStateWithLifecycle()
+fun ScanTab(
+    onOpenOcr: (List<String>) -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: ScanViewModel = hiltViewModel(),
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     val chooser = stringResource(CoreR.string.share_chooser_title)
     val copied = stringResource(R.string.scan_copied)
-    val errorText = stringResource(CoreR.string.error_unexpected)
+    var snackError by remember { mutableStateOf<AppError?>(null) }
+    ErrorSnackbarEffect(snackError, snackbar) { snackError = null }
     LaunchedEffect(viewModel) {
         viewModel.effects.collect { effect ->
             when (effect) {
                 is ScanEffect.Share -> context.shareFile(effect.uri, effect.mimeType, chooser)
-                is ScanEffect.ShowError -> snackbar.showSnackbar(errorText)
+                is ScanEffect.ShowError -> snackError = effect.error
             }
         }
     }
@@ -70,5 +72,5 @@ private fun ScanRouteContent(onOpenOcr: (List<String>) -> Unit, viewModel: ScanV
             onReset = viewModel::onReset,
         )
     }
-    ScanScreen(state, actions, snackbarHost = { SnackbarHost(snackbar) }, onOpenOcr = onOpenOcr)
+    ScanScreen(state, actions, modifier = modifier, snackbarHost = { SnackbarHost(snackbar) }, onOpenOcr = onOpenOcr)
 }

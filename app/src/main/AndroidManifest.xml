@@ -3,8 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!--
-      No storage permissions: files come in through the Storage Access Framework and the photo picker,
-      and go out through FileProvider or "Save as". The app has no ads and no network code of its own.
+      Files come in through the Storage Access Framework and the photo picker, and go out through FileProvider,
+      MediaStore or "Save as". The app has no ads and no network code of its own.
     -->
     <!--
       heifwriter declares minSdk 28. It is only reached from ImageEncoding.encodeHeic, which is
@@ -12,16 +12,46 @@
     -->
     <uses-sdk tools:overrideLibrary="androidx.heifwriter" />
 
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!--
+      No Google Play Billing: support is voluntary UPI or PayPal, so the Play listing shows no "In-app purchases"
+      label. Removed in case a library brings it back; CI fails if it appears in the merged manifest.
+    -->
+    <uses-permission android:name="com.android.vending.BILLING" tools:node="remove" />
 
-    <!-- Make sure no library sneaks in broad storage access. -->
+    <!--
+      No foreground services and no notifications: every job runs while the app is open, or as plain WorkManager
+      background work. Removed in case a library brings them back; CI fails if one appears in the merged manifest.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" tools:node="remove" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" tools:node="remove" />
+
+    <!--
+      No camera permission. Images come in through Android's Photo Picker and files through the Storage Access
+      Framework. The document scanner runs inside Google Play services
+      with its own camera access, and "Quick photo" uses the system camera app. Removed in case a library adds them;
+      CI fails if any reappears in the merged manifest.
+    -->
+    <uses-permission
+        android:name="android.permission.CAMERA"
+        tools:ignore="PermissionImpliesUnsupportedChromeOsHardware"
+        tools:node="remove" />
+
+    <!--
+      Photo access is asked with Android's own dialog before the photo picker opens, so App info lists it and the user
+      chooses there: on Android 14+ "Allow limited access" (select photos) or "Allow all", on Android 13 "Allow" for
+      photos, on older versions storage access for photos and media. Whatever the answer, the Photo Picker still hands
+      over only the photos the user taps. Videos, audio and photo location stay removed below.
+    -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
-        tools:ignore="ScopedStorage"
-        tools:node="remove" />
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" tools:node="remove" />
+
+    <!-- No write or all-files access: output goes through MediaStore, FileProvider or "Save as". -->
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage"
@@ -30,7 +60,17 @@
         android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage"
         tools:node="remove" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove" />
+    <!-- Photos only: the app never reads videos or audio. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" tools:node="remove" />
+
+    <!--
+      No internet at all. The app's own code never used the network; INTERNET only arrived merged from ML Kit, whose
+      bundled models (text recognition, selfie segmentation) run fully offline. Without it ML Kit's anonymous usage
+      statistics cannot be sent either, so "nothing leaves the phone" is enforced by Android, and CI fails if a
+      library brings it back. The document scanner runs inside Google Play services, in its own process.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
 
     <application
         android:name=".MffApplication"
@@ -58,6 +98,24 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!--
+          Android's Photo Picker (no storage permission needed) is built into Android 13+ and many 11-12 devices.
+          This asks Google Play services to install its back-ported picker on older phones too; without it, those
+          phones fall back to the system file picker. Nothing here grants the app any access by itself.
+        -->
+        <service
+            android:name="com.google.android.gms.metadata.ModuleDependencies"
+            android:enabled="false"
+            android:exported="false"
+            tools:ignore="MissingClass">
+            <intent-filter>
+                <action android:name="com.google.android.gms.metadata.MODULE_DEPENDENCIES" />
+            </intent-filter>
+            <meta-data
+                android:name="photopicker_activity:0:required"
+                android:value="" />
+        </service>
 
         <!-- WorkManager is initialised on demand with the Hilt worker factory. -->
         <provider

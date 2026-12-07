@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="scan_title">സ്കാൻ &amp; OCR</string>
+    <string name="scan_intro">കടലാസിനെ വൃത്തിയുള്ള PDF ആക്കുക, അല്ലെങ്കിൽ ചിത്രത്തിലോ PDF-ലോ ഉള്ള ടെക്സ്റ്റ് വായിക്കുക.</string>
+    <plurals name="scan_pages">
+        <item quantity="one">%1$d സ്കാൻ ചെയ്ത പേജ്</item>
+        <item quantity="other">%1$d സ്കാൻ ചെയ്ത പേജുകൾ</item>
+    </plurals>
+    <string name="scan_pdf">സ്കാൻ ചെയ്ത PDF</string>
+    <string name="scan_page">പേജ് %1$d</string>
+    <plurals name="scan_ocr_files">
+        <item quantity="one">ടെക്സ്റ്റ് തിരിച്ചറിയലിന് %1$d ഫയൽ</item>
+        <item quantity="other">ടെക്സ്റ്റ് തിരിച്ചറിയലിന് %1$d ഫയലുകൾ</item>
+    </plurals>
+    <string name="scan_script">ടെക്സ്റ്റിന്റെ ഭാഷ</string>
+    <string name="scan_script_LATIN">ഇംഗ്ലീഷ് / ലാറ്റിൻ</string>
+    <string name="scan_script_DEVANAGARI">ഹിന്ദി / ദേവനാഗരി</string>
+    <string name="scan_script_AUTO">സ്വയം കണ്ടെത്തുക</string>
+    <string name="scan_script_CHINESE">ചൈനീസ്</string>
+    <string name="scan_script_JAPANESE">ജാപ്പനീസ്</string>
+    <string name="scan_script_KOREAN">കൊറിയൻ</string>
+    <string name="scan_open_ocr">തിരയാവുന്ന PDF, Word, കൂടുതൽ ഭാഷകൾ</string>
+    <string name="scan_recognize">ടെക്സ്റ്റ് തിരിച്ചറിയുക</string>
+    <plurals name="scan_text_result">
+        <item quantity="one">തിരിച്ചറിഞ്ഞ ടെക്സ്റ്റ് (%1$d പേജ്)</item>
+        <item quantity="other">തിരിച്ചറിഞ്ഞ ടെക്സ്റ്റ് (%1$d പേജുകൾ)</item>
+    </plurals>
+    <string name="scan_no_text">ടെക്സ്റ്റ് കണ്ടെത്തിയില്ല.</string>
+    <string name="scan_copy">ടെക്സ്റ്റ് പകർത്തുക</string>
+    <string name="scan_copied">ടെക്സ്റ്റ് പകർത്തി</string>
+    <string name="scan_share_text">ടെക്സ്റ്റ് പങ്കിടുക</string>
+    <string name="scan_importing">സ്കാൻ സേവ് ചെയ്യുന്നു…</string>
+    <string name="scan_camera_title">ക്യാമറ ഉപയോഗിച്ച് സ്കാൻ ചെയ്യുക</string>
+    <string name="scan_camera_subtitle">രേഖയുടെ അരികുകൾ സ്വയം കണ്ടെത്തി, കോണം ശരിയാക്കി, മെച്ചപ്പെടുത്തുന്നു</string>
+    <string name="scan_storage_title">സ്റ്റോറേജിൽ നിന്ന് ടെക്സ്റ്റ് എടുക്കുക</string>
+    <string name="scan_storage_subtitle">ടെക്സ്റ്റ് എടുക്കാൻ നിലവിലുള്ള JPG, PNG അല്ലെങ്കിൽ PDF തിരഞ്ഞെടുക്കുക</string>
+    <string name="scan_privacy">എല്ലാം ഈ ഉപകരണത്തിൽ തന്നെ പ്രോസസ്സ് ചെയ്യുന്നു. നിങ്ങളുടെ രേഖകൾ ഒരിക്കലും ഫോൺ വിട്ടുപോകില്ല.</string>
+    <string name="scan_filter_title">സ്കാൻ മെച്ചപ്പെടുത്തുക</string>
+    <string name="scan_filter_DOCUMENT_CLEAN">വൃത്തിയുള്ള രേഖ</string>
+    <string name="scan_filter_MAGIC_COLOR">മാജിക് നിറം</string>
+    <string name="scan_filter_GRAYSCALE">ഗ്രേസ്കെയിൽ</string>
+    <string name="scan_filter_ORIGINAL">ഒറിജിനൽ</string>
+    <string name="scan_enhancing">പേജുകൾ മെച്ചപ്പെടുത്തുന്നു…</string>
+    <string name="scan_camera_settings_hint">ക്യാമറ തുറന്നില്ലെങ്കിൽ, സ്കാനർ പ്രവർത്തിപ്പിക്കുന്ന Google Play സേവനങ്ങൾക്ക് ക്യാമറ അനുവദിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="scan_camera_settings">Play സേവന ക്രമീകരണങ്ങൾ തുറക്കുക</string>
+    <string name="scan_quick_photo">പെട്ടെന്നുള്ള ഫോട്ടോ (ഉടൻ, അരിക് കണ്ടെത്തൽ ഇല്ലാതെ)</string>
+    <string name="scan_shutter_tip">സ്കാനർ “അനങ്ങാതെ പിടിക്കുക” എന്നതിൽ കാത്തിരിക്കുന്നോ? ഉടൻ എടുക്കാൻ അതിന്റെ വൃത്താകൃതിയിലുള്ള ഷട്ടർ ബട്ടൺ ടാപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ പെട്ടെന്നുള്ള ഫോട്ടോ എടുക്കുക.</string>
+</resources>

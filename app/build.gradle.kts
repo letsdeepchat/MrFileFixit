@@ -14,13 +14,20 @@ android {
 
     defaultConfig {
         applicationId = "com.mrfilefixit.app"
-        versionCode = 2
-        versionName = "1.0.0"
+        versionCode = 13
+        versionName = "1.1.1"
+        // The optional UPI / PayPal support screen, in every build including Play. There is no Play Billing, so the
+        // listing carries no "In-app purchases" label. -Pmff.donations=false leaves the screen out.
+        val donations = providers.gradleProperty("mff.donations").orNull?.toBooleanStrict() ?: true
+        buildConfigField("boolean", "DONATIONS_ENABLED", donations.toString())
+        // Phone builds pass -Pmff.abis=arm64-v8a,armeabi-v7a so the APK carries native code only for phone chips;
+        // x86 and x86_64 are for emulators. Without the property every chip type is kept, for local emulators.
+        providers.gradleProperty("mff.abis").orNull?.let { abis -> ndk { abiFilters += abis.split(",") } }
     }
 
     androidResources {
         // Only ship the locales we translate, which also shrinks the APK.
-        localeFilters += listOf("en", "hi")
+        localeFilters += listOf("en", "hi", "ta", "te", "ml", "kn", "zh-rCN", "es", "ar", "ko")
     }
 
     signingConfigs {
@@ -35,6 +42,14 @@ android {
         }
     }
 
+    // The in-app language picker switches language without Play's on-demand language download, so every
+    // language ships in the base APK instead of per-language splits.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -43,7 +58,15 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // The app has no C/C++ of its own; this ships whatever symbol tables the bundled ML Kit libraries keep, so
+            // Play Console can symbolicate native crashes where it is able to.
+            ndk { debugSymbolLevel = "SYMBOL_TABLE" }
+            // CI passes -Pmff.ciRelease=true to build and launch the minified app without the upload key; that APK is
+            // debug-signed and never uploaded. Without the property and without the key, the build stays unsigned.
             signingConfig = signingConfigs.getByName("release").takeIf { it.storeFile != null }
+                ?: signingConfigs.getByName("debug").takeIf {
+                    providers.gradleProperty("mff.ciRelease").orNull?.toBooleanStrict() == true
+                }
         }
     }
 

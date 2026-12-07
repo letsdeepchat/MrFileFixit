@@ -67,6 +67,7 @@ class DocxReader(private val limits: OfficeLimits = OfficeLimits.DEFAULT) {
         /** (numId, level) → list kind. */
         val listKinds: Map<Pair<String, Int>, ListKind>,
         var blockCount: Int = 0,
+        var textChars: Long = 0,
     )
 
     private fun readBlock(xml: XmlReader, context: Context, into: MutableList<DocBlock>) {
@@ -135,7 +136,12 @@ class DocxReader(private val limits: OfficeLimits = OfficeLimits.DEFAULT) {
                     props = run
                     hidden = isHidden
                 }
-                "t" -> text.append(child.readElementText())
+                "t" -> {
+                    val chars = child.readElementText()
+                    context.textChars += chars.length
+                    if (context.textChars > limits.maxTextChars) throw OfficeLimitException("Too much text")
+                    text.append(chars)
+                }
                 "tab", "ptab" -> text.append('\t')
                 "cr" -> text.append('\n')
                 "noBreakHyphen" -> text.append('‑')

@@ -10,13 +10,18 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -220,7 +225,15 @@ fun PrimaryActionButton(text: String, onClick: () -> Unit, modifier: Modifier = 
 @Composable
 fun StickyActionBar(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Surface(modifier.fillMaxWidth(), tonalElevation = BAR_ELEVATION.dp, shadowElevation = BAR_ELEVATION.dp) {
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        // The bar's background runs under the system navigation bar, but its buttons stay clear of it. On a phone
+        // held upright the app's bottom tab bar has already taken that inset, so this adds nothing there; with the
+        // side rail (tablets, foldables, phones held sideways) it keeps Start over and Share tappable.
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(BarInsetSides)),
+            contentAlignment = Alignment.Center,
+        ) {
             Column(
                 Modifier
                     .widthIn(max = Dimens.CardMaxWidth)
@@ -232,6 +245,8 @@ fun StickyActionBar(modifier: Modifier = Modifier, content: @Composable ColumnSc
         }
     }
 }
+
+private val BarInsetSides = WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal
 
 /** Outlined #1E1E1E card that groups one block of options or results. */
 @Composable

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="scan_title">스캔 및 OCR</string>
+    <string name="scan_intro">종이를 깔끔한 PDF로 만들거나 이미지나 PDF의 텍스트를 읽으세요.</string>
+    <plurals name="scan_pages">
+        <item quantity="other">스캔한 페이지 %1$d개</item>
+    </plurals>
+    <string name="scan_pdf">스캔한 PDF</string>
+    <string name="scan_page">%1$d페이지</string>
+    <plurals name="scan_ocr_files">
+        <item quantity="other">텍스트 인식할 파일 %1$d개</item>
+    </plurals>
+    <string name="scan_script">텍스트 언어</string>
+    <string name="scan_script_LATIN">영어 / 라틴 문자</string>
+    <string name="scan_script_DEVANAGARI">힌디어 / 데바나가리</string>
+    <string name="scan_script_AUTO">자동 감지</string>
+    <string name="scan_script_CHINESE">중국어</string>
+    <string name="scan_script_JAPANESE">일본어</string>
+    <string name="scan_script_KOREAN">한국어</string>
+    <string name="scan_open_ocr">검색 가능한 PDF, Word 및 더 많은 언어</string>
+    <string name="scan_recognize">텍스트 인식</string>
+    <plurals name="scan_text_result">
+        <item quantity="other">인식한 텍스트(%1$d페이지)</item>
+    </plurals>
+    <string name="scan_no_text">텍스트를 찾지 못했습니다.</string>
+    <string name="scan_copy">텍스트 복사</string>
+    <string name="scan_copied">텍스트를 복사했습니다</string>
+    <string name="scan_share_text">텍스트 공유</string>
+    <string name="scan_importing">스캔 저장 중…</string>
+    <string name="scan_camera_title">카메라로 스캔</string>
+    <string name="scan_camera_subtitle">문서 가장자리 자동 감지, 원근 보정 자르기 및 보정</string>
+    <string name="scan_storage_title">저장소에서 텍스트 추출</string>
+    <string name="scan_storage_subtitle">기존 JPG, PNG 또는 PDF를 선택해 텍스트 추출</string>
+    <string name="scan_privacy">모든 처리는 이 기기에서 이루어집니다. 문서는 휴대폰 밖으로 나가지 않습니다.</string>
+    <string name="scan_filter_title">스캔 보정</string>
+    <string name="scan_filter_DOCUMENT_CLEAN">깨끗한 문서</string>
+    <string name="scan_filter_MAGIC_COLOR">매직 컬러</string>
+    <string name="scan_filter_GRAYSCALE">흑백</string>
+    <string name="scan_filter_ORIGINAL">원본</string>
+    <string name="scan_enhancing">페이지 보정 중…</string>
+    <string name="scan_camera_settings_hint">카메라가 열리지 않았다면 스캐너를 실행하는 Google Play 서비스에 카메라를 허용한 후 다시 시도하세요.</string>
+    <string name="scan_camera_settings">Play 서비스 설정 열기</string>
+    <string name="scan_quick_photo">빠른 사진(즉시 촬영, 가장자리 감지 없음)</string>
+    <string name="scan_shutter_tip">스캐너가 “흔들리지 마세요”에서 멈춰 있나요? 동그란 셔터 버튼을 누르면 바로 촬영되며, 빠른 사진을 찍을 수도 있습니다.</string>
+</resources>

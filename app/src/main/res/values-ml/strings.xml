@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="nav_home">ഹോം</string>
+    <string name="nav_exam">പരീക്ഷാ ഫോമുകൾ</string>
+    <string name="nav_pdf">PDF ടൂളുകൾ</string>
+    <string name="nav_image">ചിത്ര ടൂളുകൾ</string>
+    <string name="nav_scan">സ്കാൻ</string>
+    <string name="nav_resume">റെസ്യൂമെ &amp; ബയോഡാറ്റ</string>
+    <string name="nav_resume_short">റെസ്യൂമെ</string>
+    <string name="nav_exam_short">പരീക്ഷകൾ</string>
+    <string name="nav_pdf_short">PDF</string>
+    <string name="nav_image_short">ചിത്രങ്ങൾ</string>
+    <string name="nav_settings">ക്രമീകരണങ്ങൾ</string>
+    <string name="home_title">എന്താണ് ശരിയാക്കേണ്ടത്?</string>
+    <string name="home_offline_note">എല്ലാം നിങ്ങളുടെ ഫോണിൽ തന്നെ പ്രവർത്തിക്കുന്നു. നിങ്ങളുടെ ഫയലുകൾ ഒരിക്കലും അപ്‌ലോഡ് ചെയ്യില്ല.</string>
+    <string name="home_exam_body">പരീക്ഷാ നിയമങ്ങൾക്കനുസരിച്ച് ഫോട്ടോയുടെയും ഒപ്പിന്റെയും വലുപ്പം മാറ്റി കംപ്രസ് ചെയ്യുക</string>
+    <string name="home_pdf_body">ലയിപ്പിക്കുക, വിഭജിക്കുക, കംപ്രസ് ചെയ്യുക, സംരക്ഷിക്കുക എന്നിവയും മറ്റും</string>
+    <string name="home_image_body">ചിത്രങ്ങളുടെ വലുപ്പം മാറ്റുക, ക്രോപ്പ് ചെയ്യുക, മാറ്റുക, കംപ്രസ് ചെയ്യുക</string>
+    <string name="home_scan_body">രേഖകൾ PDF ആയി സ്കാൻ ചെയ്ത് ടെക്സ്റ്റ് പകർത്തുക</string>
+    <string name="home_resume_body">15 ടെംപ്ലേറ്റുകളിൽ ATS റെസ്യൂമെകളും വിവാഹ, പോർട്ട്ഫോളിയോ ബയോഡാറ്റയും, PDF അല്ലെങ്കിൽ Word ആയി</string>
+    <string name="settings_theme">തീം</string>
+    <string name="settings_theme_system">സിസ്റ്റം ഡിഫോൾട്ട്</string>
+    <string name="settings_theme_light">ലൈറ്റ്</string>
+    <string name="settings_theme_dark">ഡാർക്ക്</string>
+    <string name="settings_dynamic_color">വാൾപേപ്പർ നിറങ്ങൾ ഉപയോഗിക്കുക</string>
+    <string name="settings_language">ഭാഷ</string>
+    <string name="settings_language_system">ഫോൺ ഭാഷ</string>
+    <string name="settings_privacy_title">സ്വകാര്യത</string>
+    <string name="settings_privacy_body">Mr File Fixit സൗജന്യമാണ്; പരസ്യങ്ങളോ അക്കൗണ്ടുകളോ സൈൻ-ഇന്നോ ഇല്ല. നിങ്ങളുടെ ഫയലുകൾക്ക് സംഭവിക്കുന്നത് ഇതാണ്:</string>
+    <string name="privacy_offline_title" formatted="false">100% ഉപകരണത്തിൽ തന്നെ പ്രോസസ്സിംഗ്</string>
+    <string name="privacy_offline_body">ചിത്ര കംപ്രഷൻ, ക്രോപ്പിംഗ്, PDF ടൂളുകൾ, സ്കാനിംഗ്, ടെക്സ്റ്റ് തിരിച്ചറിയൽ എന്നിവയെല്ലാം നിങ്ങളുടെ ഫോണിന്റെ സ്വന്തം പ്രോസസറിൽ പ്രവർത്തിക്കുന്നു.</string>
+    <string name="privacy_network_title">ഒന്നും എവിടേക്കും അയയ്ക്കുന്നില്ല</string>
+    <string name="privacy_network_body">ആപ്പിന് ഇന്റർനെറ്റ് അനുമതിയില്ല, അതിനാൽ Android തന്നെ ഒന്നും അയയ്ക്കുന്നതിൽ നിന്ന് തടയുന്നു. പരസ്യങ്ങളോ അനലിറ്റിക്സോ സെർവറുകളോ ഇല്ല; നിങ്ങളുടെ രേഖകളും ഫോട്ടോകളും എടുത്ത ടെക്സ്റ്റും ഒരിക്കലും ഫോൺ വിട്ടുപോകില്ല.</string>
+    <string name="privacy_cache_title">താൽക്കാലിക ഫയലുകൾ മായ്ക്കുന്നു</string>
+    <string name="privacy_cache_body">വർക്കിംഗ് കോപ്പികൾ ആപ്പിന്റെ സ്വകാര്യ കാഷെയിൽ സൂക്ഷിക്കുകയും ടൂളിൽ നിന്ന് പുറത്തുപോകുമ്പോൾ ഇല്ലാതാക്കുകയും ചെയ്യുന്നു. ആപ്പ് അടയ്ക്കുമ്പോൾ ബാക്കിയാകുന്നവ അടുത്ത തവണ തുടങ്ങുമ്പോൾ നീക്കം ചെയ്യും.</string>
+    <string name="privacy_metadata_title">മെറ്റാഡാറ്റ നീക്കം ചെയ്യുന്നു</string>
+    <string name="privacy_metadata_body">ചിത്രങ്ങൾ എക്സ്പോർട്ട് ചെയ്യുമ്പോൾ ലൊക്കേഷൻ, ക്യാമറ വിവരങ്ങൾ, മറ്റ് EXIF ഡാറ്റ എന്നിവ നീക്കം ചെയ്യുന്നു.</string>
+    <string name="settings_version">പതിപ്പ് %1$s</string>
+    <string name="home_support_title">പിന്തുണയും പേയ്‌മെന്റും</string>
+    <string name="home_support_body">എല്ലാ ടൂളുകളും സൗജന്യമായി നിലനിർത്താനും നൂതന ഫീച്ചറുകൾ നിർമ്മിക്കാനും ഡെവലപ്പറെ പിന്തുണയ്ക്കുക</string>
+    <string name="settings_support_title">പിന്തുണയും പേയ്‌മെന്റും</string>
+    <string name="settings_support_body">ഐച്ഛികം, എല്ലാ ടൂളുകളും സൗജന്യമായി നിലനിർത്താൻ</string>
+    <string name="support_title">ഡെവലപ്പറെ പിന്തുണയ്ക്കുക</string>
+    <string name="support_intro">Mr File Fixit സൗജന്യമാണ്; പരസ്യങ്ങളോ പ്രീമിയമോ സൈൻ-ഇന്നോ ഇല്ല. ഇത് നിങ്ങളുടെ സമയം ലാഭിച്ചെങ്കിൽ, ഡെവലപ്പറെ പിന്തുണയ്ക്കാം. ഇത് പൂർണ്ണമായും സ്വമേധയാ ആണ്.</string>
+    <string name="support_free_note" formatted="false">നിങ്ങൾ പിന്തുണച്ചാലും ഇല്ലെങ്കിലും, എല്ലാ ടൂളുകളും 100% സൗജന്യവും അൺലോക്ക് ചെയ്തതുമായി തുടരും.</string>
+    <string name="support_upi_title">UPI (ഇന്ത്യ)</string>
+    <string name="support_paypal_title">PayPal (ഇന്ത്യക്ക് പുറത്ത്)</string>
+    <string name="support_payee_name">സ്വീകർത്താവിന്റെ പേര്: %1$s</string>
+    <string name="support_upi_id_label">UPI ID</string>
+    <string name="support_paypal_id_label">PayPal ID</string>
+    <string name="support_copy_upi">UPI ID പകർത്തുക</string>
+    <string name="support_copy_paypal">PayPal ID പകർത്തുക</string>
+    <string name="support_upi_copied">UPI ID പകർത്തി. പണമടയ്ക്കാൻ നിങ്ങളുടെ UPI ആപ്പിൽ പേസ്റ്റ് ചെയ്യുക.</string>
+    <string name="support_paypal_copied">PayPal ID പകർത്തി. അയയ്ക്കാൻ PayPal ആപ്പിൽ പേസ്റ്റ് ചെയ്യുക.</string>
+    <string name="support_privacy">പേയ്‌മെന്റുകൾ നിങ്ങളുടെ സ്വന്തം UPI അല്ലെങ്കിൽ PayPal ആപ്പിൽ മാത്രമേ നടക്കൂ. Mr File Fixit പേയ്‌മെന്റ് വിവരങ്ങൾ കാണുന്നില്ല, ഒന്നും രേഖപ്പെടുത്തുന്നില്ല.</string>
+    <string name="support_thanks">സൗജന്യവും സ്വകാര്യവുമായ ഒരു ആപ്പ് തുടരാൻ സഹായിച്ചതിന് നന്ദി!</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="ocr_title">உரை அறிதல் (OCR)</string>
+    <string name="ocr_pick_title">படங்கள் அல்லது PDF-களைத் தேர்ந்தெடு</string>
+    <string name="ocr_pick_hint">JPG, PNG, WebP அல்லது PDF. உரை இந்த போனிலேயே படிக்கப்படும்; எதுவும் பதிவேற்றப்படாது.</string>
+    <string name="ocr_change_files">கோப்புகளை மாற்று</string>
+    <plurals name="ocr_files">
+        <item quantity="one">%d கோப்பு</item>
+        <item quantity="other">%d கோப்புகள்</item>
+    </plurals>
+    <string name="ocr_language">மொழி</string>
+    <string name="ocr_script_AUTO">தானாகக் கண்டறி</string>
+    <string name="ocr_script_LATIN">ஆங்கிலம் மற்றும் லத்தீன்</string>
+    <string name="ocr_script_DEVANAGARI">இந்தி மற்றும் தேவநாகரி</string>
+    <string name="ocr_script_CHINESE">சீனம்</string>
+    <string name="ocr_script_JAPANESE">ஜப்பானியம்</string>
+    <string name="ocr_script_KOREAN">கொரியன்</string>
+    <string name="ocr_script_hint_AUTO">முதல் பக்கத்தில் உள்ளமைந்த அனைத்து மொழிகளையும் முயன்று சிறந்ததை வைத்துக்கொள்ளும். ஒரு பக்கத்தில் பல எழுத்துமுறைகள் கலந்திருந்தால் மொழியை நீங்களே தேர்ந்தெடுக்கவும்.</string>
+    <string name="ocr_script_hint_LATIN">ஆங்கிலம், பிரெஞ்சு, ஜெர்மன், ஸ்பானிஷ், போர்த்துகீசியம், இத்தாலியன், டச்சு, போலிஷ், துருக்கியம், இந்தோனேசியன், மலாய், சுவாஹிலி மற்றும் லத்தீன் எழுத்துகளில் எழுதப்படும் பிற மொழிகள்.</string>
+    <string name="ocr_script_hint_DEVANAGARI">தேவநாகரியில் எழுதப்படும் இந்தி, மராத்தி, நேபாளி, சமஸ்கிருதம். பக்கத்தில் உள்ள ஆங்கிலச் சொற்களும் படிக்கப்படும்.</string>
+    <string name="ocr_script_hint_CHINESE">எளிய மற்றும் பாரம்பரிய சீனம், பக்கத்தில் உள்ள ஆங்கிலச் சொற்களுடன்.</string>
+    <string name="ocr_script_hint_JAPANESE">ஜப்பானிய காஞ்சி, ஹிரகானா, கதகானா, பக்கத்தில் உள்ள ஆங்கிலச் சொற்களுடன்.</string>
+    <string name="ocr_script_hint_KOREAN">கொரிய ஹங்குல், பக்கத்தில் உள்ள ஆங்கிலச் சொற்களுடன்.</string>
+    <string name="ocr_models_note">அனைத்து மொழி மாதிரிகளும் ஆப்பில் உள்ளமைந்துள்ளன, எனவே அறிதல் ஆஃப்லைனில் வேலை செய்யும், பதிவிறக்கம் தேவையில்லை.</string>
+    <string name="ocr_recognize">உரையை அறி</string>
+    <plurals name="ocr_result_title">
+        <item quantity="one">%d பக்கத்திலிருந்து உரை</item>
+        <item quantity="other">%d பக்கங்களிலிருந்து உரை</item>
+    </plurals>
+    <string name="ocr_detected">பயன்படுத்திய மொழி: %1$s</string>
+    <string name="ocr_no_text">உரை எதுவும் கிடைக்கவில்லை. அதிக வெளிச்சத்துடன் தெளிவான புகைப்படத்தை முயலவும், அல்லது மொழியை நீங்களே தேர்ந்தெடுக்கவும்.</string>
+    <string name="ocr_copy">உரையை நகலெடு</string>
+    <string name="ocr_share_text">உரையைப் பகிர்</string>
+    <string name="ocr_copied">உரை நகலெடுக்கப்பட்டது</string>
+    <string name="ocr_export_title">இவ்வாறு சேமி</string>
+    <string name="ocr_export_SEARCHABLE_PDF">தேடக்கூடிய PDF</string>
+    <string name="ocr_export_TXT">உரைக் கோப்பு</string>
+    <string name="ocr_export_DOCX">Word</string>
+    <string name="ocr_export_TEXT_PDF">உரை மட்டும் PDF</string>
+    <string name="ocr_export_hint">தேடக்கூடிய PDF அசல் பக்கங்களை வைத்துக்கொண்டு மறைந்த உரையைச் சேர்க்கும், எனவே எந்த PDF ரீடரிலும் தேடலாம், தேர்ந்தெடுக்கலாம், நகலெடுக்கலாம்.</string>
+    <string name="ocr_export_ready">%1$s · %2$s</string>
+    <string name="ocr_share">பகிர்</string>
+</resources>

@@ -41,4 +41,8 @@
     <string name="scan_filter_GRAYSCALE">ग्रेस्केल</string>
     <string name="scan_filter_ORIGINAL">मूल</string>
     <string name="scan_enhancing">पेज बेहतर किए जा रहे हैं…</string>
+    <string name="scan_camera_settings_hint">अगर कैमरा नहीं खुला, तो Google Play services को कैमरे की अनुमति दें: स्कैनर वही चलाता है। फिर दोबारा कोशिश करें।</string>
+    <string name="scan_camera_settings">Play services सेटिंग खोलें</string>
+    <string name="scan_quick_photo">तुरंत फ़ोटो (किनारे पहचाने बिना)</string>
+    <string name="scan_shutter_tip">स्कैनर फ़ोन स्थिर रखने को कहता रहता है और फ़ोटो नहीं लेता? तुरंत कैप्चर के लिए उसका गोल शटर बटन दबाएँ, या इसके बजाय तुरंत फ़ोटो लें।</string>
 </resources>

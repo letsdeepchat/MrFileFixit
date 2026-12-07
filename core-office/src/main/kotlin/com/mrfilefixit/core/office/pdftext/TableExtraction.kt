@@ -20,13 +20,12 @@ object TableExtraction {
         val rows = groupRows(pieces)
         // Headings and paragraphs above a table are one wide piece each; counting them would merge the
         // table's columns, so columns come from the rows that have several cells whenever there are some.
-        val columns = columnRanges(rows.filter { it.size > 1 }.flatten().ifEmpty { pieces })
+        val tableRows = rows.filter { it.size > 1 }
+        val columns = if (tableRows.isEmpty()) columnRanges(pieces) else tableColumns(tableRows)
         val grid = rows.map { row ->
             val cells = arrayOfNulls<String>(columns.size)
             row.forEach { piece ->
-                val center = (piece.x + piece.right) / 2
-                val index = columns.indexOfFirst { center >= it.start && center <= it.endInclusive }
-                    .takeIf { it >= 0 } ?: columns.indexOfFirst { piece.x <= it.endInclusive }.coerceAtLeast(0)
+                val index = columnOf(piece, columns)
                 cells[index] = listOfNotNull(cells[index], piece.text).joinToString(" ")
             }
             cells.map { text -> text?.let(::cellOf) ?: SheetCell.Empty }.dropLastWhile { it == SheetCell.Empty }
@@ -34,7 +33,7 @@ object TableExtraction {
         return Sheet(name, grid)
     }
 
-    private fun groupRows(pieces: List<TextLine>): List<List<TextLine>> {
+    internal fun groupRows(pieces: List<TextLine>): List<List<TextLine>> {
         val rows = mutableListOf<MutableList<TextLine>>()
         for (piece in pieces.sortedBy { it.baseline }) {
             val row = rows.lastOrNull()
@@ -45,6 +44,40 @@ object TableExtraction {
             }
         }
         return rows.map { row -> row.sortedBy { it.x } }
+    }
+
+    /**
+     * Columns of a table. Overlapping pieces share a column; then neighbouring columns that never have text in the
+     * same row are one column too. That is a left-aligned heading over right-aligned numbers ("Score" over "88"):
+     * their extents do not touch, but no row uses both. Two real columns always meet in some row, such as the
+     * heading row, so they stay apart.
+     */
+    fun tableColumns(rows: List<List<TextLine>>): List<ClosedFloatingPointRange<Float>> {
+        val spans = columnRanges(rows.flatten())
+        if (spans.size < 2) return spans
+        val rowsUsing = spans.map { span ->
+            rows.indices.filterTo(mutableSetOf()) { r -> rows[r].any { center(it) in span } }
+        }
+        val merged = mutableListOf(spans.first() to rowsUsing.first())
+        for (i in 1 until spans.size) {
+            val (range, used) = merged.last()
+            merged[merged.size - 1] = if (used.none { it in rowsUsing[i] }) {
+                range.start..spans[i].endInclusive to (used + rowsUsing[i]).toMutableSet()
+            } else {
+                merged += spans[i] to rowsUsing[i]
+                continue
+            }
+        }
+        return merged.map { it.first }
+    }
+
+    private fun center(piece: TextLine): Float = (piece.x + piece.right) / 2
+
+    /** The column a piece belongs to: the one under its centre, else the first that ends right of its start. */
+    internal fun columnOf(piece: TextLine, columns: List<ClosedFloatingPointRange<Float>>): Int {
+        val center = center(piece)
+        return columns.indexOfFirst { center >= it.start && center <= it.endInclusive }
+            .takeIf { it >= 0 } ?: columns.indexOfFirst { piece.x <= it.endInclusive }.coerceAtLeast(0)
     }
 
     /** Merges the horizontal extents of all pieces into disjoint column ranges, left to right. */

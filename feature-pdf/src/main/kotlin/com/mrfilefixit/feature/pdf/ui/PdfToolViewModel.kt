@@ -67,8 +67,10 @@ enum class PdfTool(
 ) {
     MERGE(PdfToolGroup.ORGANIZE, multipleInputs = true),
     SPLIT(PdfToolGroup.ORGANIZE),
-    EXTRACT(PdfToolGroup.ORGANIZE),
-    REORDER(PdfToolGroup.ORGANIZE),
+
+    /** Extract and reorder in one: pick pages on a board, put them in order, save as a new PDF. */
+    ORGANIZE(PdfToolGroup.ORGANIZE),
+
     ROTATE(PdfToolGroup.ORGANIZE),
     DELETE(PdfToolGroup.ORGANIZE),
     IMAGES_TO_PDF(PdfToolGroup.CONVERT, acceptsImages = true, multipleInputs = true),
@@ -133,10 +135,14 @@ data class PdfOptions(
 
 data class PdfToolUiState(
     val tool: PdfTool,
+    /** A result was saved or shared since the last run, so leaving does not lose anything. */
+    val delivered: Boolean = false,
     val files: List<FileRef> = emptyList(),
     val info: PdfInfo? = null,
     /** Page count per picked PDF (by URI), for the merge list. Missing while loading. */
     val pageCounts: Map<String, Int> = emptyMap(),
+    /** Merge: files that need a password, marked in the list so the user knows which one to unlock first. */
+    val protectedFiles: Set<String> = emptySet(),
     val sizeTarget: KbTarget? = null,
     val options: PdfOptions = PdfOptions(),
     val inputError: AppError? = null,
@@ -146,10 +152,20 @@ data class PdfToolUiState(
     val canRun: Boolean get() = when {
         files.isEmpty() -> false
         tool.officeInput -> true
-        tool.multipleInputs -> files.size >= if (tool == PdfTool.MERGE) 2 else 1
+        // A password-protected file is marked in the merge list; merging can't start until it is unlocked or removed.
+        tool == PdfTool.MERGE -> files.size >= 2 && files.none { it.uri in protectedFiles }
+        tool.multipleInputs -> files.isNotEmpty()
         info == null -> false
         tool == PdfTool.SPLIT -> !info.encrypted && splitPlan is Result.Success
+        tool == PdfTool.ORGANIZE -> !info.encrypted && organizedPages.isNotEmpty()
         else -> tool == PdfTool.UNLOCK || info.encrypted.not()
+    }
+
+    /** The pages Organize will save, in order. Empty while none are picked or the typed list is invalid. */
+    val organizedPages: List<Int> get() {
+        val count = info?.pageCount ?: return emptyList()
+        if (options.pages.isBlank()) return emptyList()
+        return (PageSelection.parse(options.pages, count) as? Result.Success)?.value.orEmpty()
     }
 
     /** Files a split will produce, for the live preview. Null until the PDF is read. */
@@ -239,7 +255,17 @@ class PdfToolViewModel @AssistedInject constructor(
 
     private suspend fun loadInfo(file: FileRef) {
         getInfo(file).fold(
-            onSuccess = { info -> mutableState.update { it.copy(info = info) } },
+            onSuccess = { info ->
+                mutableState.update { s ->
+                    // Organize starts with every page picked, in order: tap pages to leave them out, move to reorder.
+                    val options = if (s.tool == PdfTool.ORGANIZE) {
+                        s.options.copy(pages = PageSelection.format((1..info.pageCount).toList()))
+                    } else {
+                        s.options
+                    }
+                    s.copy(info = info, options = options)
+                }
+            },
             onFailure = { error -> mutableState.update { it.copy(inputError = error) } },
         )
     }
@@ -247,9 +273,19 @@ class PdfToolViewModel @AssistedInject constructor(
     private suspend fun loadPageCount(file: FileRef) {
         getInfo(file).fold(
             onSuccess = { info ->
-                mutableState.update { it.copy(pageCounts = it.pageCounts + (file.uri to info.pageCount)) }
+                mutableState.update {
+                    if (info.encrypted) {
+                        it.copy(protectedFiles = it.protectedFiles + file.uri)
+                    } else {
+                        it.copy(pageCounts = it.pageCounts + (file.uri to info.pageCount))
+                    }
+                }
             },
-            onFailure = {},
+            onFailure = { error ->
+                if (error == AppError.PasswordRequired) {
+                    mutableState.update { it.copy(protectedFiles = it.protectedFiles + file.uri) }
+                }
+            },
         )
     }
 
@@ -262,14 +298,23 @@ class PdfToolViewModel @AssistedInject constructor(
         s.copy(files = s.files.toMutableList().apply { add(to, removeAt(from)) })
     }
 
-    fun onOptionsChanged(transform: (PdfOptions) -> PdfOptions) = mutableState.update {
-        it.copy(options = transform(it.options))
+    fun onOptionsChanged(transform: (PdfOptions) -> PdfOptions) {
+        val before = state.value
+        mutableState.update { it.copy(options = transform(it.options)) }
+        // Organize keeps its page board after saving. Changing the pages then starts the next document from the
+        // same file, so the saved result's preview and buttons give way to "Save N pages" again.
+        val changed = state.value.options.pages != before.options.pages
+        if (before.tool == PdfTool.ORGANIZE && before.job is JobState.Success && changed) {
+            runner.reset()
+            discardOutputs()
+        }
     }
 
     /** [password] and [ownerPassword] are only used for PROTECT/UNLOCK and are wiped after the job. */
     fun onRun(password: CharArray? = null) {
         val s = state.value
         if (!s.canRun) return
+        mutableState.update { it.copy(delivered = false) }
         val id = jobIds.next()
         discardOutputs()
         runner.start(cleanup = {
@@ -320,9 +365,16 @@ class PdfToolViewModel @AssistedInject constructor(
             PdfTool.SPLIT -> PageSelection.splitPlan(o.splitMode, o.pages, o.everyN.toIntOrNull(), pageCount).map {
                 PdfOperation.Split(first, it, dir, base)
             }
-            PdfTool.EXTRACT, PdfTool.REORDER -> pages().map { PdfOperation.SelectPages(first, it, dir, "$base-pages") }
-            PdfTool.DELETE -> pages().map { remove ->
-                PdfOperation.SelectPages(first, (1..pageCount).filterNot { it in remove.toSet() }, dir, "$base-edited")
+            PdfTool.ORGANIZE -> s.organizedPages.takeIf { it.isNotEmpty() }
+                ?.let { success(PdfOperation.SelectPages(first, it, dir, "$base-pages")) }
+                ?: failure(AppError.NoPagesPicked)
+            PdfTool.DELETE -> pages().flatMap { remove ->
+                val keep = (1..pageCount).filterNot { it in remove.toSet() }
+                if (keep.isEmpty()) {
+                    failure(AppError.AllPagesRemoved)
+                } else {
+                    success(PdfOperation.SelectPages(first, keep, dir, "$base-edited"))
+                }
             }
             PdfTool.ROTATE -> pages().map { PdfOperation.Rotate(first, it.toSet(), o.degrees, dir, "$base-rotated") }
             PdfTool.COMPRESS -> success(PdfOperation.Compress(first, o.level, dir, "$base-compressed", o.grayscale))
@@ -362,7 +414,7 @@ class PdfToolViewModel @AssistedInject constructor(
     fun onSave(output: OutputFile, destination: String) {
         viewModelScope.launch {
             saveOutput(output, DestinationUri(destination)).fold(
-                onSuccess = {},
+                onSuccess = { mutableState.update { it.copy(delivered = true) } },
                 onFailure = { effectChannel.send(PdfEffect.ShowError(it)) },
             )
         }
@@ -373,7 +425,10 @@ class PdfToolViewModel @AssistedInject constructor(
         if (outputs.isEmpty()) return
         viewModelScope.launch {
             outputs.map { shareOutput(it) }.collectAll().fold(
-                onSuccess = { effectChannel.send(PdfEffect.Share(it, outputs.first().mimeType)) },
+                onSuccess = {
+                    mutableState.update { s -> s.copy(delivered = true) }
+                    effectChannel.send(PdfEffect.Share(it, outputs.first().mimeType))
+                },
                 onFailure = { effectChannel.send(PdfEffect.ShowError(it)) },
             )
         }

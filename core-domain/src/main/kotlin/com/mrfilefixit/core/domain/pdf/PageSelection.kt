@@ -2,18 +2,21 @@ package com.mrfilefixit.core.domain.pdf
 
 import com.mrfilefixit.core.domain.result.AppError
 import com.mrfilefixit.core.domain.result.AppResult
+import com.mrfilefixit.core.domain.result.Result
 import com.mrfilefixit.core.domain.result.failure
 import com.mrfilefixit.core.domain.result.success
 
 /**
  * Parses page selections typed by users: "1-3, 5, 8-" (open end = last page), "all".
- * Both ASCII and Devanagari digits are accepted. Order and duplicates are preserved for reordering.
+ * Digits from any script (Devanagari, Arabic-Indic, full-width, ...) are accepted, and so are the commas, semicolons
+ * and dashes that Arabic, Chinese and other keyboards type (، ， 、 ؛ ； – — －), as well as auto-corrected en dashes.
+ * Order and duplicates are preserved for reordering.
  */
 object PageSelection {
     private const val MAX_TOKENS = 1000
 
     fun parse(input: String, pageCount: Int): AppResult<List<Int>> {
-        val normalized = input.map { it.devanagariToAscii() }.joinToString("").trim()
+        val normalized = normalize(input).trim()
         if (pageCount <= 0) return failure(AppError.InvalidPageSelection(pageCount))
         if (normalized.isEmpty() || normalized.equals("all", ignoreCase = true)) return success((1..pageCount).toList())
         val tokens = normalized.split(',', ';').map { it.trim() }.filter { it.isNotEmpty() }
@@ -28,7 +31,7 @@ object PageSelection {
 
     /** Parses "1-3, 4-6" into ranges for Split. Ranges must not be descending. */
     fun parseRanges(input: String, pageCount: Int): AppResult<List<IntRange>> {
-        val tokens = input.map { it.devanagariToAscii() }.joinToString("")
+        val tokens = normalize(input)
             .split(',', ';').map { it.trim() }.filter { it.isNotEmpty() }
         if (tokens.isEmpty()) return failure(AppError.InvalidPageSelection(pageCount))
         val ranges = tokens.map { token ->
@@ -36,6 +39,47 @@ object PageSelection {
                 ?: return failure(AppError.InvalidPageSelection(pageCount))
         }
         return success(ranges)
+    }
+
+    /**
+     * Writes [pages] back in the typed form, keeping their order: ascending runs become ranges, so
+     * [3, 1, 2, 3, 4, 9] reads "3, 1-4, 9". [parse] of the result gives back [pages].
+     */
+    fun format(pages: List<Int>): String {
+        if (pages.isEmpty()) return ""
+        val parts = mutableListOf<String>()
+        var start = pages.first()
+        var end = start
+        for (page in pages.drop(1)) {
+            if (page == end + 1) {
+                end = page
+            } else {
+                parts += if (start == end) "$start" else "$start-$end"
+                start = page
+                end = page
+            }
+        }
+        parts += if (start == end) "$start" else "$start-$end"
+        return parts.joinToString(", ")
+    }
+
+    /**
+     * The page list after tapping [page] on the page board: a picked page is taken out, any other is added at the
+     * end. Unparsable [current] text counts as nothing picked.
+     */
+    fun toggle(current: String, page: Int, pageCount: Int): String {
+        val picked = if (current.isBlank()) emptyList() else (parse(current, pageCount) as? Result.Success)?.value
+        val list = picked.orEmpty()
+        return format(if (page in list) list.filterNot { it == page } else list + page)
+    }
+
+    /** Moves the page at [index] of the typed list one place earlier (-1) or later (+1). */
+    fun move(current: String, index: Int, delta: Int, pageCount: Int): String {
+        val list = (parse(current, pageCount) as? Result.Success)?.value?.toMutableList() ?: return current
+        val to = index + delta
+        if (index !in list.indices || to !in list.indices) return current
+        list.add(to, list.removeAt(index))
+        return format(list)
     }
 
     /** Splits every [n] pages: 1-n, n+1-2n, ... */
@@ -74,6 +118,25 @@ object PageSelection {
         }
     }
 
-    private fun Char.devanagariToAscii(): Char =
-        if (this in '०'..'९') '0' + (this - '०') else this
+    /** Maps every decimal digit to ASCII and every list separator or dash variant to ',' or '-'. */
+    internal fun normalize(input: String): String = buildString(input.length) {
+        for (c in input) {
+            append(
+                when {
+                    c in LIST_SEPARATORS -> ','
+                    c in DASHES -> '-'
+                    c !in '0'..'9' && Character.isDigit(c) -> '0' + Character.digit(c, DECIMAL)
+                    else -> c
+                },
+            )
+        }
+    }
+
+    private const val DECIMAL = 10
+
+    // Arabic comma and semicolon, full-width comma and semicolon, ideographic comma.
+    private const val LIST_SEPARATORS = "\u060C\u061B\uFF0C\uFF1B\u3001"
+
+    // Hyphen, non-breaking hyphen, figure dash, en dash, em dash, minus sign, full-width hyphen-minus.
+    private const val DASHES = "\u2010\u2011\u2012\u2013\u2014\u2212\uFF0D"
 }

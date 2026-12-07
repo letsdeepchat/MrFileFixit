@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -39,13 +40,17 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -71,12 +76,15 @@ import com.mrfilefixit.core.ui.R as CoreR
 import com.mrfilefixit.core.ui.components.CropBox
 import com.mrfilefixit.core.ui.components.ErrorCard
 import com.mrfilefixit.core.ui.components.JobProgressCard
+import com.mrfilefixit.core.ui.components.PdfPagesColumn
 import com.mrfilefixit.core.ui.components.SectionCard
 import com.mrfilefixit.core.ui.components.SectionHeader
 import com.mrfilefixit.core.ui.components.SegmentedChoice
 import com.mrfilefixit.core.ui.components.StickyActionBar
 import com.mrfilefixit.core.ui.components.ToolScaffold
+import com.mrfilefixit.core.ui.components.windowHeight
 import com.mrfilefixit.core.ui.format.formatBytes
+import com.mrfilefixit.core.ui.permission.rememberPhotoAccess
 import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
@@ -108,6 +116,22 @@ internal fun ResumeEditorScreen(
     snackbarHost: @Composable () -> Unit = {},
 ) {
     val resume = state.resume ?: return
+    val template = remember(resume.templateId) { ResumeTemplates.byId(resume.templateId) }
+    val listState = rememberLazyListState()
+    // Export is tapped at the bottom of the screen while the result card sits far down the list, so the list
+    // scrolls to the result (or the error) once, the moment it arrives.
+    val outcomeKey = when (val job = state.export) {
+        is JobState.Success -> job.value.path
+        is JobState.Failed -> job.error.toString()
+        else -> null
+    }
+    var scrolledTo by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(outcomeKey) {
+        if (outcomeKey != null && outcomeKey != scrolledTo) {
+            scrolledTo = outcomeKey
+            listState.animateScrollToItem(EXPORT_ITEM_OFFSET + resume.sections.size)
+        }
+    }
     ToolScaffold(
         title = stringResource(R.string.resume_editor_title),
         modifier = modifier.testTag("resume_editor"),
@@ -116,6 +140,7 @@ internal fun ResumeEditorScreen(
         snackbarHost = snackbarHost,
     ) { padding ->
         LazyColumn(
+            state = listState,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
@@ -127,7 +152,9 @@ internal fun ResumeEditorScreen(
             item(key = "template") { TemplateCard(state, actions, Modifier.contentWidth()) }
             item(key = "style") { StyleCard(resume.style, actions, Modifier.contentWidth()) }
             item(key = "photo") { PhotoCard(state, actions, Modifier.contentWidth()) }
-            item(key = "contact") { ContactCard(resume.contact, actions, Modifier.contentWidth()) }
+            item(key = "contact") {
+                ContactCard(resume.contact, template.sampleContact, actions, Modifier.contentWidth())
+            }
             item(key = "sections-header") {
                 Column(Modifier.contentWidth(), verticalArrangement = Arrangement.spacedBy(Dimens.SpaceXs)) {
                     SectionHeader(stringResource(R.string.resume_sections))
@@ -141,6 +168,7 @@ internal fun ResumeEditorScreen(
             items(resume.sections, key = { it.id }) { section ->
                 SectionEditor(
                     section = section,
+                    sample = template.sampleFor(section.kind),
                     isFirst = section.id == resume.sections.first().id,
                     isLast = section.id == resume.sections.last().id,
                     actions = actions,
@@ -273,7 +301,9 @@ private fun PhotoCard(state: ResumeUiState, actions: ResumeEditorActions, modifi
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) actions.onPhoto(PhotoEvent.Picked(uri.toString()))
     }
-    val pick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+    val pick = rememberPhotoAccess {
+        picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    }
     SectionCard(modifier) {
         SectionHeader(stringResource(R.string.resume_photo))
         val crop = state.photoCrop
@@ -284,7 +314,7 @@ private fun PhotoCard(state: ResumeUiState, actions: ResumeEditorActions, modifi
                 imageAspect = crop.imageAspect,
                 frameAspect = PHOTO_ASPECT,
                 onCropChanged = { actions.onPhoto(PhotoEvent.CropChanged(it)) },
-                maxHeight = LocalConfiguration.current.screenHeightDp.dp * CROP_MAX_HEIGHT_FRACTION,
+                maxHeight = windowHeight() * CROP_MAX_HEIGHT_FRACTION,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
                 Button(
@@ -360,7 +390,12 @@ private fun PhotoFrame(photo: PhotoBytes?) {
 }
 
 @Composable
-private fun ContactCard(contact: ContactInfo, actions: ResumeEditorActions, modifier: Modifier = Modifier) {
+private fun ContactCard(
+    contact: ContactInfo,
+    sample: ContactInfo,
+    actions: ResumeEditorActions,
+    modifier: Modifier = Modifier,
+) {
     fun update(transform: (ContactInfo) -> ContactInfo) = actions.onEdit { it.copy(contact = transform(it.contact)) }
     SectionCard(modifier) {
         SectionHeader(stringResource(R.string.resume_contact))
@@ -368,27 +403,41 @@ private fun ContactCard(contact: ContactInfo, actions: ResumeEditorActions, modi
             contact.fullName,
             { v -> update { it.copy(fullName = v) } },
             stringResource(R.string.resume_full_name),
+            example = sample.fullName,
         )
-        EditField(contact.headline, { v -> update { it.copy(headline = v) } }, stringResource(R.string.resume_headline))
+        EditField(
+            contact.headline,
+            { v -> update { it.copy(headline = v) } },
+            stringResource(R.string.resume_headline),
+            example = sample.headline,
+        )
         EditField(
             contact.email,
             { v -> update { it.copy(email = v) } },
             stringResource(R.string.resume_email),
             keyboardType = KeyboardType.Email,
+            example = sample.email,
         )
         EditField(
             contact.phone,
             { v -> update { it.copy(phone = v) } },
             stringResource(R.string.resume_phone),
             keyboardType = KeyboardType.Phone,
+            example = sample.phone,
         )
-        EditField(contact.location, { v -> update { it.copy(location = v) } }, stringResource(R.string.resume_location))
+        EditField(
+            contact.location,
+            { v -> update { it.copy(location = v) } },
+            stringResource(R.string.resume_location),
+            example = sample.location,
+        )
         EditField(
             contact.links.joinToString("\n"),
             { v -> update { it.copy(links = v.split('\n')) } },
             stringResource(R.string.resume_links),
             singleLine = false,
             keyboardType = KeyboardType.Uri,
+            example = sample.links.firstOrNull(),
         )
     }
 }
@@ -477,7 +526,7 @@ private fun ExportResult(output: OutputFile, actions: ResumeEditorActions, modif
         }
         if (isPdf) {
             SectionHeader(stringResource(R.string.resume_preview), Modifier.padding(top = Dimens.SpaceS))
-            PdfPagesPreview(output.path, Modifier.fillMaxWidth())
+            PdfPagesColumn(output.path, Modifier.fillMaxWidth())
         }
     }
 }
@@ -492,11 +541,20 @@ internal fun EditField(
     singleLine: Boolean = true,
     keyboardType: KeyboardType = KeyboardType.Text,
     supporting: String? = null,
+    example: String? = null,
 ) {
+    // The label floats above the field once it has focus; an empty field then shows a greyed-out example from the
+    // chosen template, so nobody has to delete filler text before typing.
+    val hint = if (!example.isNullOrBlank() && value.isEmpty()) {
+        stringResource(R.string.resume_example, example)
+    } else {
+        null
+    }
     OutlinedTextField(
         value = value,
         onValueChange = onValue,
         label = { Text(label) },
+        placeholder = hint?.let { text -> { Text(text, maxLines = if (singleLine) 1 else 3) } },
         singleLine = singleLine,
         minLines = if (singleLine) 1 else 2,
         supportingText = if (supporting != null) {
@@ -551,3 +609,6 @@ private fun ResumeEditorPreview() {
         ResumeEditorScreen(ResumeUiState(page = ResumePage.EDITOR, resume = resume), PreviewActions)
     }
 }
+
+/** Items above the export result: template, style, photo, contact, the sections header, then the sections and Add. */
+private const val EXPORT_ITEM_OFFSET = 6

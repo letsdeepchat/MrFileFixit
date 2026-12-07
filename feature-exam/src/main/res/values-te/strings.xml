@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="exam_title">పరీక్ష ఫారమ్‌లు</string>
+    <string name="exam_picker_empty">ఫోటో మరియు సంతకం నియమాలను చూడటానికి ఒక పరీక్షను ఎంచుకోండి.</string>
+    <string name="exam_category_SSC">SSC</string>
+    <string name="exam_category_UPSC">UPSC</string>
+    <string name="exam_category_STATE_PSC">రాష్ట్ర PSC</string>
+    <string name="exam_category_OTHER">ఇతరాలు</string>
+    <string name="exam_source">మూలం: %1$s</string>
+    <string name="exam_doc_PHOTO">ఫోటో</string>
+    <string name="exam_doc_SIGNATURE">సంతకం</string>
+    <string name="exam_doc_LEFT_THUMB">ఎడమ బొటనవేలి ముద్ర</string>
+    <string name="exam_doc_DECLARATION">చేతిరాత డిక్లరేషన్</string>
+    <string name="exam_doc_OTHER">పత్రం</string>
+    <string name="exam_your_file">ఇప్పుడు మీ ఫైల్</string>
+    <string name="exam_fix_button">సరిపోయేలా సరిచేయి</string>
+    <string name="exam_result_heading">అప్‌లోడ్‌కు సిద్ధం</string>
+    <string name="exam_result_failed_heading">కొన్ని తనిఖీలు ఇంకా విఫలమవుతున్నాయి</string>
+    <string name="exam_padded_note">పూర్తి నాణ్యతలో కూడా చిత్రం కనీస పరిమాణం కంటే తక్కువగా ఉంది, కాబట్టి ఫైల్‌కు ఖాళీ ప్యాడింగ్ జోడించబడింది. చిత్రం మారలేదు.</string>
+    <string name="exam_composite_title">ఫోటో మరియు సంతకం ఒకే చిత్రంలో</string>
+    <string name="exam_composite_body">ఈ పరీక్ష సంతకం పైన ఫోటో ఉన్న ఒకే చిత్రాన్ని అడుగుతుంది. ముందుగా రెండింటినీ సిద్ధం చేయండి.</string>
+    <string name="exam_composite_button">కలిపిన చిత్రం తయారు చేయి</string>
+    <string name="exam_crop_hint">స్థానం సరిచేయడానికి లాగి పించ్ చేయండి. ఫ్రేమ్ అవసరమైన ఆకారంలో ఉంది.</string>
+    <string name="exam_saved">సేవ్ అయింది</string>
+    <string name="cd_exam_verified_badge">ధృవీకరణ స్థితి: %1$s</string>
+    <string name="exam_category_all">అన్నీ</string>
+    <string name="exam_category_BANKING">బ్యాంకింగ్</string>
+    <string name="exam_category_RAILWAYS">రైల్వేలు</string>
+    <string name="exam_category_DEFENCE">రక్షణ</string>
+    <string name="exam_category_ENTRANCE">NTA / ప్రవేశ పరీక్ష</string>
+    <string name="exam_category_TEACHING">ఉపాధ్యాయ</string>
+    <string name="exam_search_hint">పరీక్షలను శోధించండి (ఉదా. SSC, UPSC, GATE)</string>
+    <plurals name="exam_count">
+        <item quantity="one">%1$d పరీక్ష</item>
+        <item quantity="other">%1$d పరీక్షలు</item>
+    </plurals>
+    <string name="exam_no_matches">“%1$s”కు సరిపోలే పరీక్షలు లేవు.</string>
+    <string name="exam_no_matches_category">ఈ వర్గంలో ఇంకా పరీక్షలు లేవు.</string>
+    <string name="exam_clear_filters">శోధన మరియు ఫిల్టర్‌లను క్లియర్ చేయి</string>
+    <string name="exam_chip_photo">ఫోటో (%1$s)</string>
+    <string name="exam_chip_sign">సంతకం (%1$s)</string>
+    <string name="exam_chip_docs">పత్రాలు (%1$s)</string>
+    <plurals name="exam_chip_extra">
+        <item quantity="one">+%1$d మరో అప్‌లోడ్</item>
+        <item quantity="other">+%1$d మరిన్ని అప్‌లోడ్‌లు</item>
+    </plurals>
+    <string name="exam_up_to_kb">%1$s KB వరకు</string>
+    <string name="exam_doc_POSTCARD_PHOTO">పోస్ట్‌కార్డ్ పరిమాణ ఫోటో</string>
+    <string name="exam_tab_photo">ఫోటో</string>
+    <string name="exam_tab_signature">సంతకం</string>
+    <string name="exam_tab_other">ఇతర పత్రాలు</string>
+    <string name="exam_tab_left_thumb">ఎడమ బొటనవేలి ముద్ర</string>
+    <string name="exam_tab_declaration">చేతిరాత డిక్లరేషన్</string>
+    <string name="exam_tab_certificates">సర్టిఫికెట్‌లు</string>
+    <string name="exam_prepare_files">ఈ పరీక్ష కోసం ఫైల్‌లు సిద్ధం చేయి</string>
+    <string name="exam_prepare_files_hint">ఈ పరీక్ష పిక్సెల్ మరియు KB పరిమితులు ముందే సెట్ చేసి ఇమేజ్ టూల్స్ తెరుస్తుంది.</string>
+    <string name="exam_req_dimensions">కొలతలు</string>
+    <string name="exam_dimensions_value">%1$s × %2$s px</string>
+    <string name="exam_dimensions_bounds">%1$s × %2$s</string>
+    <string name="exam_req_size">ఫైల్ పరిమాణం</string>
+    <string name="exam_req_format">ఫార్మాట్</string>
+    <string name="exam_req_background">నేపథ్యం</string>
+    <string name="exam_req_ink">సిరా</string>
+    <string name="exam_req_notes">గమనికలు</string>
+    <string name="exam_choose_for">%1$s ఎంచుకోండి</string>
+    <string name="exam_no_certificates">ఈ పరీక్ష ఇక్కడ సర్టిఫికెట్ అప్‌లోడ్‌లను అడగదు. తర్వాతి దశలో అడిగే పత్రాల కోసం నోటీసును చూడండి.</string>
+    <string name="exam_compress_pdf">సరిపోయేలా PDF కంప్రెస్ చేయి</string>
+</resources>

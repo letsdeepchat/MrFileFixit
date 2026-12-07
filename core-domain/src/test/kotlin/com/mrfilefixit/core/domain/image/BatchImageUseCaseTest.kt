@@ -59,4 +59,35 @@ class BatchImageUseCaseTest {
             useCase(listOf(file("a.jpg")), heic, "/c", ProgressReporter.NONE),
         )
     }
+
+    @Test
+    fun `tools without a format choice keep each photo's own format`() = runTest {
+        every { processor.canEncode(any()) } returns true
+        every { processor.canEncode(ImageFormat.HEIC) } returns false
+        val formats = mutableListOf<ImageFormat>()
+        coEvery { processor.process(any(), any()) } answers {
+            formats += firstArg<ImageRequest>().output.format
+            success(processed(firstArg<ImageRequest>().outputBaseName))
+        }
+        val sources = listOf(
+            FileRef("content://x/a.png", "a.png", "image/png", 1000),
+            FileRef("content://x/b.webp", "b.webp", "image/webp", 1000),
+            FileRef("content://x/c.heic", "c.heic", "image/heic", 1000),
+            FileRef("content://x/d", "d", null, 1000),
+        )
+        // A hidden WebP choice left over from Convert must not decide the format.
+        val webp = OutputSpec(ImageFormat.WEBP)
+        val jpeg = OutputSpec(ImageFormat.JPEG)
+        useCase(sources, spec.copy(output = jpeg, formatPolicy = FormatPolicy.SOURCE), "/c", ProgressReporter.NONE)
+        assertEquals(listOf(ImageFormat.PNG, ImageFormat.WEBP, ImageFormat.JPEG, ImageFormat.JPEG), formats)
+
+        formats.clear()
+        val lossy = spec.copy(output = jpeg, formatPolicy = FormatPolicy.SOURCE_LOSSY)
+        useCase(sources, lossy, "/c", ProgressReporter.NONE)
+        assertEquals(listOf(ImageFormat.JPEG, ImageFormat.WEBP, ImageFormat.JPEG, ImageFormat.JPEG), formats)
+
+        formats.clear()
+        useCase(sources, spec.copy(output = webp), "/c", ProgressReporter.NONE)
+        assertEquals(List(4) { ImageFormat.WEBP }, formats)
+    }
 }

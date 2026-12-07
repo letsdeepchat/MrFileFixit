@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="pdf_title">PDF ടൂളുകൾ</string>
+    <string name="pdf_tool_MERGE">PDF-കൾ ലയിപ്പിക്കുക</string>
+    <string name="pdf_tool_SPLIT">PDF വിഭജിക്കുക</string>
+    <string name="pdf_tool_ROTATE">പേജുകൾ തിരിക്കുക</string>
+    <string name="pdf_tool_DELETE">പേജുകൾ ഇല്ലാതാക്കുക</string>
+    <string name="pdf_tool_COMPRESS">PDF കംപ്രസ് ചെയ്യുക</string>
+    <string name="pdf_tool_IMAGES_TO_PDF">ചിത്രങ്ങൾ PDF ആക്കുക</string>
+    <string name="pdf_tool_TO_IMAGES">PDF JPG ആക്കുക</string>
+    <string name="pdf_tool_WATERMARK">വാട്ടർമാർക്ക് ചേർക്കുക</string>
+    <string name="pdf_tool_PAGE_NUMBERS">പേജ് നമ്പറുകൾ ചേർക്കുക</string>
+    <string name="pdf_tool_PROTECT">പാസ്‌വേഡ് ചേർക്കുക</string>
+    <string name="pdf_tool_UNLOCK">പാസ്‌വേഡ് നീക്കുക</string>
+    <plurals name="pdf_pages_count">
+        <item quantity="one">%1$d പേജ്</item>
+        <item quantity="other">%1$d പേജുകൾ</item>
+    </plurals>
+    <string name="pdf_encrypted">പാസ്‌വേഡ് സംരക്ഷിതം</string>
+    <string name="pdf_pages_label">പേജുകൾ</string>
+    <string name="pdf_pages_hint" tools:ignore="TypographyDashes">ഉദാഹരണത്തിന് 1-3, 5, 8-</string>
+    <string name="pdf_order_hint">പുതിയ ക്രമം, ഉദാ. 3, 1, 2</string>
+    <string name="pdf_split_hint" tools:ignore="TypographyDashes">ശ്രേണികൾ, ഓരോന്നിനും ഒരു ഫയൽ: 1-3, 4-6</string>
+    <string name="pdf_rotate_by">തിരിക്കേണ്ട കോൺ</string>
+    <string name="pdf_compress_level">കംപ്രഷൻ</string>
+    <string name="pdf_compress_LOW">നേരിയത് (മികച്ച ഗുണനിലവാരം)</string>
+    <string name="pdf_compress_MEDIUM">ഇടത്തരം</string>
+    <string name="pdf_compress_HIGH">ശക്തം (ഏറ്റവും ചെറിയ ഫയൽ)</string>
+    <string name="pdf_compress_note">ടെക്സ്റ്റ് തിരഞ്ഞെടുക്കാവുന്നതായി തുടരും: PDF-നുള്ളിലെ ചിത്രങ്ങൾ മാത്രം ചെറുതാക്കും. ഫയൽ ചെറുതാക്കാൻ അതേ വഴിയുള്ളൂ എങ്കിൽ ശക്തം പേജുകളെ ചിത്രങ്ങളാക്കിയേക്കാം. ഫലം ഒരിക്കലും ഒറിജിനലിനേക്കാൾ വലുതാകില്ല.</string>
+    <string name="pdf_compress_grayscale">ചിത്രങ്ങൾ ഗ്രേസ്കെയിലാക്കുക</string>
+    <string name="pdf_compress_grayscale_hint">നിറമുള്ള സ്കാനുകളിൽ കൂടുതൽ സ്ഥലം ലാഭിക്കും</string>
+    <string name="pdf_page_size">പേജ് വലുപ്പം</string>
+    <string name="pdf_page_size_A4">A4</string>
+    <string name="pdf_page_size_LETTER">Letter</string>
+    <string name="pdf_page_size_LEGAL">Legal</string>
+    <string name="pdf_page_size_FIT_IMAGE">ചിത്രത്തിന്റെ വലുപ്പം</string>
+    <string name="pdf_dpi">റെസല്യൂഷൻ (dpi): %1$d</string>
+    <string name="pdf_watermark_text">വാട്ടർമാർക്ക് ടെക്സ്റ്റ്</string>
+    <string name="pdf_watermark_latin_only">ഇംഗ്ലീഷ് അക്ഷരങ്ങളും അക്കങ്ങളും ഉപയോഗിക്കുക. സ്റ്റാമ്പുകളിൽ മറ്റ് ലിപികൾ ഇതുവരെ പിന്തുണയ്ക്കുന്നില്ല.</string>
+    <string name="pdf_watermark_diagonal">ചരിഞ്ഞ്</string>
+    <string name="pdf_opacity">അതാര്യത: %1$d%%</string>
+    <string name="pdf_position">സ്ഥാനം</string>
+    <string name="pdf_position_BOTTOM_CENTER">താഴെ നടുവിൽ</string>
+    <string name="pdf_position_BOTTOM_RIGHT">താഴെ വലത്</string>
+    <string name="pdf_position_TOP_RIGHT">മുകളിൽ വലത്</string>
+    <string name="pdf_number_style">ശൈലി</string>
+    <string name="pdf_password">പാസ്‌വേഡ്</string>
+    <string name="pdf_password_confirm">പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക</string>
+    <string name="pdf_password_mismatch">പാസ്‌വേഡുകൾ പൊരുത്തപ്പെടുന്നില്ല.</string>
+    <string name="pdf_password_note">പാസ്‌വേഡ് ഒരിക്കലും സേവ് ചെയ്യില്ല. മറന്നാൽ ഫയൽ തുറക്കാനാവില്ല.</string>
+    <plurals name="pdf_result_files">
+        <item quantity="one">%1$d ഫയൽ തയ്യാർ</item>
+        <item quantity="other">%1$d ഫയലുകൾ തയ്യാർ</item>
+    </plurals>
+    <string name="pdf_share_all">എല്ലാം പങ്കിടുക</string>
+    <string name="cd_show_password">പാസ്‌വേഡ് കാണിക്കുക</string>
+    <string name="cd_hide_password">പാസ്‌വേഡ് മറയ്ക്കുക</string>
+    <string name="pdf_pick_tool_detail">ആരംഭിക്കാൻ ഒരു ടൂൾ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="pdf_group_ORGANIZE">ക്രമീകരിക്കുക</string>
+    <string name="pdf_group_CONVERT">പരിവർത്തനം</string>
+    <string name="pdf_group_OPTIMIZE">ഒപ്റ്റിമൈസ്</string>
+    <string name="pdf_group_SECURITY">സുരക്ഷ</string>
+    <string name="pdf_desc_MERGE">ഏത് ക്രമത്തിലും ഫയലുകൾ ചേർക്കുക</string>
+    <string name="pdf_desc_SPLIT">ഒരു PDF പലതായി വിഭജിക്കുക</string>
+    <string name="pdf_desc_ROTATE">പേജുകൾ ശരിയായ ദിശയിലാക്കുക</string>
+    <string name="pdf_desc_DELETE">ആവശ്യമില്ലാത്ത പേജുകൾ നീക്കുക</string>
+    <string name="pdf_desc_IMAGES_TO_PDF">ഫോട്ടോകളും സ്കാനുകളും ഒരു PDF-ൽ</string>
+    <string name="pdf_desc_TO_IMAGES">ഓരോ പേജും JPG ആയി സേവ് ചെയ്യുക</string>
+    <string name="pdf_desc_COMPRESS">അപ്‌ലോഡ് പരിധിക്ക് യോജിക്കാൻ PDF ചെറുതാക്കുക</string>
+    <string name="pdf_desc_WATERMARK">ഓരോ പേജിലും ടെക്സ്റ്റ് മുദ്രണം ചെയ്യുക</string>
+    <string name="pdf_desc_PAGE_NUMBERS">പേജുകൾക്ക് നമ്പർ നൽകുക</string>
+    <string name="pdf_desc_PROTECT">പാസ്‌വേഡ് ഉപയോഗിച്ച് ലോക്ക് ചെയ്യുക</string>
+    <string name="pdf_desc_UNLOCK">അറിയാവുന്ന പാസ്‌വേഡ് നീക്കുക</string>
+    <string name="pdf_upload_merge_title">PDF രേഖകൾ തിരഞ്ഞെടുക്കാൻ ടാപ്പ് ചെയ്യുക</string>
+    <string name="pdf_upload_merge_subtitle">ഇഷ്ടമുള്ള ക്രമത്തിൽ ലയിപ്പിക്കാൻ രണ്ടോ അതിലധികമോ ഫയലുകൾ തിരഞ്ഞെടുക്കുക</string>
+    <string name="pdf_upload_images_title">ചിത്രങ്ങൾ തിരഞ്ഞെടുക്കാൻ ടാപ്പ് ചെയ്യുക</string>
+    <string name="pdf_upload_images_subtitle">JPG, PNG, WebP അല്ലെങ്കിൽ HEIC • ഓരോ ചിത്രവും ഒരു പേജ്</string>
+    <string name="pdf_upload_single_title">ഒരു PDF തിരഞ്ഞെടുക്കാൻ ടാപ്പ് ചെയ്യുക</string>
+    <string name="pdf_upload_single_subtitle">PDF ഫോർമാറ്റ് മാത്രം</string>
+    <plurals name="pdf_files_selected">
+        <item quantity="one">%1$d ഫയൽ തിരഞ്ഞെടുത്തു</item>
+        <item quantity="other">%1$d ഫയലുകൾ തിരഞ്ഞെടുത്തു</item>
+    </plurals>
+    <string name="pdf_merge_need_two">ലയിപ്പിക്കാൻ കുറഞ്ഞത് രണ്ട് PDF-കൾ ചേർക്കുക.</string>
+    <string name="pdf_unlock_first">ഈ PDF പാസ്‌വേഡ് സംരക്ഷിതമാണ്. ആദ്യം പാസ്‌വേഡ് നീക്കുക.</string>
+    <plurals name="pdf_run_merge">
+        <item quantity="one">%1$d PDF ലയിപ്പിക്കുക</item>
+        <item quantity="other">%1$d PDF-കൾ ലയിപ്പിക്കുക</item>
+    </plurals>
+    <plurals name="pdf_run_images">
+        <item quantity="one">%1$d ചിത്രത്തിൽ നിന്ന് PDF ഉണ്ടാക്കുക</item>
+        <item quantity="other">%1$d ചിത്രങ്ങളിൽ നിന്ന് PDF ഉണ്ടാക്കുക</item>
+    </plurals>
+    <plurals name="pdf_run_split">
+        <item quantity="one">%1$d ഫയലായി വിഭജിക്കുക</item>
+        <item quantity="other">%1$d ഫയലുകളായി വിഭജിക്കുക</item>
+    </plurals>
+    <string name="cd_first_page">ആദ്യ പേജ് പ്രിവ്യൂ</string>
+    <string name="pdf_split_method">വിഭജന രീതി</string>
+    <string name="pdf_split_CUSTOM">ഇഷ്ടാനുസൃത ശ്രേണി</string>
+    <string name="pdf_split_EVERY_N">ഓരോ N പേജിലും</string>
+    <string name="pdf_split_SINGLE_PAGES">ഒറ്റ പേജുകൾ</string>
+    <string name="pdf_split_every_label">ഓരോ ഫയലിലും പേജുകൾ</string>
+    <string name="pdf_split_single_note">ഓരോ പേജും സ്വന്തം PDF ആയി സേവ് ചെയ്യും.</string>
+    <plurals name="pdf_split_preview">
+        <item quantity="one">നിങ്ങൾക്ക് %1$d ഫയൽ ലഭിക്കും</item>
+        <item quantity="other">നിങ്ങൾക്ക് %1$d ഫയലുകൾ ലഭിക്കും</item>
+    </plurals>
+    <string name="pdf_range">%1$d–%2$d</string>
+    <string name="pdf_split_file">ഫയൽ %1$d · പേജുകൾ %2$s</string>
+    <plurals name="pdf_split_more">
+        <item quantity="one">കൂടാതെ %1$d ഫയൽ കൂടി</item>
+        <item quantity="other">കൂടാതെ %1$d ഫയലുകൾ കൂടി</item>
+    </plurals>
+    <string name="pdf_orientation">ദിശ</string>
+    <string name="pdf_orientation_AUTO">ഓട്ടോ</string>
+    <string name="pdf_orientation_PORTRAIT">ലംബം</string>
+    <string name="pdf_orientation_LANDSCAPE">തിരശ്ചീനം</string>
+    <string name="pdf_margins">മാർജിനുകൾ</string>
+    <string name="pdf_margin_NONE">ഇല്ല</string>
+    <string name="pdf_margin_SMALL">ചെറുത് (5 മി.മീ)</string>
+    <string name="pdf_margin_BIG">വലുത് (10 മി.മീ)</string>
+    <plurals name="pdf_images_header">
+        <item quantity="one">%1$d പേജ് · ക്രമം മാറ്റാൻ ദീർഘനേരം അമർത്തുക</item>
+        <item quantity="other">%1$d പേജുകൾ · ക്രമം മാറ്റാൻ ദീർഘനേരം അമർത്തുക</item>
+    </plurals>
+    <string name="pdf_page_number">പേജ് %1$d</string>
+    <string name="pdf_target_hint">പരീക്ഷാ പരിധി: %1$d–%2$d KB. അത് പാലിക്കുന്ന ഏറ്റവും നേരിയ നിലയിൽ നിന്ന് തുടങ്ങുക.</string>
+    <string name="pdf_target_met">%1$s · പരീക്ഷാ പരിധിക്കുള്ളിൽ</string>
+    <string name="pdf_target_missed">%1$s · %2$d KB പരിധിക്ക് മുകളിൽ, കൂടുതൽ ശക്തമായ നില ശ്രമിക്കുക</string>
+    <string name="pdf_tool_WORD_TO_PDF">Word-ൽ നിന്ന് PDF</string>
+    <string name="pdf_tool_PDF_TO_WORD">PDF-ൽ നിന്ന് Word</string>
+    <string name="pdf_tool_PPT_TO_PDF">PowerPoint-ൽ നിന്ന് PDF</string>
+    <string name="pdf_tool_PDF_TO_PPT">PDF-ൽ നിന്ന് PowerPoint</string>
+    <string name="pdf_tool_EXCEL_TO_PDF">Excel-ൽ നിന്ന് PDF</string>
+    <string name="pdf_tool_PDF_TO_EXCEL">PDF-ൽ നിന്ന് Excel</string>
+    <string name="pdf_desc_WORD_TO_PDF">DOCX അല്ലെങ്കിൽ DOC PDF ആക്കുക</string>
+    <string name="pdf_desc_PDF_TO_WORD">ടെക്സ്റ്റ്, തലക്കെട്ടുകൾ, ചിത്രങ്ങൾ എന്നിവയുള്ള എഡിറ്റ് ചെയ്യാവുന്ന DOCX</string>
+    <string name="pdf_desc_PPT_TO_PDF">PPTX അല്ലെങ്കിൽ PPT, ഓരോ സ്ലൈഡിനും ഒരു പേജ്</string>
+    <string name="pdf_desc_PDF_TO_PPT">പേജുകൾ പോലെ തോന്നുന്ന സ്ലൈഡുകൾ, എഡിറ്റ് ചെയ്യാവുന്ന ടെക്സ്റ്റോടെ</string>
+    <string name="pdf_desc_EXCEL_TO_PDF">XLSX, XLS അല്ലെങ്കിൽ CSV അച്ചടിക്കാവുന്ന പട്ടികകളായി</string>
+    <string name="pdf_desc_PDF_TO_EXCEL">ഓരോ പേജിലെയും പട്ടികകൾ XLSX അല്ലെങ്കിൽ CSV ആയി</string>
+    <string name="pdf_ocr">ടെക്സ്റ്റ് തിരിച്ചറിയൽ (OCR)</string>
+    <string name="pdf_desc_ocr">സ്കാനുകളിൽ നിന്നും ഫോട്ടോകളിൽ നിന്നും ടെക്സ്റ്റ് വായിക്കുക, PDF തിരയാവുന്നതാക്കുക</string>
+    <string name="pdf_upload_word_title">Word ഫയൽ തിരഞ്ഞെടുക്കാൻ ടാപ്പ് ചെയ്യുക</string>
+    <string name="pdf_upload_word_subtitle">DOCX അല്ലെങ്കിൽ DOC</string>
+    <string name="pdf_upload_ppt_title">PowerPoint ഫയൽ തിരഞ്ഞെടുക്കാൻ ടാപ്പ് ചെയ്യുക</string>
+    <string name="pdf_upload_ppt_subtitle">PPTX അല്ലെങ്കിൽ PPT</string>
+    <string name="pdf_upload_excel_title">സ്പ്രെഡ്ഷീറ്റ് തിരഞ്ഞെടുക്കാൻ ടാപ്പ് ചെയ്യുക</string>
+    <string name="pdf_upload_excel_subtitle">XLSX, XLS അല്ലെങ്കിൽ CSV</string>
+    <string name="pdf_convert_pages_hint" tools:ignore="TypographyDashes">എല്ലാ പേജുകൾക്കും ശൂന്യമായി വിടുക, അല്ലെങ്കിൽ ഉദാ. 1-3, 5</string>
+    <string name="pdf_sheet_output">ഇങ്ങനെ സേവ് ചെയ്യുക</string>
+    <string name="pdf_sheet_output_XLSX">Excel (.xlsx)</string>
+    <string name="pdf_sheet_output_CSV">CSV (.csv)</string>
+    <string name="pdf_convert_note_to_pdf">ടെക്സ്റ്റ്, തലക്കെട്ടുകൾ, ലിസ്റ്റുകൾ, പട്ടികകൾ, ചിത്രങ്ങൾ എന്നിവ നിലനിർത്തും. ചാർട്ടുകൾ, SmartArt, ഫ്ലോട്ടിംഗ് ടെക്സ്റ്റ് ബോക്സുകൾ എന്നിവ നിലനിർത്തില്ല. എല്ലാം നിങ്ങളുടെ ഫോണിൽ തന്നെ.</string>
+    <string name="pdf_convert_note_from_pdf">രേഖകളിൽ നിന്ന് സേവ് ചെയ്ത PDF-കളിൽ ഏറ്റവും നന്നായി പ്രവർത്തിക്കുന്നു. സ്കാൻ ചെയ്ത പേജിൽ പരിവർത്തനം ചെയ്യാൻ ടെക്സ്റ്റ് ഇല്ല, അതിനാൽ ആദ്യം സ്കാൻ &amp; OCR ഉപയോഗിക്കുക. എല്ലാം നിങ്ങളുടെ ഫോണിൽ തന്നെ.</string>
+    <string name="pdf_preview_pick">പേജുകൾ പ്രിവ്യൂ ചെയ്യാൻ ഒരു ഫയൽ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="pdf_preview_source_note">Word, PowerPoint, Excel ഫയലുകൾ ഫോണിൽ വരയ്ക്കാനാവില്ല, അതിനാൽ ഇവ പരിവർത്തനം ചെയ്ത ഉറവിട പേജുകളാണ്.</string>
+    <string name="pdf_tool_ORGANIZE">പേജുകൾ എടുത്ത് ക്രമം മാറ്റുക</string>
+    <string name="pdf_desc_ORGANIZE">പേജുകൾ തിരഞ്ഞെടുത്ത് ക്രമപ്പെടുത്തി സേവ് ചെയ്യുക</string>
+    <string name="pdf_split_pages_hint">ഓരോ പേജും അത് പോകുന്ന ഫയൽ കാണിക്കുന്നു. മങ്ങിയ പേജുകൾ ഒഴിവാക്കും.</string>
+    <string name="pdf_split_badge">ഫയൽ %1$d</string>
+    <string name="pdf_organize_hint">പേജ് നിലനിർത്താനോ ഒഴിവാക്കാനോ ടാപ്പ് ചെയ്യുക. നിലനിർത്തിയ പേജുകൾക്ക് പുതിയ ക്രമത്തിൽ നമ്പർ നൽകും. പൂർണ്ണ സ്ക്രീനിൽ കാണാൻ പേജ് ദീർഘനേരം അമർത്തുക.</string>
+    <string name="pdf_organize_badge">#%1$d</string>
+    <string name="pdf_organize_all">എല്ലാ പേജുകളും നിലനിർത്തുക</string>
+    <string name="pdf_organize_none">തിരഞ്ഞെടുപ്പ് മായ്ക്കുക</string>
+    <string name="pdf_organize_order">പുതിയ പേജ് ക്രമം</string>
+    <string name="pdf_organize_earlier">മുന്നോട്ട് നീക്കുക (പേജ് %1$d)</string>
+    <string name="pdf_organize_later">പിന്നോട്ട് നീക്കുക (പേജ് %1$d)</string>
+    <string name="pdf_organize_remove">പേജ് %1$d ഒഴിവാക്കുക</string>
+    <string name="pdf_organize_pick_one">കുറഞ്ഞത് ഒരു പേജ് തിരഞ്ഞെടുക്കുക.</string>
+    <plurals name="pdf_organize_picked">
+        <item quantity="one">%2$d-ൽ %1$d പേജ് നിലനിർത്തി</item>
+        <item quantity="other">%2$d-ൽ %1$d പേജുകൾ നിലനിർത്തി</item>
+    </plurals>
+    <plurals name="pdf_run_organize">
+        <item quantity="one">%1$d പേജ് പുതിയ PDF ആയി സേവ് ചെയ്യുക</item>
+        <item quantity="other">%1$d പേജുകൾ പുതിയ PDF ആയി സേവ് ചെയ്യുക</item>
+    </plurals>
+    <string name="pdf_convert_note_excel_to_pdf">ഓരോ ഷീറ്റും അതിന്റെ സെല്ലുകളിൽ കാണുന്ന മൂല്യങ്ങളോടെ ഒരു പട്ടികയാകും. ചാർട്ടുകളും ചിത്രങ്ങളും നിലനിർത്തില്ല. എല്ലാം നിങ്ങളുടെ ഫോണിൽ തന്നെ.</string>
+    <string name="pdf_password_protected">പാസ്‌വേഡ് സംരക്ഷിതം</string>
+</resources>

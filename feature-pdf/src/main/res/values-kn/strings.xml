@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="pdf_title">PDF ಉಪಕರಣಗಳು</string>
+    <string name="pdf_tool_MERGE">PDF ಗಳನ್ನು ವಿಲೀನಗೊಳಿಸಿ</string>
+    <string name="pdf_tool_SPLIT">PDF ವಿಭಜಿಸಿ</string>
+    <string name="pdf_tool_ROTATE">ಪುಟಗಳನ್ನು ತಿರುಗಿಸಿ</string>
+    <string name="pdf_tool_DELETE">ಪುಟಗಳನ್ನು ಅಳಿಸಿ</string>
+    <string name="pdf_tool_COMPRESS">PDF ಸಂಕುಚಿಸಿ</string>
+    <string name="pdf_tool_IMAGES_TO_PDF">ಚಿತ್ರಗಳಿಂದ PDF</string>
+    <string name="pdf_tool_TO_IMAGES">PDF ನಿಂದ JPG</string>
+    <string name="pdf_tool_WATERMARK">ವಾಟರ್‌ಮಾರ್ಕ್ ಸೇರಿಸಿ</string>
+    <string name="pdf_tool_PAGE_NUMBERS">ಪುಟ ಸಂಖ್ಯೆಗಳನ್ನು ಸೇರಿಸಿ</string>
+    <string name="pdf_tool_PROTECT">ಪಾಸ್‌ವರ್ಡ್ ಸೇರಿಸಿ</string>
+    <string name="pdf_tool_UNLOCK">ಪಾಸ್‌ವರ್ಡ್ ತೆಗೆಯಿರಿ</string>
+    <plurals name="pdf_pages_count">
+        <item quantity="one">%1$d ಪುಟ</item>
+        <item quantity="other">%1$d ಪುಟಗಳು</item>
+    </plurals>
+    <string name="pdf_encrypted">ಪಾಸ್‌ವರ್ಡ್ ಸಂರಕ್ಷಿತ</string>
+    <string name="pdf_pages_label">ಪುಟಗಳು</string>
+    <string name="pdf_pages_hint" tools:ignore="TypographyDashes">ಉದಾಹರಣೆಗೆ 1-3, 5, 8-</string>
+    <string name="pdf_order_hint">ಹೊಸ ಕ್ರಮ, ಉದಾ. 3, 1, 2</string>
+    <string name="pdf_split_hint" tools:ignore="TypographyDashes">ವ್ಯಾಪ್ತಿಗಳು, ಪ್ರತಿಯೊಂದಕ್ಕೂ ಒಂದು ಫೈಲ್: 1-3, 4-6</string>
+    <string name="pdf_rotate_by">ತಿರುಗಿಸುವ ಕೋನ</string>
+    <string name="pdf_compress_level">ಸಂಕುಚನ</string>
+    <string name="pdf_compress_LOW">ಹಗುರ (ಉತ್ತಮ ಗುಣಮಟ್ಟ)</string>
+    <string name="pdf_compress_MEDIUM">ಮಧ್ಯಮ</string>
+    <string name="pdf_compress_HIGH">ಬಲವಾದ (ಅತಿ ಚಿಕ್ಕ ಫೈಲ್)</string>
+    <string name="pdf_compress_note">ಪಠ್ಯ ಆಯ್ಕೆಮಾಡಬಹುದಾದಂತೆಯೇ ಇರುತ್ತದೆ: PDF ಒಳಗಿನ ಚಿತ್ರಗಳನ್ನು ಮಾತ್ರ ಚಿಕ್ಕದಾಗಿಸಲಾಗುತ್ತದೆ. ಫೈಲ್ ಕುಗ್ಗಿಸಲು ಅದೊಂದೇ ದಾರಿಯಾದರೆ ಬಲವಾದದ್ದು ಪುಟಗಳನ್ನು ಚಿತ್ರಗಳಾಗಿ ಮಾಡಬಹುದು. ಫಲಿತಾಂಶ ಎಂದಿಗೂ ಮೂಲಕ್ಕಿಂತ ದೊಡ್ಡದಾಗುವುದಿಲ್ಲ.</string>
+    <string name="pdf_compress_grayscale">ಚಿತ್ರಗಳನ್ನು ಬೂದುಬಣ್ಣಕ್ಕೆ ಪರಿವರ್ತಿಸಿ</string>
+    <string name="pdf_compress_grayscale_hint">ಬಣ್ಣದ ಸ್ಕ್ಯಾನ್‌ಗಳಲ್ಲಿ ಹೆಚ್ಚು ಸ್ಥಳ ಉಳಿಸುತ್ತದೆ</string>
+    <string name="pdf_page_size">ಪುಟದ ಗಾತ್ರ</string>
+    <string name="pdf_page_size_A4">A4</string>
+    <string name="pdf_page_size_LETTER">Letter</string>
+    <string name="pdf_page_size_LEGAL">Legal</string>
+    <string name="pdf_page_size_FIT_IMAGE">ಚಿತ್ರದಷ್ಟೇ</string>
+    <string name="pdf_dpi">ರೆಸಲ್ಯೂಶನ್ (dpi): %1$d</string>
+    <string name="pdf_watermark_text">ವಾಟರ್‌ಮಾರ್ಕ್ ಪಠ್ಯ</string>
+    <string name="pdf_watermark_latin_only">ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರಗಳು ಮತ್ತು ಸಂಖ್ಯೆಗಳನ್ನು ಬಳಸಿ. ಸ್ಟ್ಯಾಂಪ್‌ಗಳಲ್ಲಿ ಇತರ ಲಿಪಿಗಳು ಇನ್ನೂ ಬೆಂಬಲಿತವಾಗಿಲ್ಲ.</string>
+    <string name="pdf_watermark_diagonal">ಕರ್ಣೀಯ</string>
+    <string name="pdf_opacity">ಅಪಾರದರ್ಶಕತೆ: %1$d%%</string>
+    <string name="pdf_position">ಸ್ಥಾನ</string>
+    <string name="pdf_position_BOTTOM_CENTER">ಕೆಳಗೆ ಮಧ್ಯ</string>
+    <string name="pdf_position_BOTTOM_RIGHT">ಕೆಳಗೆ ಬಲ</string>
+    <string name="pdf_position_TOP_RIGHT">ಮೇಲೆ ಬಲ</string>
+    <string name="pdf_number_style">ಶೈಲಿ</string>
+    <string name="pdf_password">ಪಾಸ್‌ವರ್ಡ್</string>
+    <string name="pdf_password_confirm">ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ</string>
+    <string name="pdf_password_mismatch">ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದುತ್ತಿಲ್ಲ.</string>
+    <string name="pdf_password_note">ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಎಂದಿಗೂ ಉಳಿಸಲಾಗುವುದಿಲ್ಲ. ಮರೆತರೆ, ಫೈಲ್ ತೆರೆಯಲಾಗದು.</string>
+    <plurals name="pdf_result_files">
+        <item quantity="one">%1$d ಫೈಲ್ ಸಿದ್ಧ</item>
+        <item quantity="other">%1$d ಫೈಲ್‌ಗಳು ಸಿದ್ಧ</item>
+    </plurals>
+    <string name="pdf_share_all">ಎಲ್ಲವನ್ನೂ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="cd_show_password">ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ</string>
+    <string name="cd_hide_password">ಪಾಸ್‌ವರ್ಡ್ ಮರೆಮಾಡಿ</string>
+    <string name="pdf_pick_tool_detail">ಆರಂಭಿಸಲು ಒಂದು ಉಪಕರಣ ಆರಿಸಿ.</string>
+    <string name="pdf_group_ORGANIZE">ಆಯೋಜಿಸಿ</string>
+    <string name="pdf_group_CONVERT">ಪರಿವರ್ತಿಸಿ</string>
+    <string name="pdf_group_OPTIMIZE">ಆಪ್ಟಿಮೈಸ್</string>
+    <string name="pdf_group_SECURITY">ಭದ್ರತೆ</string>
+    <string name="pdf_desc_MERGE">ಯಾವುದೇ ಕ್ರಮದಲ್ಲಿ ಫೈಲ್‌ಗಳನ್ನು ಸೇರಿಸಿ</string>
+    <string name="pdf_desc_SPLIT">ಒಂದು PDF ಅನ್ನು ಹಲವು ಭಾಗ ಮಾಡಿ</string>
+    <string name="pdf_desc_ROTATE">ಪುಟಗಳನ್ನು ಸರಿಯಾದ ದಿಕ್ಕಿಗೆ ತಿರುಗಿಸಿ</string>
+    <string name="pdf_desc_DELETE">ಬೇಡದ ಪುಟಗಳನ್ನು ತೆಗೆಯಿರಿ</string>
+    <string name="pdf_desc_IMAGES_TO_PDF">ಫೋಟೋಗಳು ಮತ್ತು ಸ್ಕ್ಯಾನ್‌ಗಳು ಒಂದೇ PDF ನಲ್ಲಿ</string>
+    <string name="pdf_desc_TO_IMAGES">ಪ್ರತಿ ಪುಟವನ್ನು JPG ಆಗಿ ಉಳಿಸಿ</string>
+    <string name="pdf_desc_COMPRESS">ಅಪ್‌ಲೋಡ್ ಮಿತಿಗೆ ಹೊಂದುವಂತೆ PDF ಕುಗ್ಗಿಸಿ</string>
+    <string name="pdf_desc_WATERMARK">ಪ್ರತಿ ಪುಟದಲ್ಲಿ ಪಠ್ಯ ಮುದ್ರಿಸಿ</string>
+    <string name="pdf_desc_PAGE_NUMBERS">ಪುಟಗಳಿಗೆ ಸಂಖ್ಯೆ ಹಾಕಿ</string>
+    <string name="pdf_desc_PROTECT">ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದ ಲಾಕ್ ಮಾಡಿ</string>
+    <string name="pdf_desc_UNLOCK">ತಿಳಿದಿರುವ ಪಾಸ್‌ವರ್ಡ್ ತೆಗೆಯಿರಿ</string>
+    <string name="pdf_upload_merge_title">PDF ದಾಖಲೆಗಳನ್ನು ಆರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="pdf_upload_merge_subtitle">ನಿಮ್ಮ ಆಯ್ಕೆಯ ಕ್ರಮದಲ್ಲಿ ವಿಲೀನಗೊಳಿಸಲು ಎರಡು ಅಥವಾ ಹೆಚ್ಚು ಫೈಲ್‌ಗಳನ್ನು ಆರಿಸಿ</string>
+    <string name="pdf_upload_images_title">ಚಿತ್ರಗಳನ್ನು ಆರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="pdf_upload_images_subtitle">JPG, PNG, WebP ಅಥವಾ HEIC • ಪ್ರತಿ ಚಿತ್ರ ಒಂದು ಪುಟ</string>
+    <string name="pdf_upload_single_title">ಒಂದು PDF ಆರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="pdf_upload_single_subtitle">PDF ಫಾರ್ಮ್ಯಾಟ್ ಮಾತ್ರ</string>
+    <plurals name="pdf_files_selected">
+        <item quantity="one">%1$d ಫೈಲ್ ಆಯ್ಕೆಯಾಗಿದೆ</item>
+        <item quantity="other">%1$d ಫೈಲ್‌ಗಳು ಆಯ್ಕೆಯಾಗಿವೆ</item>
+    </plurals>
+    <string name="pdf_merge_need_two">ವಿಲೀನಕ್ಕೆ ಕನಿಷ್ಠ ಎರಡು PDF ಗಳನ್ನು ಸೇರಿಸಿ.</string>
+    <string name="pdf_unlock_first">ಈ PDF ಪಾಸ್‌ವರ್ಡ್ ಸಂರಕ್ಷಿತ. ಮೊದಲು ಪಾಸ್‌ವರ್ಡ್ ತೆಗೆಯಿರಿ.</string>
+    <plurals name="pdf_run_merge">
+        <item quantity="one">%1$d PDF ವಿಲೀನಗೊಳಿಸಿ</item>
+        <item quantity="other">%1$d PDF ಗಳನ್ನು ವಿಲೀನಗೊಳಿಸಿ</item>
+    </plurals>
+    <plurals name="pdf_run_images">
+        <item quantity="one">%1$d ಚಿತ್ರದಿಂದ PDF ಮಾಡಿ</item>
+        <item quantity="other">%1$d ಚಿತ್ರಗಳಿಂದ PDF ಮಾಡಿ</item>
+    </plurals>
+    <plurals name="pdf_run_split">
+        <item quantity="one">%1$d ಫೈಲ್ ಆಗಿ ವಿಭಜಿಸಿ</item>
+        <item quantity="other">%1$d ಫೈಲ್‌ಗಳಾಗಿ ವಿಭಜಿಸಿ</item>
+    </plurals>
+    <string name="cd_first_page">ಮೊದಲ ಪುಟದ ಪೂರ್ವವೀಕ್ಷಣೆ</string>
+    <string name="pdf_split_method">ವಿಭಜನೆ ವಿಧಾನ</string>
+    <string name="pdf_split_CUSTOM">ಕಸ್ಟಮ್ ವ್ಯಾಪ್ತಿ</string>
+    <string name="pdf_split_EVERY_N">ಪ್ರತಿ N ಪುಟಗಳಿಗೆ</string>
+    <string name="pdf_split_SINGLE_PAGES">ಒಂದೊಂದು ಪುಟ</string>
+    <string name="pdf_split_every_label">ಪ್ರತಿ ಫೈಲ್‌ಗೆ ಪುಟಗಳು</string>
+    <string name="pdf_split_single_note">ಪ್ರತಿ ಪುಟವನ್ನು ಅದರದೇ PDF ಆಗಿ ಉಳಿಸಲಾಗುತ್ತದೆ.</string>
+    <plurals name="pdf_split_preview">
+        <item quantity="one">ನಿಮಗೆ %1$d ಫೈಲ್ ಸಿಗುತ್ತದೆ</item>
+        <item quantity="other">ನಿಮಗೆ %1$d ಫೈಲ್‌ಗಳು ಸಿಗುತ್ತವೆ</item>
+    </plurals>
+    <string name="pdf_range">%1$d–%2$d</string>
+    <string name="pdf_split_file">ಫೈಲ್ %1$d · ಪುಟಗಳು %2$s</string>
+    <plurals name="pdf_split_more">
+        <item quantity="one">ಮತ್ತು ಇನ್ನೂ %1$d ಫೈಲ್</item>
+        <item quantity="other">ಮತ್ತು ಇನ್ನೂ %1$d ಫೈಲ್‌ಗಳು</item>
+    </plurals>
+    <string name="pdf_orientation">ದಿಕ್ಕು</string>
+    <string name="pdf_orientation_AUTO">ಸ್ವಯಂ</string>
+    <string name="pdf_orientation_PORTRAIT">ಲಂಬ</string>
+    <string name="pdf_orientation_LANDSCAPE">ಅಡ್ಡ</string>
+    <string name="pdf_margins">ಅಂಚುಗಳು</string>
+    <string name="pdf_margin_NONE">ಯಾವುದೂ ಇಲ್ಲ</string>
+    <string name="pdf_margin_SMALL">ಚಿಕ್ಕದು (5 ಮಿ.ಮೀ)</string>
+    <string name="pdf_margin_BIG">ದೊಡ್ಡದು (10 ಮಿ.ಮೀ)</string>
+    <plurals name="pdf_images_header">
+        <item quantity="one">%1$d ಪುಟ · ಕ್ರಮ ಬದಲಿಸಲು ದೀರ್ಘವಾಗಿ ಒತ್ತಿ</item>
+        <item quantity="other">%1$d ಪುಟಗಳು · ಕ್ರಮ ಬದಲಿಸಲು ದೀರ್ಘವಾಗಿ ಒತ್ತಿ</item>
+    </plurals>
+    <string name="pdf_page_number">ಪುಟ %1$d</string>
+    <string name="pdf_target_hint">ಪರೀಕ್ಷಾ ಮಿತಿ: %1$d–%2$d KB. ಅದನ್ನು ತಲುಪುವ ಅತಿ ಹಗುರ ಮಟ್ಟದಿಂದ ಆರಂಭಿಸಿ.</string>
+    <string name="pdf_target_met">%1$s · ಪರೀಕ್ಷಾ ಮಿತಿಯೊಳಗೆ</string>
+    <string name="pdf_target_missed">%1$s · %2$d KB ಮಿತಿಗಿಂತ ಹೆಚ್ಚು, ಬಲವಾದ ಮಟ್ಟ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="pdf_tool_WORD_TO_PDF">Word ನಿಂದ PDF</string>
+    <string name="pdf_tool_PDF_TO_WORD">PDF ನಿಂದ Word</string>
+    <string name="pdf_tool_PPT_TO_PDF">PowerPoint ನಿಂದ PDF</string>
+    <string name="pdf_tool_PDF_TO_PPT">PDF ನಿಂದ PowerPoint</string>
+    <string name="pdf_tool_EXCEL_TO_PDF">Excel ನಿಂದ PDF</string>
+    <string name="pdf_tool_PDF_TO_EXCEL">PDF ನಿಂದ Excel</string>
+    <string name="pdf_desc_WORD_TO_PDF">DOCX ಅಥವಾ DOC ಅನ್ನು PDF ಆಗಿ</string>
+    <string name="pdf_desc_PDF_TO_WORD">ಪಠ್ಯ, ಶೀರ್ಷಿಕೆಗಳು ಮತ್ತು ಚಿತ್ರಗಳಿರುವ ಸಂಪಾದಿಸಬಹುದಾದ DOCX</string>
+    <string name="pdf_desc_PPT_TO_PDF">PPTX ಅಥವಾ PPT, ಪ್ರತಿ ಸ್ಲೈಡ್‌ಗೆ ಒಂದು ಪುಟ</string>
+    <string name="pdf_desc_PDF_TO_PPT">ಪುಟಗಳಂತೆಯೇ ಕಾಣುವ ಸ್ಲೈಡ್‌ಗಳು, ಸಂಪಾದಿಸಬಹುದಾದ ಪಠ್ಯದೊಂದಿಗೆ</string>
+    <string name="pdf_desc_EXCEL_TO_PDF">XLSX, XLS ಅಥವಾ CSV ಮುದ್ರಿಸಬಹುದಾದ ಕೋಷ್ಟಕಗಳಾಗಿ</string>
+    <string name="pdf_desc_PDF_TO_EXCEL">ಪ್ರತಿ ಪುಟದ ಕೋಷ್ಟಕಗಳು XLSX ಅಥವಾ CSV ಆಗಿ</string>
+    <string name="pdf_ocr">ಪಠ್ಯ ಗುರುತಿಸುವಿಕೆ (OCR)</string>
+    <string name="pdf_desc_ocr">ಸ್ಕ್ಯಾನ್ ಮತ್ತು ಫೋಟೋಗಳಿಂದ ಪಠ್ಯ ಓದಿ, PDF ಅನ್ನು ಹುಡುಕಬಹುದಾದಂತೆ ಮಾಡಿ</string>
+    <string name="pdf_upload_word_title">Word ಫೈಲ್ ಆರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="pdf_upload_word_subtitle">DOCX ಅಥವಾ DOC</string>
+    <string name="pdf_upload_ppt_title">PowerPoint ಫೈಲ್ ಆರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="pdf_upload_ppt_subtitle">PPTX ಅಥವಾ PPT</string>
+    <string name="pdf_upload_excel_title">ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಆರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="pdf_upload_excel_subtitle">XLSX, XLS ಅಥವಾ CSV</string>
+    <string name="pdf_convert_pages_hint" tools:ignore="TypographyDashes">ಎಲ್ಲಾ ಪುಟಗಳಿಗಾಗಿ ಖಾಲಿ ಬಿಡಿ, ಅಥವಾ ಉದಾ. 1-3, 5</string>
+    <string name="pdf_sheet_output">ಹೀಗೆ ಉಳಿಸಿ</string>
+    <string name="pdf_sheet_output_XLSX">Excel (.xlsx)</string>
+    <string name="pdf_sheet_output_CSV">CSV (.csv)</string>
+    <string name="pdf_convert_note_to_pdf">ಪಠ್ಯ, ಶೀರ್ಷಿಕೆಗಳು, ಪಟ್ಟಿಗಳು, ಕೋಷ್ಟಕಗಳು ಮತ್ತು ಚಿತ್ರಗಳನ್ನು ಉಳಿಸಲಾಗುತ್ತದೆ. ಚಾರ್ಟ್‌ಗಳು, SmartArt ಮತ್ತು ತೇಲುವ ಪಠ್ಯ ಪೆಟ್ಟಿಗೆಗಳನ್ನು ಉಳಿಸುವುದಿಲ್ಲ. ಎಲ್ಲವೂ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.</string>
+    <string name="pdf_convert_note_from_pdf">ದಾಖಲೆಗಳಿಂದ ಉಳಿಸಿದ PDF ಗಳೊಂದಿಗೆ ಉತ್ತಮವಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಸ್ಕ್ಯಾನ್ ಮಾಡಿದ ಪುಟದಲ್ಲಿ ಪರಿವರ್ತಿಸಲು ಪಠ್ಯವಿಲ್ಲ, ಹಾಗಾಗಿ ಮೊದಲು ಸ್ಕ್ಯಾನ್ &amp; OCR ಬಳಸಿ. ಎಲ್ಲವೂ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.</string>
+    <string name="pdf_preview_pick">ಪುಟಗಳ ಪೂರ್ವವೀಕ್ಷಣೆಗೆ ಫೈಲ್ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="pdf_preview_source_note">Word, PowerPoint ಮತ್ತು Excel ಫೈಲ್‌ಗಳನ್ನು ಫೋನ್‌ನಲ್ಲಿ ಚಿತ್ರಿಸಲಾಗದು, ಹಾಗಾಗಿ ಇವು ಪರಿವರ್ತಿಸಿದ ಮೂಲ ಪುಟಗಳು.</string>
+    <string name="pdf_tool_ORGANIZE">ಪುಟಗಳನ್ನು ತೆಗೆದು ಕ್ರಮ ಬದಲಿಸಿ</string>
+    <string name="pdf_desc_ORGANIZE">ಪುಟಗಳನ್ನು ಆರಿಸಿ, ಕ್ರಮಗೊಳಿಸಿ, ಉಳಿಸಿ</string>
+    <string name="pdf_split_pages_hint">ಪ್ರತಿ ಪುಟವು ಅದು ಹೋಗುವ ಫೈಲ್ ತೋರಿಸುತ್ತದೆ. ಮಸುಕಾದ ಪುಟಗಳನ್ನು ಬಿಡಲಾಗುತ್ತದೆ.</string>
+    <string name="pdf_split_badge">ಫೈಲ್ %1$d</string>
+    <string name="pdf_organize_hint">ಪುಟ ಉಳಿಸಲು ಅಥವಾ ಬಿಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ. ಉಳಿಸಿದ ಪುಟಗಳಿಗೆ ಹೊಸ ಕ್ರಮದಲ್ಲಿ ಸಂಖ್ಯೆ ನೀಡಲಾಗುತ್ತದೆ. ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿ ನೋಡಲು ಪುಟವನ್ನು ದೀರ್ಘವಾಗಿ ಒತ್ತಿ.</string>
+    <string name="pdf_organize_badge">#%1$d</string>
+    <string name="pdf_organize_all">ಎಲ್ಲಾ ಪುಟಗಳನ್ನು ಉಳಿಸಿ</string>
+    <string name="pdf_organize_none">ಆಯ್ಕೆ ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="pdf_organize_order">ಹೊಸ ಪುಟ ಕ್ರಮ</string>
+    <string name="pdf_organize_earlier">ಮುಂದಕ್ಕೆ ಸರಿಸಿ (ಪುಟ %1$d)</string>
+    <string name="pdf_organize_later">ಹಿಂದಕ್ಕೆ ಸರಿಸಿ (ಪುಟ %1$d)</string>
+    <string name="pdf_organize_remove">ಪುಟ %1$d ಬಿಡಿ</string>
+    <string name="pdf_organize_pick_one">ಕನಿಷ್ಠ ಒಂದು ಪುಟ ಆರಿಸಿ.</string>
+    <plurals name="pdf_organize_picked">
+        <item quantity="one">%2$d ರಲ್ಲಿ %1$d ಪುಟ ಉಳಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%2$d ರಲ್ಲಿ %1$d ಪುಟಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="pdf_run_organize">
+        <item quantity="one">%1$d ಪುಟವನ್ನು ಹೊಸ PDF ಆಗಿ ಉಳಿಸಿ</item>
+        <item quantity="other">%1$d ಪುಟಗಳನ್ನು ಹೊಸ PDF ಆಗಿ ಉಳಿಸಿ</item>
+    </plurals>
+    <string name="pdf_convert_note_excel_to_pdf">ಪ್ರತಿ ಶೀಟ್ ಅದರ ಕೋಶಗಳಲ್ಲಿ ಕಾಣುವ ಮೌಲ್ಯಗಳೊಂದಿಗೆ ಒಂದು ಕೋಷ್ಟಕವಾಗುತ್ತದೆ. ಚಾರ್ಟ್‌ಗಳು ಮತ್ತು ಚಿತ್ರಗಳನ್ನು ಉಳಿಸುವುದಿಲ್ಲ. ಎಲ್ಲವೂ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.</string>
+    <string name="pdf_password_protected">ಪಾಸ್‌ವರ್ಡ್ ರಕ್ಷಿತ</string>
+</resources>

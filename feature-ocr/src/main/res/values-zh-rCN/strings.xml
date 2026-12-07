@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="ocr_title">文字识别（OCR）</string>
+    <string name="ocr_pick_title">选择图片或 PDF</string>
+    <string name="ocr_pick_hint">JPG、PNG、WebP 或 PDF。文字在本手机上识别，不会上传任何内容。</string>
+    <string name="ocr_change_files">更换文件</string>
+    <plurals name="ocr_files">
+        <item quantity="other">%d 个文件</item>
+    </plurals>
+    <string name="ocr_language">语言</string>
+    <string name="ocr_script_AUTO">自动检测</string>
+    <string name="ocr_script_LATIN">英语和拉丁文字</string>
+    <string name="ocr_script_DEVANAGARI">印地语和天城文</string>
+    <string name="ocr_script_CHINESE">中文</string>
+    <string name="ocr_script_JAPANESE">日语</string>
+    <string name="ocr_script_KOREAN">韩语</string>
+    <string name="ocr_script_hint_AUTO">在第一页上尝试所有内置语言并保留最佳结果。如果一页混有多种文字，请自己选择语言。</string>
+    <string name="ocr_script_hint_LATIN">英语、法语、德语、西班牙语、葡萄牙语、意大利语、荷兰语、波兰语、土耳其语、印尼语、马来语、斯瓦希里语及其他使用拉丁字母的语言。</string>
+    <string name="ocr_script_hint_DEVANAGARI">以天城文书写的印地语、马拉地语、尼泊尔语和梵语。页面上的英文单词也能识别。</string>
+    <string name="ocr_script_hint_CHINESE">简体和繁体中文，以及页面上的英文单词。</string>
+    <string name="ocr_script_hint_JAPANESE">日语汉字、平假名和片假名，以及页面上的英文单词。</string>
+    <string name="ocr_script_hint_KOREAN">韩文，以及页面上的英文单词。</string>
+    <string name="ocr_models_note">所有语言模型都内置在应用中，因此识别可离线进行，无需下载。</string>
+    <string name="ocr_recognize">识别文字</string>
+    <plurals name="ocr_result_title">
+        <item quantity="other">来自 %d 页的文字</item>
+    </plurals>
+    <string name="ocr_detected">使用的语言：%1$s</string>
+    <string name="ocr_no_text">未找到文字。请尝试光线更充足、更清晰的照片，或自己选择语言。</string>
+    <string name="ocr_copy">复制文字</string>
+    <string name="ocr_share_text">分享文字</string>
+    <string name="ocr_copied">文字已复制</string>
+    <string name="ocr_export_title">另存为</string>
+    <string name="ocr_export_SEARCHABLE_PDF">可搜索 PDF</string>
+    <string name="ocr_export_TXT">文本文件</string>
+    <string name="ocr_export_DOCX">Word</string>
+    <string name="ocr_export_TEXT_PDF">纯文本 PDF</string>
+    <string name="ocr_export_hint">可搜索 PDF 保留原始页面并加入隐藏文字，因此可以在任何 PDF 阅读器中搜索、选择和复制。</string>
+    <string name="ocr_export_ready">%1$s · %2$s</string>
+    <string name="ocr_share">分享</string>
+</resources>

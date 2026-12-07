@@ -7,6 +7,7 @@ import com.mrfilefixit.core.domain.result.AppError
 import com.mrfilefixit.core.domain.result.AppResult
 import com.mrfilefixit.core.domain.result.Result
 import com.mrfilefixit.core.domain.result.failure
+import com.mrfilefixit.core.domain.result.flatMap
 import com.mrfilefixit.core.domain.result.success
 import com.mrfilefixit.core.domain.security.FilenameSanitizer
 import com.mrfilefixit.core.domain.security.InputLimits
@@ -21,7 +22,22 @@ data class ImageBatchSpec(
     /** Appended to each source name, e.g. "-resized". */
     val suffix: String,
     val effects: ImageEffects = ImageEffects.NONE,
+    val removeMetadata: Set<MetadataGroup> = MetadataGroup.ALL,
+    /** How [output]'s format is chosen for each file; tools without a format choice keep the photo's own. */
+    val formatPolicy: FormatPolicy = FormatPolicy.FIXED,
 )
+
+/** Where each output's format comes from. */
+enum class FormatPolicy {
+    /** Always [OutputSpec.format]: the user picked it (Convert, Edit, Enhance, Background). */
+    FIXED,
+
+    /** The source's own format when this phone can write it, else [OutputSpec.format] (Resize, Crop, Rotate). */
+    SOURCE,
+
+    /** As [SOURCE], but only a format with a quality setting, so Compress can make the file smaller. */
+    SOURCE_LOSSY,
+}
 
 data class BatchOutcome(
     val images: List<ProcessedImage>,
@@ -59,21 +75,16 @@ class BatchImageUseCase @Inject constructor(
                 outputBaseName = FilenameSanitizer.sanitize(source.displayName.substringBeforeLast('.') + spec.suffix),
                 operations = spec.operations,
                 effects = spec.effects,
-                // "Remove metadata" keeps each file's own format.
-                output = if (spec.output.target == EncodeTarget.Original) {
-                    spec.output.copy(format = ImageFormat.fromMimeType(source.mimeType) ?: spec.output.format)
-                } else {
-                    spec.output
-                },
+                output = outputFor(source, spec),
+                removeMetadata = spec.removeMetadata,
             )
             val sizeCheck = limits.checkFileSize(source.sizeBytes)
             val result = if (sizeCheck is Result.Failure) {
                 sizeCheck
             } else {
-                processor.process(
-                    request,
-                    ProgressReporter.NONE,
-                )
+                processor.process(request, ProgressReporter.NONE).flatMap { image ->
+                    if (image.file.sizeBytes > 0) success(image) else failure(AppError.EmptyOutput)
+                }
             }
             when (result) {
                 is Result.Success -> images += result.value
@@ -82,5 +93,25 @@ class BatchImageUseCase @Inject constructor(
             progress.step(index, sources.size)
         }
         return if (images.isEmpty()) failure(failures.first()) else success(BatchOutcome(images, failures))
+    }
+
+    /**
+     * "Remove metadata" keeps each file's own format when this phone can write it. HEIC needs a hardware encoder
+     * many phones lack, so those photos come out as JPEG instead of failing. Tools that offer no format choice keep
+     * the photo's own format the same way, so a format picked earlier in Convert never leaks into them.
+     */
+    private fun outputFor(source: FileRef, spec: ImageBatchSpec): OutputSpec {
+        val output = spec.output
+        val own = ImageFormat.fromMimeType(source.mimeType)
+        if (output.target == EncodeTarget.Original) {
+            own ?: return output
+            return if (processor.canEncode(own)) output.copy(format = own) else output.copy(format = ImageFormat.JPEG)
+        }
+        val keep = when (spec.formatPolicy) {
+            FormatPolicy.FIXED -> false
+            FormatPolicy.SOURCE -> own != null
+            FormatPolicy.SOURCE_LOSSY -> own?.supportsQuality == true
+        }
+        return if (keep && own != null && processor.canEncode(own)) output.copy(format = own) else output
     }
 }

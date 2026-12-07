@@ -1,16 +1,16 @@
 package com.mrfilefixit.core.ui.thumbnail
 
-import android.content.ContentResolver
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.graphics.ImageDecoder
 import android.graphics.Matrix
 import android.graphics.pdf.PdfRenderer
 import android.net.Uri
 import android.os.Build
 import android.util.LruCache
-import android.util.Size
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -99,10 +99,15 @@ object ThumbnailCache {
         return bitmap
     }
 
+    /**
+     * The whole picture, upright and in its true shape, with its longer side near [sizePx]. Not
+     * `ContentResolver.loadThumbnail`: some providers (the photo picker among them) return a centre-cropped square,
+     * which put Erase object strokes and crop frames in the wrong place.
+     */
     @Suppress("ReturnCount")
     private fun decode(context: Context, uri: Uri, sizePx: Int): Bitmap? = try {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && uri.scheme == ContentResolver.SCHEME_CONTENT) {
-            context.contentResolver.loadThumbnail(uri, Size(sizePx, sizePx), null)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            decodeWithImageDecoder(context, uri, sizePx)
         } else {
             val resolver = context.contentResolver
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -135,6 +140,23 @@ object ThumbnailCache {
         null
     } catch (_: SecurityException) {
         null
+    } catch (_: IllegalArgumentException) {
+        null
+    }
+
+    /** ImageDecoder applies the EXIF orientation itself and decodes HEIC; the sample keeps memory small. */
+    @RequiresApi(Build.VERSION_CODES.P)
+    private fun decodeWithImageDecoder(context: Context, uri: Uri, sizePx: Int): Bitmap? {
+        val source = ImageDecoder.createSource(context.contentResolver, uri)
+        return ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+            val w = info.size.width
+            val h = info.size.height
+            require(w in 1..MAX_SOURCE_SIDE && h in 1..MAX_SOURCE_SIDE) { "Image too large to preview" }
+            var sample = 1
+            while (maxOf(w, h) / (sample * 2) >= sizePx) sample *= 2
+            decoder.setTargetSampleSize(sample)
+            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+        }
     }
 }
 

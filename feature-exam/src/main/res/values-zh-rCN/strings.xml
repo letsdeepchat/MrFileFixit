@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="exam_title">考试表格</string>
+    <string name="exam_picker_empty">选择一项考试，查看其照片和签名要求。</string>
+    <string name="exam_category_SSC">SSC</string>
+    <string name="exam_category_UPSC">UPSC</string>
+    <string name="exam_category_STATE_PSC">邦公务员委员会</string>
+    <string name="exam_category_OTHER">其他</string>
+    <string name="exam_source">来源：%1$s</string>
+    <string name="exam_doc_PHOTO">照片</string>
+    <string name="exam_doc_SIGNATURE">签名</string>
+    <string name="exam_doc_LEFT_THUMB">左手拇指印</string>
+    <string name="exam_doc_DECLARATION">手写声明</string>
+    <string name="exam_doc_OTHER">文件</string>
+    <string name="exam_your_file">你当前的文件</string>
+    <string name="exam_fix_button">一键修正</string>
+    <string name="exam_result_heading">可以上传了</string>
+    <string name="exam_result_failed_heading">仍有部分检查未通过</string>
+    <string name="exam_padded_note">即使在最高质量下图片仍低于最小大小，因此在文件中加入了空白填充。图片本身没有变化。</string>
+    <string name="exam_composite_title">照片和签名合成一张图</string>
+    <string name="exam_composite_body">此考试要求一张图片，照片在上、签名在下。请先分别准备好两者。</string>
+    <string name="exam_composite_button">生成合成图片</string>
+    <string name="exam_crop_hint">拖动和双指缩放来调整位置。框的形状符合要求。</string>
+    <string name="exam_saved">已保存</string>
+    <string name="cd_exam_verified_badge">核对状态：%1$s</string>
+    <string name="exam_category_all">全部</string>
+    <string name="exam_category_BANKING">银行</string>
+    <string name="exam_category_RAILWAYS">铁路</string>
+    <string name="exam_category_DEFENCE">国防</string>
+    <string name="exam_category_ENTRANCE">NTA / 入学考试</string>
+    <string name="exam_category_TEACHING">教师</string>
+    <string name="exam_search_hint">搜索考试（例如 SSC、UPSC、GATE）</string>
+    <plurals name="exam_count">
+        <item quantity="other">%1$d 项考试</item>
+    </plurals>
+    <string name="exam_no_matches">没有与“%1$s”匹配的考试。</string>
+    <string name="exam_no_matches_category">此类别下暂无考试。</string>
+    <string name="exam_clear_filters">清除搜索和筛选</string>
+    <string name="exam_chip_photo">照片（%1$s）</string>
+    <string name="exam_chip_sign">签名（%1$s）</string>
+    <string name="exam_chip_docs">文件（%1$s）</string>
+    <plurals name="exam_chip_extra">
+        <item quantity="other">还有 %1$d 项上传</item>
+    </plurals>
+    <string name="exam_up_to_kb">最多 %1$s KB</string>
+    <string name="exam_doc_POSTCARD_PHOTO">明信片尺寸照片</string>
+    <string name="exam_tab_photo">照片</string>
+    <string name="exam_tab_signature">签名</string>
+    <string name="exam_tab_other">其他文件</string>
+    <string name="exam_tab_left_thumb">左手拇指印</string>
+    <string name="exam_tab_declaration">手写声明</string>
+    <string name="exam_tab_certificates">证书</string>
+    <string name="exam_prepare_files">为此考试准备文件</string>
+    <string name="exam_prepare_files_hint">打开图片工具，并已设置好此考试的像素和 KB 限制。</string>
+    <string name="exam_req_dimensions">尺寸</string>
+    <string name="exam_dimensions_value">%1$s × %2$s 像素</string>
+    <string name="exam_dimensions_bounds">%1$s × %2$s</string>
+    <string name="exam_req_size">文件大小</string>
+    <string name="exam_req_format">格式</string>
+    <string name="exam_req_background">背景</string>
+    <string name="exam_req_ink">墨水</string>
+    <string name="exam_req_notes">备注</string>
+    <string name="exam_choose_for">选择%1$s</string>
+    <string name="exam_no_certificates">此考试在此处未列出证书上传。请查看公告，了解后续阶段是否要求提交文件。</string>
+    <string name="exam_compress_pdf">压缩 PDF 以符合要求</string>
+</resources>

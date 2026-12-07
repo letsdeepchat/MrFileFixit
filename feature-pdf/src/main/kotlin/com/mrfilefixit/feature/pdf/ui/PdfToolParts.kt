@@ -89,6 +89,7 @@ internal fun LazyListScope.mergeFileItems(state: PdfToolUiState, actions: PdfToo
             index = index,
             file = file,
             pages = state.pageCounts[file.uri],
+            passwordProtected = file.uri in state.protectedFiles,
             lastIndex = state.files.lastIndex,
             locked = state.job is JobState.Running || state.job is JobState.Success,
             actions = actions,
@@ -106,6 +107,7 @@ private fun MergeFileCard(
     index: Int,
     file: FileRef,
     pages: Int?,
+    passwordProtected: Boolean,
     lastIndex: Int,
     locked: Boolean,
     actions: PdfToolActions,
@@ -143,15 +145,35 @@ private fun MergeFileCard(
             ) {
                 Text(file.displayName, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 val details = listOfNotNull(
-                    pages?.let { pluralStringResource(R.plurals.pdf_pages_count, it, it) },
+                    if (passwordProtected) {
+                        stringResource(R.string.pdf_password_protected)
+                    } else {
+                        pages?.let { pluralStringResource(R.plurals.pdf_pages_count, it, it) }
+                    },
                     file.sizeBytes?.let { formatBytes(it) },
                 ).joinToString(" · ")
                 if (details.isNotEmpty()) {
-                    Text(
-                        details,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (passwordProtected) {
+                            Icon(
+                                Icons.Filled.Lock,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.error,
+                                modifier = Modifier
+                                    .padding(end = Dimens.SpaceXs)
+                                    .size(LOCK_ICON.dp),
+                            )
+                        }
+                        Text(
+                            details,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = if (passwordProtected) {
+                                MaterialTheme.colorScheme.error
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                        )
+                    }
                 }
             }
             if (!locked) {

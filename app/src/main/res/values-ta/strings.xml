@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="nav_home">முகப்பு</string>
+    <string name="nav_exam">தேர்வுப் படிவங்கள்</string>
+    <string name="nav_pdf">PDF கருவிகள்</string>
+    <string name="nav_image">படக் கருவிகள்</string>
+    <string name="nav_scan">ஸ்கேன்</string>
+    <string name="nav_resume">ரெஸ்யூமே &amp; பயோடேட்டா</string>
+    <string name="nav_resume_short">ரெஸ்யூமே</string>
+    <string name="nav_exam_short">தேர்வுகள்</string>
+    <string name="nav_pdf_short">PDF</string>
+    <string name="nav_image_short">படங்கள்</string>
+    <string name="nav_settings">அமைப்புகள்</string>
+    <string name="home_title">எதைச் சரிசெய்ய வேண்டும்?</string>
+    <string name="home_offline_note">அனைத்தும் உங்கள் போனிலேயே இயங்கும். உங்கள் கோப்புகள் ஒருபோதும் பதிவேற்றப்படாது.</string>
+    <string name="home_exam_body">தேர்வு விதிகளுக்கு ஏற்ப புகைப்படம் மற்றும் கையொப்பத்தின் அளவை மாற்றிச் சுருக்கவும்</string>
+    <string name="home_pdf_body">இணைத்தல், பிரித்தல், சுருக்குதல், பாதுகாத்தல் மற்றும் பல</string>
+    <string name="home_image_body">படங்களின் அளவை மாற்றவும், செதுக்கவும், மாற்றவும், சுருக்கவும்</string>
+    <string name="home_scan_body">ஆவணங்களை PDF ஆக ஸ்கேன் செய்து உரையை நகலெடுக்கவும்</string>
+    <string name="home_resume_body">15 டெம்ப்ளேட்களில் ATS ரெஸ்யூமேக்கள், திருமண மற்றும் போர்ட்ஃபோலியோ பயோடேட்டா, PDF அல்லது Word ஆக</string>
+    <string name="settings_theme">தீம்</string>
+    <string name="settings_theme_system">சிஸ்டம் இயல்புநிலை</string>
+    <string name="settings_theme_light">வெளிர்</string>
+    <string name="settings_theme_dark">இருள்</string>
+    <string name="settings_dynamic_color">வால்பேப்பர் வண்ணங்களைப் பயன்படுத்து</string>
+    <string name="settings_language">மொழி</string>
+    <string name="settings_language_system">போன் மொழி</string>
+    <string name="settings_privacy_title">தனியுரிமை</string>
+    <string name="settings_privacy_body">Mr File Fixit இலவசம், விளம்பரங்கள், கணக்குகள், உள்நுழைவு எதுவும் இல்லை. உங்கள் கோப்புகளுக்கு என்ன நடக்கும் என்பது இதோ:</string>
+    <string name="privacy_offline_title" formatted="false">100% சாதனத்திலேயே செயலாக்கம்</string>
+    <string name="privacy_offline_body">படச் சுருக்கம், செதுக்குதல், PDF கருவிகள், ஸ்கேனிங் மற்றும் உரை அறிதல் அனைத்தும் உங்கள் போனின் சொந்த செயலியில் இயங்குகின்றன.</string>
+    <string name="privacy_network_title">எதுவும் எங்கும் அனுப்பப்படாது</string>
+    <string name="privacy_network_body">இந்த ஆப்பிற்கு இணைய அனுமதி இல்லை, எனவே Android தானே எதையும் அனுப்பவிடாமல் தடுக்கிறது. விளம்பரங்கள், பகுப்பாய்வுகள், சர்வர்கள் இல்லை; உங்கள் ஆவணங்கள், புகைப்படங்கள், பிரித்தெடுத்த உரை எதுவும் போனை விட்டு வெளியேறாது.</string>
+    <string name="privacy_cache_title">தற்காலிகக் கோப்புகள் அழிக்கப்படும்</string>
+    <string name="privacy_cache_body">வேலை நகல்கள் ஆப்பின் தனிப்பட்ட கேஷில் வைக்கப்பட்டு, கருவியை விட்டு வெளியேறும்போது நீக்கப்படும். ஆப் மூடப்படும்போது மீதமிருப்பவை அடுத்த முறை தொடங்கும்போது நீக்கப்படும்.</string>
+    <string name="privacy_metadata_title">மெட்டாடேட்டா நீக்கப்படும்</string>
+    <string name="privacy_metadata_body">படங்களை ஏற்றுமதி செய்யும்போது இருப்பிடம், கேமரா விவரங்கள் மற்றும் பிற EXIF தரவு நீக்கப்படும்.</string>
+    <string name="settings_version">பதிப்பு %1$s</string>
+    <string name="home_support_title">ஆதரவு &amp; கட்டணம்</string>
+    <string name="home_support_body">அனைத்துக் கருவிகளையும் இலவசமாக வைத்திருக்கவும் மேம்பட்ட அம்சங்களை உருவாக்கவும் டெவலப்பரை ஆதரியுங்கள்</string>
+    <string name="settings_support_title">ஆதரவு &amp; கட்டணம்</string>
+    <string name="settings_support_body">விருப்பத்தேர்வு, ஒவ்வொரு கருவியையும் இலவசமாக வைத்திருக்க</string>
+    <string name="support_title">டெவலப்பரை ஆதரியுங்கள்</string>
+    <string name="support_intro">Mr File Fixit இலவசம்; விளம்பரங்கள், பிரீமியம், உள்நுழைவு இல்லை. இது உங்கள் நேரத்தை மிச்சப்படுத்தியிருந்தால், டெவலப்பரை ஆதரிக்கலாம். இது முற்றிலும் விருப்பமானது.</string>
+    <string name="support_free_note" formatted="false">நீங்கள் ஆதரித்தாலும் இல்லாவிட்டாலும், ஒவ்வொரு கருவியும் 100% இலவசமாகவும் திறந்தும் இருக்கும்.</string>
+    <string name="support_upi_title">UPI (இந்தியா)</string>
+    <string name="support_paypal_title">PayPal (இந்தியாவிற்கு வெளியே)</string>
+    <string name="support_payee_name">பெறுநர் பெயர்: %1$s</string>
+    <string name="support_upi_id_label">UPI ID</string>
+    <string name="support_paypal_id_label">PayPal ID</string>
+    <string name="support_copy_upi">UPI ID-ஐ நகலெடு</string>
+    <string name="support_copy_paypal">PayPal ID-ஐ நகலெடு</string>
+    <string name="support_upi_copied">UPI ID நகலெடுக்கப்பட்டது. பணம் செலுத்த உங்கள் UPI ஆப்பில் ஒட்டவும்.</string>
+    <string name="support_paypal_copied">PayPal ID நகலெடுக்கப்பட்டது. அனுப்ப PayPal ஆப்பில் ஒட்டவும்.</string>
+    <string name="support_privacy">கட்டணங்கள் உங்கள் சொந்த UPI அல்லது PayPal ஆப்பில் மட்டுமே நடக்கும். Mr File Fixit கட்டண விவரங்களைப் பார்ப்பதில்லை, எதையும் பதிவு செய்வதில்லை.</string>
+    <string name="support_thanks">இலவசமான, தனிப்பட்ட ஆப்பைத் தொடர உதவியதற்கு நன்றி!</string>
+</resources>

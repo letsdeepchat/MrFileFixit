@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="nav_home">హోమ్</string>
+    <string name="nav_exam">పరీక్ష ఫారమ్‌లు</string>
+    <string name="nav_pdf">PDF టూల్స్</string>
+    <string name="nav_image">ఇమేజ్ టూల్స్</string>
+    <string name="nav_scan">స్కాన్</string>
+    <string name="nav_resume">రెజ్యూమ్ &amp; బయోడేటా</string>
+    <string name="nav_resume_short">రెజ్యూమ్</string>
+    <string name="nav_exam_short">పరీక్షలు</string>
+    <string name="nav_pdf_short">PDF</string>
+    <string name="nav_image_short">చిత్రాలు</string>
+    <string name="nav_settings">సెట్టింగ్‌లు</string>
+    <string name="home_title">మీరు ఏమి సరిచేయాలనుకుంటున్నారు?</string>
+    <string name="home_offline_note">అంతా మీ ఫోన్‌లోనే నడుస్తుంది. మీ ఫైల్‌లు ఎప్పుడూ అప్‌లోడ్ కావు.</string>
+    <string name="home_exam_body">పరీక్ష నియమాల ప్రకారం ఫోటో మరియు సంతకం పరిమాణం మార్చి కంప్రెస్ చేయండి</string>
+    <string name="home_pdf_body">విలీనం, విభజన, కంప్రెస్, రక్షణ మరియు మరిన్ని</string>
+    <string name="home_image_body">చిత్రాల పరిమాణం మార్చండి, కత్తిరించండి, మార్చండి, కంప్రెస్ చేయండి</string>
+    <string name="home_scan_body">పత్రాలను PDFగా స్కాన్ చేసి వచనాన్ని కాపీ చేయండి</string>
+    <string name="home_resume_body">15 టెంప్లేట్‌లతో ATS రెజ్యూమ్‌లు, అలాగే వివాహ మరియు పోర్ట్‌ఫోలియో బయోడేటా, PDF లేదా Wordగా</string>
+    <string name="settings_theme">థీమ్</string>
+    <string name="settings_theme_system">సిస్టమ్ డిఫాల్ట్</string>
+    <string name="settings_theme_light">లైట్</string>
+    <string name="settings_theme_dark">డార్క్</string>
+    <string name="settings_dynamic_color">వాల్‌పేపర్ రంగులను ఉపయోగించు</string>
+    <string name="settings_language">భాష</string>
+    <string name="settings_language_system">ఫోన్ భాష</string>
+    <string name="settings_privacy_title">గోప్యత</string>
+    <string name="settings_privacy_body">Mr File Fixit ఉచితం, ప్రకటనలు, ఖాతాలు, సైన్-ఇన్ ఏవీ లేవు. మీ ఫైల్‌లకు ఏమి జరుగుతుందో ఇదిగో:</string>
+    <string name="privacy_offline_title" formatted="false">100% పరికరంలోనే ప్రాసెసింగ్</string>
+    <string name="privacy_offline_body">ఇమేజ్ కంప్రెషన్, కత్తిరింపు, PDF టూల్స్, స్కానింగ్, టెక్స్ట్ గుర్తింపు అన్నీ మీ ఫోన్ సొంత ప్రాసెసర్‌పైనే నడుస్తాయి.</string>
+    <string name="privacy_network_title">ఏదీ ఎక్కడికీ పంపబడదు</string>
+    <string name="privacy_network_body">యాప్‌కు ఇంటర్నెట్ అనుమతి లేదు, కాబట్టి Android స్వయంగా ఏదీ పంపకుండా ఆపుతుంది. ప్రకటనలు, విశ్లేషణలు, సర్వర్‌లు లేవు; మీ పత్రాలు, ఫోటోలు, సేకరించిన వచనం ఎప్పుడూ మీ ఫోన్‌ను వదిలి వెళ్లవు.</string>
+    <string name="privacy_cache_title">తాత్కాలిక ఫైల్‌లు తుడిచివేయబడతాయి</string>
+    <string name="privacy_cache_body">పని కాపీలు యాప్ ప్రైవేట్ కాష్‌లో ఉంచబడి, మీరు టూల్ నుండి బయటకు వెళ్లినప్పుడు తొలగించబడతాయి. యాప్ మూసినప్పుడు మిగిలినవి తదుపరి ప్రారంభంలో తొలగించబడతాయి.</string>
+    <string name="privacy_metadata_title">మెటాడేటా తొలగించబడుతుంది</string>
+    <string name="privacy_metadata_body">చిత్రాలను ఎగుమతి చేసేటప్పుడు స్థానం, కెమెరా వివరాలు మరియు ఇతర EXIF డేటా తొలగించబడతాయి.</string>
+    <string name="settings_version">వెర్షన్ %1$s</string>
+    <string name="home_support_title">మద్దతు &amp; చెల్లింపు</string>
+    <string name="home_support_body">అన్ని టూల్స్‌ను ఉచితంగా ఉంచడానికి మరియు అధునాతన ఫీచర్‌లను నిర్మించడానికి డెవలపర్‌కు మద్దతు ఇవ్వండి</string>
+    <string name="settings_support_title">మద్దతు &amp; చెల్లింపు</string>
+    <string name="settings_support_body">ఐచ్ఛికం, ప్రతి టూల్‌ను ఉచితంగా ఉంచడానికి</string>
+    <string name="support_title">డెవలపర్‌కు మద్దతు ఇవ్వండి</string>
+    <string name="support_intro">Mr File Fixit ఉచితం; ప్రకటనలు, ప్రీమియం, సైన్-ఇన్ లేవు. ఇది మీ సమయాన్ని ఆదా చేసి ఉంటే, మీరు డెవలపర్‌కు మద్దతు ఇవ్వవచ్చు. ఇది పూర్తిగా స్వచ్ఛందం.</string>
+    <string name="support_free_note" formatted="false">మీరు మద్దతు ఇచ్చినా ఇవ్వకపోయినా, ప్రతి టూల్ 100% ఉచితంగా, అన్‌లాక్ చేయబడి ఉంటుంది.</string>
+    <string name="support_upi_title">UPI (భారతదేశం)</string>
+    <string name="support_paypal_title">PayPal (భారతదేశం వెలుపల)</string>
+    <string name="support_payee_name">గ్రహీత పేరు: %1$s</string>
+    <string name="support_upi_id_label">UPI ID</string>
+    <string name="support_paypal_id_label">PayPal ID</string>
+    <string name="support_copy_upi">UPI IDని కాపీ చేయి</string>
+    <string name="support_copy_paypal">PayPal IDని కాపీ చేయి</string>
+    <string name="support_upi_copied">UPI ID కాపీ అయింది. చెల్లించడానికి మీ UPI యాప్‌లో పేస్ట్ చేయండి.</string>
+    <string name="support_paypal_copied">PayPal ID కాపీ అయింది. పంపడానికి PayPal యాప్‌లో పేస్ట్ చేయండి.</string>
+    <string name="support_privacy">చెల్లింపులు మీ సొంత UPI లేదా PayPal యాప్‌లో మాత్రమే జరుగుతాయి. Mr File Fixit చెల్లింపు వివరాలను చూడదు, దేనినీ నమోదు చేయదు.</string>
+    <string name="support_thanks">ఉచితమైన, ప్రైవేట్ యాప్‌ను కొనసాగించడానికి సహాయం చేసినందుకు ధన్యవాదాలు!</string>
+</resources>

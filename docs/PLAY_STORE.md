@@ -13,6 +13,8 @@ device. This page lists what the Play Console asks for and the answers that matc
 | Format | Android App Bundle (`./gradlew :app:bundleRelease`) |
 | Shrinking | R8 full mode with resource shrinking |
 | Debuggable | No (release build type) |
+| Version | 1.1.1 (versionCode 13) |
+| Languages | English, Hindi, Tamil, Telugu, Malayalam, Kannada, Chinese (Simplified), Spanish, Arabic (right to left), Korean |
 
 ### Upload key
 
@@ -32,24 +34,25 @@ Signing in the console so Google holds the app signing key.
 
 | Permission | Why |
 | --- | --- |
-| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`, `FOREGROUND_SERVICE_MEDIA_PROCESSING` | Large batches keep running with a visible notification. The service declares `dataSync|mediaProcessing`. |
-| `POST_NOTIFICATIONS` | Progress notification for that service. Asked at runtime on Android 13+. |
-| `INTERNET` (merged from ML Kit) | Only for ML Kit's model delivery and its anonymous diagnostics. The app's own code has no network calls, which the `verifyNetworkIsolation` CI task enforces. |
+| `ACCESS_NETWORK_STATE` (merged from ML Kit and WorkManager) | Only reads whether a network exists. It cannot send anything. |
+| `READ_MEDIA_IMAGES`, `READ_MEDIA_VISUAL_USER_SELECTED` (Android 13+), `READ_EXTERNAL_STORAGE` (Android 12 and older) | Asked with Android's own dialog before the photo picker opens, so App info shows photo access and users can choose limited or full access. |
 
-Removed on purpose: `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`, `MANAGE_EXTERNAL_STORAGE`,
-`READ_MEDIA_IMAGES` and `AD_ID`. Files arrive through the system photo picker and document picker, so no
-Photo and Video Permissions declaration is needed. CI fails if any of them reappears in the merged manifest.
+Removed on purpose: `INTERNET`, `CAMERA`, `ACCESS_MEDIA_LOCATION`, `FOREGROUND_SERVICE` (and its `DATA_SYNC` / `MEDIA_PROCESSING` types),
+`POST_NOTIFICATIONS`, `WRITE_EXTERNAL_STORAGE`, `MANAGE_EXTERNAL_STORAGE`, `READ_MEDIA_VIDEO`, `READ_MEDIA_AUDIO`,
+`com.android.vending.BILLING` and `AD_ID`. Without `INTERNET` the app cannot open a network connection at all. CI
+fails if any of them reappears in the merged manifest.
 
-### Foreground service declaration
+### Photo and Video Permissions declaration
 
-Play Console > App content > Foreground service permissions:
+Needed again from the release after 1.1.1, which declares `READ_MEDIA_IMAGES` and `READ_MEDIA_VISUAL_USER_SELECTED`.
+Play Console asks for it under App content > Photo and video permissions before the bundle can go to review.
 
-* **Data sync**: copying user-selected files into the app's private cache and writing results back to a
-  user-chosen folder.
-* **Media processing**: converting, compressing and resizing user-selected images and PDFs.
-
-Video for the declaration: start a batch of 20 images in Image tools, leave the app, and show the progress
-notification.
+Risk: Google's policy (in force since January 2025) allows these permissions only for apps whose core purpose needs
+broad, ongoing access to photos. Apps that use photos once or now and then are expected to use the Photo Picker
+alone and drop the permissions. Mr File Fixit only edits photos the user picks, so the declaration may be rejected.
+If it is, remove the three `<uses-permission>` lines in `app/src/main/AndroidManifest.xml` (and restore their
+`tools:node="remove"` entries). `rememberPhotoAccess` then needs no change: Android denies undeclared permissions
+without showing a dialog, and the picker opens straight away.
 
 ## Data safety form
 
@@ -59,9 +62,11 @@ notification.
 | Is all user data encrypted in transit? | Not applicable, no user data leaves the device |
 | Can users request that data is deleted? | Not applicable; temporary files are deleted automatically |
 
-Notes for reviewers: documents, images and scans never leave the device. Google ML Kit (document scanner
-and text recognition) may send anonymous usage and performance statistics to Google; this is not user
-data under Play's definition, and the in-app privacy section says so.
+Why "No" is accurate: the release build has no `INTERNET` permission (CI fails if one appears), so neither the
+app nor any SDK inside it can send data. Text recognition and Remove background use ML Kit's bundled models; ML
+Kit's usage statistics, which Google's ML Kit data disclosure lists as device and app information and identifiers,
+can never be uploaded. The document scanner UI runs inside Google Play services, which is covered by Google's own
+disclosures, not this app's.
 
 ## Other App content answers
 
@@ -72,21 +77,55 @@ data under Play's definition, and the in-app privacy section says so.
   location, no purchases. Expected rating: Everyone / 3+.
 * **News app / health / financial features / government app**: No. The exam presets are a convenience
   and the app shows a disclaimer that it is not affiliated with any exam body; always check the official
-  notification.
+  notification. Say the same in the store listing (below), because Play's Misrepresentation policy looks for
+  apps that imply a government connection.
+
+## Donations
+
+Since 1.0.8 the Play build carries the same optional **UPI and PayPal** support screen as the tester build, and
+**no Google Play Billing**: the billing library is gone and the manifest removes `com.android.vending.BILLING`
+(`tools:node="remove"`). CI fails if Play Billing appears in the merged manifest. Every tool stays free and support
+unlocks nothing.
+
+The "In-app purchases" label on the store listing is set by Play Console, not only by the app. It goes away once
+(1) every in-app product and subscription under **Monetize with Play → Products** is deactivated or deleted, and
+(2) no release on any track (production, open, closed or internal testing) still serves an older bundle that has
+the `BILLING` permission. Roll out 1.0.8 or later to every track, then wait for the listing to refresh (can take a
+day or more).
+
+Since 1.1.0 the screen is copy-only: a UPI card (payee name, UPI ID `deepakchaudhari705@okicici`, **Copy UPI ID**)
+and a PayPal card (payee name, PayPal ID `@MrFileFixit`, **Copy PayPal ID**). There is no QR code, no clickable
+link, no browser, `upi://` or payment intent, and no Save or Share QR. The user pastes the ID into their own app.
+
+**Policy risk, accepted by the owner:** Google Play's Payments policy asks apps to use Google Play billing for
+in-app payments to the developer and exempts only tax-exempt charitable donations. Links to the developer's own
+UPI ID or PayPal can be flagged in review. If that happens, build with `-Pmff.donations=false` to drop the screen.
+
+* **Data safety:** unchanged.
+* **Financial features:** No. The app does not process payments.
 
 ## Privacy policy
 
-Use this URL in the console:
-`https://github.com/letsdeepchat/MrFileFixit/blob/main/docs/PLAY_STORE.md#privacy-policy-text`
+The repository is private, so a GitHub link to this file returns 404 for Play reviewers. Host
+[`docs/privacy-policy.html`](privacy-policy.html) (a standalone page with the text below) at a public address and
+use that URL in the console, for example:
+
+* **GitHub Pages** from a small public repository that holds only that file, or
+* **Vercel**: drag the file into a new static project, or
+* any website you own.
+
+Replace `PRIVACY_CONTACT_EMAIL` in the page with an address you read before publishing. The policy must stay
+reachable for as long as the app is listed.
 
 ### Privacy policy text
 
-_Last updated: 24 October 2026_
+_Last updated: 29 October 2026_
 
 Mr File Fixit ("the app") is a free offline file tool. This policy explains what happens to your data.
 
 **What the app accesses.** Only the files, photos and scans you pick. The app has no storage permission;
-Android hands it the files you choose.
+Android hands it the files you choose. Before the first file is opened, the app asks you to allow this, and you
+can withdraw that in Settings.
 
 **Where it is processed.** On your device only. The app does not upload, store on a server or share your
 files, and it has no accounts, ads, analytics or tracking of its own.
@@ -94,18 +133,25 @@ files, and it has no accounts, ads, analytics or tracking of its own.
 **Temporary files.** Working copies live in the app's private cache and are deleted when you leave a tool;
 anything left behind is removed the next time the app starts. Results are saved only where you choose.
 
+**Resume and biodata drafts.** What you type into a resume or biodata, and the photos you add to it, are saved
+only in the app's private storage on your phone so you can come back to them. They are not backed up, and they
+are removed when you delete the draft or uninstall the app.
+
 **Metadata.** Image exports strip location, camera details and other EXIF data, and PDF compression
 removes document metadata, so outputs do not reveal where a photo was taken.
 
-**Third-party components.** The document scanner and text recognition use Google ML Kit, which runs on
-the device. ML Kit may send anonymous usage and performance statistics to Google
-([Google privacy policy](https://policies.google.com/privacy)). It does not send your documents.
+**No internet access.** The app does not have Android's internet permission, so it cannot send anything, and
+neither can any component inside it.
+
+**Third-party components.** Text recognition and Remove background use Google ML Kit models that are built into
+the app and run on the device. The document scanner is shown by Google Play services, which processes the scan on
+your device and hands the pages back to the app ([Google privacy policy](https://policies.google.com/privacy)).
 
 **Children.** The app is not directed at children under 13 and collects no personal data from anyone.
 
 **Changes.** Updates to this policy are published at this address with a new date.
 
-**Contact.** Open an issue at <https://github.com/letsdeepchat/MrFileFixit/issues>.
+**Contact.** Email PRIVACY_CONTACT_EMAIL.
 
 ## Store listing assets
 
@@ -113,3 +159,26 @@ the device. ML Kit may send anonymous usage and performance statistics to Google
   Scan screens in light and dark).
 * Short description (80 chars): "Fix photos, signatures and PDFs for exam forms. Free, offline, no ads."
 * Category: Productivity.
+* Full description: open with the disclaimer that the app is independent, is not a government app and is not
+  affiliated with any exam body, then an "Official sources" list with one homepage per exam body named in the app
+  (the same URLs as `sourceUrl` in exam_rules.json). Play rejected earlier versions under Misleading Claims for
+  missing source links, then for an unreachable one (afcat.cdac.in, which Play's reviewers could not open, so the
+  AFCAT preset was removed). Avoid C-DAC and regional hosts. The current text is in the project's
+  `store-assets/full-description-*.txt`.
+* Don't use exam bodies' logos or emblems in the icon, screenshots or feature graphic.
+* Translations: the app ships ten languages. All but English and Hindi are machine translations and should be
+  checked by a native speaker before they are used for store listings in those languages.
+
+## Before the first upload
+
+Things only the account owner can do:
+
+1. **Upload key.** Create it and add the four `MFF_KEYSTORE_*` secrets (see "Upload key" above). Then push a
+   `v*` tag; the `release` job uploads `app-release-bundle` (the `.aab`) as a workflow artifact.
+2. **Privacy policy.** Host `docs/privacy-policy.html` publicly and paste its URL in Play Console > App content.
+3. **Exam presets.** Check each profile in `feature-exam/src/main/assets/exam_rules.json` against its latest
+   official notification and set `lastVerified`. Until then the app shows "Not verified" on it.
+4. **Console forms.** Data safety: "No". Ads: No. No foreground service declaration is needed.
+   Target audience 18+.
+5. **Device check.** Install the release build from CI (`app-release-ci` artifact) and try OCR, Scan and Remove
+   background once, to confirm they work without internet.

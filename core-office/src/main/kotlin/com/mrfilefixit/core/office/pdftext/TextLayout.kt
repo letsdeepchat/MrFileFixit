@@ -16,7 +16,7 @@ import kotlin.math.min
 
 /**
  * Rebuilds reading structure from positioned PDF glyphs: lines, paragraphs (with headings and bullet
- * lists), reading order across two columns, and pictures in place. Pure geometry, so it is unit-tested.
+ * lists), reading order across two columns, and tables and pictures in place. Pure geometry, so it is unit-tested.
  */
 object TextLayout {
     /** A line splits where glyphs are further apart than this many font sizes (columns, table cells). */
@@ -187,14 +187,19 @@ object TextLayout {
         val blocks = mutableListOf<DocBlock>()
         pages.forEachIndexed { index, page ->
             if (index > 0) blocks += DocPageBreak
-            val pictures = page.pictures.sortedBy { it.y }.toMutableList()
-            for (block in blocks(lines(page.glyphs), page.widthPt)) {
-                while (pictures.isNotEmpty() && pictures.first().y < block.top) {
-                    blocks += picture(pictures.removeAt(0), page)
+            // Pictures and tables go in where they sit on the page, between the paragraphs around them.
+            val tables = TableDetection.find(page)
+            val inPlace = (page.pictures.map { it.y to picture(it, page) } + tables.map { it.top to it.table })
+                .sortedBy { it.first }
+                .toMutableList()
+            val text = if (tables.isEmpty()) page.glyphs else page.glyphs.filterNot { g -> tables.any { it.covers(g) } }
+            for (block in blocks(lines(text), page.widthPt)) {
+                while (inPlace.isNotEmpty() && inPlace.first().first < block.top) {
+                    blocks += inPlace.removeAt(0).second
                 }
                 blocks += paragraphs(block, body, page.widthPt)
             }
-            pictures.forEach { blocks += picture(it, page) }
+            inPlace.forEach { blocks += it.second }
         }
         val first = pages.firstOrNull()
         val setup = if (first != null && first.widthPt > 0f) PageSetup(first.widthPt, first.heightPt) else PageSetup()

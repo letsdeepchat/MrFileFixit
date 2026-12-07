@@ -32,6 +32,12 @@ sealed interface AppError {
 
     data class InvalidPageSelection(val pageCount: Int) : AppError
 
+    /** Delete pages with every page picked: a PDF needs at least one page. */
+    data object AllPagesRemoved : AppError
+
+    /** Organize with no page left on the board. */
+    data object NoPagesPicked : AppError
+
     /** Size targeting could not reach the requested range. */
     data class TargetSizeUnreachable(
         val achievedBytes: Long,
@@ -65,6 +71,15 @@ sealed interface AppError {
 
     /** A file picked to re-open as a resume was not exported by the resume builder. */
     data object NotAResume : AppError
+
+    /** A job finished but wrote an empty (0 byte) file; it is never offered for saving. */
+    data object EmptyOutput : AppError
+
+    /** A biodata needs at least one photo before it can be made. */
+    data object PhotoRequired : AppError
+
+    /** Remove background found no person in the photo, so there is nothing to keep in front. */
+    data object NoPersonFound : AppError
 
     /** Anything else. [type] is the exception class name, never its message. */
     data class Unexpected(val type: String) : AppError

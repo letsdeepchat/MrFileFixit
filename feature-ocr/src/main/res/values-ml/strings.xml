@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, native-speaker review recommended. -->
+<resources>
+    <string name="ocr_title">ടെക്സ്റ്റ് തിരിച്ചറിയൽ (OCR)</string>
+    <string name="ocr_pick_title">ചിത്രങ്ങളോ PDF-കളോ തിരഞ്ഞെടുക്കുക</string>
+    <string name="ocr_pick_hint">JPG, PNG, WebP അല്ലെങ്കിൽ PDF. ടെക്സ്റ്റ് ഈ ഫോണിൽ തന്നെ വായിക്കുന്നു; ഒന്നും അപ്‌ലോഡ് ചെയ്യുന്നില്ല.</string>
+    <string name="ocr_change_files">ഫയലുകൾ മാറ്റുക</string>
+    <plurals name="ocr_files">
+        <item quantity="one">%d ഫയൽ</item>
+        <item quantity="other">%d ഫയലുകൾ</item>
+    </plurals>
+    <string name="ocr_language">ഭാഷ</string>
+    <string name="ocr_script_AUTO">സ്വയം കണ്ടെത്തുക</string>
+    <string name="ocr_script_LATIN">ഇംഗ്ലീഷും ലാറ്റിനും</string>
+    <string name="ocr_script_DEVANAGARI">ഹിന്ദിയും ദേവനാഗരിയും</string>
+    <string name="ocr_script_CHINESE">ചൈനീസ്</string>
+    <string name="ocr_script_JAPANESE">ജാപ്പനീസ്</string>
+    <string name="ocr_script_KOREAN">കൊറിയൻ</string>
+    <string name="ocr_script_hint_AUTO">ആദ്യ പേജിൽ ബിൽറ്റ്-ഇൻ ഭാഷകളെല്ലാം പരീക്ഷിച്ച് ഏറ്റവും മികച്ചത് സൂക്ഷിക്കുന്നു. ഒരു പേജിൽ ലിപികൾ കലർന്നാൽ ഭാഷ സ്വയം തിരഞ്ഞെടുക്കുക.</string>
+    <string name="ocr_script_hint_LATIN">ഇംഗ്ലീഷ്, ഫ്രഞ്ച്, ജർമ്മൻ, സ്പാനിഷ്, പോർച്ചുഗീസ്, ഇറ്റാലിയൻ, ഡച്ച്, പോളിഷ്, ടർക്കിഷ്, ഇന്തോനേഷ്യൻ, മലായ്, സ്വാഹിലി, ലാറ്റിൻ അക്ഷരങ്ങളിൽ എഴുതുന്ന മറ്റ് ഭാഷകൾ.</string>
+    <string name="ocr_script_hint_DEVANAGARI">ദേവനാഗരിയിൽ എഴുതുന്ന ഹിന്ദി, മറാഠി, നേപ്പാളി, സംസ്കൃതം. പേജിലെ ഇംഗ്ലീഷ് വാക്കുകളും വായിക്കും.</string>
+    <string name="ocr_script_hint_CHINESE">ലളിതവും പരമ്പരാഗതവുമായ ചൈനീസ്, പേജിലെ ഇംഗ്ലീഷ് വാക്കുകൾക്കൊപ്പം.</string>
+    <string name="ocr_script_hint_JAPANESE">ജാപ്പനീസ് കാഞ്ചി, ഹിരഗാന, കടകാന, പേജിലെ ഇംഗ്ലീഷ് വാക്കുകൾക്കൊപ്പം.</string>
+    <string name="ocr_script_hint_KOREAN">കൊറിയൻ ഹംഗുൽ, പേജിലെ ഇംഗ്ലീഷ് വാക്കുകൾക്കൊപ്പം.</string>
+    <string name="ocr_models_note">എല്ലാ ഭാഷാ മോഡലുകളും ആപ്പിൽ ബിൽറ്റ്-ഇൻ ആണ്, അതിനാൽ തിരിച്ചറിയൽ ഓഫ്‌ലൈനിൽ പ്രവർത്തിക്കുന്നു, ഡൗൺലോഡ് ആവശ്യമില്ല.</string>
+    <string name="ocr_recognize">ടെക്സ്റ്റ് തിരിച്ചറിയുക</string>
+    <plurals name="ocr_result_title">
+        <item quantity="one">%d പേജിൽ നിന്നുള്ള ടെക്സ്റ്റ്</item>
+        <item quantity="other">%d പേജുകളിൽ നിന്നുള്ള ടെക്സ്റ്റ്</item>
+    </plurals>
+    <string name="ocr_detected">ഉപയോഗിച്ച ഭാഷ: %1$s</string>
+    <string name="ocr_no_text">ടെക്സ്റ്റ് കണ്ടെത്തിയില്ല. കൂടുതൽ വെളിച്ചമുള്ള വ്യക്തമായ ഫോട്ടോ ശ്രമിക്കുക, അല്ലെങ്കിൽ ഭാഷ സ്വയം തിരഞ്ഞെടുക്കുക.</string>
+    <string name="ocr_copy">ടെക്സ്റ്റ് പകർത്തുക</string>
+    <string name="ocr_share_text">ടെക്സ്റ്റ് പങ്കിടുക</string>
+    <string name="ocr_copied">ടെക്സ്റ്റ് പകർത്തി</string>
+    <string name="ocr_export_title">ഇങ്ങനെ സേവ് ചെയ്യുക</string>
+    <string name="ocr_export_SEARCHABLE_PDF">തിരയാവുന്ന PDF</string>
+    <string name="ocr_export_TXT">ടെക്സ്റ്റ് ഫയൽ</string>
+    <string name="ocr_export_DOCX">Word</string>
+    <string name="ocr_export_TEXT_PDF">ടെക്സ്റ്റ് മാത്രമുള്ള PDF</string>
+    <string name="ocr_export_hint">തിരയാവുന്ന PDF ഒറിജിനൽ പേജുകൾ നിലനിർത്തി മറഞ്ഞ ടെക്സ്റ്റ് ചേർക്കുന്നു, അതിനാൽ ഏത് PDF റീഡറിലും തിരയാനും തിരഞ്ഞെടുക്കാനും പകർത്താനും കഴിയും.</string>
+    <string name="ocr_export_ready">%1$s · %2$s</string>
+    <string name="ocr_share">പങ്കിടുക</string>
+</resources>
