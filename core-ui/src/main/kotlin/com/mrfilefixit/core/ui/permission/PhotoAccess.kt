@@ -25,10 +25,10 @@ enum class PhotoAccess {
 }
 
 /** The runtime permissions behind photo access on this Android version. */
-fun photoPermissions(sdk: Int = Build.VERSION.SDK_INT): Array<String> = when {
-    sdk >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE ->
+fun photoPermissions(): Array<String> = when {
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE ->
         arrayOf(Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED)
-    sdk >= Build.VERSION_CODES.TIRAMISU -> arrayOf(Manifest.permission.READ_MEDIA_IMAGES)
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> arrayOf(Manifest.permission.READ_MEDIA_IMAGES)
     else -> arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
 }
 
