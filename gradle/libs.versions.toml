@@ -29,7 +29,7 @@ benchmark = "1.4.1"
 startup = "1.2.0"
 documentfile = "1.1.0"
 # DI
-hilt = "2.60.1"
+hilt = "2.61"
 hilt-androidx = "1.2.0"
 # Google Play services / ML Kit
 mlkit-document-scanner = "16.0.0"
