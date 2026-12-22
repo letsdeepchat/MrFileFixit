@@ -11,12 +11,32 @@ adb logcat -c
 adb shell am start -W -n "$pkg/.MainActivity"
 sleep 5
 
+# What was on screen instead, so a failure in CI can be explained: focused window, visible ids and texts, install times.
+explain() {
+  adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true
+  adb shell cat /sdcard/ui.xml | grep -oE '(resource-id|text|package)="[^"]+"' | sort | uniq -c | head -n 60 || true
+  adb shell dumpsys package "$pkg" | grep -E 'firstInstallTime|lastUpdateTime|versionCode' || true
+  adb logcat -d -t 300 '*:W' | grep -iE "$pkg|ANR|not responding|FATAL" | tail -n 40 || true
+}
+
+bounds_of() {
+  adb shell rm -f /sdcard/ui.xml
+  adb shell uiautomator dump /sdcard/ui.xml > /dev/null || true
+  adb shell cat /sdcard/ui.xml 2> /dev/null | sed 's/>/>\n/g' | grep "resource-id=\"$1\"" | head -n 1 |
+    sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/' || true
+}
+
+# Waits up to about 20 seconds for the item: right after the test suites the emulator can be slow to draw.
 tap() {
-  adb shell uiautomator dump /sdcard/ui.xml > /dev/null
-  bounds=$(adb shell cat /sdcard/ui.xml | sed 's/>/>\n/g' | grep "resource-id=\"$1\"" | head -n 1 |
-    sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/' || true)
+  bounds=""
+  for _ in 1 2 3 4 5 6 7 8; do
+    bounds=$(bounds_of "$1")
+    if [ -n "$bounds" ]; then break; fi
+    sleep 1
+  done
   if [ -z "$bounds" ]; then
     echo "::error::Release smoke test: '$1' not found on screen"
+    explain
     exit 1
   fi
   read -r x1 y1 x2 y2 <<< "$bounds"
