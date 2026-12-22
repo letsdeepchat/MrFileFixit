@@ -1,6 +1,7 @@
 package com.mrfilefixit.core.storage.di
 
 import com.mrfilefixit.core.domain.biodata.BiodataRepository
+import com.mrfilefixit.core.domain.file.DeliveryCountingFileRepository
 import com.mrfilefixit.core.domain.file.FileRepository
 import com.mrfilefixit.core.domain.file.JobIdGenerator
 import com.mrfilefixit.core.domain.file.TempFileStore
@@ -17,13 +18,11 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import java.util.UUID
+import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
 internal interface StorageModule {
-    @Binds
-    fun bindFileRepository(impl: SafFileRepository): FileRepository
-
     @Binds
     fun bindTempFileStore(impl: CacheTempFileStore): TempFileStore
 
@@ -37,6 +36,11 @@ internal interface StorageModule {
     fun bindBiodataRepository(impl: FileBiodataRepository): BiodataRepository
 
     companion object {
+        @Provides
+        @Singleton
+        fun provideFileRepository(files: SafFileRepository, preferences: UserPreferencesRepository): FileRepository =
+            DeliveryCountingFileRepository(files, preferences)
+
         @Provides
         fun provideJobIdGenerator(): JobIdGenerator = JobIdGenerator { UUID.randomUUID().toString() }
     }

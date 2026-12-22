@@ -13,7 +13,7 @@ device. This page lists what the Play Console asks for and the answers that matc
 | Format | Android App Bundle (`./gradlew :app:bundleRelease`) |
 | Shrinking | R8 full mode with resource shrinking |
 | Debuggable | No (release build type) |
-| Version | 1.1.1 (versionCode 13) |
+| Version | 1.1.3 (versionCode 15) |
 | Languages | English, Hindi, Tamil, Telugu, Malayalam, Kannada, Chinese (Simplified), Spanish, Arabic (right to left), Korean |
 
 ### Upload key
@@ -44,7 +44,7 @@ fails if any of them reappears in the merged manifest.
 
 ### Photo and Video Permissions declaration
 
-Needed again from the release after 1.1.1, which declares `READ_MEDIA_IMAGES` and `READ_MEDIA_VISUAL_USER_SELECTED`.
+Needed again from 1.1.2 (versionCode 14), which declares `READ_MEDIA_IMAGES` and `READ_MEDIA_VISUAL_USER_SELECTED`.
 Play Console asks for it under App content > Photo and video permissions before the bundle can go to review.
 
 Risk: Google's policy (in force since January 2025) allows these permissions only for apps whose core purpose needs
@@ -79,6 +79,17 @@ disclosures, not this app's.
   and the app shows a disclaimer that it is not affiliated with any exam body; always check the official
   notification. Say the same in the store listing (below), because Play's Misrepresentation policy looks for
   apps that imply a government connection.
+
+## Ratings
+
+"Rate Mr File Fixit" in Settings, and a prompt on the home screen, open the app's Google Play page. The prompt appears
+after the third saved or shared result, once more after the twentieth if the answer was "Not now", and then never
+again. It asks nothing about whether the user likes the app and offers nothing in return, as Play's ratings policy
+requires. The app keeps only a count of results on the phone.
+
+Google's In-App Review library is left out on purpose. Its
+[data safety notes](https://developer.android.com/guide/playcore/in-app-review) say it collects the rating and review
+text, which would put the "no data collected" answer above in question, and its card may silently not appear.
 
 ## Donations
 
@@ -165,6 +176,8 @@ your device and hands the pages back to the app ([Google privacy policy](https:/
   missing source links, then for an unreachable one (afcat.cdac.in, which Play's reviewers could not open, so the
   AFCAT preset was removed). Avoid C-DAC and regional hosts. The current text is in the project's
   `store-assets/full-description-*.txt`.
+* Keep keywords in readable sentences and bullets. Play's metadata policy rejects repeated or unrelated keywords, and
+  the full description is limited to 4,000 characters.
 * Don't use exam bodies' logos or emblems in the icon, screenshots or feature graphic.
 * Translations: the app ships ten languages. All but English and Hindi are machine translations and should be
   checked by a native speaker before they are used for store listings in those languages.

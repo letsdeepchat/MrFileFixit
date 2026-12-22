@@ -28,6 +28,13 @@ class SwipePolicyTest {
     }
 
     @Test
+    fun `only the root of the home tab asks before closing the app`() {
+        assertTrue(SwipePolicy.asksToExit(currentPage = 0, currentIsInner = false))
+        assertFalse(SwipePolicy.asksToExit(currentPage = 0, currentIsInner = true))
+        assertFalse(SwipePolicy.asksToExit(currentPage = 2, currentIsInner = false))
+    }
+
+    @Test
     fun `an inner screen reported by any owner makes the tab inner until it leaves`() {
         val tracker = InnerScreenTracker()
         val list = Any()

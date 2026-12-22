@@ -37,7 +37,7 @@ fun Context.shareFiles(uris: List<String>, mimeType: String, chooserTitle: Strin
     startActivity(Intent.createChooser(send, chooserTitle).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
 }
 
-/** Finds the hosting Activity from a Compose context (needed for ads). */
+/** Finds the hosting Activity from a Compose context (needed to leave the app). */
 tailrec fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.findActivity()

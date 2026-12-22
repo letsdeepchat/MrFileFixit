@@ -16,12 +16,14 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.AutoDelete
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.PersonOff
 import androidx.compose.material.icons.filled.PhoneAndroid
+import androidx.compose.material.icons.filled.StarRate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -32,6 +34,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -42,6 +45,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mrfilefixit.app.BuildConfig
 import com.mrfilefixit.app.MainViewModel
 import com.mrfilefixit.app.R
+import com.mrfilefixit.app.rating.openPlayListing
 import com.mrfilefixit.core.domain.prefs.ThemeMode
 import com.mrfilefixit.core.ui.components.ToolScaffold
 import com.mrfilefixit.core.ui.theme.Dimens
@@ -49,10 +53,12 @@ import com.mrfilefixit.core.ui.theme.Dimens
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
+    onOpenHelp: () -> Unit,
     onOpenSupport: (() -> Unit)?,
     viewModel: MainViewModel = hiltViewModel(),
 ) {
     val prefs by viewModel.preferences.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     ToolScaffold(title = stringResource(R.string.nav_settings), onBack = onBack) { padding ->
         Column(
             Modifier
@@ -63,6 +69,22 @@ fun SettingsScreen(
                 .widthIn(max = Dimens.CardMaxWidth),
             verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
         ) {
+            SectionTitle(stringResource(R.string.settings_help_section))
+            SettingsLink(
+                icon = Icons.AutoMirrored.Filled.HelpOutline,
+                title = stringResource(R.string.help_title),
+                body = stringResource(R.string.settings_help_body),
+                onClick = onOpenHelp,
+                modifier = Modifier.testTag("settings_help"),
+            )
+            SettingsLink(
+                icon = Icons.Filled.StarRate,
+                title = stringResource(R.string.rate_title),
+                body = stringResource(R.string.rate_body),
+                onClick = { if (context.openPlayListing()) viewModel.ratingPromptAnswered(openedStore = true) },
+                modifier = Modifier.testTag("settings_rate"),
+            )
+
             SectionTitle(stringResource(R.string.settings_theme))
             Column(Modifier.selectableGroup()) {
                 ThemeMode.entries.forEach { mode ->
@@ -103,27 +125,13 @@ fun SettingsScreen(
 
             if (onOpenSupport != null) {
                 SectionTitle(stringResource(R.string.settings_support_title))
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = Dimens.MinTouchTarget)
-                        .clickable(role = Role.Button, onClick = onOpenSupport)
-                        .padding(vertical = Dimens.SpaceS)
-                        .testTag("settings_support"),
-                    horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(Icons.Filled.Favorite, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Dimens.SpaceXs)) {
-                        Text(stringResource(R.string.support_title), style = MaterialTheme.typography.titleSmall)
-                        Text(
-                            stringResource(R.string.settings_support_body),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
-                }
+                SettingsLink(
+                    icon = Icons.Filled.Favorite,
+                    title = stringResource(R.string.support_title),
+                    body = stringResource(R.string.settings_support_body),
+                    onClick = onOpenSupport,
+                    modifier = Modifier.testTag("settings_support"),
+                )
             }
 
             SectionTitle(stringResource(R.string.settings_privacy_title))
@@ -135,6 +143,37 @@ fun SettingsScreen(
                 modifier = Modifier.padding(top = Dimens.SpaceL),
             )
         }
+    }
+}
+
+/** A row that opens another screen or app. */
+@Composable
+private fun SettingsLink(
+    icon: ImageVector,
+    title: String,
+    body: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .heightIn(min = Dimens.MinTouchTarget)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(vertical = Dimens.SpaceS),
+        horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Dimens.SpaceXs)) {
+            Text(title, style = MaterialTheme.typography.titleSmall)
+            Text(
+                body,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
     }
 }
 
