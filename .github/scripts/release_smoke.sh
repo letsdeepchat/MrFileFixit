@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Installs the minified release APK on the running emulator, opens every main tab and Settings, and fails if the
+# Installs the minified release APK on the running emulator, skips the first-time walkthrough, checks that Back on Home
+# asks before closing the app, opens every main tab, Settings and Help, and fails if the
 # app crashes or dies. Catches R8 keep-rule problems (serialization routes, PDFBox, ML Kit) that debug tests miss.
 set -euo pipefail
 apk="$1"
@@ -32,12 +33,20 @@ alive() {
 }
 
 alive "launch"
+tap walkthrough_skip
+alive "walkthrough"
+adb shell input keyevent KEYCODE_BACK
+sleep 2
+tap exit_no
+alive "exit question"
 for tab in nav_scan nav_image nav_pdf nav_resume nav_exam nav_home; do
   tap "$tab"
   alive "$tab"
 done
 tap home_settings
 alive "settings"
+tap settings_help
+alive "help"
 
 if adb logcat -d -b crash | grep -q "$pkg"; then
   echo "::error::Release build logged a crash"

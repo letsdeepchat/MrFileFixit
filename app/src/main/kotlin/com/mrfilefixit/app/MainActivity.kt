@@ -29,7 +29,14 @@ class MainActivity : ComponentActivity() {
         setContent {
             val prefs by viewModel.preferences.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
             MffTheme(themeMode = prefs.themeMode, dynamicColor = prefs.dynamicColor) {
-                MffApp()
+                val showWalkthrough by viewModel.showWalkthrough.collectAsStateWithLifecycle()
+                val ratingPromptDue by viewModel.ratingPromptDue.collectAsStateWithLifecycle()
+                MffApp(
+                    firstRun = showWalkthrough,
+                    onWalkthroughDone = viewModel::finishWalkthrough,
+                    ratingPromptDue = ratingPromptDue,
+                    onRatingAnswered = viewModel::ratingPromptAnswered,
+                )
             }
         }
     }

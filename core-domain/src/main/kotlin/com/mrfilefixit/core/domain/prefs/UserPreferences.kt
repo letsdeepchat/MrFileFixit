@@ -12,6 +12,9 @@ data class UserPreferences(
     val keepMetadata: Boolean = false,
     /** The exam disclaimer was acknowledged at least once. It is still shown on every exam screen. */
     val examDisclaimerAcknowledged: Boolean = false,
+    /** The first-time walkthrough was finished or skipped. */
+    val walkthroughSeen: Boolean = false,
+    val rating: RatingState = RatingState(),
 )
 
 interface UserPreferencesRepository {
@@ -24,4 +27,12 @@ interface UserPreferencesRepository {
     suspend fun setKeepMetadata(enabled: Boolean)
 
     suspend fun acknowledgeExamDisclaimer()
+
+    suspend fun setWalkthroughSeen()
+
+    /** One more result was saved or shared. Only the number is kept, never anything about the file. */
+    suspend fun countDelivery()
+
+    /** The rating prompt was answered. [finished] means it must never come back. */
+    suspend fun ratingPromptAnswered(finished: Boolean)
 }

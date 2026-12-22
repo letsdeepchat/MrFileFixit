@@ -88,10 +88,14 @@ object SwipePolicy {
 
     /**
      * What Back does on the main tabs: an inner screen handles it itself; another root tab goes to the first
-     * tab (like WhatsApp); on the first tab the app closes. Returns the page to go to, or null to let it through.
+     * tab (like WhatsApp). Returns the page to go to, or null when there is none: see [asksToExit].
      */
     fun backTarget(currentPage: Int, currentIsInner: Boolean, homePage: Int = 0): Int? =
         if (currentIsInner || currentPage == homePage) null else homePage
+
+    /** On the root of the first tab, Back would close the app, so it asks first. */
+    fun asksToExit(currentPage: Int, currentIsInner: Boolean, homePage: Int = 0): Boolean =
+        currentPage == homePage && !currentIsInner
 }
 
 /** Android's back gesture zone is about 20 to 24 dp wide; staying out of it keeps both gestures reliable. */
