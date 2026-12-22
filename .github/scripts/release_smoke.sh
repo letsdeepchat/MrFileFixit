@@ -6,6 +6,11 @@ set -euo pipefail
 apk="$1"
 pkg=com.mrfilefixit.app
 
+adb install -r "$apk"
+adb logcat -c
+adb shell am start -W -n "$pkg/.MainActivity"
+sleep 5
+
 # What was on screen instead, so a failure in CI can be explained: focused window, visible ids and texts, install times.
 explain() {
   adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true
@@ -46,20 +51,6 @@ alive() {
     exit 1
   fi
 }
-
-for i in 1 2 3 4 5 6 7 8; do
-  adb uninstall "$pkg" > /dev/null || true
-  adb install -r "$apk" > /dev/null
-  adb logcat -c
-  adb shell am start -W -n "$pkg/.MainActivity" | grep TotalTime
-  sleep 5
-  if [ -n "$(bounds_of walkthrough_skip)" ]; then echo "probe $i: shown"; else echo "probe $i: MISSING"; explain; fi
-done
-adb uninstall "$pkg" > /dev/null
-adb install -r "$apk"
-adb logcat -c
-adb shell am start -W -n "$pkg/.MainActivity"
-sleep 5
 
 alive "launch"
 tap walkthrough_skip
