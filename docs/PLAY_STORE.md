@@ -13,7 +13,7 @@ device. This page lists what the Play Console asks for and the answers that matc
 | Format | Android App Bundle (`./gradlew :app:bundleRelease`) |
 | Shrinking | R8 full mode with resource shrinking |
 | Debuggable | No (release build type) |
-| Version | 1.1.3 (versionCode 15) |
+| Version | 1.1.4 (versionCode 16) |
 | Languages | English, Hindi, Tamil, Telugu, Malayalam, Kannada, Chinese (Simplified), Spanish, Arabic (right to left), Korean |
 
 ### Upload key
