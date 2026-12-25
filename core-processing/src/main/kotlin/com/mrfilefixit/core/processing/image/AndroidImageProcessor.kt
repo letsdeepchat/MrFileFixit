@@ -20,6 +20,7 @@ import com.mrfilefixit.core.domain.image.ImageProcessor
 import com.mrfilefixit.core.domain.image.ImageRequest
 import com.mrfilefixit.core.domain.image.JpegSegments
 import com.mrfilefixit.core.domain.image.MetadataGroup
+import com.mrfilefixit.core.domain.image.MetadataReport
 import com.mrfilefixit.core.domain.image.NormalizedRect
 import com.mrfilefixit.core.domain.image.OutputGeometry
 import com.mrfilefixit.core.domain.image.OutputSpec
@@ -28,6 +29,7 @@ import com.mrfilefixit.core.domain.image.ProcessedImage
 import com.mrfilefixit.core.domain.image.QualitySearch
 import com.mrfilefixit.core.domain.image.RectTransforms
 import com.mrfilefixit.core.domain.image.ResizeMode
+import com.mrfilefixit.core.domain.image.WebpChunks
 import com.mrfilefixit.core.domain.image.sampleSizeFor
 import com.mrfilefixit.core.domain.job.ProgressReporter
 import com.mrfilefixit.core.domain.logging.AppLogger
@@ -81,6 +83,10 @@ internal class AndroidImageProcessor @Inject constructor(
                 ),
             )
         }
+    }
+
+    override suspend fun inspectMetadata(source: FileRef): AppResult<MetadataReport?> = withContext(dispatchers.io) {
+        runCatchingAppFlat(::mapEngineError) { success(decoding.inspectMetadata(source.uri)) }
     }
 
     override suspend fun process(request: ImageRequest, progress: ProgressReporter): AppResult<ProcessedImage> =
@@ -355,7 +361,13 @@ internal class AndroidImageProcessor @Inject constructor(
         )
     }
 
-    /** Lossless metadata strip for JPEG/PNG that are already upright. Returns null to fall back to re-encode. */
+    /**
+     * Lossless metadata strip for JPEG, PNG and WebP files that are already upright: metadata blocks are cut out
+     * of the file's own bytes and the image data is copied unchanged (no quality loss, colours kept). Photos with
+     * an EXIF rotation return null and are re-encoded upright instead (quality 95, rotation applied to the pixels),
+     * because a stripped file without its orientation tag would show sideways. Null also falls back to re-encode
+     * for other formats (HEIC) and for files whose structure cannot be parsed safely.
+     */
     private fun losslessStrip(request: ImageRequest, raw: RawImageInfo): ProcessedImage? {
         if (request.operations.isNotEmpty() || !request.effects.isNone) return null
         if (raw.exifRotation != 0 || raw.flipped) return null
@@ -364,6 +376,7 @@ internal class AndroidImageProcessor @Inject constructor(
         val stripped = when (raw.format) {
             ImageFormat.JPEG -> JpegSegments.stripMetadata(bytes)
             ImageFormat.PNG -> PngChunks.stripMetadata(bytes)
+            ImageFormat.WEBP -> WebpChunks.stripMetadata(bytes)
             else -> null
         } ?: return null
         val format = raw.format ?: return null

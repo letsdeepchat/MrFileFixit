@@ -336,7 +336,9 @@ private fun SlotCard(key: SlotKey, slot: SlotUiState, actions: ExamFlowActions, 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         uri?.let { actions.onPick(key, it.toString()) }
     }
-    val pick = rememberPhotoAccess {
+    val pick = rememberPhotoAccess(
+        onSelected = { uris -> uris.firstOrNull()?.let { actions.onPick(key, it.toString()) } },
+    ) {
         picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
     SectionCard(modifier) {

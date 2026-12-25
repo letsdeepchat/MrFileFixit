@@ -41,11 +41,11 @@ flowchart LR
 
 ### ML Kit telemetry (blocked)
 
-The bundled ML Kit libraries (text recognition, selfie segmentation) depend on `com.google.android.datatransport`,
+The bundled ML Kit text recognition libraries depend on `com.google.android.datatransport`,
 which would send usage statistics (device and app information, an installation identifier, latency, error codes;
 never images, text or file names). The app removes the `INTERNET` permission that ML Kit merges in, so these
-statistics can never leave the phone: the transport's upload fails and is retried later, silently. Recognition and
-segmentation use bundled models and need no network. `ACCESS_NETWORK_STATE` stays: the transport scheduler and
+statistics can never leave the phone: the transport's upload fails and is retried later, silently. Recognition uses
+bundled models and needs no network. `ACCESS_NETWORK_STATE` stays: the transport scheduler and
 WorkManager read connectivity with it, and on its own it cannot send anything.
 
 The network-isolation check allow-lists `datatransport`, `firebase-encoders*`, `firebase-components` and
@@ -53,9 +53,9 @@ The network-isolation check allow-lists `datatransport`, `firebase-encoders*`, `
 
 ### Remove background
 
-`com.google.mlkit:segmentation-selfie` ships its model inside the app, so Remove background never downloads
-anything. It runs on the photo in memory and returns only a mask. Its `datatransport` telemetry is blocked as
-described above.
+Remove background runs MediaPipe's `selfie_multiclass_256x256.tflite` (Apache 2.0) with LiteRT
+(`com.google.ai.edge.litert:litert`, Apache 2.0, the plain interpreter with no telemetry). The model file ships in
+the app's assets, so nothing is downloaded; it runs on the photo in memory and returns only a mask.
 
 ### Document scanner
 

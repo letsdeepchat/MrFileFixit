@@ -77,8 +77,8 @@
     <string name="walkthrough_scan_body">카메라로 성적표나 증명서를 깔끔한 PDF로 만들거나 텍스트를 복사하세요.</string>
     <string name="walkthrough_back">이전</string>
     <string name="walkthrough_step_of">%2$d단계 중 %1$d단계</string>
-    <string name="walkthrough_language_title">영어와 힌디어 간 전환</string>
-    <string name="walkthrough_language_body">홈 상단의 EN / हि 버튼을 탭하면 언제든지 앱 전체를 영어와 힌디어 간에 전환할 수 있습니다. 같은 메뉴에 한국어를 포함한 앱의 다른 언어도 있으며, 설정에서도 바꿀 수 있습니다.</string>
+    <string name="walkthrough_language_title">영어, 힌디어 및 기타 언어</string>
+    <string name="walkthrough_language_body">홈 상단의 EN / हि를 탭하면 언제든지 언어를 바꿀 수 있습니다. 설정에서도 바꿀 수 있습니다.</string>
     <string name="walkthrough_privacy_title">파일은 휴대전화에만 남습니다</string>
     <string name="walkthrough_privacy_body">모든 사진, PDF, 스캔은 휴대전화에서 처리되며 아무것도 업로드되지 않습니다. 앱에 인터넷 권한이 없으므로 Android 자체가 파일을 어디로도 보내지 못하게 막습니다.</string>
     <string name="walkthrough_sponsor_title">스폰서 되기</string>
@@ -161,6 +161,7 @@
     <string name="support_sponsor_button">스폰서 되기</string>
     <string name="sponsors_title">스폰서</string>
     <string name="sponsors_empty">첫 번째 스폰서가 되어 주세요.</string>
+    <string name="sponsors_empty_body">여기에 가장 먼저 회원님의 이름이나 로고가 표시될 수 있습니다.</string>
     <string name="sponsors_featured">후원</string>
     <string name="sponsor_title">스폰서 되기</string>
     <string name="sponsor_mission">Mr File Fixit은 광고, 프리미엄, 로그인 없이 모두에게 무료로 유지됩니다. 스폰서십은 지속적인 개발 비용을 충당하는 데 도움이 됩니다.</string>

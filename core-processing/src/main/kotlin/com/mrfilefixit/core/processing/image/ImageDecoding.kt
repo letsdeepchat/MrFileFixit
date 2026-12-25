@@ -9,9 +9,12 @@ import android.graphics.Rect
 import android.os.Build
 import androidx.core.net.toUri
 import androidx.exifinterface.media.ExifInterface
+import com.mrfilefixit.core.domain.image.EmbeddedBlock
 import com.mrfilefixit.core.domain.image.ImageFormat
 import com.mrfilefixit.core.domain.image.JpegSegments
 import com.mrfilefixit.core.domain.image.MetadataGroup
+import com.mrfilefixit.core.domain.image.MetadataReport
+import com.mrfilefixit.core.domain.image.MetadataScan
 import com.mrfilefixit.core.domain.image.MetadataSummary
 import com.mrfilefixit.core.domain.image.NormalizedRect
 import com.mrfilefixit.core.domain.image.XmpFacts
@@ -22,6 +25,7 @@ import com.mrfilefixit.core.processing.io.CorruptImageException
 import com.mrfilefixit.core.processing.io.InputRejectedException
 import com.mrfilefixit.core.processing.io.UnsupportedImageException
 import com.mrfilefixit.core.processing.io.openLimited
+import com.mrfilefixit.core.processing.io.readAllLimited
 import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -226,6 +230,20 @@ internal class ImageDecoding @Inject constructor(
             return full
         }
         return full.use { Bitmap.createBitmap(it, scaled.left, scaled.top, scaled.width(), scaled.height()) }
+    }
+
+    /**
+     * What [uri] carries right now. Its bytes are read again and a new ExifInterface is made for it, so a file just
+     * written by "Remove metadata" is judged by what is really in it, never by the source or a cached summary.
+     */
+    fun inspectMetadata(uri: String): MetadataReport {
+        val blocks = MetadataScan.scan(resolver.readAllLimited(uri, limits.maxFileBytes))
+        val exif = readExif(uri)
+        val summary = (exif?.let(::summaryOf) ?: MetadataSummary.NONE)
+            .merge(XmpFacts.parse(exif?.xmpPacket()))
+            .let { if (EmbeddedBlock.IPTC in blocks || EmbeddedBlock.TEXT in blocks) it.copy(hasOther = true) else it }
+        val tags = exif?.let { e -> ALL_SUMMARY_TAGS.count(e::hasAttribute) } ?: 0
+        return MetadataReport(summary, tags, blocks)
     }
 
     /** Raises the sample size until the decoded bitmap fits in a quarter of the heap. */

@@ -77,8 +77,8 @@
     <string name="walkthrough_scan_body">Usa la cámara para crear un PDF nítido de un boletín o certificado, o copia su texto.</string>
     <string name="walkthrough_back">Atrás</string>
     <string name="walkthrough_step_of">Paso %1$d de %2$d</string>
-    <string name="walkthrough_language_title">Cambia entre inglés e hindi</string>
-    <string name="walkthrough_language_body">Toca el botón EN / हि en la parte superior de Inicio para cambiar toda la app entre inglés e hindi cuando quieras. El mismo menú incluye los demás idiomas de la app, como el español, y también está en Ajustes.</string>
+    <string name="walkthrough_language_title">Inglés, hindi y más idiomas</string>
+    <string name="walkthrough_language_body">Toca EN / हि arriba en Inicio para cambiar de idioma cuando quieras. También está en Ajustes.</string>
     <string name="walkthrough_privacy_title">Tus archivos se quedan en tu teléfono</string>
     <string name="walkthrough_privacy_body">Cada foto, PDF y escaneo se procesa en tu teléfono y no se sube nada. La app no tiene permiso de internet, así que el propio Android le impide enviar tus archivos a ningún sitio.</string>
     <string name="walkthrough_sponsor_title">Hazte patrocinador</string>
@@ -161,6 +161,7 @@
     <string name="support_sponsor_button">Hazte patrocinador</string>
     <string name="sponsors_title">Patrocinadores</string>
     <string name="sponsors_empty">Sé el primer patrocinador.</string>
+    <string name="sponsors_empty_body">Tu nombre o logotipo podría ser el primero en aparecer aquí.</string>
     <string name="sponsors_featured">Patrocinado por</string>
     <string name="sponsor_title">Hazte patrocinador</string>
     <string name="sponsor_mission">Mr File Fixit sigue siendo gratis para todos, sin anuncios, sin premium y sin registro. El patrocinio ayuda a pagar su desarrollo continuo.</string>

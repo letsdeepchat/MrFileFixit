@@ -3,6 +3,7 @@ package com.mrfilefixit.core.processing.image
 import android.graphics.Bitmap
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
+import com.mrfilefixit.core.domain.image.ColourFill
 import com.mrfilefixit.core.domain.image.Inpainting
 import com.mrfilefixit.core.domain.image.ObjectErase
 import kotlin.math.max
@@ -22,7 +23,53 @@ internal object ObjectErasing {
     private const val MIN_MARGIN = 24
     private const val MARGIN_SHARE = 0.75f
 
+    /**
+     * Auto-erase strokes are filled from the surroundings first, then colour strokes are painted with their picked
+     * colour ([ColourFill]) at this bitmap's full resolution. Returns [source] itself when nothing changed,
+     * otherwise a new bitmap ([source] is left for the caller to recycle).
+     */
     fun apply(source: Bitmap, erase: ObjectErase): Bitmap {
+        val inpainted = inpaint(source, erase)
+        val strokes = erase.colourStrokes
+        if (strokes.isEmpty()) return inpainted
+        val out = if (inpainted !== source && inpainted.isMutable) {
+            inpainted
+        } else {
+            inpainted.copy(Bitmap.Config.ARGB_8888, true)
+        }
+        if (inpainted !== source && inpainted !== out) inpainted.recycle()
+        val width = out.width
+        val height = out.height
+        // Only the strokes' bounding box is read and written, so a 50-megapixel photo costs no more than the patch.
+        val side = min(width, height)
+        var left = width
+        var top = height
+        var right = 0
+        var bottom = 0
+        strokes.forEach { stroke ->
+            val r = (stroke.radius * side).roundToInt() + 2
+            stroke.points.chunked(2).filter { it.size == 2 }.forEach { (x, y) ->
+                left = min(left, (x * width).toInt() - r)
+                right = max(right, (x * width).toInt() + r)
+                top = min(top, (y * height).toInt() - r)
+                bottom = max(bottom, (y * height).toInt() + r)
+            }
+        }
+        left = left.coerceIn(0, width)
+        top = top.coerceIn(0, height)
+        right = right.coerceIn(left, width)
+        bottom = bottom.coerceIn(top, height)
+        val roiW = right - left
+        val roiH = bottom - top
+        if (roiW <= 0 || roiH <= 0) return out
+        val pixels = IntArray(roiW * roiH)
+        out.getPixels(pixels, 0, roiW, left, top, roiW, roiH)
+        ColourFill.paint(pixels, left, top, roiW, roiH, width, height, erase)
+        out.setPixels(pixels, 0, roiW, left, top, roiW, roiH)
+        return out
+    }
+
+    private fun inpaint(source: Bitmap, erase: ObjectErase): Bitmap {
         val width = source.width
         val height = source.height
         val mask = erase.rasterize(width, height)

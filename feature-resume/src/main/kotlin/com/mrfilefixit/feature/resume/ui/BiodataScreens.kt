@@ -520,7 +520,9 @@ private fun PhotosCard(state: BiodataUiState, kind: BiodataKind, actions: Biodat
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) actions.onPhoto(BiodataPhotoEvent.Picked(uri.toString()))
     }
-    val pick = rememberPhotoAccess {
+    val pick = rememberPhotoAccess(
+        onSelected = { uris -> uris.firstOrNull()?.let { actions.onPhoto(BiodataPhotoEvent.Picked(it.toString())) } },
+    ) {
         picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
     SectionCard(modifier.testTag("biodata_photos")) {

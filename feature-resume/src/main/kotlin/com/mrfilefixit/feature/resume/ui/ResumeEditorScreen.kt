@@ -305,7 +305,9 @@ private fun PhotoCard(state: ResumeUiState, actions: ResumeEditorActions, modifi
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) actions.onPhoto(PhotoEvent.Picked(uri.toString()))
     }
-    val pick = rememberPhotoAccess {
+    val pick = rememberPhotoAccess(
+        onSelected = { uris -> uris.firstOrNull()?.let { actions.onPhoto(PhotoEvent.Picked(it.toString())) } },
+    ) {
         picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
     SectionCard(modifier) {

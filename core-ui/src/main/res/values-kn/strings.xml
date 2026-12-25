@@ -84,6 +84,7 @@
     <string name="error_empty_output">ಫಲಿತಾಂಶ ಖಾಲಿಯಾಗಿ ಬಂದಿದೆ, ಆದ್ದರಿಂದ ಏನನ್ನೂ ಉಳಿಸಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಬೇರೆ ಫೈಲ್ ಆರಿಸಿ.</string>
     <string name="error_photo_required">ಬಯೋಡೇಟಾ ಮಾಡಲು ಕನಿಷ್ಠ ಒಂದು ಫೋಟೋ ಸೇರಿಸಿ.</string>
     <string name="error_no_person_found">ಈ ಫೋಟೋದಲ್ಲಿ ಯಾರೂ ಕಂಡುಬಂದಿಲ್ಲ. ಹಿನ್ನೆಲೆ ತೆಗೆಯುವಿಕೆ ಪೋರ್ಟ್ರೇಟ್, ಸೆಲ್ಫಿ, ಪರೀಕ್ಷಾ ಫೋಟೋಗಳಂತಹ ಜನರ ಫೋಟೋಗಳಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</string>
+    <string name="error_metadata_not_removed">ಮತ್ತೆ ಓದಿದಾಗ ಸ್ವಚ್ಛಗೊಳಿಸಿದ ಫೈಲ್‌ನಲ್ಲಿ ಕೆಲವು ವಿವರಗಳು ಇನ್ನೂ ಇದ್ದವು, ಆದ್ದರಿಂದ ಅದನ್ನು ಸ್ವಚ್ಛ ಫೈಲ್ ಆಗಿ ಇಡಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಮೊದಲು ಫೋಟೋವನ್ನು JPEG ಗೆ ಬದಲಿಸಿ.</string>
     <string name="preview_title">ಪೂರ್ವವೀಕ್ಷಣೆ</string>
     <string name="preview_before">ಮೊದಲು</string>
     <string name="preview_after">ನಂತರ</string>

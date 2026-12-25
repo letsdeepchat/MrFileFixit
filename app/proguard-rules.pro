@@ -41,3 +41,8 @@
 -keepclasseswithmembers class * { native <methods>; }
 -dontwarn com.google.mlkit.**
 -dontwarn com.google.android.gms.internal.mlkit_**
+
+# LiteRT (TensorFlow Lite) runs Remove background's bundled model. Its JNI code calls back into these classes by
+# name, so R8 must keep them as they are.
+-keep class org.tensorflow.lite.** { *; }
+-dontwarn org.tensorflow.lite.**

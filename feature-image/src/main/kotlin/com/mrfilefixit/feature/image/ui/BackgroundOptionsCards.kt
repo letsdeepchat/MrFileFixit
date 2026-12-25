@@ -56,7 +56,13 @@ internal fun BackgroundOptionsCards(state: ImageToolUiState, actions: ImageToolA
             update { it.copy(choice = BackgroundChoice.PICTURE, pictureUri = uri.toString()) }
         }
     }
-    val pick = rememberPhotoAccess {
+    val pick = rememberPhotoAccess(
+        onSelected = { uris ->
+            uris.firstOrNull()?.let { uri ->
+                update { it.copy(choice = BackgroundChoice.PICTURE, pictureUri = uri.toString()) }
+            }
+        },
+    ) {
         picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
     // The edge slider moves freely; the preview is only redone when it is released.

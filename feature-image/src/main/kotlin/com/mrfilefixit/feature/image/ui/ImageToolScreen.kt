@@ -139,7 +139,10 @@ internal fun ImageToolScreen(
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(MAX_PICK)) { uris ->
         actions.onPick(uris.map { it.toString() })
     }
-    val pick = rememberPhotoAccess {
+    val pick = rememberPhotoAccess(
+        onSelected = { uris -> actions.onPick(uris.map { it.toString() }) },
+        maxItems = MAX_PICK,
+    ) {
         picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
     ToolScaffold(
@@ -630,6 +633,7 @@ private fun Results(state: ImageToolUiState, actions: ImageToolActions, modifier
         pendingSave = null
     }
     ResultPreview(state, modifier)
+    if (state.ranTool == ImageTool.STRIP_EXIF) state.outcome?.let { MetadataVerifiedCard(it, modifier) }
     SectionCard(modifier) {
         SectionHeader(pluralStringResource(R.plurals.image_done, outputs.size, outputs.size))
         if (failures.isNotEmpty()) {

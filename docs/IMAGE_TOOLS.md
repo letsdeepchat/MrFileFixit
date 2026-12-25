@@ -11,7 +11,7 @@ image or a batch; batches above `BatchPolicy.INLINE_LIMIT` run in WorkManager so
 | Convert | JPG, PNG, WebP and HEIC output (HEIC needs a hardware encoder). HEIC, WebP, PNG and JPG input. **PDF** puts every picked image into one PDF, a page per image at the image's own size. |
 | Edit | A look (original, high-contrast black and white, document), brightness, contrast and saturation, a line of text in a chosen font and colour, and the exam name and date bar. Live before/after preview. |
 | Enhance | Two switches that work on their own or together: **Pixel clarity** (Natural Enhance: denoise, clarity, gentle spot healing, auto contrast and vibrance) and **Beautify** (skin smoothing, balanced exposure and a light warm grade). A 0–100% strength slider and optional 2x or 4x Lanczos upscaling. Live before/after preview. |
-| Remove background | Cuts out the person (ML Kit selfie segmentation, bundled model) and puts white, exam blue, a see-through background, any colour or a picked photo behind them. Live before/after preview. |
+| Remove background | Cuts out the person (MediaPipe multiclass selfie model run with LiteRT, bundled) and puts white, exam blue, a see-through background, any colour or a picked photo behind them. Live before/after preview. |
 | Remove metadata | Lists what the photo carries (EXIF, GPS, XMP, comments) and removes it losslessly; the result is read back to check that nothing is left. |
 | Text (OCR) | Opens the OCR screen ([OCR.md](OCR.md)). |
 
@@ -97,9 +97,19 @@ a flat photo gains contrast) and checks that black and white is truly grey and h
 
 ## Remove background
 
-`BackgroundRemoval` (`core-processing`) runs ML Kit selfie segmentation on a copy at most 640 px on its long side.
-The model is bundled in the app (`com.google.mlkit:segmentation-selfie`), so nothing is downloaded and the photo
-never leaves the phone. The model's mask is coarse, so `PersonMatte` (`core-domain`) cleans it up in plain code:
+`BackgroundRemoval` (`core-processing`) scales an upright copy to at most 640 px on its long side and
+`PersonSegmenter` runs MediaPipe's `selfie_multiclass_256x256` model (Apache 2.0, see
+`core-processing/src/main/assets/models/NOTICE.txt`) with LiteRT. The photo is padded to a square so people are not
+squashed; person = 1 - P(background), so hair, body, face, clothes and accessories all count. The model file is in
+the app's assets, so nothing is downloaded and the photo never leaves the phone. Unlike the old selfie model it
+finds whole bodies at any distance and is far more confident on raised arms and busy rooms. The mask is still
+coarse, so `PersonMatte` (`core-domain`) cleans it up in plain code:
+
+0. **Subject clean-up** (`MaskRefinement`). Hysteresis connected components keep only regions that contain a
+   confident seed at least 8% the size of the largest, so specks, shadows and furniture islands go while weakly
+   detected limbs attached to the body stay; gaps (arm and body) are never filled. In the uncertain band a 16^3
+   colour histogram learned from the sure person and sure background (both eroded) adds colour evidence, which
+   opens background-coloured gaps and firms person-coloured edges.
 
 1. **Edge refinement.** A colour guided filter (He et al.) with the photo as the guide snaps the outline to the
    photo's real edges of hair, ears and shoulders and gives see-through strands partial opacity. Its coefficients

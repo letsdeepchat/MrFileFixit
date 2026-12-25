@@ -13,7 +13,7 @@ device. This page lists what the Play Console asks for and the answers that matc
 | Format | Android App Bundle (`./gradlew :app:bundleRelease`) |
 | Shrinking | R8 full mode with resource shrinking |
 | Debuggable | No (release build type) |
-| Version | 1.2.0 (versionCode 17) |
+| Version | 1.2.2 (versionCode 19) |
 | Languages | English, Hindi, Tamil, Telugu, Malayalam, Kannada, Chinese (Simplified), Spanish, Arabic (right to left), Korean |
 
 ### Upload key
@@ -63,8 +63,8 @@ without showing a dialog, and the picker opens straight away.
 | Can users request that data is deleted? | Not applicable; temporary files are deleted automatically |
 
 Why "No" is accurate: the release build has no `INTERNET` permission (CI fails if one appears), so neither the
-app nor any SDK inside it can send data. Text recognition and Remove background use ML Kit's bundled models; ML
-Kit's usage statistics, which Google's ML Kit data disclosure lists as device and app information and identifiers,
+app nor any SDK inside it can send data. Text recognition uses ML Kit's bundled models and Remove background a
+bundled MediaPipe model; ML Kit's usage statistics, which Google's ML Kit data disclosure lists as device and app information and identifiers,
 can never be uploaded. The document scanner UI runs inside Google Play services, which is covered by Google's own
 disclosures, not this app's.
 
@@ -154,8 +154,8 @@ removes document metadata, so outputs do not reveal where a photo was taken.
 **No internet access.** The app does not have Android's internet permission, so it cannot send anything, and
 neither can any component inside it.
 
-**Third-party components.** Text recognition and Remove background use Google ML Kit models that are built into
-the app and run on the device. The document scanner is shown by Google Play services, which processes the scan on
+**Third-party components.** Text recognition uses Google ML Kit models and Remove background uses a MediaPipe
+model; both are built into the app and run on the device. The document scanner is shown by Google Play services, which processes the scan on
 your device and hands the pages back to the app ([Google privacy policy](https://policies.google.com/privacy)).
 
 **Children.** The app is not directed at children under 13 and collects no personal data from anyone.

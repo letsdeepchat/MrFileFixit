@@ -77,8 +77,8 @@
     <string name="walkthrough_scan_body">ക്യാമറ ഉപയോഗിച്ച് മാർക്ക്‌ഷീറ്റിന്റെയോ സർട്ടിഫിക്കറ്റിന്റെയോ വ്യക്തമായ PDF ഉണ്ടാക്കുക, അല്ലെങ്കിൽ അതിലെ ടെക്സ്റ്റ് പകർത്തുക.</string>
     <string name="walkthrough_back">പിന്നോട്ട്</string>
     <string name="walkthrough_step_of">ഘട്ടം %1$d / %2$d</string>
-    <string name="walkthrough_language_title">ഇംഗ്ലീഷിനും ഹിന്ദിക്കും ഇടയിൽ മാറുക</string>
-    <string name="walkthrough_language_body">ഹോമിന്റെ മുകളിലുള്ള EN / हि ബട്ടൺ ടാപ്പ് ചെയ്ത് ആപ്പ് മുഴുവനായും എപ്പോൾ വേണമെങ്കിലും ഇംഗ്ലീഷിനും ഹിന്ദിക്കും ഇടയിൽ മാറ്റാം. അതേ മെനുവിൽ മലയാളം ഉൾപ്പെടെ ആപ്പിലെ മറ്റ് ഭാഷകളുമുണ്ട്; ക്രമീകരണങ്ങളിലും ഇതുണ്ട്.</string>
+    <string name="walkthrough_language_title">ഇംഗ്ലീഷ്, ഹിന്ദി, മറ്റ് ഭാഷകളും</string>
+    <string name="walkthrough_language_body">ഹോമിന്റെ മുകളിലുള്ള EN / हि ടാപ്പ് ചെയ്ത് എപ്പോൾ വേണമെങ്കിലും ഭാഷ മാറ്റാം. ക്രമീകരണങ്ങളിലും ഇതുണ്ട്.</string>
     <string name="walkthrough_privacy_title">നിങ്ങളുടെ ഫയലുകൾ നിങ്ങളുടെ ഫോണിൽത്തന്നെ</string>
     <string name="walkthrough_privacy_body">ഓരോ ഫോട്ടോയും PDF-ഉം സ്കാനും നിങ്ങളുടെ ഫോണിൽത്തന്നെയാണ് പ്രോസസ് ചെയ്യുന്നത്, ഒന്നും അപ്‌ലോഡ് ചെയ്യുന്നില്ല. ആപ്പിന് ഇന്റർനെറ്റ് അനുമതിയില്ല, അതിനാൽ നിങ്ങളുടെ ഫയലുകൾ എവിടേക്കും അയയ്ക്കുന്നത് Android തന്നെ തടയുന്നു.</string>
     <string name="walkthrough_sponsor_title">സ്പോൺസർ ആകുക</string>
@@ -161,6 +161,7 @@
     <string name="support_sponsor_button">സ്പോൺസർ ആകുക</string>
     <string name="sponsors_title">സ്പോൺസർമാർ</string>
     <string name="sponsors_empty">ആദ്യ സ്പോൺസർ ആകൂ.</string>
+    <string name="sponsors_empty_body">ഇവിടെ ആദ്യം കാണിക്കുന്നത് നിങ്ങളുടെ പേരോ ലോഗോയോ ആകാം.</string>
     <string name="sponsors_featured">സ്പോൺസർ ചെയ്തത്</string>
     <string name="sponsor_title">സ്പോൺസർ ആകുക</string>
     <string name="sponsor_mission">Mr File Fixit എല്ലാവർക്കും സൗജന്യമായി തുടരും, പരസ്യങ്ങളോ പ്രീമിയമോ സൈൻ-ഇന്നോ ഇല്ലാതെ. സ്പോൺസർഷിപ്പ് അതിന്റെ തുടർ വികസനച്ചെലവിന് സഹായിക്കുന്നു.</string>

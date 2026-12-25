@@ -78,8 +78,8 @@
     <string name="walkthrough_scan_body">कैमरे से मार्कशीट या सर्टिफ़िकेट की साफ़ PDF बनाएं, या उसका टेक्स्ट कॉपी करें।</string>
     <string name="walkthrough_back">पीछे</string>
     <string name="walkthrough_step_of">%2$d में से चरण %1$d</string>
-    <string name="walkthrough_language_title">अंग्रेज़ी और हिंदी के बीच बदलें</string>
-    <string name="walkthrough_language_body">होम पर सबसे ऊपर EN / हि बटन दबाकर पूरे ऐप को कभी भी अंग्रेज़ी और हिंदी के बीच बदलें। उसी मेन्यू में ऐप की बाकी भाषाएं भी हैं, और यह सेटिंग्स में भी मिलता है।</string>
+    <string name="walkthrough_language_title">अंग्रेज़ी, हिंदी और कई भाषाएं</string>
+    <string name="walkthrough_language_body">होम पर सबसे ऊपर EN / हि दबाकर कभी भी भाषा बदलें। यह सेटिंग्स में भी है।</string>
     <string name="walkthrough_privacy_title">आपकी फ़ाइलें आपके फ़ोन पर ही रहती हैं</string>
     <string name="walkthrough_privacy_body">हर फ़ोटो, PDF और स्कैन आपके फ़ोन पर ही प्रोसेस होता है, कुछ भी अपलोड नहीं होता। ऐप के पास इंटरनेट की अनुमति नहीं है, इसलिए Android खुद इसे आपकी फ़ाइलें कहीं भेजने से रोकता है।</string>
     <string name="walkthrough_sponsor_title">स्पॉन्सर बनें</string>
@@ -162,6 +162,7 @@
     <string name="support_sponsor_button">स्पॉन्सर बनें</string>
     <string name="sponsors_title">स्पॉन्सर</string>
     <string name="sponsors_empty">पहले स्पॉन्सर बनें।</string>
+    <string name="sponsors_empty_body">यहां सबसे पहले आपका नाम या लोगो दिख सकता है।</string>
     <string name="sponsors_featured">प्रायोजक</string>
     <string name="sponsor_title">स्पॉन्सर बनें</string>
     <string name="sponsor_mission">Mr File Fixit सबके लिए मुफ़्त रहेगा, बिना विज्ञापन, बिना प्रीमियम और बिना साइन-इन। स्पॉन्सरशिप इसके लगातार विकास का खर्च उठाने में मदद करती है।</string>

@@ -9,6 +9,7 @@ import com.mrfilefixit.core.domain.result.Result
 import com.mrfilefixit.core.domain.result.failure
 import com.mrfilefixit.core.domain.result.flatMap
 import com.mrfilefixit.core.domain.result.success
+import com.mrfilefixit.core.domain.scan.asSource
 import com.mrfilefixit.core.domain.security.FilenameSanitizer
 import com.mrfilefixit.core.domain.security.InputLimits
 import javax.inject.Inject
@@ -84,7 +85,7 @@ class BatchImageUseCase @Inject constructor(
             } else {
                 processor.process(request, ProgressReporter.NONE).flatMap { image ->
                     if (image.file.sizeBytes > 0) success(image) else failure(AppError.EmptyOutput)
-                }
+                }.flatMap { image -> verifyMetadata(source, image, spec) }
             }
             when (result) {
                 is Result.Success -> images += result.value
@@ -93,6 +94,28 @@ class BatchImageUseCase @Inject constructor(
             progress.step(index, sources.size)
         }
         return if (images.isEmpty()) failure(failures.first()) else success(BatchOutcome(images, failures))
+    }
+
+    /**
+     * "Remove metadata" is only reported done after the written file has been read back: a fresh read of its own
+     * bytes and tags (not the source, not a cached summary) must show none of the removed groups, and with
+     * everything removed no metadata block at all. Otherwise the file fails with [AppError.MetadataNotRemoved]
+     * instead of being offered as clean. Other tools are passed through.
+     */
+    private suspend fun verifyMetadata(
+        source: FileRef,
+        image: ProcessedImage,
+        spec: ImageBatchSpec,
+    ): AppResult<ProcessedImage> {
+        if (spec.output.target != EncodeTarget.Original || spec.removeMetadata.isEmpty()) return success(image)
+        val after = when (val read = processor.inspectMetadata(image.file.asSource())) {
+            is Result.Failure -> return read
+            is Result.Success -> read.value ?: return success(image)
+        }
+        val before = (processor.inspectMetadata(source) as? Result.Success)?.value
+        val check = MetadataCheck(before, after, spec.removeMetadata)
+        if (!check.isVerifiedClean) return failure(AppError.MetadataNotRemoved)
+        return success(image.copy(metadataCheck = check))
     }
 
     /**
