@@ -27,7 +27,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -54,6 +53,7 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.withLink
@@ -63,6 +63,7 @@ import com.mrfilefixit.app.rating.openPlayListing
 import com.mrfilefixit.app.support.emailSponsorship
 import com.mrfilefixit.core.domain.support.Sponsorship
 import com.mrfilefixit.core.ui.components.AnimatedIconButton
+import com.mrfilefixit.core.ui.components.BrandButton
 import com.mrfilefixit.core.ui.components.SectionCard
 import com.mrfilefixit.core.ui.components.SectionHeader
 import com.mrfilefixit.core.ui.components.ToolScaffold
@@ -157,7 +158,15 @@ private fun FaqItem(faq: Faq, answer: String? = null, extra: (@Composable () -> 
             horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(faq.question), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+            // Questions: bold, in the brand heading colour (5.9:1 on light cards, 9.8:1 on dark ones). Answers below
+            // keep their own style.
+            Text(
+                stringResource(faq.question),
+                Modifier.weight(1f),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+            )
             // The chevron turns over as the answer opens (transform only, so it costs no layout).
             Icon(
                 Icons.Filled.ExpandMore,
@@ -189,13 +198,8 @@ private fun HelpAction(
     SectionCard(Modifier.fillMaxWidth()) {
         SectionHeader(stringResource(title))
         Text(stringResource(body), style = MaterialTheme.typography.bodyMedium)
-        OutlinedButton(
-            onClick = onClick,
-            shape = RoundedCornerShape(Dimens.ButtonCorner),
-            modifier = Modifier
-                .heightIn(min = Dimens.MinTouchTarget)
-                .testTag(tag),
-        ) { Text(stringResource(button)) }
+        // "Start walkthrough" and "Open Google Play" use the same brand button as every other primary action.
+        BrandButton(onClick = onClick, modifier = Modifier.testTag(tag)) { Text(stringResource(button)) }
     }
 }
 

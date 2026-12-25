@@ -17,7 +17,6 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DocumentScanner
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
@@ -37,6 +36,7 @@ import com.mrfilefixit.core.domain.ocr.OcrExportFormat
 import com.mrfilefixit.core.domain.ocr.OcrResult
 import com.mrfilefixit.core.domain.ocr.OcrScript
 import com.mrfilefixit.core.ui.R as CoreR
+import com.mrfilefixit.core.ui.components.BrandButton
 import com.mrfilefixit.core.ui.components.ChoiceGrid
 import com.mrfilefixit.core.ui.components.ErrorCard
 import com.mrfilefixit.core.ui.components.JobProgressCard
@@ -265,7 +265,7 @@ private fun ExportedFile(output: OutputFile, actions: OcrActions) {
             style = MaterialTheme.typography.bodyMedium,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
-            Button(
+            BrandButton(
                 onClick = { saver.launch(output.displayName) },
                 modifier = Modifier
                     .weight(1f)

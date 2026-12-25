@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
@@ -26,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -35,6 +34,7 @@ import com.mrfilefixit.app.R
 import com.mrfilefixit.app.locale.AppLanguage
 import com.mrfilefixit.app.locale.AppLocale
 import com.mrfilefixit.core.ui.components.AnimatedIconButton
+import com.mrfilefixit.core.ui.components.rememberLanguageSwitchIcon
 import com.mrfilefixit.core.ui.theme.Dimens
 
 /**
@@ -101,16 +101,21 @@ private fun languageNames(language: AppLanguage): Pair<String, String?> = when (
     AppLanguage.KOREAN -> stringResource(R.string.lang_native_ko) to stringResource(R.string.lang_english_ko)
 }
 
-/** The language switch in the Home top bar: a translate icon that opens a menu of the same choices as Settings. */
+/**
+ * The language switch in the Home top bar: the EN / हि icon, which opens a menu of the same choices as Settings (all
+ * the app's languages, not only English and Hindi).
+ */
 @Composable
 internal fun LanguageMenuButton(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     var open by remember { mutableStateOf(false) }
     Box(modifier) {
         AnimatedIconButton(
-            icon = Icons.Filled.Translate,
-            contentDescription = stringResource(R.string.settings_language),
+            icon = rememberLanguageSwitchIcon(),
+            contentDescription = stringResource(R.string.language_switch_cd),
             onClick = { open = true },
+            // Multicolour icon: keep its own brand colours instead of a single tint.
+            tint = Color.Unspecified,
             modifier = Modifier.testTag("home_language"),
         )
         DropdownMenu(

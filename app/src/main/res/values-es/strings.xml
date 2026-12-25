@@ -75,6 +75,15 @@
     <string name="walkthrough_pdf_body">Comprime, une, divide y reordena páginas, añade una contraseña o convierte fotos en PDF.</string>
     <string name="walkthrough_scan_title">Escanea documentos en papel</string>
     <string name="walkthrough_scan_body">Usa la cámara para crear un PDF nítido de un boletín o certificado, o copia su texto.</string>
+    <string name="walkthrough_back">Atrás</string>
+    <string name="walkthrough_step_of">Paso %1$d de %2$d</string>
+    <string name="walkthrough_language_title">Cambia entre inglés e hindi</string>
+    <string name="walkthrough_language_body">Toca el botón EN / हि en la parte superior de Inicio para cambiar toda la app entre inglés e hindi cuando quieras. El mismo menú incluye los demás idiomas de la app, como el español, y también está en Ajustes.</string>
+    <string name="walkthrough_privacy_title">Tus archivos se quedan en tu teléfono</string>
+    <string name="walkthrough_privacy_body">Cada foto, PDF y escaneo se procesa en tu teléfono y no se sube nada. La app no tiene permiso de internet, así que el propio Android le impide enviar tus archivos a ningún sitio.</string>
+    <string name="walkthrough_sponsor_title">Hazte patrocinador</string>
+    <string name="walkthrough_sponsor_body">Patrocinar es totalmente voluntario y ayuda a que esta app independiente siga siendo gratuita y mejorando. Los patrocinadores no reciben funciones extra, insignias ni ventajas, y la app no cambia para ellos: todos los usuarios tienen exactamente la misma app completa. Lo encontrarás en Apoya al desarrollador.</string>
+    <string name="language_switch_cd">Cambiar idioma: inglés o hindi, y más</string>
     <string name="settings_help_section">Ayuda y comentarios</string>
     <string name="settings_help_body">Respuestas a preguntas frecuentes</string>
     <string name="help_title">Ayuda y preguntas frecuentes</string>

@@ -75,6 +75,15 @@
     <string name="walkthrough_pdf_body">PDF ಅನ್ನು ಕುಗ್ಗಿಸಿ, ವಿಲೀನಗೊಳಿಸಿ, ವಿಭಜಿಸಿ, ಪುಟಗಳ ಕ್ರಮ ಬದಲಿಸಿ, ಪಾಸ್‌ವರ್ಡ್ ಸೇರಿಸಿ ಅಥವಾ ಫೋಟೋಗಳನ್ನು PDF ಆಗಿ ಮಾಡಿ.</string>
     <string name="walkthrough_scan_title">ಕಾಗದದ ದಾಖಲೆಗಳನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</string>
     <string name="walkthrough_scan_body">ಕ್ಯಾಮೆರಾ ಬಳಸಿ ಅಂಕಪಟ್ಟಿ ಅಥವಾ ಪ್ರಮಾಣಪತ್ರದ ಸ್ಪಷ್ಟ PDF ಮಾಡಿ, ಅಥವಾ ಅದರಲ್ಲಿನ ಪಠ್ಯವನ್ನು ನಕಲಿಸಿ.</string>
+    <string name="walkthrough_back">ಹಿಂದೆ</string>
+    <string name="walkthrough_step_of">ಹಂತ %1$d / %2$d</string>
+    <string name="walkthrough_language_title">ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಹಿಂದಿ ನಡುವೆ ಬದಲಿಸಿ</string>
+    <string name="walkthrough_language_body">ಮುಖಪುಟದ ಮೇಲ್ಭಾಗದಲ್ಲಿರುವ EN / हि ಬಟನ್ ಒತ್ತಿ, ಇಡೀ ಆ್ಯಪ್ ಅನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಹಿಂದಿ ನಡುವೆ ಬದಲಿಸಬಹುದು. ಅದೇ ಮೆನುವಿನಲ್ಲಿ ಕನ್ನಡ ಸೇರಿದಂತೆ ಆ್ಯಪ್‌ನ ಇತರ ಭಾಷೆಗಳೂ ಇವೆ; ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲೂ ಇದು ಇದೆ.</string>
+    <string name="walkthrough_privacy_title">ನಿಮ್ಮ ಫೈಲ್‌ಗಳು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ</string>
+    <string name="walkthrough_privacy_body">ಪ್ರತಿ ಫೋಟೋ, PDF ಮತ್ತು ಸ್ಕ್ಯಾನ್ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಪ್ರೊಸೆಸ್ ಆಗುತ್ತವೆ, ಏನೂ ಅಪ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ. ಆ್ಯಪ್‌ಗೆ ಇಂಟರ್ನೆಟ್ ಅನುಮತಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಎಲ್ಲಿಗೂ ಕಳುಹಿಸದಂತೆ Android ತಾನೇ ತಡೆಯುತ್ತದೆ.</string>
+    <string name="walkthrough_sponsor_title">ಪ್ರಾಯೋಜಕರಾಗಿ</string>
+    <string name="walkthrough_sponsor_body">ಪ್ರಾಯೋಜಿಸುವುದು ಸಂಪೂರ್ಣವಾಗಿ ಸ್ವಯಂಪ್ರೇರಿತ; ಇದು ಈ ಸ್ವತಂತ್ರ ಆ್ಯಪ್ ಅನ್ನು ಉಚಿತವಾಗಿ ಮತ್ತು ಸುಧಾರಿಸುತ್ತಾ ಇರಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಪ್ರಾಯೋಜಕರಿಗೆ ಹೆಚ್ಚುವರಿ ಫೀಚರ್‌ಗಳು, ಬ್ಯಾಡ್ಜ್‌ಗಳು ಅಥವಾ ಅನುಕೂಲಗಳು ಸಿಗುವುದಿಲ್ಲ, ಅವರಿಗಾಗಿ ಆ್ಯಪ್‌ನಲ್ಲಿ ಏನೂ ಬದಲಾಗುವುದಿಲ್ಲ: ಪ್ರತಿಯೊಬ್ಬ ಬಳಕೆದಾರರಿಗೂ ಅದೇ ಪೂರ್ಣ ಆ್ಯಪ್ ಸಿಗುತ್ತದೆ. ಇದು “ಡೆವಲಪರ್‌ಗೆ ಬೆಂಬಲ ನೀಡಿ” ಅಡಿಯಲ್ಲಿದೆ.</string>
+    <string name="language_switch_cd">ಭಾಷೆ ಬದಲಿಸಿ: ಇಂಗ್ಲಿಷ್ ಅಥವಾ ಹಿಂದಿ, ಮತ್ತು ಇನ್ನಷ್ಟು</string>
     <string name="settings_help_section">ಸಹಾಯ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ</string>
     <string name="settings_help_body">ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಗಳು</string>
     <string name="help_title">ಸಹಾಯ ಮತ್ತು ಪ್ರಶ್ನೋತ್ತರ</string>
