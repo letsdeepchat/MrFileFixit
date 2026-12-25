@@ -79,6 +79,7 @@ import com.mrfilefixit.core.ui.components.KeepHorizontalScroll
 import com.mrfilefixit.core.ui.components.ListReorderState
 import com.mrfilefixit.core.ui.components.PdfPageStrip
 import com.mrfilefixit.core.ui.components.PrimaryActionButton
+import com.mrfilefixit.core.ui.components.RevealLastItemWhenReady
 import com.mrfilefixit.core.ui.components.SectionCard
 import com.mrfilefixit.core.ui.components.SectionHeader
 import com.mrfilefixit.core.ui.components.StickyActionBar
@@ -91,6 +92,7 @@ import com.mrfilefixit.core.ui.components.rememberListReorderState
 import com.mrfilefixit.core.ui.format.formatBytes
 import com.mrfilefixit.core.ui.permission.rememberPhotoAccess
 import com.mrfilefixit.core.ui.preview.AllPreviews
+import com.mrfilefixit.core.ui.save.rememberSaveLauncher
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
 import com.mrfilefixit.feature.pdf.R
@@ -214,6 +216,8 @@ private fun DocumentContent(
     val listState = rememberLazyListState()
     val keys = state.files.map { it.uri }
     val reorder: ListReorderState = rememberListReorderState(listState, keys, actions.onMove)
+    // The result (preview, files, Save) is the last item: bring it into view as soon as it is ready.
+    RevealLastItemWhenReady(listState, state.outputs.firstOrNull()?.path)
     LazyColumn(
         state = listState,
         modifier = modifier.fillMaxSize(),
@@ -348,14 +352,11 @@ internal fun JobSection(state: PdfToolUiState, actions: PdfToolActions, modifier
 private fun Results(state: PdfToolUiState, actions: PdfToolActions) {
     val outputs = state.outputs
     var pendingSave by remember { mutableStateOf<Int?>(null) }
-    val saver =
-        rememberLauncherForActivityResult(
-            ActivityResultContracts.CreateDocument(outputs.firstOrNull()?.mimeType ?: PDF_MIME),
-        ) { uri ->
-            val index = pendingSave
-            if (uri != null && index != null) actions.onSave(index, uri.toString())
-            pendingSave = null
-        }
+    val saver = rememberSaveLauncher(outputs.firstOrNull()?.mimeType ?: PDF_MIME) { uri ->
+        val index = pendingSave
+        if (uri != null && index != null) actions.onSave(index, uri.toString())
+        pendingSave = null
+    }
     var previewIndex by remember(outputs) { mutableIntStateOf(0) }
     OutputPreview(state, outputs.getOrNull(previewIndex))
     SectionHeader(pluralStringResource(R.plurals.pdf_result_files, outputs.size, outputs.size))
@@ -411,7 +412,11 @@ private fun Results(state: PdfToolUiState, actions: PdfToolActions) {
 @Composable
 private fun OutputPreview(state: PdfToolUiState, output: OutputFile?) {
     output ?: return
-    SectionCard(Modifier.fillMaxWidth().testTag("pdf_output_preview")) {
+    SectionCard(
+        Modifier
+            .fillMaxWidth()
+            .testTag("pdf_output_preview"),
+    ) {
         SectionHeader(stringResource(CoreR.string.preview_title))
         when {
             output.mimeType == PDF_MIME -> key(output.path) { PdfPageStrip(output.asSource().uri) }

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Only the job output directory inside the app cache is shareable. Nothing else is exposed. -->
+<!-- Only job outputs and the Recent Changes copies are shareable, each by its own URI and grant. Nothing else. -->
 <paths>
     <cache-path name="jobs" path="jobs/" />
+    <!-- Private copies kept for Recent Changes, so a recent file can be shared again. -->
+    <files-path name="recent" path="recent/files/" />
 </paths>

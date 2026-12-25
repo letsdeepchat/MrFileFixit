@@ -7,8 +7,6 @@
     <string name="nav_image">ಚಿತ್ರ ಉಪಕರಣಗಳು</string>
     <string name="nav_scan">ಸ್ಕ್ಯಾನ್</string>
     <string name="nav_resume">ರೆಸ್ಯೂಮ್ &amp; ಬಯೋಡೇಟಾ</string>
-    <string name="nav_resume_short">ರೆಸ್ಯೂಮ್</string>
-    <string name="nav_exam_short">ಪರೀಕ್ಷೆಗಳು</string>
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">ಚಿತ್ರಗಳು</string>
     <string name="nav_settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
@@ -87,7 +85,7 @@
     <string name="help_contact_body">Google Play ನಲ್ಲಿ ನಮ್ಮ ಪುಟವನ್ನು ತೆರೆಯಿರಿ. ಡೆವಲಪರ್ ಸಂಪರ್ಕ ವಿವರಗಳು ಅಲ್ಲಿವೆ.</string>
     <string name="help_contact_button">Google Play ತೆರೆಯಿರಿ</string>
     <string name="faq_saved_q">ನಾನು ಉಳಿಸಿದ ಫೈಲ್‌ಗಳು ಎಲ್ಲಿವೆ?</string>
-    <string name="faq_saved_a">ಉಳಿಸುವಾಗ ನೀವು ಆಯ್ಕೆಮಾಡುವ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ, ಉದಾಹರಣೆಗೆ Downloads. ಹಂಚಿಕೊಂಡರೆ ಫಲಿತಾಂಶ ನೇರವಾಗಿ ಇನ್ನೊಂದು ಆ್ಯಪ್‌ಗೆ ಹೋಗುತ್ತದೆ.</string>
+    <string name="faq_saved_a">Android 10 ಮತ್ತು ನಂತರದ ಆವೃತ್ತಿಗಳಲ್ಲಿ, ಉಳಿಸಿದಾಗ ಫೈಲ್ Download/Mr File Fixit ಗೆ ಹೋಗುತ್ತದೆ. ಹಳೆಯ ಫೋನ್‌ಗಳಲ್ಲಿ ಫೋಲ್ಡರ್ ಅನ್ನು ನೀವೇ ಆಯ್ಕೆ ಮಾಡುತ್ತೀರಿ. ಹೋಮ್‌ನಲ್ಲಿರುವ ಇತ್ತೀಚಿನ ಬದಲಾವಣೆಗಳು ಪ್ರತಿ ಫೈಲ್ ಎಲ್ಲಿಗೆ ಹೋಯಿತು ಎಂದು ತೋರಿಸುತ್ತವೆ. ಹಂಚಿಕೊಳ್ಳಿ ಫಲಿತಾಂಶವನ್ನು ನೇರವಾಗಿ ಇನ್ನೊಂದು ಆ್ಯಪ್‌ಗೆ ಕಳುಹಿಸುತ್ತದೆ.</string>
     <string name="faq_upload_q">ನನ್ನ ಫೈಲ್‌ಗಳು ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತವೆಯೇ?</string>
     <string name="faq_upload_a">ಇಲ್ಲ. ಆ್ಯಪ್‌ಗೆ ಇಂಟರ್ನೆಟ್ ಅನುಮತಿ ಇಲ್ಲ. ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಸಂಸ್ಕರಿಸಲಾಗುತ್ತದೆ, ಎಂದಿಗೂ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.</string>
     <string name="faq_rejected_q">ಫಾರ್ಮ್ ನನ್ನ ಫೋಟೋವನ್ನು ತಿರಸ್ಕರಿಸುತ್ತಿದೆ. ಏನು ಮಾಡಲಿ?</string>
@@ -98,4 +96,98 @@
     <string name="faq_open_a">PDFಗೆ ಪಾಸ್‌ವರ್ಡ್ ಇದ್ದರೆ, ಮೊದಲು PDF ಉಪಕರಣಗಳಲ್ಲಿ ಅನ್‌ಲಾಕ್ ಮಾಡಿ. 50 MBಗಿಂತ ದೊಡ್ಡ ಮತ್ತು ಹಾನಿಗೊಂಡ ಫೈಲ್‌ಗಳು ತೆರೆಯುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಫೈಲ್ ಅನ್ನು ಮತ್ತೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ನೋಡಿ.</string>
     <string name="faq_scan_q">ಸ್ಕ್ಯಾನರ್ ಪ್ರಾರಂಭವಾಗುತ್ತಿಲ್ಲ</string>
     <string name="faq_scan_a">ಸ್ಕ್ಯಾನರ್ Google Play services ನ ಭಾಗವಾಗಿದೆ; ಮೊದಲ ಬಾರಿ ಸಿದ್ಧವಾಗಲು ಅದಕ್ಕೆ ಇಂಟರ್ನೆಟ್ ಬೇಕಾಗಬಹುದು. Google Play services ಅಪ್‌ಡೇಟ್ ಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ಕ್ವಿಕ್ ಫೋಟೋ ಬಳಸಿ.</string>
+    <!-- Navigation: five tabs, More holds Resume, Exams, Support and Help -->
+    <string name="nav_more">ಇನ್ನಷ್ಟು</string>
+    <!-- Recent Changes (Home, history, reopened file) -->
+    <string name="home_recent_title">ಇತ್ತೀಚಿನ ಬದಲಾವಣೆಗಳು</string>
+    <string name="home_recent_more">ಇನ್ನಷ್ಟು</string>
+    <string name="home_recent_empty">ಇನ್ನೂ ಇತ್ತೀಚಿನ ಫೈಲ್‌ಗಳಿಲ್ಲ. ನಿಮ್ಮ ಹೊಸ ಎಡಿಟ್‌ಗಳು, ಸ್ಕ್ಯಾನ್‌ಗಳು ಮತ್ತು PDF ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</string>
+    <string name="recent_title">ಇತ್ತೀಚಿನ ಬದಲಾವಣೆಗಳು</string>
+    <string name="recent_history_empty">ಇಲ್ಲಿ ಇನ್ನೂ ಏನೂ ಇಲ್ಲ. ನೀವು ಉಳಿಸುವ ಅಥವಾ ಹಂಚಿಕೊಳ್ಳುವ ಫೈಲ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</string>
+    <string name="recent_clear">ಎಲ್ಲವನ್ನೂ ಅಳಿಸಿ</string>
+    <string name="recent_clear_title">ಇತ್ತೀಚಿನ ಬದಲಾವಣೆಗಳನ್ನು ಅಳಿಸಬೇಕೆ?</string>
+    <string name="recent_clear_body">ಇದು ಪಟ್ಟಿಯನ್ನು ಮತ್ತು ಆ್ಯಪ್‌ನೊಳಗೆ ಇರಿಸಿದ ಖಾಸಗಿ ನಕಲುಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ನಿಮ್ಮ ಫೋಲ್ಡರ್‌ಗಳಲ್ಲಿ ಉಳಿಸಿದ ಫೈಲ್‌ಗಳು ಹಾಗೆಯೇ ಉಳಿಯುತ್ತವೆ.</string>
+    <string name="recent_clear_confirm">ಅಳಿಸಿ</string>
+    <string name="recent_cancel">ರದ್ದುಮಾಡಿ</string>
+    <string name="recent_just_now">ಈಗಷ್ಟೇ</string>
+    <string name="recent_today">ಇಂದು, %1$s</string>
+    <string name="recent_saved">ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="recent_shared">ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ</string>
+    <!-- File format, Saved or Shared, and when, e.g. "PDF · Saved · 2 min ago". -->
+    <string name="recent_meta">%1$s · %2$s · %3$s</string>
+    <!-- The tool, then where the file is, e.g. "Image tools · In Download/Mr File Fixit". -->
+    <string name="recent_feature_place">%1$s · %2$s</string>
+    <string name="recent_where_folder">%1$s ನಲ್ಲಿ</string>
+    <string name="recent_where_picked">ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ</string>
+    <string name="recent_where_shared">ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ, ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಉಳಿಸಿಲ್ಲ</string>
+    <string name="recent_feature_ocr">ಪಠ್ಯ ಗುರುತಿಸುವಿಕೆ</string>
+    <string name="recent_missing_title">ಫೈಲ್ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="recent_missing_body">ಈ ಫೈಲ್ ಇನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ. ಅದನ್ನು ಸ್ಥಳಾಂತರಿಸಿರಬಹುದು ಅಥವಾ ಅಳಿಸಿರಬಹುದು.</string>
+    <string name="recent_remove">ಇತ್ತೀಚಿನ ಬದಲಾವಣೆಗಳಿಂದ ತೆಗೆದುಹಾಕಿ</string>
+    <string name="recent_save_again">ಮತ್ತೆ ಉಳಿಸಿ</string>
+    <string name="recent_open_with">ಇದರೊಂದಿಗೆ ತೆರೆಯಿರಿ</string>
+    <string name="recent_edit_image">ಚಿತ್ರ ಟೂಲ್‌ಗಳಲ್ಲಿ ಎಡಿಟ್ ಮಾಡಿ</string>
+    <string name="recent_edit_pdf">PDF ಟೂಲ್‌ಗಳಲ್ಲಿ ಎಡಿಟ್ ಮಾಡಿ</string>
+    <string name="recent_extract_text">ಪಠ್ಯ ಹೊರತೆಗೆಯಿರಿ</string>
+    <string name="recent_preview_unavailable">ಈ ರೀತಿಯ ಫೈಲ್‌ಗೆ ಪೂರ್ವವೀಕ್ಷಣೆ ಇಲ್ಲ. ಇನ್ನೊಂದು ಆ್ಯಪ್‌ನಲ್ಲಿ ನೋಡಲು ಇದರೊಂದಿಗೆ ತೆರೆಯಿರಿ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="recent_open_failed">ಈ ಫೋನ್‌ನಲ್ಲಿ ಈ ಫೈಲ್ ತೆರೆಯಬಲ್ಲ ಯಾವ ಆ್ಯಪ್ ಕೂಡ ಇಲ್ಲ.</string>
+    <string name="saved_to_folder">%1$s ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="saved_open">ತೆರೆಯಿರಿ</string>
+    <string name="saved_share">ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <!-- More tab -->
+    <string name="more_title">ಇನ್ನಷ್ಟು</string>
+    <string name="more_tools">ಟೂಲ್‌ಗಳು</string>
+    <string name="more_files">ನಿಮ್ಮ ಫೈಲ್‌ಗಳು</string>
+    <string name="more_support_help">ಬೆಂಬಲ ಮತ್ತು ಸಹಾಯ</string>
+    <string name="more_recent_body">ನೀವು ಇತ್ತೀಚೆಗೆ ಉಳಿಸಿದ ಅಥವಾ ಹಂಚಿಕೊಂಡ ಎಲ್ಲವೂ</string>
+    <string name="more_folder_title">ಉಳಿಸಿದ ಫೈಲ್‌ಗಳ ಫೋಲ್ಡರ್</string>
+    <string name="more_folder_body">ನೀವು ಉಳಿಸುವ ಫೈಲ್‌ಗಳು %1$s ಗೆ ಹೋಗುತ್ತವೆ. ಅದನ್ನು ನಿಮ್ಮ Files ಆ್ಯಪ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ.</string>
+    <string name="more_folder_body_legacy">ಈ Android ಆವೃತ್ತಿಯಲ್ಲಿ ಪ್ರತಿ ಬಾರಿ ಉಳಿಸುವಾಗ ಫೋಲ್ಡರ್ ಅನ್ನು ನೀವೇ ಆಯ್ಕೆ ಮಾಡುತ್ತೀರಿ.</string>
+    <string name="more_support_body">ಐಚ್ಛಿಕ ಬೆಂಬಲ ಮತ್ತು ಪ್ರಾಯೋಜಕತ್ವ</string>
+    <string name="more_help_body">ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಗಳು ಮತ್ತು ಮಾರ್ಗದರ್ಶನ</string>
+    <string name="more_settings_body">ಥೀಮ್, ಭಾಷೆ ಮತ್ತು ಗೌಪ್ಯತೆ</string>
+    <!-- Become a Sponsor -->
+    <string name="support_sponsor_title">ಪ್ರಾಯೋಜಕರಾಗಿ</string>
+    <string name="support_sponsor_body">ಸಂಸ್ಥೆಗಳು ಮತ್ತು ಬೆಂಬಲಿಗರು ಉಚಿತ ಆ್ಯಪ್‌ನ ನಿರಂತರ ಅಭಿವೃದ್ಧಿಗೆ ಹಣ ನೀಡಿ ಇಲ್ಲಿ ಮನ್ನಣೆ ಪಡೆಯಬಹುದು.</string>
+    <string name="support_sponsor_button">ಪ್ರಾಯೋಜಕರಾಗಿ</string>
+    <string name="sponsors_title">ಪ್ರಾಯೋಜಕರು</string>
+    <string name="sponsors_empty">ಮೊದಲ ಪ್ರಾಯೋಜಕರಾಗಿ.</string>
+    <string name="sponsors_featured">ಪ್ರಾಯೋಜಕರು</string>
+    <string name="sponsor_title">ಪ್ರಾಯೋಜಕರಾಗಿ</string>
+    <string name="sponsor_mission">Mr File Fixit ಎಲ್ಲರಿಗೂ ಉಚಿತವಾಗಿಯೇ ಇರುತ್ತದೆ, ಜಾಹೀರಾತುಗಳು, ಪ್ರೀಮಿಯಂ ಅಥವಾ ಸೈನ್-ಇನ್ ಇಲ್ಲದೆ. ಪ್ರಾಯೋಜಕತ್ವವು ಅದರ ನಿರಂತರ ಅಭಿವೃದ್ಧಿಯ ವೆಚ್ಚಕ್ಕೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.</string>
+    <string name="sponsor_tier_community">ಸಮುದಾಯ ಪ್ರಾಯೋಜಕ</string>
+    <string name="sponsor_tier_featured">ವಿಶೇಷ ವಾರ್ಷಿಕ ಪ್ರಾಯೋಜಕ</string>
+    <string name="sponsor_quarterly">ತ್ರೈಮಾಸಿಕ (3 ತಿಂಗಳು)</string>
+    <string name="sponsor_annual">ವಾರ್ಷಿಕ (12 ತಿಂಗಳು)</string>
+    <string name="sponsor_includes">ಒಳಗೊಂಡಿದೆ</string>
+    <string name="sponsor_excludes">ಒಳಗೊಂಡಿಲ್ಲ</string>
+    <string name="sponsor_benefit_name">ಡೆವಲಪರ್‌ಗೆ ಬೆಂಬಲ ನೀಡಿ ವಿಭಾಗದ ಪ್ರಾಯೋಜಕರ ಭಾಗದಲ್ಲಿ ನಿಮ್ಮ ಹೆಸರು ಅಥವಾ ಬ್ರ್ಯಾಂಡ್ ಪಠ್ಯವಾಗಿ</string>
+    <string name="sponsor_benefit_featured">ಪ್ರಾಯೋಜಕರ ಭಾಗದಲ್ಲಿ ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಲೋಗೋ ಸಹಿತ ಪ್ರಮುಖ \"ಪ್ರಾಯೋಜಕರು\" ಮನ್ನಣೆ</string>
+    <string name="sponsor_benefit_duration">ಒಪ್ಪಿದ ಅವಧಿಗೆ ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ</string>
+    <string name="sponsor_not_features">ಹೆಚ್ಚುವರಿ ಅಥವಾ ಗುಪ್ತ ವೈಶಿಷ್ಟ್ಯಗಳಿಲ್ಲ, ಜಾಹೀರಾತು ಬದಲಾವಣೆ ಇಲ್ಲ, ಮುಂಚಿನ ಅಥವಾ ವಿಶೇಷ ಪ್ರವೇಶ ಇಲ್ಲ</string>
+    <string name="sponsor_not_control">ವೈಶಿಷ್ಟ್ಯಗಳು, ರೋಡ್‌ಮ್ಯಾಪ್ ಅಥವಾ ಸಂಪಾದಕೀಯ ನಿರ್ಧಾರಗಳಲ್ಲಿ ಅಭಿಪ್ರಾಯದ ಹಕ್ಕಿಲ್ಲ</string>
+    <string name="sponsor_not_data">ಯಾವುದೇ ಬಳಕೆದಾರರ ಡೇಟಾಗೆ ಪ್ರವೇಶವಿಲ್ಲ</string>
+    <string name="sponsor_notice_title">ನಿಯಮಪಾಲನೆ ಮತ್ತು ಸ್ವಾತಂತ್ರ್ಯ</string>
+    <string name="sponsor_notice_voluntary">ಪ್ರಾಯೋಜಕತ್ವ ಸಂಪೂರ್ಣವಾಗಿ ಸ್ವಯಂಪ್ರೇರಿತ.</string>
+    <string name="sponsor_notice_no_features">ಇದು ಗುಪ್ತ ಅಥವಾ ಪ್ರೀಮಿಯಂ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ತೆರೆಯುವುದಿಲ್ಲ, ಯಾರಿಗೂ ಜಾಹೀರಾತುಗಳನ್ನು ತೆಗೆದುಹಾಕುವುದಿಲ್ಲ, ಪ್ರಾಯೋಜಕರಿಗೆ ಆ್ಯಪ್‌ನಲ್ಲಿ ಯಾವುದೇ ಅನುಕೂಲ ನೀಡುವುದಿಲ್ಲ. ಎಲ್ಲರಿಗೂ ಒಂದೇ ಆ್ಯಪ್ ಸಿಗುತ್ತದೆ.</string>
+    <string name="sponsor_notice_no_control">ಪ್ರಾಯೋಜಕರಿಗೆ ಸಂಪಾದಕೀಯ ನಿಯಂತ್ರಣ, ರೋಡ್‌ಮ್ಯಾಪ್ ಅಧಿಕಾರ ಅಥವಾ ಬಳಕೆದಾರರ ಡೇಟಾ ಪ್ರವೇಶ ಇಲ್ಲ.</string>
+    <string name="sponsor_contact_title">ಪ್ರಾಯೋಜಿಸಲು ಸಂಪರ್ಕಿಸಿ</string>
+    <string name="sponsor_contact_body">ಹಂತವನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಡೆವಲಪರ್‌ಗೆ ಇಮೇಲ್ ಮಾಡಿ. ಎಲ್ಲವನ್ನೂ ಆ್ಯಪ್‌ನ ಹೊರಗೆ ಇಮೇಲ್ ಮೂಲಕ ಒಪ್ಪಲಾಗುತ್ತದೆ.</string>
+    <string name="sponsor_contact_button">ಪ್ರಾಯೋಜಿಸಲು ಸಂಪರ್ಕಿಸಿ</string>
+    <string name="sponsor_copy_email">ಇಮೇಲ್ ನಕಲಿಸಿ</string>
+    <string name="sponsor_email_copied">ಇಮೇಲ್ ವಿಳಾಸ ನಕಲಿಸಲಾಗಿದೆ</string>
+    <string name="sponsor_no_email_app">ಇಮೇಲ್ ಆ್ಯಪ್ ಸಿಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ವಿಳಾಸವನ್ನು ನಕಲಿಸಲಾಗಿದೆ.</string>
+    <!-- Help: sponsorship and privacy -->
+    <string name="help_sponsor_section">ಪ್ರಾಯೋಜಕತ್ವ ಮತ್ತು ಗೌಪ್ಯತೆ</string>
+    <string name="faq_sponsor_q">ನಾನು ಪ್ರಾಯೋಜಕರಾಗುವುದು ಹೇಗೆ?</string>
+    <string name="faq_sponsor_a">ಎರಡು ಸ್ವಯಂಪ್ರೇರಿತ ಹಂತಗಳಿವೆ: ತ್ರೈಮಾಸಿಕ ಕೃತಜ್ಞತೆಗೆ %1$s, ಲೋಗೋ ಸಹಿತ ವಿಶೇಷ ವಾರ್ಷಿಕ ಮನ್ನಣೆಗೆ %2$s, ಎರಡೂ ಡೆವಲಪರ್‌ಗೆ ಬೆಂಬಲ ನೀಡಿ ನಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ. ಡೆವಲಪರ್‌ಗೆ ಇಲ್ಲಿ ಬರೆಯಿರಿ:</string>
+    <string name="faq_sponsor_tiers_button">ಪ್ರಾಯೋಜಕತ್ವ ಹಂತಗಳನ್ನು ನೋಡಿ</string>
+    <string name="faq_sponsor_receive_q">ಪ್ರಾಯೋಜಕರಿಗೆ ಏನು ಸಿಗುತ್ತದೆ, ಏನು ಸಿಗುವುದಿಲ್ಲ?</string>
+    <string name="faq_sponsor_receive_a">ಪ್ರಾಯೋಜಕರಿಗೆ ಒಪ್ಪಿದ ಅವಧಿಗೆ ಮಾತ್ರ ಆ್ಯಪ್‌ನಲ್ಲಿ ಸಾರ್ವಜನಿಕ ಕೃತಜ್ಞತೆ ಸಿಗುತ್ತದೆ. ಹೆಚ್ಚುವರಿ ವೈಶಿಷ್ಟ್ಯಗಳು, ಆದ್ಯತೆಯ ಪ್ರವೇಶ ಅಥವಾ ಲಾಕ್ ಮಾಡಿದ ವೈಶಿಷ್ಟ್ಯಗಳು ಸಿಗುವುದಿಲ್ಲ, ವೈಶಿಷ್ಟ್ಯಗಳು, ರೋಡ್‌ಮ್ಯಾಪ್ ಅಥವಾ ಸಂಪಾದಕೀಯ ನಿರ್ಧಾರಗಳ ಮೇಲೆ ನಿಯಂತ್ರಣವೂ ಇಲ್ಲ.</string>
+    <string name="faq_paid_q">Mr File Fixit ಪಾವತಿ ಆ್ಯಪ್ ಆಗುತ್ತಿದೆಯೇ?</string>
+    <string name="faq_paid_a">ಇಲ್ಲ. ಆ್ಯಪ್ ಎಲ್ಲರಿಗೂ ಉಚಿತವಾಗಿಯೇ ಇರುತ್ತದೆ, ಡೆವಲಪರ್‌ಗೆ ಬೆಂಬಲ ನೀಡಿದರೂ ಪ್ರಾಯೋಜಿಸಿದರೂ ಇಲ್ಲದಿದ್ದರೂ ಪ್ರತಿ ಬಳಕೆದಾರರಿಗೂ ಒಂದೇ ವೈಶಿಷ್ಟ್ಯಗಳು ಸಿಗುತ್ತವೆ.</string>
+    <string name="faq_privacy_q">ನನ್ನ ಡೇಟಾ ಮತ್ತು ಗೌಪ್ಯತೆ ಹೇಗೆ ಸುರಕ್ಷಿತವಾಗಿವೆ?</string>
+    <string name="faq_privacy_a">ನಿಮ್ಮ ಫೈಲ್‌ಗಳು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಪ್ರಕ್ರಿಯೆಗೊಳ್ಳುತ್ತವೆ, ಎಂದಿಗೂ ಅಪ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ. ಆ್ಯಪ್‌ಗೆ ಇಂಟರ್ನೆಟ್ ಅನುಮತಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ Android ತಾನೇ ಏನನ್ನೂ ಕಳುಹಿಸದಂತೆ ತಡೆಯುತ್ತದೆ. ಇತ್ತೀಚಿನ ಬದಲಾವಣೆಗಳು ನೀವು ಇತ್ತೀಚೆಗೆ ಉಳಿಸಿದ ಅಥವಾ ಹಂಚಿಕೊಂಡ ಫೈಲ್‌ಗಳ ಖಾಸಗಿ ನಕಲುಗಳನ್ನು ಆ್ಯಪ್‌ನೊಳಗೆ ಮಾತ್ರ ಇರಿಸುತ್ತವೆ, ಅವುಗಳನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಅಳಿಸಬಹುದು. ಪ್ರಾಯೋಜಕತ್ವ ಅಥವಾ ಬೆಂಬಲ ನಿಮ್ಮ ದಾಖಲೆಗಳು, ಸ್ಕ್ಯಾನ್‌ಗಳು, ಚಿತ್ರಗಳು, PDF ಗಳು ಅಥವಾ ವೈಯಕ್ತಿಕ ಡೇಟಾಗೆ ಪ್ರವೇಶ ನೀಡುವುದಿಲ್ಲ, ಈ ರಕ್ಷಣೆಗಳನ್ನು ಯಾರಿಗೂ ಬದಲಾಯಿಸುವುದಿಲ್ಲ.</string>
+    <string name="privacy_recent_title">ಇತ್ತೀಚಿನ ಬದಲಾವಣೆಗಳು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ</string>
+    <string name="privacy_recent_body">ಮತ್ತೆ ತೆರೆಯಲು ಅನುಕೂಲವಾಗುವಂತೆ, ನೀವು ಇತ್ತೀಚೆಗೆ ಉಳಿಸಿದ ಅಥವಾ ಹಂಚಿಕೊಂಡ %1$d ಫೈಲ್‌ಗಳ ಖಾಸಗಿ ನಕಲನ್ನು ಆ್ಯಪ್ ಇರಿಸುತ್ತದೆ. ಅವು ಎಂದಿಗೂ ಅಪ್‌ಲೋಡ್ ಅಥವಾ ಬ್ಯಾಕಪ್ ಆಗುವುದಿಲ್ಲ, ಇತ್ತೀಚಿನ ಬದಲಾವಣೆಗಳಲ್ಲಿ ಎಲ್ಲವನ್ನೂ ಅಳಿಸಿ ಅವುಗಳನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ.</string>
 </resources>

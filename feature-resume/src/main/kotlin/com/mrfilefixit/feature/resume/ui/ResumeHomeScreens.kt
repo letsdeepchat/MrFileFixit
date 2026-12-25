@@ -107,6 +107,7 @@ internal fun ResumeListScreen(
     actions: ResumeHubActions,
     modifier: Modifier = Modifier,
     snackbarHost: @Composable () -> Unit = {},
+    onBack: (() -> Unit)? = null,
 ) {
     val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) actions.onImport(uri.toString())
@@ -117,6 +118,7 @@ internal fun ResumeListScreen(
     ToolScaffold(
         title = stringResource(R.string.resume_title),
         modifier = modifier.testTag("resume_list"),
+        onBack = onBack,
         snackbarHost = snackbarHost,
     ) { padding ->
         LazyColumn(

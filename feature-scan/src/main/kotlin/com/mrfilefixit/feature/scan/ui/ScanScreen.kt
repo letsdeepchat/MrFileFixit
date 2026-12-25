@@ -92,10 +92,12 @@ import com.mrfilefixit.core.ui.components.ImageFacts
 import com.mrfilefixit.core.ui.components.JobProgressCard
 import com.mrfilefixit.core.ui.components.PrimaryActionButton
 import com.mrfilefixit.core.ui.components.ToolScaffold
+import com.mrfilefixit.core.ui.components.revealWhenReady
 import com.mrfilefixit.core.ui.format.formatBytes
 import com.mrfilefixit.core.ui.navigation.ReportInnerScreen
 import com.mrfilefixit.core.ui.navigation.rememberGuardedBack
 import com.mrfilefixit.core.ui.preview.AllPreviews
+import com.mrfilefixit.core.ui.save.rememberSaveLauncher
 import com.mrfilefixit.core.ui.share.findActivity
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
@@ -466,7 +468,7 @@ private fun ScanOutputs(
     actions: ScanActions,
 ) {
     var pendingSave by remember { mutableStateOf<OutputFile?>(null) }
-    val saver = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("*/*")) { uri ->
+    val saver = rememberSaveLauncher("*/*") { uri ->
         val output = pendingSave
         if (uri != null && output != null) actions.onSave(output, uri.toString())
         pendingSave = null
@@ -490,7 +492,9 @@ private fun ScanOutputs(
             before = facts,
             after = facts,
             showFacts = false,
-            modifier = Modifier.testTag("scan_preview"),
+            modifier = Modifier
+                .revealWhenReady(originals.firstOrNull()?.path ?: pages.firstOrNull()?.path)
+                .testTag("scan_preview"),
         )
     }
     if (pages.size > 1) {

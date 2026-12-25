@@ -61,10 +61,12 @@ import com.mrfilefixit.core.ui.components.SpecChecklist
 import com.mrfilefixit.core.ui.components.TabItem
 import com.mrfilefixit.core.ui.components.boundsText
 import com.mrfilefixit.core.ui.components.displayName
+import com.mrfilefixit.core.ui.components.revealWhenReady
 import com.mrfilefixit.core.ui.format.formatIsoDate
 import com.mrfilefixit.core.ui.format.formatNumber
 import com.mrfilefixit.core.ui.permission.rememberPhotoAccess
 import com.mrfilefixit.core.ui.preview.AllPreviews
+import com.mrfilefixit.core.ui.save.rememberSaveLauncher
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
 import com.mrfilefixit.core.ui.thumbnail.Thumbnail
@@ -439,7 +441,7 @@ private fun JobSection(key: SlotKey, slot: SlotUiState, actions: ExamFlowActions
 private fun ResultSection(key: SlotKey, slot: SlotUiState, actions: ExamFlowActions) {
     val result = slot.result ?: return
     val file = result.image.file
-    val saver = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(file.mimeType)) { uri ->
+    val saver = rememberSaveLauncher(file.mimeType) { uri ->
         uri?.let { actions.onSave(key, it.toString()) }
     }
     val passed = result.report.passed
@@ -448,7 +450,11 @@ private fun ResultSection(key: SlotKey, slot: SlotUiState, actions: ExamFlowActi
         style = MaterialTheme.typography.titleSmall,
         modifier = Modifier.semantics { heading() },
     )
-    Row(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM), verticalAlignment = Alignment.Top) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
+        verticalAlignment = Alignment.Top,
+        modifier = Modifier.revealWhenReady(file.path),
+    ) {
         Thumbnail(
             uri = android.net.Uri.fromFile(java.io.File(file.path)).toString(),
             contentDescription = stringResource(CoreR.string.cd_thumbnail),

@@ -59,10 +59,19 @@ adb shell input keyevent KEYCODE_BACK
 sleep 2
 tap exit_no
 alive "exit question"
-for tab in nav_scan nav_image nav_pdf nav_resume nav_exam nav_home; do
+for tab in nav_scan nav_image nav_pdf nav_more; do
   tap "$tab"
   alive "$tab"
 done
+# Resume and Exams live under More since the five-tab bar.
+for tool in more_resume more_exams; do
+  tap "$tool"
+  alive "$tool"
+  adb shell input keyevent KEYCODE_BACK
+  sleep 2
+done
+tap nav_home
+alive "nav_home"
 tap home_settings
 alive "settings"
 tap settings_help

@@ -4,10 +4,15 @@ import kotlinx.coroutines.flow.Flow
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
+/** First launch, and anyone who never chose a theme, gets the light theme. */
+val DEFAULT_THEME_MODE = ThemeMode.LIGHT
+
 /** Non-sensitive app settings. Passwords and file data are never stored. */
 data class UserPreferences(
-    val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val dynamicColor: Boolean = true,
+    /** Light until the user picks another theme; an explicit choice (also System) is kept across restarts. */
+    val themeMode: ThemeMode = DEFAULT_THEME_MODE,
+    /** Off by default so buttons keep the brand blue; "Use wallpaper colours" turns it on. */
+    val dynamicColor: Boolean = false,
     /** EXIF is stripped on export unless the user turns this on (location is always removed). */
     val keepMetadata: Boolean = false,
     /** The exam disclaimer was acknowledged at least once. It is still shown on every exam screen. */

@@ -3,6 +3,8 @@ package com.mrfilefixit.core.ui.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.InteractionSource
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -10,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,6 +23,7 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -33,7 +37,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
@@ -41,6 +44,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -98,9 +102,12 @@ fun ToolTopAppBar(
         },
         navigationIcon = {
             if (onBack != null) {
-                IconButton(onClick = onBack, modifier = Modifier.testTag("top_bar_back")) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
-                }
+                AnimatedIconButton(
+                    icon = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(R.string.action_back),
+                    onClick = onBack,
+                    modifier = Modifier.testTag("top_bar_back"),
+                )
             }
         },
         actions = actions,
@@ -194,9 +201,12 @@ fun UploadDropZone(
     }
 }
 
-/** Round tinted container for a hero or empty-state icon. Decorative: the text next to it says what it is. */
+/**
+ * Round tinted container for a hero or empty-state icon. Decorative: the text next to it says what it is. Pass the
+ * [pressSource] of the card it sits on to play the press animation when the card is tapped.
+ */
 @Composable
-fun IconBadge(icon: ImageVector, modifier: Modifier = Modifier) {
+fun IconBadge(icon: ImageVector, modifier: Modifier = Modifier, pressSource: InteractionSource? = null) {
     Box(
         modifier
             .size(Dimens.IconBadge)
@@ -204,21 +214,44 @@ fun IconBadge(icon: ImageVector, modifier: Modifier = Modifier) {
             .background(MaterialTheme.colorScheme.primaryContainer),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+        Icon(
+            icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+            modifier = if (pressSource != null) Modifier.pressBounce(pressSource) else Modifier,
+        )
     }
 }
 
-/** Full-width primary action: 52 dp tall, 12 dp corners. Grows with the font instead of clipping. */
+/**
+ * Full-width primary action in the brand blue: 52 dp tall, 12 dp corners, a subtle press animation. Grows with the
+ * font instead of clipping. [icon] (Save, Share) plays the icon press animation.
+ */
 @Composable
-fun PrimaryActionButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+fun PrimaryActionButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    icon: ImageVector? = null,
+) {
+    val interactionSource = remember { MutableInteractionSource() }
     Button(
         onClick = onClick,
         enabled = enabled,
         shape = RoundedCornerShape(Dimens.ButtonCorner),
+        interactionSource = interactionSource,
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = Dimens.PrimaryButtonHeight),
-    ) { Text(text, textAlign = TextAlign.Center) }
+            .heightIn(min = Dimens.PrimaryButtonHeight)
+            .pressBounce(interactionSource, PressMotion.Subtle),
+    ) {
+        if (icon != null) {
+            Icon(icon, contentDescription = null, modifier = Modifier.pressBounce(interactionSource))
+            Spacer(Modifier.width(Dimens.SpaceS))
+        }
+        Text(text, textAlign = TextAlign.Center)
+    }
 }
 
 /** Bar pinned above the navigation bar that holds a screen's primary action(s). */

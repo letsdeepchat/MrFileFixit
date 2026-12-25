@@ -16,8 +16,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -36,6 +34,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.mrfilefixit.app.R
 import com.mrfilefixit.app.locale.AppLanguage
 import com.mrfilefixit.app.locale.AppLocale
+import com.mrfilefixit.core.ui.components.AnimatedIconButton
 import com.mrfilefixit.core.ui.theme.Dimens
 
 /**
@@ -108,9 +107,12 @@ internal fun LanguageMenuButton(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     var open by remember { mutableStateOf(false) }
     Box(modifier) {
-        IconButton(onClick = { open = true }, modifier = Modifier.testTag("home_language")) {
-            Icon(Icons.Filled.Translate, contentDescription = stringResource(R.string.settings_language))
-        }
+        AnimatedIconButton(
+            icon = Icons.Filled.Translate,
+            contentDescription = stringResource(R.string.settings_language),
+            onClick = { open = true },
+            modifier = Modifier.testTag("home_language"),
+        )
         DropdownMenu(
             expanded = open,
             onDismissRequest = { open = false },

@@ -24,10 +24,10 @@ import kotlinx.coroutines.Dispatchers
 
 /**
  * The Resume & Biodata tab: the hub (two create actions and saved drafts), then either the resume builder or
- * the biodata builder.
+ * the biodata builder. Opened as a screen of its own (from More), [onBack] is the hub's back button.
  */
 @Composable
-fun ResumeTab(modifier: Modifier = Modifier) {
+fun ResumeTab(modifier: Modifier = Modifier, onBack: (() -> Unit)? = null) {
     val viewModel: ResumeViewModel = hiltViewModel()
     val biodataVm: BiodataViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
@@ -96,7 +96,7 @@ fun ResumeTab(modifier: Modifier = Modifier) {
             modifier = modifier,
             snackbarHost = snackbarHost,
         )
-        else -> ResumePages(state, viewModel, modifier, snackbarHost, biodata, biodataVm)
+        else -> ResumePages(state, viewModel, modifier, snackbarHost, biodata, biodataVm, onBack)
     }
 }
 
@@ -108,6 +108,7 @@ private fun ResumePages(
     snackbarHost: @Composable () -> Unit,
     biodata: BiodataUiState,
     biodataVm: BiodataViewModel,
+    onBack: (() -> Unit)?,
 ) {
     when (state.page) {
         ResumePage.LIST -> ResumeListScreen(
@@ -130,6 +131,7 @@ private fun ResumePages(
             },
             modifier = modifier,
             snackbarHost = snackbarHost,
+            onBack = onBack,
         )
         ResumePage.TEMPLATES -> TemplateGalleryScreen(
             current = if (state.restyling) state.resume?.templateId else null,

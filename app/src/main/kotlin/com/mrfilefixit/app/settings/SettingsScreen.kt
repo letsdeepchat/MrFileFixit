@@ -21,6 +21,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.AutoDelete
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.PersonOff
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.StarRate
@@ -47,6 +48,7 @@ import com.mrfilefixit.app.MainViewModel
 import com.mrfilefixit.app.R
 import com.mrfilefixit.app.rating.openPlayListing
 import com.mrfilefixit.core.domain.prefs.ThemeMode
+import com.mrfilefixit.core.domain.recent.RecentPolicy
 import com.mrfilefixit.core.ui.components.ToolScaffold
 import com.mrfilefixit.core.ui.theme.Dimens
 
@@ -177,12 +179,23 @@ private fun SettingsLink(
     }
 }
 
-private class PrivacyPointSpec(val icon: ImageVector, @StringRes val title: Int, @StringRes val body: Int)
+private class PrivacyPointSpec(
+    val icon: ImageVector,
+    @StringRes val title: Int,
+    @StringRes val body: Int,
+    val bodyArg: Int? = null,
+)
 
 private val privacyPoints = listOf(
     PrivacyPointSpec(Icons.Filled.PhoneAndroid, R.string.privacy_offline_title, R.string.privacy_offline_body),
     PrivacyPointSpec(Icons.Filled.CloudOff, R.string.privacy_network_title, R.string.privacy_network_body),
     PrivacyPointSpec(Icons.Filled.AutoDelete, R.string.privacy_cache_title, R.string.privacy_cache_body),
+    PrivacyPointSpec(
+        Icons.Filled.History,
+        R.string.privacy_recent_title,
+        R.string.privacy_recent_body,
+        bodyArg = RecentPolicy.MAX_ENTRIES,
+    ),
     PrivacyPointSpec(Icons.Filled.PersonOff, R.string.privacy_metadata_title, R.string.privacy_metadata_body),
 )
 
@@ -200,7 +213,7 @@ private fun PrivacyPoint(point: PrivacyPointSpec) {
         Column(verticalArrangement = Arrangement.spacedBy(Dimens.SpaceXs)) {
             Text(stringResource(point.title), style = MaterialTheme.typography.titleSmall)
             Text(
-                stringResource(point.body),
+                point.bodyArg?.let { stringResource(point.body, it) } ?: stringResource(point.body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

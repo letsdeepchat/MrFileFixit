@@ -2,13 +2,19 @@ package com.mrfilefixit.app
 
 import app.cash.turbine.test
 import com.mrfilefixit.app.di.InstallState
+import com.mrfilefixit.core.domain.file.SaveNotifier
 import com.mrfilefixit.core.domain.prefs.RatingState
 import com.mrfilefixit.core.domain.prefs.ThemeMode
 import com.mrfilefixit.core.domain.prefs.UserPreferences
 import com.mrfilefixit.core.domain.prefs.UserPreferencesRepository
+import com.mrfilefixit.core.domain.recent.RecentFeatureTracker
+import com.mrfilefixit.core.domain.recent.RecentRepository
+import io.mockk.every
+import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -24,6 +30,13 @@ import org.junit.jupiter.api.Test
 class MainViewModelTest {
     private val preferences = Preferences()
 
+    private val recent = mockk<RecentRepository>(relaxed = true) {
+        every { entries } returns flowOf(emptyList())
+    }
+
+    private fun viewModel(isNewInstall: Boolean) =
+        MainViewModel(preferences, InstallState(isNewInstall), recent, RecentFeatureTracker(), SaveNotifier())
+
     @BeforeEach
     fun setUp() = Dispatchers.setMain(StandardTestDispatcher())
 
@@ -32,7 +45,7 @@ class MainViewModelTest {
 
     @Test
     fun `the walkthrough shows on a new install until it is finished or skipped`() = runTest {
-        val viewModel = MainViewModel(preferences, InstallState(isNewInstall = true))
+        val viewModel = viewModel(isNewInstall = true)
         viewModel.showWalkthrough.test {
             assertFalse(awaitItem()) // Settings not read yet.
             assertTrue(awaitItem())
@@ -43,7 +56,7 @@ class MainViewModelTest {
 
     @Test
     fun `people who update an app they already use do not get the walkthrough`() = runTest {
-        val viewModel = MainViewModel(preferences, InstallState(isNewInstall = false))
+        val viewModel = viewModel(isNewInstall = false)
         viewModel.showWalkthrough.test {
             assertFalse(awaitItem())
             testScheduler.advanceUntilIdle()
@@ -54,7 +67,7 @@ class MainViewModelTest {
     @Test
     fun `answering the rating prompt puts it away`() = runTest {
         preferences.state.update { it.copy(rating = RatingState(deliveries = 3)) }
-        val viewModel = MainViewModel(preferences, InstallState(isNewInstall = false))
+        val viewModel = viewModel(isNewInstall = false)
         viewModel.ratingPromptDue.test {
             assertFalse(awaitItem())
             assertTrue(awaitItem())

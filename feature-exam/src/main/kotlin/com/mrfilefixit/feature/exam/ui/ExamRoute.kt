@@ -47,6 +47,7 @@ import kotlinx.coroutines.launch
  *
  * [onPrepareInImageTools] opens Image tools with the exam's limits for one document; [onCompressPdf]
  * opens PDF Compress with a KB target. Both are wired by the app, since features do not see each other.
+ * Opened as a screen of its own (from More), [onBack] is the exam list's back button.
  */
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
@@ -54,6 +55,7 @@ fun ExamListDetail(
     onPrepareInImageTools: (examId: String, kind: DocumentKind) -> Unit,
     onCompressPdf: (minKb: Int, maxKb: Int) -> Unit,
     modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
 ) {
     val navigator = rememberListDetailPaneScaffoldNavigator<String>()
     val scope = rememberCoroutineScope()
@@ -80,7 +82,12 @@ fun ExamListDetail(
         modifier = modifier,
         listPane = {
             AnimatedPane {
-                ExamCatalogScreen(state = pickerState, selectedId = selectedId, actions = catalogActions)
+                ExamCatalogScreen(
+                    state = pickerState,
+                    selectedId = selectedId,
+                    actions = catalogActions,
+                    onBack = onBack,
+                )
             }
         },
         detailPane = {

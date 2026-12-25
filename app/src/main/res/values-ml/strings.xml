@@ -7,8 +7,6 @@
     <string name="nav_image">ചിത്ര ടൂളുകൾ</string>
     <string name="nav_scan">സ്കാൻ</string>
     <string name="nav_resume">റെസ്യൂമെ &amp; ബയോഡാറ്റ</string>
-    <string name="nav_resume_short">റെസ്യൂമെ</string>
-    <string name="nav_exam_short">പരീക്ഷകൾ</string>
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">ചിത്രങ്ങൾ</string>
     <string name="nav_settings">ക്രമീകരണങ്ങൾ</string>
@@ -87,7 +85,7 @@
     <string name="help_contact_body">Google Play-യിലെ ഞങ്ങളുടെ പേജ് തുറക്കുക. ഡെവലപ്പറെ ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ അവിടെയുണ്ട്.</string>
     <string name="help_contact_button">Google Play തുറക്കുക</string>
     <string name="faq_saved_q">ഞാൻ സേവ് ചെയ്ത ഫയലുകൾ എവിടെയാണ്?</string>
-    <string name="faq_saved_a">സേവ് ചെയ്യുമ്പോൾ നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന ഫോൾഡറിൽ, ഉദാഹരണത്തിന് Downloads. പങ്കിട്ടാൽ ഫലം നേരിട്ട് മറ്റൊരു ആപ്പിലേക്ക് പോകും.</string>
+    <string name="faq_saved_a">Android 10-ലും പുതിയ പതിപ്പുകളിലും, സേവ് ചെയ്യുമ്പോൾ ഫയൽ Download/Mr File Fixit-ൽ എത്തും. പഴയ ഫോണുകളിൽ ഫോൾഡർ നിങ്ങൾ തിരഞ്ഞെടുക്കും. ഹോമിലെ സമീപകാല മാറ്റങ്ങൾ ഓരോ ഫയലും എവിടെ പോയെന്ന് കാണിക്കും. ഷെയർ ഫലം നേരിട്ട് മറ്റൊരു ആപ്പിലേക്ക് അയയ്ക്കും.</string>
     <string name="faq_upload_q">എന്റെ ഫയലുകൾ അപ്‌ലോഡ് ചെയ്യുന്നുണ്ടോ?</string>
     <string name="faq_upload_a">ഇല്ല. ആപ്പിന് ഇന്റർനെറ്റ് അനുമതിയില്ല. നിങ്ങളുടെ ഫയലുകൾ ഫോണിൽ തന്നെ പ്രോസസ് ചെയ്യുന്നു, ഒരിക്കലും അപ്‌ലോഡ് ചെയ്യില്ല.</string>
     <string name="faq_rejected_q">ഫോം എന്റെ ഫോട്ടോ നിരസിക്കുന്നു. എന്തുചെയ്യും?</string>
@@ -98,4 +96,98 @@
     <string name="faq_open_a">PDF-ന് പാസ്‌വേഡ് ഉണ്ടെങ്കിൽ ആദ്യം PDF ടൂളുകളിൽ അൺലോക്ക് ചെയ്യുക. 50 MB-യിൽ കൂടുതലുള്ളതും കേടായതുമായ ഫയലുകൾ തുറക്കില്ല, അതിനാൽ ഫയൽ വീണ്ടും ഡൗൺലോഡ് ചെയ്തുനോക്കുക.</string>
     <string name="faq_scan_q">സ്കാനർ തുടങ്ങുന്നില്ല</string>
     <string name="faq_scan_a">സ്കാനർ Google Play services-ന്റെ ഭാഗമാണ്; ആദ്യ തവണ തയ്യാറാകാൻ അതിന് ഇന്റർനെറ്റ് വേണ്ടിവന്നേക്കാം. Google Play services അപ്ഡേറ്റ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക, അല്ലെങ്കിൽ ക്വിക്ക് ഫോട്ടോ ഉപയോഗിക്കുക.</string>
+    <!-- Navigation: five tabs, More holds Resume, Exams, Support and Help -->
+    <string name="nav_more">കൂടുതൽ</string>
+    <!-- Recent Changes (Home, history, reopened file) -->
+    <string name="home_recent_title">സമീപകാല മാറ്റങ്ങൾ</string>
+    <string name="home_recent_more">കൂടുതൽ</string>
+    <string name="home_recent_empty">ഇതുവരെ സമീപകാല ഫയലുകളില്ല. നിങ്ങളുടെ പുതിയ എഡിറ്റുകളും സ്കാനുകളും PDF-കളും ഇവിടെ കാണാം.</string>
+    <string name="recent_title">സമീപകാല മാറ്റങ്ങൾ</string>
+    <string name="recent_history_empty">ഇവിടെ ഇതുവരെ ഒന്നുമില്ല. നിങ്ങൾ സേവ് ചെയ്യുകയോ ഷെയർ ചെയ്യുകയോ ചെയ്യുന്ന ഫയലുകൾ ഇവിടെ കാണാം.</string>
+    <string name="recent_clear">എല്ലാം മായ്ക്കുക</string>
+    <string name="recent_clear_title">സമീപകാല മാറ്റങ്ങൾ മായ്ക്കണോ?</string>
+    <string name="recent_clear_body">ഇത് ലിസ്റ്റും ആപ്പിനുള്ളിൽ സൂക്ഷിച്ച സ്വകാര്യ പകർപ്പുകളും മായ്ക്കും. നിങ്ങളുടെ ഫോൾഡറുകളിൽ സേവ് ചെയ്ത ഫയലുകൾ അവിടെത്തന്നെ ഉണ്ടാകും.</string>
+    <string name="recent_clear_confirm">മായ്ക്കുക</string>
+    <string name="recent_cancel">റദ്ദാക്കുക</string>
+    <string name="recent_just_now">ഇപ്പോൾ</string>
+    <string name="recent_today">ഇന്ന്, %1$s</string>
+    <string name="recent_saved">സേവ് ചെയ്തു</string>
+    <string name="recent_shared">ഷെയർ ചെയ്തു</string>
+    <!-- File format, Saved or Shared, and when, e.g. "PDF · Saved · 2 min ago". -->
+    <string name="recent_meta">%1$s · %2$s · %3$s</string>
+    <!-- The tool, then where the file is, e.g. "Image tools · In Download/Mr File Fixit". -->
+    <string name="recent_feature_place">%1$s · %2$s</string>
+    <string name="recent_where_folder">%1$s-ൽ</string>
+    <string name="recent_where_picked">നിങ്ങൾ തിരഞ്ഞെടുത്ത ഫോൾഡറിൽ</string>
+    <string name="recent_where_shared">ഷെയർ ചെയ്തു, ഫോൾഡറിൽ സേവ് ചെയ്തിട്ടില്ല</string>
+    <string name="recent_feature_ocr">ടെക്സ്റ്റ് തിരിച്ചറിയൽ</string>
+    <string name="recent_missing_title">ഫയൽ ലഭ്യമല്ല</string>
+    <string name="recent_missing_body">ഈ ഫയൽ ഇനി ഈ ഉപകരണത്തിൽ ലഭ്യമല്ല. അത് നീക്കുകയോ ഇല്ലാതാക്കുകയോ ചെയ്തിരിക്കാം.</string>
+    <string name="recent_remove">സമീപകാല മാറ്റങ്ങളിൽ നിന്ന് നീക്കുക</string>
+    <string name="recent_save_again">വീണ്ടും സേവ് ചെയ്യുക</string>
+    <string name="recent_open_with">ഇതുപയോഗിച്ച് തുറക്കുക</string>
+    <string name="recent_edit_image">ഇമേജ് ടൂളുകളിൽ എഡിറ്റ് ചെയ്യുക</string>
+    <string name="recent_edit_pdf">PDF ടൂളുകളിൽ എഡിറ്റ് ചെയ്യുക</string>
+    <string name="recent_extract_text">ടെക്സ്റ്റ് എടുക്കുക</string>
+    <string name="recent_preview_unavailable">ഈ തരം ഫയലിന് പ്രിവ്യൂ ഇല്ല. മറ്റൊരു ആപ്പിൽ കാണാൻ ഇതുപയോഗിച്ച് തുറക്കുക ടാപ്പ് ചെയ്യുക.</string>
+    <string name="recent_open_failed">ഈ ഫോണിൽ ഈ ഫയൽ തുറക്കാൻ കഴിയുന്ന ആപ്പ് ഇല്ല.</string>
+    <string name="saved_to_folder">%1$s-ൽ സേവ് ചെയ്തു</string>
+    <string name="saved_open">തുറക്കുക</string>
+    <string name="saved_share">ഷെയർ ചെയ്യുക</string>
+    <!-- More tab -->
+    <string name="more_title">കൂടുതൽ</string>
+    <string name="more_tools">ടൂളുകൾ</string>
+    <string name="more_files">നിങ്ങളുടെ ഫയലുകൾ</string>
+    <string name="more_support_help">പിന്തുണയും സഹായവും</string>
+    <string name="more_recent_body">നിങ്ങൾ അടുത്തിടെ സേവ് ചെയ്തതോ ഷെയർ ചെയ്തതോ ആയ എല്ലാം</string>
+    <string name="more_folder_title">സേവ് ചെയ്ത ഫയലുകളുടെ ഫോൾഡർ</string>
+    <string name="more_folder_body">നിങ്ങൾ സേവ് ചെയ്യുന്ന ഫയലുകൾ %1$s-ൽ എത്തും. അത് നിങ്ങളുടെ Files ആപ്പിൽ തുറക്കുക.</string>
+    <string name="more_folder_body_legacy">ഈ Android പതിപ്പിൽ ഓരോ തവണ സേവ് ചെയ്യുമ്പോഴും ഫോൾഡർ നിങ്ങൾ തിരഞ്ഞെടുക്കും.</string>
+    <string name="more_support_body">ഐച്ഛിക പിന്തുണയും സ്പോൺസർഷിപ്പും</string>
+    <string name="more_help_body">സാധാരണ ചോദ്യങ്ങൾക്കുള്ള ഉത്തരങ്ങളും വാക്ക്ത്രൂവും</string>
+    <string name="more_settings_body">തീം, ഭാഷ, സ്വകാര്യത</string>
+    <!-- Become a Sponsor -->
+    <string name="support_sponsor_title">സ്പോൺസർ ആകുക</string>
+    <string name="support_sponsor_body">സ്ഥാപനങ്ങൾക്കും പിന്തുണക്കാർക്കും സൗജന്യ ആപ്പിന്റെ തുടർ വികസനത്തിന് ധനസഹായം നൽകി ഇവിടെ അംഗീകാരം നേടാം.</string>
+    <string name="support_sponsor_button">സ്പോൺസർ ആകുക</string>
+    <string name="sponsors_title">സ്പോൺസർമാർ</string>
+    <string name="sponsors_empty">ആദ്യ സ്പോൺസർ ആകൂ.</string>
+    <string name="sponsors_featured">സ്പോൺസർ ചെയ്തത്</string>
+    <string name="sponsor_title">സ്പോൺസർ ആകുക</string>
+    <string name="sponsor_mission">Mr File Fixit എല്ലാവർക്കും സൗജന്യമായി തുടരും, പരസ്യങ്ങളോ പ്രീമിയമോ സൈൻ-ഇന്നോ ഇല്ലാതെ. സ്പോൺസർഷിപ്പ് അതിന്റെ തുടർ വികസനച്ചെലവിന് സഹായിക്കുന്നു.</string>
+    <string name="sponsor_tier_community">കമ്മ്യൂണിറ്റി സ്പോൺസർ</string>
+    <string name="sponsor_tier_featured">ഫീച്ചർഡ് വാർഷിക സ്പോൺസർ</string>
+    <string name="sponsor_quarterly">ത്രൈമാസം (3 മാസം)</string>
+    <string name="sponsor_annual">വാർഷികം (12 മാസം)</string>
+    <string name="sponsor_includes">ഉൾപ്പെടുന്നു</string>
+    <string name="sponsor_excludes">ഉൾപ്പെടുന്നില്ല</string>
+    <string name="sponsor_benefit_name">ഡെവലപ്പറെ പിന്തുണയ്ക്കുക എന്നതിലെ സ്പോൺസർമാർ വിഭാഗത്തിൽ നിങ്ങളുടെ പേരോ ബ്രാൻഡോ ടെക്സ്റ്റായി</string>
+    <string name="sponsor_benefit_featured">സ്പോൺസർമാർ വിഭാഗത്തിൽ നിങ്ങളുടെ പേരും ലോഗോയും ചേർന്ന പ്രധാന \"സ്പോൺസർ ചെയ്തത്\" അംഗീകാരം</string>
+    <string name="sponsor_benefit_duration">സമ്മതിച്ച കാലയളവിൽ മാത്രം കാണിക്കും</string>
+    <string name="sponsor_not_features">അധിക ഫീച്ചറുകളോ മറഞ്ഞ ഫീച്ചറുകളോ ഇല്ല, പരസ്യങ്ങളിൽ മാറ്റമില്ല, മുൻകൂർ അല്ലെങ്കിൽ പ്രത്യേക ആക്സസ് ഇല്ല</string>
+    <string name="sponsor_not_control">ഫീച്ചറുകൾ, റോഡ്മാപ്പ്, എഡിറ്റോറിയൽ തീരുമാനങ്ങൾ എന്നിവയിൽ അഭിപ്രായാവകാശമില്ല</string>
+    <string name="sponsor_not_data">ഒരു ഉപയോക്താവിന്റെയും ഡാറ്റയിലേക്ക് ആക്സസ് ഇല്ല</string>
+    <string name="sponsor_notice_title">നിയമപാലനവും സ്വാതന്ത്ര്യവും</string>
+    <string name="sponsor_notice_voluntary">സ്പോൺസർഷിപ്പ് പൂർണ്ണമായും സ്വമേധയാ ഉള്ളതാണ്.</string>
+    <string name="sponsor_notice_no_features">ഇത് മറഞ്ഞതോ പ്രീമിയമോ ആയ ഫീച്ചറുകൾ തുറക്കില്ല, ആർക്കും പരസ്യങ്ങൾ നീക്കില്ല, സ്പോൺസർമാർക്ക് ആപ്പിൽ ഒരു നേട്ടവും നൽകില്ല. എല്ലാവർക്കും ഒരേ ആപ്പ് തന്നെ ലഭിക്കും.</string>
+    <string name="sponsor_notice_no_control">സ്പോൺസർമാർക്ക് എഡിറ്റോറിയൽ നിയന്ത്രണമോ റോഡ്മാപ്പ് അധികാരമോ ഉപയോക്തൃ ഡാറ്റ ആക്സസോ ഇല്ല.</string>
+    <string name="sponsor_contact_title">സ്പോൺസർ ചെയ്യാൻ ബന്ധപ്പെടുക</string>
+    <string name="sponsor_contact_body">ഒരു നില തിരഞ്ഞെടുക്കാൻ ഡെവലപ്പർക്ക് ഇമെയിൽ അയയ്ക്കുക. എല്ലാം ആപ്പിന് പുറത്ത് ഇമെയിൽ വഴി സമ്മതിക്കും.</string>
+    <string name="sponsor_contact_button">സ്പോൺസർ ചെയ്യാൻ ബന്ധപ്പെടുക</string>
+    <string name="sponsor_copy_email">ഇമെയിൽ പകർത്തുക</string>
+    <string name="sponsor_email_copied">ഇമെയിൽ വിലാസം പകർത്തി</string>
+    <string name="sponsor_no_email_app">ഇമെയിൽ ആപ്പ് കണ്ടെത്തിയില്ല, അതിനാൽ വിലാസം പകർത്തി.</string>
+    <!-- Help: sponsorship and privacy -->
+    <string name="help_sponsor_section">സ്പോൺസർഷിപ്പും സ്വകാര്യതയും</string>
+    <string name="faq_sponsor_q">എനിക്ക് എങ്ങനെ സ്പോൺസർ ആകാം?</string>
+    <string name="faq_sponsor_a">രണ്ട് സ്വമേധയാ നിലകളുണ്ട്: ത്രൈമാസ നന്ദിക്കായി %1$s, ലോഗോ ഉൾപ്പെടെയുള്ള ഫീച്ചർഡ് വാർഷിക അംഗീകാരത്തിനായി %2$s, രണ്ടും ഡെവലപ്പറെ പിന്തുണയ്ക്കുക എന്നതിൽ കാണിക്കും. ഡെവലപ്പർക്ക് എഴുതുക:</string>
+    <string name="faq_sponsor_tiers_button">സ്പോൺസർഷിപ്പ് നിലകൾ കാണുക</string>
+    <string name="faq_sponsor_receive_q">സ്പോൺസർമാർക്ക് എന്ത് ലഭിക്കും, എന്ത് ലഭിക്കില്ല?</string>
+    <string name="faq_sponsor_receive_a">സ്പോൺസർമാർക്ക് സമ്മതിച്ച കാലയളവിൽ മാത്രം ആപ്പിൽ പൊതു നന്ദി ലഭിക്കും. അധിക ഫീച്ചറുകളോ മുൻഗണനാ ആക്സസോ ലോക്ക് ചെയ്ത ഫീച്ചറുകളോ ലഭിക്കില്ല, ഫീച്ചറുകൾ, റോഡ്മാപ്പ്, എഡിറ്റോറിയൽ തീരുമാനങ്ങൾ എന്നിവയിൽ നിയന്ത്രണവുമില്ല.</string>
+    <string name="faq_paid_q">Mr File Fixit പണമടച്ചുള്ള ആപ്പാകുമോ?</string>
+    <string name="faq_paid_a">ഇല്ല. ആപ്പ് എല്ലാവർക്കും സൗജന്യമായി തുടരും, ഡെവലപ്പറെ പിന്തുണച്ചാലും സ്പോൺസർ ചെയ്താലും ഇല്ലെങ്കിലും ഓരോ ഉപയോക്താവിനും ഒരേ ഫീച്ചറുകൾ ലഭിക്കും.</string>
+    <string name="faq_privacy_q">എന്റെ ഡാറ്റയും സ്വകാര്യതയും എങ്ങനെ സംരക്ഷിക്കപ്പെടുന്നു?</string>
+    <string name="faq_privacy_a">നിങ്ങളുടെ ഫയലുകൾ നിങ്ങളുടെ ഫോണിൽ തന്നെ പ്രോസസ് ചെയ്യുന്നു, ഒരിക്കലും അപ്‌ലോഡ് ചെയ്യുന്നില്ല. ആപ്പിന് ഇന്റർനെറ്റ് അനുമതിയില്ല, അതിനാൽ Android തന്നെ ഒന്നും അയയ്ക്കുന്നത് തടയുന്നു. സമീപകാല മാറ്റങ്ങൾ നിങ്ങൾ അടുത്തിടെ സേവ് ചെയ്തതോ ഷെയർ ചെയ്തതോ ആയ ഫയലുകളുടെ സ്വകാര്യ പകർപ്പുകൾ ആപ്പിനുള്ളിൽ മാത്രം സൂക്ഷിക്കുന്നു, അവ എപ്പോൾ വേണമെങ്കിലും മായ്ക്കാം. സ്പോൺസർഷിപ്പോ പിന്തുണയോ നിങ്ങളുടെ രേഖകൾ, സ്കാനുകൾ, ചിത്രങ്ങൾ, PDF-കൾ, വ്യക്തിഗത ഡാറ്റ എന്നിവയിലേക്ക് ആക്സസ് നൽകില്ല, ഈ സംരക്ഷണങ്ങൾ ആർക്കുവേണ്ടിയും മാറ്റുകയുമില്ല.</string>
+    <string name="privacy_recent_title">സമീപകാല മാറ്റങ്ങൾ നിങ്ങളുടെ ഫോണിൽ തന്നെ നിൽക്കും</string>
+    <string name="privacy_recent_body">വീണ്ടും തുറക്കാനായി, നിങ്ങൾ അടുത്തിടെ സേവ് ചെയ്തതോ ഷെയർ ചെയ്തതോ ആയ %1$d ഫയലുകളുടെ സ്വകാര്യ പകർപ്പ് ആപ്പ് സൂക്ഷിക്കുന്നു. അവ ഒരിക്കലും അപ്‌ലോഡ് ചെയ്യുകയോ ബാക്കപ്പ് ചെയ്യുകയോ ഇല്ല, സമീപകാല മാറ്റങ്ങളിലെ എല്ലാം മായ്ക്കുക അവ ഇല്ലാതാക്കും.</string>
 </resources>

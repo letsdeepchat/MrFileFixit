@@ -142,7 +142,7 @@ can withdraw that in Settings.
 files, and it has no accounts, ads, analytics or tracking of its own.
 
 **Temporary files.** Working copies live in the app's private cache and are deleted when you leave a tool;
-anything left behind is removed the next time the app starts. Results are saved only where you choose.
+anything left behind is removed the next time the app starts. When you tap Save, results go to the Download/Mr File Fixit folder on your phone (on Android 9 and older, to the folder you choose). So you can reopen your latest results from Home, the app keeps a private copy of the last 30 files you saved or shared in its private storage. They are never uploaded or backed up, and Clear all in Recent changes or uninstalling the app deletes them.
 
 **Resume and biodata drafts.** What you type into a resume or biodata, and the photos you add to it, are saved
 only in the app's private storage on your phone so you can come back to them. They are not backed up, and they

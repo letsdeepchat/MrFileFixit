@@ -6,8 +6,6 @@
     <string name="nav_image">इमेज टूल</string>
     <string name="nav_scan">स्कैन</string>
     <string name="nav_resume">रिज़्यूमे और बायोडेटा</string>
-    <string name="nav_resume_short">रिज़्यूमे</string>
-    <string name="nav_exam_short">परीक्षा</string>
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">इमेज</string>
     <string name="nav_settings">सेटिंग</string>
@@ -88,7 +86,7 @@
     <string name="help_contact_body">Google Play पर हमारा पेज खोलें। डेवलपर से संपर्क की जानकारी वहीं दी गई है।</string>
     <string name="help_contact_button">Google Play खोलें</string>
     <string name="faq_saved_q">मेरी सेव की हुई फ़ाइलें कहाँ हैं?</string>
-    <string name="faq_saved_a">उस फ़ोल्डर में जिसे आप सेव करते समय चुनते हैं, जैसे Downloads। शेयर करने पर नतीजा सीधे दूसरे ऐप में जाता है।</string>
+    <string name="faq_saved_a">Android 10 और नए फ़ोन पर सेव करने पर फ़ाइल Download/Mr File Fixit में जाती है। पुराने फ़ोन पर फ़ोल्डर आप चुनते हैं। होम पर हाल के बदलाव में दिखता है कि हर फ़ाइल कहाँ गई। शेयर करने पर नतीजा सीधे दूसरे ऐप में जाता है।</string>
     <string name="faq_upload_q">क्या मेरी फ़ाइलें अपलोड होती हैं?</string>
     <string name="faq_upload_a">नहीं। ऐप के पास इंटरनेट की अनुमति ही नहीं है। आपकी फ़ाइलें आपके फ़ोन पर ही प्रोसेस होती हैं और कभी अपलोड नहीं होतीं।</string>
     <string name="faq_rejected_q">फ़ॉर्म मेरी फ़ोटो नहीं ले रहा। क्या करूँ?</string>
@@ -99,4 +97,98 @@
     <string name="faq_open_a">अगर PDF पर पासवर्ड है, तो पहले उसे PDF टूल में अनलॉक करें। 50 MB से बड़ी और ख़राब फ़ाइलें नहीं खुलतीं, इसलिए फ़ाइल दोबारा डाउनलोड करके देखें।</string>
     <string name="faq_scan_q">स्कैनर शुरू नहीं होता</string>
     <string name="faq_scan_a">स्कैनर Google Play services का हिस्सा है, जिसे पहली बार तैयार होने के लिए इंटरनेट चाहिए हो सकता है। Google Play services को अपडेट करके फिर कोशिश करें, या क्विक फ़ोटो इस्तेमाल करें।</string>
+    <!-- Navigation: five tabs, More holds Resume, Exams, Support and Help -->
+    <string name="nav_more">और</string>
+    <!-- Recent Changes (Home, history, reopened file) -->
+    <string name="home_recent_title">हाल के बदलाव</string>
+    <string name="home_recent_more">और देखें</string>
+    <string name="home_recent_empty">अभी कोई हाल की फ़ाइल नहीं है। आपके नए एडिट, स्कैन और PDF यहाँ दिखेंगे।</string>
+    <string name="recent_title">हाल के बदलाव</string>
+    <string name="recent_history_empty">अभी यहाँ कुछ नहीं है। जो फ़ाइलें आप सेव या शेयर करेंगे, वे यहाँ दिखेंगी।</string>
+    <string name="recent_clear">सब हटाएँ</string>
+    <string name="recent_clear_title">हाल के बदलाव हटाएँ?</string>
+    <string name="recent_clear_body">इससे सूची और ऐप के अंदर रखी निजी कॉपी हट जाएँगी। आपके फ़ोल्डरों में सेव की गई फ़ाइलें वहीं रहेंगी।</string>
+    <string name="recent_clear_confirm">हटाएँ</string>
+    <string name="recent_cancel">रद्द करें</string>
+    <string name="recent_just_now">अभी-अभी</string>
+    <string name="recent_today">आज, %1$s</string>
+    <string name="recent_saved">सेव की गई</string>
+    <string name="recent_shared">शेयर की गई</string>
+    <!-- File format, Saved or Shared, and when, e.g. "PDF · Saved · 2 min ago". -->
+    <string name="recent_meta">%1$s · %2$s · %3$s</string>
+    <!-- The tool, then where the file is, e.g. "Image tools · In Download/Mr File Fixit". -->
+    <string name="recent_feature_place">%1$s · %2$s</string>
+    <string name="recent_where_folder">%1$s में</string>
+    <string name="recent_where_picked">आपके चुने फ़ोल्डर में</string>
+    <string name="recent_where_shared">शेयर की गई, किसी फ़ोल्डर में सेव नहीं</string>
+    <string name="recent_feature_ocr">टेक्स्ट पहचान</string>
+    <string name="recent_missing_title">फ़ाइल उपलब्ध नहीं</string>
+    <string name="recent_missing_body">यह फ़ाइल अब इस डिवाइस पर उपलब्ध नहीं है। शायद इसे हटा दिया गया है या कहीं और ले जाया गया है।</string>
+    <string name="recent_remove">हाल के बदलाव से हटाएँ</string>
+    <string name="recent_save_again">फिर से सेव करें</string>
+    <string name="recent_open_with">इससे खोलें</string>
+    <string name="recent_edit_image">इमेज टूल में एडिट करें</string>
+    <string name="recent_edit_pdf">PDF टूल में एडिट करें</string>
+    <string name="recent_extract_text">टेक्स्ट निकालें</string>
+    <string name="recent_preview_unavailable">इस तरह की फ़ाइल का प्रीव्यू नहीं है। दूसरे ऐप में देखने के लिए इससे खोलें दबाएँ।</string>
+    <string name="recent_open_failed">इस फ़ोन पर कोई ऐप यह फ़ाइल नहीं खोल सकता।</string>
+    <string name="saved_to_folder">%1$s में सेव हुई</string>
+    <string name="saved_open">खोलें</string>
+    <string name="saved_share">शेयर करें</string>
+    <!-- More tab -->
+    <string name="more_title">और</string>
+    <string name="more_tools">टूल</string>
+    <string name="more_files">आपकी फ़ाइलें</string>
+    <string name="more_support_help">सहयोग और मदद</string>
+    <string name="more_recent_body">हाल में सेव या शेयर की गई सभी फ़ाइलें</string>
+    <string name="more_folder_title">सेव की गई फ़ाइलों का फ़ोल्डर</string>
+    <string name="more_folder_body">सेव की गई फ़ाइलें %1$s में जाती हैं। इसे Files ऐप में खोलें।</string>
+    <string name="more_folder_body_legacy">इस Android वर्शन पर हर बार सेव करते समय फ़ोल्डर आप चुनते हैं।</string>
+    <string name="more_support_body">वैकल्पिक सहयोग और स्पॉन्सर बनना</string>
+    <string name="more_help_body">आम सवालों के जवाब और वॉकथ्रू</string>
+    <string name="more_settings_body">थीम, भाषा और प्राइवेसी</string>
+    <!-- Become a Sponsor -->
+    <string name="support_sponsor_title">स्पॉन्सर बनें</string>
+    <string name="support_sponsor_body">संस्थाएँ और समर्थक मुफ़्त ऐप के लगातार विकास में मदद कर सकते हैं और उनका नाम यहाँ दिखाया जाता है।</string>
+    <string name="support_sponsor_button">स्पॉन्सर बनें</string>
+    <string name="sponsors_title">स्पॉन्सर</string>
+    <string name="sponsors_empty">पहले स्पॉन्सर बनें।</string>
+    <string name="sponsors_featured">प्रायोजक</string>
+    <string name="sponsor_title">स्पॉन्सर बनें</string>
+    <string name="sponsor_mission">Mr File Fixit सबके लिए मुफ़्त रहेगा, बिना विज्ञापन, बिना प्रीमियम और बिना साइन-इन। स्पॉन्सरशिप इसके लगातार विकास का खर्च उठाने में मदद करती है।</string>
+    <string name="sponsor_tier_community">कम्युनिटी स्पॉन्सर</string>
+    <string name="sponsor_tier_featured">फ़ीचर्ड सालाना स्पॉन्सर</string>
+    <string name="sponsor_quarterly">तिमाही (3 महीने)</string>
+    <string name="sponsor_annual">सालाना (12 महीने)</string>
+    <string name="sponsor_includes">शामिल</string>
+    <string name="sponsor_excludes">शामिल नहीं</string>
+    <string name="sponsor_benefit_name">डेवलपर का सहयोग करें के स्पॉन्सर सेक्शन में आपका नाम या ब्रांड टेक्स्ट के रूप में</string>
+    <string name="sponsor_benefit_featured">स्पॉन्सर सेक्शन में आपके नाम और लोगो के साथ प्रमुख \"प्रायोजक\" क्रेडिट</string>
+    <string name="sponsor_benefit_duration">सिर्फ़ तय अवधि तक दिखाया जाएगा</string>
+    <string name="sponsor_not_features">कोई अतिरिक्त या छिपा फ़ीचर नहीं, विज्ञापनों में कोई बदलाव नहीं, कोई पहले या खास एक्सेस नहीं</string>
+    <string name="sponsor_not_control">फ़ीचर, रोडमैप या संपादकीय फ़ैसलों पर कोई अधिकार नहीं</string>
+    <string name="sponsor_not_data">किसी भी यूज़र के डेटा तक कोई पहुँच नहीं</string>
+    <string name="sponsor_notice_title">नियम और स्वतंत्रता</string>
+    <string name="sponsor_notice_voluntary">स्पॉन्सरशिप पूरी तरह स्वैच्छिक है।</string>
+    <string name="sponsor_notice_no_features">इससे कोई छिपा या प्रीमियम फ़ीचर नहीं खुलता, किसी के लिए विज्ञापन नहीं हटते और स्पॉन्सर को ऐप में कोई फ़ायदा नहीं मिलता। हर यूज़र को बिल्कुल एक जैसा ऐप मिलता है।</string>
+    <string name="sponsor_notice_no_control">स्पॉन्सर को कोई संपादकीय नियंत्रण, रोडमैप पर अधिकार या यूज़र डेटा तक पहुँच नहीं मिलती।</string>
+    <string name="sponsor_contact_title">स्पॉन्सर बनने के लिए संपर्क करें</string>
+    <string name="sponsor_contact_body">टियर चुनने के लिए डेवलपर को ईमेल करें। सब कुछ ईमेल पर, ऐप के बाहर तय होता है।</string>
+    <string name="sponsor_contact_button">स्पॉन्सर बनने के लिए संपर्क करें</string>
+    <string name="sponsor_copy_email">ईमेल कॉपी करें</string>
+    <string name="sponsor_email_copied">ईमेल पता कॉपी हो गया</string>
+    <string name="sponsor_no_email_app">कोई ईमेल ऐप नहीं मिला। इसलिए पता कॉपी कर दिया गया है।</string>
+    <!-- Help: sponsorship and privacy -->
+    <string name="help_sponsor_section">स्पॉन्सरशिप और प्राइवेसी</string>
+    <string name="faq_sponsor_q">मैं स्पॉन्सर कैसे बन सकता/सकती हूँ?</string>
+    <string name="faq_sponsor_a">दो स्वैच्छिक टियर हैं: तिमाही आभार के लिए %1$s, और लोगो के साथ सालाना फ़ीचर्ड क्रेडिट के लिए %2$s, दोनों डेवलपर का सहयोग करें में दिखते हैं। डेवलपर को यहाँ लिखें:</string>
+    <string name="faq_sponsor_tiers_button">स्पॉन्सरशिप टियर देखें</string>
+    <string name="faq_sponsor_receive_q">स्पॉन्सर को क्या मिलता है, और क्या नहीं?</string>
+    <string name="faq_sponsor_receive_a">स्पॉन्सर को सिर्फ़ तय अवधि के लिए ऐप में सार्वजनिक आभार मिलता है। उन्हें कोई अतिरिक्त फ़ीचर, प्राथमिकता या लॉक फ़ीचर नहीं मिलते, और फ़ीचर, रोडमैप या संपादकीय फ़ैसलों पर उनका कोई नियंत्रण नहीं होता।</string>
+    <string name="faq_paid_q">क्या Mr File Fixit पैसे वाला ऐप बन रहा है?</string>
+    <string name="faq_paid_a">नहीं। ऐप सबके लिए मुफ़्त रहेगा, और हर यूज़र को बिल्कुल एक जैसे फ़ीचर मिलते हैं, चाहे वे डेवलपर का सहयोग करें या स्पॉन्सर बनें या नहीं।</string>
+    <string name="faq_privacy_q">मेरा डेटा और प्राइवेसी कैसे सुरक्षित है?</string>
+    <string name="faq_privacy_a">आपकी फ़ाइलें आपके फ़ोन पर ही प्रोसेस होती हैं और कभी अपलोड नहीं होतीं। ऐप के पास इंटरनेट की अनुमति नहीं है, इसलिए Android खुद इसे कुछ भी भेजने से रोकता है। हाल के बदलाव आपकी हाल में सेव या शेयर की गई फ़ाइलों की निजी कॉपी सिर्फ़ ऐप के अंदर रखता है, और आप इन्हें कभी भी हटा सकते हैं। स्पॉन्सरशिप या सहयोग से कभी भी आपके दस्तावेज़ों, स्कैन, इमेज, PDF या निजी डेटा तक पहुँच नहीं मिलती, और यह किसी के लिए भी इन सुरक्षा उपायों को नहीं बदलता।</string>
+    <string name="privacy_recent_title">हाल के बदलाव आपके फ़ोन पर ही रहते हैं</string>
+    <string name="privacy_recent_body">ऐप आपकी पिछली %1$d सेव या शेयर की गई फ़ाइलों की निजी कॉपी रखता है ताकि आप उन्हें फिर से खोल सकें। ये कभी अपलोड या बैकअप नहीं होतीं, और हाल के बदलाव में सब हटाएँ दबाने पर हट जाती हैं।</string>
 </resources>
