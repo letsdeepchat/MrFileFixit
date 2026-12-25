@@ -45,7 +45,6 @@ import com.mrfilefixit.core.domain.recent.RecentEntry
 import com.mrfilefixit.core.domain.recent.RecentFeature
 import com.mrfilefixit.core.domain.recent.RecentPolicy
 import com.mrfilefixit.core.ui.components.IconBadge
-import com.mrfilefixit.core.ui.components.pressBounce
 import com.mrfilefixit.core.ui.theme.Dimens
 
 /**
@@ -234,12 +233,7 @@ internal fun NavigationRow(
             horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.pressBounce(interaction),
-            )
+            IconBadge(icon, pressSource = interaction, size = Dimens.IconBadgeSmall)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(title, style = MaterialTheme.typography.titleSmall)
                 Text(

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -147,7 +146,7 @@ fun ErrorCard(error: AppError, onRetry: (() -> Unit)?, modifier: Modifier = Modi
             Icon(Icons.Filled.ErrorOutline, contentDescription = null)
             Text(appErrorMessage(error), modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
             if (onRetry != null) {
-                Button(onClick = onRetry, modifier = Modifier.heightIn(min = Dimens.MinTouchTarget)) {
+                BrandButton(onClick = onRetry, modifier = Modifier.heightIn(min = Dimens.MinTouchTarget)) {
                     Text(stringResource(R.string.action_retry))
                 }
             }

@@ -23,6 +23,9 @@ object Dimens {
     val ButtonCorner = 12.dp
     val CardCorner = 16.dp
     val IconBadge = 56.dp
+
+    /** Icon badge in list rows (More, Recent history). */
+    val IconBadgeSmall = 40.dp
     val ThumbnailSize = 96.dp
     val CardMaxWidth = 720.dp
 }

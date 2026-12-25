@@ -34,7 +34,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -60,6 +59,7 @@ import com.mrfilefixit.core.ui.components.IconBadge
 import com.mrfilefixit.core.ui.components.ToolScaffold
 import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.theme.Dimens
+import com.mrfilefixit.core.ui.theme.LocalBrandColors
 import com.mrfilefixit.core.ui.theme.MffTheme
 import kotlinx.coroutines.Dispatchers
 
@@ -156,13 +156,13 @@ fun HomeScreen(
 }
 
 /**
- * Brand mark: a gradient emblem next to "Mr File Fixit" in extra-bold, tightly tracked type, with
+ * Brand mark: a brand blue + light pink emblem next to "Mr File Fixit" in extra-bold, tightly tracked type, with
  * "Fixit" picked out in the brand colour so the name reads as a logo rather than a screen title.
  */
 @Composable
 private fun BrandTitle() {
     val colors = MaterialTheme.colorScheme
-    val gradient = Brush.linearGradient(listOf(colors.primary, colors.tertiary))
+    val brand = LocalBrandColors.current
     val name = stringResource(R.string.app_name)
     val accent = stringResource(R.string.brand_accent)
     val accentStart = name.lastIndexOf(accent).takeIf { it >= 0 } ?: name.length
@@ -174,10 +174,10 @@ private fun BrandTitle() {
             Modifier
                 .size(BRAND_EMBLEM.dp)
                 .clip(RoundedCornerShape(Dimens.ButtonCorner))
-                .background(gradient),
+                .background(brand.buttonBrush),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.Filled.AutoFixHigh, contentDescription = null, tint = colors.onPrimary)
+            Icon(Icons.Filled.AutoFixHigh, contentDescription = null, tint = brand.onButton)
         }
         Text(
             buildAnnotatedString {

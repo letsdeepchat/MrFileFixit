@@ -75,6 +75,15 @@
     <string name="walkthrough_pdf_body">اضغط ملفات PDF وادمجها وقسّمها وأعد ترتيب صفحاتها، أو أضف كلمة مرور، أو حوّل الصور إلى PDF.</string>
     <string name="walkthrough_scan_title">امسح المستندات الورقية ضوئيًا</string>
     <string name="walkthrough_scan_body">استخدم الكاميرا لإنشاء ملف PDF واضح لكشف الدرجات أو الشهادة، أو انسخ النص منها.</string>
+    <string name="walkthrough_back">رجوع</string>
+    <string name="walkthrough_step_of">الخطوة %1$d من %2$d</string>
+    <string name="walkthrough_language_title">بدّل بين الإنجليزية والهندية</string>
+    <string name="walkthrough_language_body">انقر على زر EN / हि أعلى الشاشة الرئيسية لتبديل التطبيق بالكامل بين الإنجليزية والهندية في أي وقت. وتضم القائمة نفسها لغات التطبيق الأخرى ومنها العربية، وهي متاحة في الإعدادات أيضًا.</string>
+    <string name="walkthrough_privacy_title">تبقى ملفاتك على هاتفك</string>
+    <string name="walkthrough_privacy_body">تتم معالجة كل صورة وملف PDF ومسح ضوئي على هاتفك، ولا يُرفع أي شيء. لا يملك التطبيق إذن الوصول إلى الإنترنت، لذا يمنعه Android نفسه من إرسال ملفاتك إلى أي مكان.</string>
+    <string name="walkthrough_sponsor_title">كن راعيًا</string>
+    <string name="walkthrough_sponsor_body">الرعاية تطوعية تمامًا وتساعد على إبقاء هذا التطبيق المستقل مجانيًا ومتطورًا. لا يحصل الرعاة على ميزات إضافية أو شارات أو أي أفضلية، ولا يتغير شيء في التطبيق من أجلهم: يحصل كل مستخدم على التطبيق الكامل نفسه تمامًا. ستجدها في «ادعم المطوّر».</string>
+    <string name="language_switch_cd">تغيير اللغة: الإنجليزية أو الهندية، والمزيد</string>
     <string name="settings_help_section">المساعدة والملاحظات</string>
     <string name="settings_help_body">إجابات عن الأسئلة الشائعة</string>
     <string name="help_title">المساعدة والأسئلة الشائعة</string>

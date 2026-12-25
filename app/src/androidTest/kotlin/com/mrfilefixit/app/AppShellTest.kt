@@ -79,7 +79,13 @@ class AppShellTest {
         rule.onNodeWithText(text(R.string.walkthrough_photos_title)).assertIsDisplayed()
         pressBack()
         rule.onNodeWithText(text(R.string.walkthrough_welcome_title)).assertIsDisplayed()
-        repeat(4) { rule.onNodeWithTag("walkthrough_next").performClick() }
+        // Seven steps: the button walks through all of them, and Back on screen returns one step.
+        rule.onNodeWithTag("walkthrough_next").performClick()
+        rule.onNodeWithTag("walkthrough_back").performClick()
+        rule.onNodeWithText(text(R.string.walkthrough_welcome_title)).assertIsDisplayed()
+        repeat(WALKTHROUGH_STEPS - 1) { rule.onNodeWithTag("walkthrough_next").performClick() }
+        rule.onNodeWithText(text(R.string.walkthrough_sponsor_title)).assertIsDisplayed()
+        rule.onNodeWithTag("walkthrough_next").performClick()
         rule.onNodeWithTag("walkthrough").assertDoesNotExist()
         rule.onNodeWithTag("exit_dialog").assertDoesNotExist()
     }
@@ -107,3 +113,5 @@ class AppShellTest {
         rule.onNodeWithText(answer).assertDoesNotExist()
     }
 }
+
+private const val WALKTHROUGH_STEPS = 7

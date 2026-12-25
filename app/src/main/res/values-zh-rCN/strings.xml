@@ -75,6 +75,15 @@
     <string name="walkthrough_pdf_body">压缩、合并、拆分、调整页面顺序、添加密码，或将照片转为 PDF。</string>
     <string name="walkthrough_scan_title">扫描纸质文档</string>
     <string name="walkthrough_scan_body">用相机将成绩单或证书制成清晰的 PDF，或复制其中的文字。</string>
+    <string name="walkthrough_back">上一步</string>
+    <string name="walkthrough_step_of">第 %1$d 步，共 %2$d 步</string>
+    <string name="walkthrough_language_title">在英语和印地语之间切换</string>
+    <string name="walkthrough_language_body">点按首页顶部的 EN / हि 按钮，即可随时在英语和印地语之间切换整个应用。同一菜单中还列出了应用的其他语言（包括中文），设置中也有此选项。</string>
+    <string name="walkthrough_privacy_title">您的文件始终留在手机上</string>
+    <string name="walkthrough_privacy_body">每张照片、每个 PDF 和每次扫描都在您的手机上处理，不会上传任何内容。应用没有联网权限，因此 Android 系统本身会阻止它把您的文件发送到任何地方。</string>
+    <string name="walkthrough_sponsor_title">成为赞助者</string>
+    <string name="walkthrough_sponsor_body">赞助完全出于自愿，可帮助这款独立应用保持免费并持续改进。赞助者不会获得额外功能、徽章或任何优势，应用对他们也不会有任何变化：每位用户获得的都是完全相同的完整应用。您可以在“支持开发者”中找到它。</string>
+    <string name="language_switch_cd">更改语言：英语或印地语，以及更多</string>
     <string name="settings_help_section">帮助与反馈</string>
     <string name="settings_help_body">常见问题解答</string>
     <string name="help_title">帮助与常见问题</string>

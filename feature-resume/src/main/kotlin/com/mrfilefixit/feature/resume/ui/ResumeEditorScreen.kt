@@ -31,7 +31,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AddAPhoto
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -73,6 +72,7 @@ import com.mrfilefixit.core.domain.resume.ResumeStyle
 import com.mrfilefixit.core.domain.resume.ResumeTemplates
 import com.mrfilefixit.core.domain.resume.SectionKind
 import com.mrfilefixit.core.ui.R as CoreR
+import com.mrfilefixit.core.ui.components.BrandButton
 import com.mrfilefixit.core.ui.components.CropBox
 import com.mrfilefixit.core.ui.components.ErrorCard
 import com.mrfilefixit.core.ui.components.JobProgressCard
@@ -321,7 +321,7 @@ private fun PhotoCard(state: ResumeUiState, actions: ResumeEditorActions, modifi
                 maxHeight = windowHeight() * CROP_MAX_HEIGHT_FRACTION,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
-                Button(
+                BrandButton(
                     onClick = { actions.onPhoto(PhotoEvent.Confirm) },
                     enabled = !state.photoBusy,
                     modifier = Modifier.heightIn(min = Dimens.MinTouchTarget),
@@ -475,7 +475,7 @@ private fun ExportBar(job: JobState<OutputFile>, actions: ResumeEditorActions) {
             JobProgressCard(job.progress, actions.onCancelExport)
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
-                Button(
+                BrandButton(
                     onClick = { actions.onExport(DocumentFormat.PDF) },
                     modifier = Modifier
                         .weight(1f)
@@ -515,7 +515,7 @@ private fun ExportResult(output: OutputFile, actions: ResumeEditorActions, modif
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
-            Button(
+            BrandButton(
                 onClick = { saver.launch(output.displayName) },
                 modifier = Modifier
                     .weight(1f)

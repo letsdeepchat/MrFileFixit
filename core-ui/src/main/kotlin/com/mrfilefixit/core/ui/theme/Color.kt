@@ -35,10 +35,34 @@ val BrandBlueOnDark = Color(0xFFA8C8FF)
 /** Label colour on [BrandBlueOnDark] fills. */
 val OnBrandBlueDark = Color(0xFF002F6C)
 
-private val BrandBlueContainerLight = Color(0xFFD9E5FF)
-private val OnBrandBlueContainerLight = Color(0xFF00194A)
-private val BrandBlueContainerDark = Color(0xFF1F4A93)
-private val OnBrandBlueContainerDark = Color(0xFFDAE5FF)
+/*
+ * Light pink, the second brand colour. Blue + light pink blends are built from these and the blue tokens above in
+ * [BrandColors] (Brand.kt); screens never mix them by hand.
+ *
+ * Contrast (WCAG 2.1):
+ *   Light buttons: BrandBlue -> BrandPinkDeep, white text 5.9:1 at the blue end, 5.6:1 at the pink end,
+ *   >= 6.4:1 in between
+ *   Dark buttons: BrandBlueOnDark -> BrandPinkLight, #002F6C text 7.6:1 and 8.7:1
+ *   Light icon badges: #D9E5FF -> BrandPinkLightContainer with BrandBluePressed glyphs 6.5:1 and 6.9:1
+ *   Dark icon badges: #1F4A93 -> BrandPinkDarkContainer with #DAE5FF glyphs 6.8:1 and 8.4:1
+ */
+
+/** Light pink: the pink end of dark-theme buttons and the soft pink of every icon badge. */
+val BrandPinkLight = Color(0xFFF9C6DC)
+
+/** The pink end of light-theme buttons: the light pink deepened just enough to keep white labels above 4.5:1. */
+val BrandPinkDeep = Color(0xFFB0397F)
+
+/** Very light pink for icon badges on light surfaces (the light counterpart of the blue container). */
+val BrandPinkLightContainer = Color(0xFFFCE4EF)
+
+/** Deep plum for icon badges on dark surfaces. */
+val BrandPinkDarkContainer = Color(0xFF5B2C5F)
+
+internal val BrandBlueContainerLight = Color(0xFFD9E5FF)
+internal val OnBrandBlueContainerLight = Color(0xFF00194A)
+internal val BrandBlueContainerDark = Color(0xFF1F4A93)
+internal val OnBrandBlueContainerDark = Color(0xFFDAE5FF)
 
 private val Slate40 = Color(0xFF545F71)
 private val Slate80 = Color(0xFFBCC7DC)

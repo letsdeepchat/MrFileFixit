@@ -44,7 +44,14 @@ fun MffTheme(
         else -> LightColors
     }
     val status = if (dark) StatusColors(PassDark, FailDark) else StatusColors(PassLight, FailLight)
-    CompositionLocalProvider(LocalStatusColors provides status) {
+    val brand = when {
+        colorScheme !== LightColors && colorScheme !== DarkColors -> with(colorScheme) {
+            solidBrand(primary, onPrimary, primaryContainer, onPrimaryContainer)
+        }
+        dark -> BrandDark
+        else -> BrandLight
+    }
+    CompositionLocalProvider(LocalStatusColors provides status, LocalBrandColors provides brand) {
         MaterialTheme(colorScheme = colorScheme, typography = Typography(), content = content)
     }
 }

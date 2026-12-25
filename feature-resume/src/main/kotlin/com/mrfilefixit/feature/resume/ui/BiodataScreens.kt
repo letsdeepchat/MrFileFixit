@@ -36,7 +36,6 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
@@ -92,6 +91,7 @@ import com.mrfilefixit.core.domain.document.BorderStyle
 import com.mrfilefixit.core.domain.file.OutputFile
 import com.mrfilefixit.core.domain.job.JobState
 import com.mrfilefixit.core.ui.R as CoreR
+import com.mrfilefixit.core.ui.components.BrandButton
 import com.mrfilefixit.core.ui.components.CropBox
 import com.mrfilefixit.core.ui.components.ErrorCard
 import com.mrfilefixit.core.ui.components.JobProgressCard
@@ -647,7 +647,7 @@ private fun PhotoCropper(crop: BiodataPhotoCrop, busy: Boolean, actions: Biodata
         }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
-        Button(
+        BrandButton(
             onClick = { actions.onPhoto(BiodataPhotoEvent.Confirm) },
             enabled = !busy,
             modifier = Modifier
@@ -704,7 +704,7 @@ private fun BiodataExportBar(job: JobState<OutputFile>, actions: BiodataEditorAc
             JobProgressCard(job.progress, actions.onCancelExport)
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
-                Button(
+                BrandButton(
                     onClick = { actions.onExport(DocumentFormat.PDF) },
                     modifier = Modifier
                         .weight(1f)
@@ -742,7 +742,7 @@ private fun BiodataExportResult(output: OutputFile, actions: BiodataEditorAction
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
-            Button(
+            BrandButton(
                 onClick = { saver.launch(output.displayName) },
                 modifier = Modifier
                     .weight(1f)

@@ -16,9 +16,13 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
@@ -33,6 +37,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.findRootCoordinates
@@ -76,10 +81,12 @@ import com.mrfilefixit.app.support.SupportScreen
 import com.mrfilefixit.app.walkthrough.WalkthroughScreen
 import com.mrfilefixit.core.domain.recent.RecentFeature
 import com.mrfilefixit.core.ui.components.bounceOnChange
+import com.mrfilefixit.core.ui.components.brandSelectionPill
 import com.mrfilefixit.core.ui.navigation.InnerScreenTracker
 import com.mrfilefixit.core.ui.navigation.SwipePolicy
 import com.mrfilefixit.core.ui.navigation.SwipeableTabs
 import com.mrfilefixit.core.ui.share.findActivity
+import com.mrfilefixit.core.ui.theme.LocalBrandColors
 import com.mrfilefixit.feature.exam.ui.ExamListDetail
 import com.mrfilefixit.feature.image.ui.ImageRoute
 import com.mrfilefixit.feature.image.ui.ImageTab
@@ -190,6 +197,7 @@ fun MffApp(
                     navController.popBackStack(MainTabsRoute, inclusive = false)
                     scope.showTab(pagerState, tool.ordinal)
                 },
+                showSponsor = SUPPORT_ENABLED,
             )
         }
     }
@@ -231,6 +239,22 @@ private fun AppShell(
     val services = LocalRecentServices.current
     val feature = currentFeature(destination, selected)
     LaunchedEffect(feature) { services.onFeatureShown(feature) }
+    // The selected tab's pill is the brand blue + light pink blend (drawn by brandSelectionPill), so the bar's own
+    // indicator is transparent.
+    val brand = LocalBrandColors.current
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val navColors = NavigationSuiteDefaults.itemColors(
+        navigationBarItemColors = NavigationBarItemDefaults.colors(
+            indicatorColor = Color.Transparent,
+            selectedIconColor = brand.onBadge,
+            unselectedIconColor = muted,
+        ),
+        navigationRailItemColors = NavigationRailItemDefaults.colors(
+            indicatorColor = Color.Transparent,
+            selectedIconColor = brand.onBadge,
+            unselectedIconColor = muted,
+        ),
+    )
     NavigationSuiteScaffold(
         layoutType = layoutType,
         // Exposes test tags as resource ids so UiAutomator (Baseline Profile, Macrobenchmark) can find them.
@@ -258,9 +282,12 @@ private fun AppShell(
                         Icon(
                             top.icon,
                             contentDescription = description,
-                            modifier = Modifier.bounceOnChange(taps[top] ?: 0),
+                            modifier = Modifier
+                                .bounceOnChange(taps[top] ?: 0)
+                                .brandSelectionPill(selected == top),
                         )
                     },
+                    colors = navColors,
                     alwaysShowLabel = !compactLabels,
                     label = if (iconsOnly) {
                         null

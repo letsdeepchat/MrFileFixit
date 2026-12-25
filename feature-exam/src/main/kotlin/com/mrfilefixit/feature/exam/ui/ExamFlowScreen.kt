@@ -22,7 +22,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Compress
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Rotate90DegreesCw
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -50,6 +49,7 @@ import com.mrfilefixit.core.domain.exam.ExamProfile
 import com.mrfilefixit.core.domain.image.NormalizedRect
 import com.mrfilefixit.core.domain.job.JobState
 import com.mrfilefixit.core.ui.R as CoreR
+import com.mrfilefixit.core.ui.components.BrandButton
 import com.mrfilefixit.core.ui.components.CropBox
 import com.mrfilefixit.core.ui.components.ErrorCard
 import com.mrfilefixit.core.ui.components.ExamDisclaimerCard
@@ -381,7 +381,7 @@ private fun SlotCard(key: SlotKey, slot: SlotUiState, actions: ExamFlowActions, 
                             modifier = Modifier.padding(start = Dimens.SpaceXs),
                         )
                     }
-                    Button(onClick = {
+                    BrandButton(onClick = {
                         actions.onFix(key)
                     }, modifier = Modifier.heightIn(min = Dimens.MinTouchTarget)) {
                         Text(stringResource(R.string.exam_fix_button))
@@ -464,7 +464,7 @@ private fun ResultSection(key: SlotKey, slot: SlotUiState, actions: ExamFlowActi
     }
     if (result.image.padded) Text(stringResource(R.string.exam_padded_note), style = MaterialTheme.typography.bodySmall)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
-        Button(onClick = {
+        BrandButton(onClick = {
             saver.launch(file.displayName)
         }, modifier = Modifier.heightIn(min = Dimens.MinTouchTarget)) {
             Text(stringResource(if (slot.saved) R.string.exam_saved else CoreR.string.action_save))

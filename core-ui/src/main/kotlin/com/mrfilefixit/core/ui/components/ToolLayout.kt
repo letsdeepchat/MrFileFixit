@@ -33,7 +33,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.UploadFile
-import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -61,12 +60,14 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mrfilefixit.core.ui.R
 import com.mrfilefixit.core.ui.preview.FontScalePreviews
 import com.mrfilefixit.core.ui.preview.ThemePreviews
 import com.mrfilefixit.core.ui.theme.Dimens
+import com.mrfilefixit.core.ui.theme.LocalBrandColors
 import com.mrfilefixit.core.ui.theme.MffTheme
 
 /**
@@ -202,30 +203,38 @@ fun UploadDropZone(
 }
 
 /**
- * Round tinted container for a hero or empty-state icon. Decorative: the text next to it says what it is. Pass the
- * [pressSource] of the card it sits on to play the press animation when the card is tapped.
+ * Round container for a tool, feature or empty-state icon, filled with the brand blue + light pink blend
+ * ([LocalBrandColors]) and a high-contrast glyph. Decorative: the text next to it says what it is. Pass the
+ * [pressSource] of the card it sits on to play the press animation when the card is tapped. [size] defaults to the
+ * 56 dp card badge; rows use [Dimens.IconBadgeSmall].
  */
 @Composable
-fun IconBadge(icon: ImageVector, modifier: Modifier = Modifier, pressSource: InteractionSource? = null) {
+fun IconBadge(
+    icon: ImageVector,
+    modifier: Modifier = Modifier,
+    pressSource: InteractionSource? = null,
+    size: Dp = Dimens.IconBadge,
+) {
+    val brand = LocalBrandColors.current
     Box(
         modifier
-            .size(Dimens.IconBadge)
+            .size(size)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.primaryContainer),
+            .background(brand.badgeBrush),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             icon,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+            tint = brand.onBadge,
             modifier = if (pressSource != null) Modifier.pressBounce(pressSource) else Modifier,
         )
     }
 }
 
 /**
- * Full-width primary action in the brand blue: 52 dp tall, 12 dp corners, a subtle press animation. Grows with the
- * font instead of clipping. [icon] (Save, Share) plays the icon press animation.
+ * Full-width primary action: the shared [BrandButton] (brand blue + light pink), 52 dp tall, 12 dp corners, a subtle
+ * press animation. Grows with the font instead of clipping. [icon] (Save, Share) plays the icon press animation.
  */
 @Composable
 fun PrimaryActionButton(
@@ -236,15 +245,13 @@ fun PrimaryActionButton(
     icon: ImageVector? = null,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
-    Button(
+    BrandButton(
         onClick = onClick,
         enabled = enabled,
-        shape = RoundedCornerShape(Dimens.ButtonCorner),
         interactionSource = interactionSource,
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = Dimens.PrimaryButtonHeight)
-            .pressBounce(interactionSource, PressMotion.Subtle),
+            .heightIn(min = Dimens.PrimaryButtonHeight),
     ) {
         if (icon != null) {
             Icon(icon, contentDescription = null, modifier = Modifier.pressBounce(interactionSource))

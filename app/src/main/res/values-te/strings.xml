@@ -75,6 +75,15 @@
     <string name="walkthrough_pdf_body">PDFలను కంప్రెస్ చేయండి, కలపండి, విభజించండి, పేజీల క్రమం మార్చండి, పాస్‌వర్డ్ పెట్టండి లేదా ఫోటోలను PDFగా మార్చండి.</string>
     <string name="walkthrough_scan_title">కాగితపు పత్రాలను స్కాన్ చేయండి</string>
     <string name="walkthrough_scan_body">కెమెరాతో మార్క్‌షీట్ లేదా సర్టిఫికెట్‌ను స్పష్టమైన PDFగా చేయండి, లేదా అందులోని వచనాన్ని కాపీ చేయండి.</string>
+    <string name="walkthrough_back">వెనుకకు</string>
+    <string name="walkthrough_step_of">దశ %1$d / %2$d</string>
+    <string name="walkthrough_language_title">ఇంగ్లీష్ మరియు హిందీ మధ్య మార్చండి</string>
+    <string name="walkthrough_language_body">హోమ్ పైభాగంలో ఉన్న EN / हि బటన్‌ను నొక్కి, మొత్తం యాప్‌ను ఎప్పుడైనా ఇంగ్లీష్ మరియు హిందీ మధ్య మార్చవచ్చు. అదే మెనూలో తెలుగుతో సహా యాప్‌లోని ఇతర భాషలు కూడా ఉన్నాయి; సెట్టింగ్‌లలో కూడా ఇది ఉంది.</string>
+    <string name="walkthrough_privacy_title">మీ ఫైల్‌లు మీ ఫోన్‌లోనే ఉంటాయి</string>
+    <string name="walkthrough_privacy_body">ప్రతి ఫోటో, PDF మరియు స్కాన్ మీ ఫోన్‌లోనే ప్రాసెస్ అవుతాయి, ఏదీ అప్‌లోడ్ కాదు. యాప్‌కు ఇంటర్నెట్ అనుమతి లేదు, కాబట్టి మీ ఫైల్‌లను ఎక్కడికీ పంపకుండా Android స్వయంగా ఆపుతుంది.</string>
+    <string name="walkthrough_sponsor_title">స్పాన్సర్ అవ్వండి</string>
+    <string name="walkthrough_sponsor_body">స్పాన్సర్ చేయడం పూర్తిగా స్వచ్ఛందం; ఇది ఈ స్వతంత్ర యాప్‌ను ఉచితంగా, మెరుగవుతూ ఉండేలా సహాయపడుతుంది. స్పాన్సర్‌లకు అదనపు ఫీచర్‌లు, బ్యాడ్జ్‌లు లేదా ప్రయోజనాలు ఏవీ ఉండవు, వారి కోసం యాప్‌లో ఏదీ మారదు: ప్రతి యూజర్‌కూ అదే పూర్తి యాప్ లభిస్తుంది. ఇది “డెవలపర్‌కు మద్దతు ఇవ్వండి”లో ఉంది.</string>
+    <string name="language_switch_cd">భాష మార్చండి: ఇంగ్లీష్ లేదా హిందీ, ఇంకా మరిన్ని</string>
     <string name="settings_help_section">సహాయం మరియు అభిప్రాయం</string>
     <string name="settings_help_body">సాధారణ ప్రశ్నలకు సమాధానాలు</string>
     <string name="help_title">సహాయం మరియు ప్రశ్నలు</string>

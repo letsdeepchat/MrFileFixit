@@ -76,6 +76,15 @@
     <string name="walkthrough_pdf_body">PDF कंप्रेस करें, जोड़ें, अलग करें, पेजों का क्रम बदलें, पासवर्ड लगाएं या फ़ोटो से PDF बनाएं।</string>
     <string name="walkthrough_scan_title">काग़ज़ी दस्तावेज़ स्कैन करें</string>
     <string name="walkthrough_scan_body">कैमरे से मार्कशीट या सर्टिफ़िकेट की साफ़ PDF बनाएं, या उसका टेक्स्ट कॉपी करें।</string>
+    <string name="walkthrough_back">पीछे</string>
+    <string name="walkthrough_step_of">%2$d में से चरण %1$d</string>
+    <string name="walkthrough_language_title">अंग्रेज़ी और हिंदी के बीच बदलें</string>
+    <string name="walkthrough_language_body">होम पर सबसे ऊपर EN / हि बटन दबाकर पूरे ऐप को कभी भी अंग्रेज़ी और हिंदी के बीच बदलें। उसी मेन्यू में ऐप की बाकी भाषाएं भी हैं, और यह सेटिंग्स में भी मिलता है।</string>
+    <string name="walkthrough_privacy_title">आपकी फ़ाइलें आपके फ़ोन पर ही रहती हैं</string>
+    <string name="walkthrough_privacy_body">हर फ़ोटो, PDF और स्कैन आपके फ़ोन पर ही प्रोसेस होता है, कुछ भी अपलोड नहीं होता। ऐप के पास इंटरनेट की अनुमति नहीं है, इसलिए Android खुद इसे आपकी फ़ाइलें कहीं भेजने से रोकता है।</string>
+    <string name="walkthrough_sponsor_title">स्पॉन्सर बनें</string>
+    <string name="walkthrough_sponsor_body">स्पॉन्सर करना पूरी तरह स्वैच्छिक है और इससे यह स्वतंत्र ऐप मुफ़्त रहता है और बेहतर होता रहता है। स्पॉन्सर को कोई अतिरिक्त फ़ीचर, बैज या फ़ायदा नहीं मिलता, और उनके लिए ऐप में कुछ नहीं बदलता: हर यूज़र को बिल्कुल वही पूरा ऐप मिलता है। यह “डेवलपर का सहयोग करें” में मिलेगा।</string>
+    <string name="language_switch_cd">भाषा बदलें: अंग्रेज़ी या हिंदी, और भी</string>
     <string name="settings_help_section">मदद और फ़ीडबैक</string>
     <string name="settings_help_body">आम सवालों के जवाब</string>
     <string name="help_title">मदद और सवाल-जवाब</string>
