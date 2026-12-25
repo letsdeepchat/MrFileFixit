@@ -9,8 +9,6 @@
     <string name="nav_image">Image tools</string>
     <string name="nav_scan">Scan</string>
     <string name="nav_resume">Resume &amp; Biodata</string>
-    <string name="nav_resume_short">Resume</string>
-    <string name="nav_exam_short">Exams</string>
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">Images</string>
     <string name="nav_settings">Settings</string>
@@ -111,7 +109,7 @@
     <string name="help_contact_body">Open our page on Google Play. The developer\'s contact details are listed there.</string>
     <string name="help_contact_button">Open Google Play</string>
     <string name="faq_saved_q">Where are my saved files?</string>
-    <string name="faq_saved_a">In the folder you choose when you tap Save, for example Downloads. Share sends the result straight to another app instead.</string>
+    <string name="faq_saved_a">On Android 10 and newer, Save puts the file in Download/Mr File Fixit. On older phones you choose the folder. Recent changes on Home shows where each file went. Share sends the result straight to another app instead.</string>
     <string name="faq_upload_q">Are my files uploaded?</string>
     <string name="faq_upload_a">No. The app has no internet permission. Your files are processed on your phone and are never uploaded.</string>
     <string name="faq_rejected_q">The form rejects my photo. What can I do?</string>
@@ -122,4 +120,98 @@
     <string name="faq_open_a">If a PDF has a password, unlock it in PDF tools first. Files over 50 MB and damaged files cannot be opened, so try downloading the file again.</string>
     <string name="faq_scan_q">The scanner does not start</string>
     <string name="faq_scan_a">The scanner is part of Google Play services, which may need internet the first time to get it ready. Update Google Play services and try again, or use Quick photo.</string>
+    <!-- Navigation: five tabs, More holds Resume, Exams, Support and Help -->
+    <string name="nav_more">More</string>
+    <!-- Recent Changes (Home, history, reopened file) -->
+    <string name="home_recent_title">Recent changes</string>
+    <string name="home_recent_more">More</string>
+    <string name="home_recent_empty">No recent files yet. Your latest edits, scans and PDFs will appear here.</string>
+    <string name="recent_title">Recent changes</string>
+    <string name="recent_history_empty">Nothing here yet. Files you save or share will appear here.</string>
+    <string name="recent_clear">Clear all</string>
+    <string name="recent_clear_title">Clear recent changes?</string>
+    <string name="recent_clear_body">This removes the list and the private copies kept inside the app. Files you saved to your folders stay where they are.</string>
+    <string name="recent_clear_confirm">Clear</string>
+    <string name="recent_cancel">Cancel</string>
+    <string name="recent_just_now">Just now</string>
+    <string name="recent_today">Today, %1$s</string>
+    <string name="recent_saved">Saved</string>
+    <string name="recent_shared">Shared</string>
+    <!-- File format, Saved or Shared, and when, e.g. "PDF · Saved · 2 min ago". -->
+    <string name="recent_meta">%1$s · %2$s · %3$s</string>
+    <!-- The tool, then where the file is, e.g. "Image tools · In Download/Mr File Fixit". -->
+    <string name="recent_feature_place">%1$s · %2$s</string>
+    <string name="recent_where_folder">In %1$s</string>
+    <string name="recent_where_picked">In the folder you chose</string>
+    <string name="recent_where_shared">Shared, not saved to a folder</string>
+    <string name="recent_feature_ocr">Text recognition</string>
+    <string name="recent_missing_title">File not available</string>
+    <string name="recent_missing_body">This file is no longer available on this device. It may have been moved or deleted.</string>
+    <string name="recent_remove">Remove from recent changes</string>
+    <string name="recent_save_again">Save again</string>
+    <string name="recent_open_with">Open with</string>
+    <string name="recent_edit_image">Edit in Image tools</string>
+    <string name="recent_edit_pdf">Edit in PDF tools</string>
+    <string name="recent_extract_text">Extract text</string>
+    <string name="recent_preview_unavailable">No preview for this file type. Tap Open with to view it in another app.</string>
+    <string name="recent_open_failed">No app on this phone can open this file.</string>
+    <string name="saved_to_folder">Saved to %1$s</string>
+    <string name="saved_open">Open</string>
+    <string name="saved_share">Share</string>
+    <!-- More tab -->
+    <string name="more_title">More</string>
+    <string name="more_tools">Tools</string>
+    <string name="more_files">Your files</string>
+    <string name="more_support_help">Support and help</string>
+    <string name="more_recent_body">Everything you saved or shared lately</string>
+    <string name="more_folder_title">Saved files folder</string>
+    <string name="more_folder_body">Files you save go to %1$s. Open it in your Files app.</string>
+    <string name="more_folder_body_legacy">On this Android version you choose the folder each time you save.</string>
+    <string name="more_support_body">Optional support, and becoming a sponsor</string>
+    <string name="more_help_body">Answers to common questions and the walkthrough</string>
+    <string name="more_settings_body">Theme, language and privacy</string>
+    <!-- Become a Sponsor -->
+    <string name="support_sponsor_title">Become a sponsor</string>
+    <string name="support_sponsor_body">Organisations and supporters can help fund ongoing free development and be credited here.</string>
+    <string name="support_sponsor_button">Become a sponsor</string>
+    <string name="sponsors_title">Sponsors</string>
+    <string name="sponsors_empty">Be the first sponsor.</string>
+    <string name="sponsors_featured">Sponsored by</string>
+    <string name="sponsor_title">Become a sponsor</string>
+    <string name="sponsor_mission">Mr File Fixit stays free for everyone, with no ads, no premium and no sign-in. Sponsorship helps pay for its ongoing development.</string>
+    <string name="sponsor_tier_community">Community Sponsor</string>
+    <string name="sponsor_tier_featured">Featured Annual Sponsor</string>
+    <string name="sponsor_quarterly">Quarterly (3 months)</string>
+    <string name="sponsor_annual">Annual (12 months)</string>
+    <string name="sponsor_includes">Included</string>
+    <string name="sponsor_excludes">Not included</string>
+    <string name="sponsor_benefit_name">Your name or brand as a text credit in the Sponsors section of Support the developer</string>
+    <string name="sponsor_benefit_featured">A prominent \"Sponsored by\" credit with your name and logo in the Sponsors section</string>
+    <string name="sponsor_benefit_duration">Shown for the agreed period only</string>
+    <string name="sponsor_not_features">No extra or hidden features, no ad changes, no early or exclusive access</string>
+    <string name="sponsor_not_control">No say over features, the roadmap or editorial decisions</string>
+    <string name="sponsor_not_data">No access to any user data</string>
+    <string name="sponsor_notice_title">Compliance and independence</string>
+    <string name="sponsor_notice_voluntary">Sponsorship is strictly voluntary.</string>
+    <string name="sponsor_notice_no_features">It does not unlock hidden or premium features, remove ads for anyone or give sponsors any advantage in the app. Every user gets exactly the same app.</string>
+    <string name="sponsor_notice_no_control">Sponsors get no editorial control, no roadmap authority and no access to user data.</string>
+    <string name="sponsor_contact_title">Contact to sponsor</string>
+    <string name="sponsor_contact_body">Write to the developer to choose a tier. Everything is arranged by email, outside the app.</string>
+    <string name="sponsor_contact_button">Contact to sponsor</string>
+    <string name="sponsor_copy_email">Copy email</string>
+    <string name="sponsor_email_copied">Email address copied</string>
+    <string name="sponsor_no_email_app">No email app found. The address was copied instead.</string>
+    <!-- Help: sponsorship and privacy -->
+    <string name="help_sponsor_section">Sponsorship and privacy</string>
+    <string name="faq_sponsor_q">How can I become a sponsor?</string>
+    <string name="faq_sponsor_a">There are two voluntary tiers: %1$s for a quarterly acknowledgment, and %2$s for an annual featured credit with your logo, both inside Support the developer. Write to the developer at:</string>
+    <string name="faq_sponsor_tiers_button">See the sponsorship tiers</string>
+    <string name="faq_sponsor_receive_q">What do sponsors receive, and what not?</string>
+    <string name="faq_sponsor_receive_a">Sponsors receive public recognition in the app for the agreed period only. They do not get extra features, priority access or locked features, and they have no control over features, the roadmap or editorial decisions.</string>
+    <string name="faq_paid_q">Is Mr File Fixit becoming a paid app?</string>
+    <string name="faq_paid_a">No. The app stays free for everyone, and every user gets exactly the same features whether or not they support or sponsor the developer.</string>
+    <string name="faq_privacy_q">How is my data and privacy protected?</string>
+    <string name="faq_privacy_a">Your files are processed on your phone and never uploaded. The app has no internet permission, so Android itself stops it from sending anything. Recent changes keeps private copies of your latest saved or shared files inside the app only, and you can clear them at any time. Sponsorship or support never buys access to your documents, scans, images, PDFs or personal data, and never changes these safeguards for anyone.</string>
+    <string name="privacy_recent_title">Recent changes stay on your phone</string>
+    <string name="privacy_recent_body">The app keeps private copies of your latest saved or shared files (up to %1$d) so you can reopen them. They are never uploaded or backed up, and Clear all in Recent changes removes them.</string>
 </resources>

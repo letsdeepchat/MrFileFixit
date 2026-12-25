@@ -161,12 +161,7 @@ internal class SafFileRepository @Inject constructor(
         return dir.isDirectory && dir.path.startsWith(root.path + File.separator)
     }
 
-    /** Resolves [output] only if it really lives in our job cache (defence against path tricks). */
-    private fun jobFile(output: OutputFile): File? {
-        val root = File(context.cacheDir, CacheTempFileStore.JOBS_DIR).canonicalFile
-        val file = File(output.path).canonicalFile
-        return file.takeIf { it.isFile && it.path.startsWith(root.path + File.separator) }
-    }
+    private fun jobFile(output: OutputFile): File? = context.jobFileOf(output)
 
     private companion object {
         val PROJECTION = arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE)

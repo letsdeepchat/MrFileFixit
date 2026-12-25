@@ -6,10 +6,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mrfilefixit.app.locale.AppLocale
 import com.mrfilefixit.app.navigation.MffApp
+import com.mrfilefixit.app.recent.LocalRecentServices
+import com.mrfilefixit.app.theme.ThemeBoot
 import com.mrfilefixit.core.ui.theme.MffTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
@@ -25,18 +29,27 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // The theme shown last time (Light on a fresh install) until the saved settings are read, so the first frame
+        // is already in the right theme and nothing flashes.
+        val bootTheme = ThemeBoot.read(this)
+        ThemeBoot.paintWindow(this, bootTheme)
         enableEdgeToEdge()
         setContent {
             val prefs by viewModel.preferences.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
-            MffTheme(themeMode = prefs.themeMode, dynamicColor = prefs.dynamicColor) {
+            val loaded by viewModel.preferencesLoaded.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
+            val themeMode = if (loaded) prefs.themeMode else bootTheme
+            LaunchedEffect(loaded, themeMode) { if (loaded) ThemeBoot.remember(applicationContext, themeMode) }
+            MffTheme(themeMode = themeMode, dynamicColor = prefs.dynamicColor) {
                 val showWalkthrough by viewModel.showWalkthrough.collectAsStateWithLifecycle()
                 val ratingPromptDue by viewModel.ratingPromptDue.collectAsStateWithLifecycle()
-                MffApp(
-                    firstRun = showWalkthrough,
-                    onWalkthroughDone = viewModel::finishWalkthrough,
-                    ratingPromptDue = ratingPromptDue,
-                    onRatingAnswered = viewModel::ratingPromptAnswered,
-                )
+                CompositionLocalProvider(LocalRecentServices provides viewModel) {
+                    MffApp(
+                        firstRun = showWalkthrough,
+                        onWalkthroughDone = viewModel::finishWalkthrough,
+                        ratingPromptDue = ratingPromptDue,
+                        onRatingAnswered = viewModel::ratingPromptAnswered,
+                    )
+                }
             }
         }
     }

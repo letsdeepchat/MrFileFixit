@@ -13,8 +13,17 @@ internal fun MacrobenchmarkScope.visitTopLevelScreens() {
     // A fresh install opens with the walkthrough on top of Home.
     device.wait(Until.findObject(By.res("walkthrough_skip")), WALKTHROUGH_TIMEOUT_MS)?.click()
     device.wait(Until.hasObject(By.res("home")), TIMEOUT_MS)
-    listOf("nav_scan", "nav_image", "nav_pdf", "nav_resume", "nav_exam", "nav_home").forEach { tag ->
+    listOf("nav_scan", "nav_image", "nav_pdf", "nav_more").forEach { tag ->
         device.findObject(By.res(tag))?.click()
         device.waitForIdle()
     }
+    // Resume and Exams open from More since the bottom bar has five tabs.
+    listOf("more_resume", "more_exams").forEach { tag ->
+        device.wait(Until.findObject(By.res(tag)), TIMEOUT_MS)?.click()
+        device.waitForIdle()
+        device.pressBack()
+        device.waitForIdle()
+    }
+    device.findObject(By.res("nav_home"))?.click()
+    device.waitForIdle()
 }

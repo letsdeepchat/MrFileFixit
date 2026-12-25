@@ -106,6 +106,7 @@ import com.mrfilefixit.core.ui.components.windowHeight
 import com.mrfilefixit.core.ui.format.formatBytes
 import com.mrfilefixit.core.ui.permission.rememberPhotoAccess
 import com.mrfilefixit.core.ui.preview.AllPreviews
+import com.mrfilefixit.core.ui.save.rememberSaveLauncher
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
 import com.mrfilefixit.feature.resume.R
@@ -724,7 +725,7 @@ private fun BiodataExportBar(job: JobState<OutputFile>, actions: BiodataEditorAc
 
 @Composable
 private fun BiodataExportResult(output: OutputFile, actions: BiodataEditorActions, modifier: Modifier) {
-    val saver = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(output.mimeType)) { uri ->
+    val saver = rememberSaveLauncher(output.mimeType) { uri ->
         if (uri != null) actions.onSave(uri.toString())
     }
     val isPdf = output.mimeType == DocumentFormat.PDF.mimeType

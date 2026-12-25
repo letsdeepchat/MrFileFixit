@@ -7,8 +7,6 @@
     <string name="nav_image">Herramientas de imagen</string>
     <string name="nav_scan">Escanear</string>
     <string name="nav_resume">Currículum y biodata</string>
-    <string name="nav_resume_short">Currículum</string>
-    <string name="nav_exam_short">Exámenes</string>
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">Imágenes</string>
     <string name="nav_settings">Ajustes</string>
@@ -87,7 +85,7 @@
     <string name="help_contact_body">Abre nuestra página en Google Play. Allí figuran los datos de contacto del desarrollador.</string>
     <string name="help_contact_button">Abrir Google Play</string>
     <string name="faq_saved_q">¿Dónde están mis archivos guardados?</string>
-    <string name="faq_saved_a">En la carpeta que eliges al tocar Guardar, por ejemplo Downloads. En cambio, Compartir envía el resultado directamente a otra app.</string>
+    <string name="faq_saved_a">En Android 10 o posterior, Guardar pone el archivo en Download/Mr File Fixit. En teléfonos más antiguos eliges la carpeta. Cambios recientes en Inicio muestra dónde fue cada archivo. En cambio, Compartir envía el resultado directamente a otra app.</string>
     <string name="faq_upload_q">¿Se suben mis archivos?</string>
     <string name="faq_upload_a">No. La app no tiene permiso de internet. Tus archivos se procesan en tu teléfono y nunca se suben.</string>
     <string name="faq_rejected_q">El formulario rechaza mi foto. ¿Qué puedo hacer?</string>
@@ -98,4 +96,98 @@
     <string name="faq_open_a">Si un PDF tiene contraseña, desbloquéalo primero en Herramientas PDF. Los archivos de más de 50 MB y los dañados no se pueden abrir, así que prueba a descargarlo de nuevo.</string>
     <string name="faq_scan_q">El escáner no se inicia</string>
     <string name="faq_scan_a">El escáner forma parte de los Servicios de Google Play, que pueden necesitar internet la primera vez para prepararlo. Actualiza los Servicios de Google Play e inténtalo de nuevo, o usa Foto rápida.</string>
+    <!-- Navigation: five tabs, More holds Resume, Exams, Support and Help -->
+    <string name="nav_more">Más</string>
+    <!-- Recent Changes (Home, history, reopened file) -->
+    <string name="home_recent_title">Cambios recientes</string>
+    <string name="home_recent_more">Ver más</string>
+    <string name="home_recent_empty">Aún no hay archivos recientes. Tus últimas ediciones, escaneos y PDF aparecerán aquí.</string>
+    <string name="recent_title">Cambios recientes</string>
+    <string name="recent_history_empty">Aún no hay nada. Los archivos que guardes o compartas aparecerán aquí.</string>
+    <string name="recent_clear">Borrar todo</string>
+    <string name="recent_clear_title">¿Borrar los cambios recientes?</string>
+    <string name="recent_clear_body">Se borran la lista y las copias privadas guardadas dentro de la app. Los archivos que guardaste en tus carpetas se quedan donde están.</string>
+    <string name="recent_clear_confirm">Borrar</string>
+    <string name="recent_cancel">Cancelar</string>
+    <string name="recent_just_now">Ahora mismo</string>
+    <string name="recent_today">Hoy, %1$s</string>
+    <string name="recent_saved">Guardado</string>
+    <string name="recent_shared">Compartido</string>
+    <!-- File format, Saved or Shared, and when, e.g. "PDF · Saved · 2 min ago". -->
+    <string name="recent_meta">%1$s · %2$s · %3$s</string>
+    <!-- The tool, then where the file is, e.g. "Image tools · In Download/Mr File Fixit". -->
+    <string name="recent_feature_place">%1$s · %2$s</string>
+    <string name="recent_where_folder">En %1$s</string>
+    <string name="recent_where_picked">En la carpeta que elegiste</string>
+    <string name="recent_where_shared">Compartido, sin guardar en una carpeta</string>
+    <string name="recent_feature_ocr">Reconocimiento de texto</string>
+    <string name="recent_missing_title">Archivo no disponible</string>
+    <string name="recent_missing_body">Este archivo ya no está disponible en este dispositivo. Puede que se haya movido o eliminado.</string>
+    <string name="recent_remove">Quitar de cambios recientes</string>
+    <string name="recent_save_again">Guardar de nuevo</string>
+    <string name="recent_open_with">Abrir con</string>
+    <string name="recent_edit_image">Editar en herramientas de imagen</string>
+    <string name="recent_edit_pdf">Editar en herramientas PDF</string>
+    <string name="recent_extract_text">Extraer texto</string>
+    <string name="recent_preview_unavailable">No hay vista previa para este tipo de archivo. Toca Abrir con para verlo en otra app.</string>
+    <string name="recent_open_failed">Ninguna app de este teléfono puede abrir este archivo.</string>
+    <string name="saved_to_folder">Guardado en %1$s</string>
+    <string name="saved_open">Abrir</string>
+    <string name="saved_share">Compartir</string>
+    <!-- More tab -->
+    <string name="more_title">Más</string>
+    <string name="more_tools">Herramientas</string>
+    <string name="more_files">Tus archivos</string>
+    <string name="more_support_help">Apoyo y ayuda</string>
+    <string name="more_recent_body">Todo lo que guardaste o compartiste últimamente</string>
+    <string name="more_folder_title">Carpeta de archivos guardados</string>
+    <string name="more_folder_body">Los archivos que guardas van a %1$s. Ábrela en tu app de archivos.</string>
+    <string name="more_folder_body_legacy">En esta versión de Android eliges la carpeta cada vez que guardas.</string>
+    <string name="more_support_body">Apoyo opcional y patrocinio</string>
+    <string name="more_help_body">Respuestas a preguntas frecuentes y el recorrido</string>
+    <string name="more_settings_body">Tema, idioma y privacidad</string>
+    <!-- Become a Sponsor -->
+    <string name="support_sponsor_title">Hazte patrocinador</string>
+    <string name="support_sponsor_body">Organizaciones y simpatizantes pueden ayudar a financiar el desarrollo gratuito y aparecer aquí.</string>
+    <string name="support_sponsor_button">Hazte patrocinador</string>
+    <string name="sponsors_title">Patrocinadores</string>
+    <string name="sponsors_empty">Sé el primer patrocinador.</string>
+    <string name="sponsors_featured">Patrocinado por</string>
+    <string name="sponsor_title">Hazte patrocinador</string>
+    <string name="sponsor_mission">Mr File Fixit sigue siendo gratis para todos, sin anuncios, sin premium y sin registro. El patrocinio ayuda a pagar su desarrollo continuo.</string>
+    <string name="sponsor_tier_community">Patrocinador comunitario</string>
+    <string name="sponsor_tier_featured">Patrocinador anual destacado</string>
+    <string name="sponsor_quarterly">Trimestral (3 meses)</string>
+    <string name="sponsor_annual">Anual (12 meses)</string>
+    <string name="sponsor_includes">Incluido</string>
+    <string name="sponsor_excludes">No incluido</string>
+    <string name="sponsor_benefit_name">Tu nombre o marca como texto en la sección Patrocinadores de Apoya al desarrollador</string>
+    <string name="sponsor_benefit_featured">Un crédito destacado \"Patrocinado por\" con tu nombre y logotipo en la sección Patrocinadores</string>
+    <string name="sponsor_benefit_duration">Se muestra solo durante el periodo acordado</string>
+    <string name="sponsor_not_features">Sin funciones extra u ocultas, sin cambios en anuncios, sin acceso anticipado o exclusivo</string>
+    <string name="sponsor_not_control">Sin voz sobre funciones, la hoja de ruta o decisiones editoriales</string>
+    <string name="sponsor_not_data">Sin acceso a datos de ningún usuario</string>
+    <string name="sponsor_notice_title">Cumplimiento e independencia</string>
+    <string name="sponsor_notice_voluntary">El patrocinio es estrictamente voluntario.</string>
+    <string name="sponsor_notice_no_features">No desbloquea funciones ocultas o premium, no quita anuncios a nadie ni da ventajas a los patrocinadores en la app. Todos reciben exactamente la misma app.</string>
+    <string name="sponsor_notice_no_control">Los patrocinadores no tienen control editorial, autoridad sobre la hoja de ruta ni acceso a datos de usuarios.</string>
+    <string name="sponsor_contact_title">Contactar para patrocinar</string>
+    <string name="sponsor_contact_body">Escribe al desarrollador para elegir un nivel. Todo se acuerda por correo, fuera de la app.</string>
+    <string name="sponsor_contact_button">Contactar para patrocinar</string>
+    <string name="sponsor_copy_email">Copiar correo</string>
+    <string name="sponsor_email_copied">Dirección de correo copiada</string>
+    <string name="sponsor_no_email_app">No se encontró una app de correo. Se copió la dirección.</string>
+    <!-- Help: sponsorship and privacy -->
+    <string name="help_sponsor_section">Patrocinio y privacidad</string>
+    <string name="faq_sponsor_q">¿Cómo puedo ser patrocinador?</string>
+    <string name="faq_sponsor_a">Hay dos niveles voluntarios: %1$s por un reconocimiento trimestral y %2$s por un crédito anual destacado con tu logotipo, ambos en Apoya al desarrollador. Escribe al desarrollador a:</string>
+    <string name="faq_sponsor_tiers_button">Ver los niveles de patrocinio</string>
+    <string name="faq_sponsor_receive_q">¿Qué reciben los patrocinadores y qué no?</string>
+    <string name="faq_sponsor_receive_a">Los patrocinadores reciben reconocimiento público en la app solo durante el periodo acordado. No obtienen funciones extra, acceso prioritario ni funciones bloqueadas, y no tienen control sobre funciones, la hoja de ruta ni decisiones editoriales.</string>
+    <string name="faq_paid_q">¿Mr File Fixit va a ser de pago?</string>
+    <string name="faq_paid_a">No. La app sigue siendo gratis para todos y cada usuario recibe exactamente las mismas funciones, apoye o patrocine al desarrollador o no.</string>
+    <string name="faq_privacy_q">¿Cómo se protegen mis datos y mi privacidad?</string>
+    <string name="faq_privacy_a">Tus archivos se procesan en tu teléfono y nunca se suben. La app no tiene permiso de internet, así que el propio Android le impide enviar nada. Cambios recientes guarda copias privadas de tus últimos archivos guardados o compartidos solo dentro de la app, y puedes borrarlas cuando quieras. Ni el patrocinio ni el apoyo dan acceso a tus documentos, escaneos, imágenes, PDF o datos personales, y nunca cambian estas garantías para nadie.</string>
+    <string name="privacy_recent_title">Los cambios recientes se quedan en tu teléfono</string>
+    <string name="privacy_recent_body">La app guarda una copia privada de tus últimos %1$d archivos guardados o compartidos para que puedas volver a abrirlos. Nunca se suben ni se copian en la nube, y Borrar todo en Cambios recientes los elimina.</string>
 </resources>

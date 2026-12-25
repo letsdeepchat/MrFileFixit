@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.mrfilefixit.core.domain.prefs.DEFAULT_THEME_MODE
 import com.mrfilefixit.core.domain.prefs.RatingState
 import com.mrfilefixit.core.domain.prefs.ThemeMode
 import com.mrfilefixit.core.domain.prefs.UserPreferences
@@ -41,8 +42,8 @@ internal class DataStoreUserPreferences @Inject constructor(
 
     override val preferences: Flow<UserPreferences> = store.data.map { p ->
         UserPreferences(
-            themeMode = p[Keys.THEME]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.SYSTEM,
-            dynamicColor = p[Keys.DYNAMIC_COLOR] ?: true,
+            themeMode = p[Keys.THEME]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: DEFAULT_THEME_MODE,
+            dynamicColor = p[Keys.DYNAMIC_COLOR] ?: false,
             keepMetadata = p[Keys.KEEP_METADATA] ?: false,
             examDisclaimerAcknowledged = p[Keys.DISCLAIMER] ?: false,
             walkthroughSeen = p[Keys.WALKTHROUGH_SEEN] ?: false,

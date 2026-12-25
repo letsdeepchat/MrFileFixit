@@ -43,10 +43,16 @@ import kotlinx.serialization.Serializable
 
 /**
  * PDF tools. [tool] opens one tool directly (by [PdfTool] name) and [minKb]/[maxKb] give it a size
- * target, e.g. when the exam screen sends a certificate to Compress.
+ * target, e.g. when the exam screen sends a certificate to Compress. [uris] are loaded into the first tool opened
+ * (a file reopened from Recent Changes).
  */
 @Serializable
-data class PdfRoute(val tool: String? = null, val minKb: Int? = null, val maxKb: Int? = null)
+data class PdfRoute(
+    val tool: String? = null,
+    val minKb: Int? = null,
+    val maxKb: Int? = null,
+    val uris: List<String> = emptyList(),
+)
 
 /** PDF tools opened on their own screen (from an exam), with [onExit] as the tool list's back button. */
 fun NavGraphBuilder.pdfScreen(onOpenOcr: () -> Unit = {}, onExit: () -> Unit = {}) {
@@ -116,6 +122,7 @@ fun PdfListDetail(
                         // The size target only applies to the tool it was sent to.
                         sizeTarget = sizeTarget.takeIf { selected.name == route.tool },
                         onBack = back.takeIf { singlePane },
+                        initialUris = route.uris,
                     )
                 }
             }
@@ -124,11 +131,20 @@ fun PdfListDetail(
 }
 
 @Composable
-private fun PdfToolRoute(tool: PdfTool, sizeTarget: KbTarget?, onBack: (() -> Unit)?) {
+private fun PdfToolRoute(
+    tool: PdfTool,
+    sizeTarget: KbTarget?,
+    onBack: (() -> Unit)?,
+    initialUris: List<String> = emptyList(),
+) {
     val viewModel = hiltViewModel<PdfToolViewModel, PdfToolViewModel.Factory>(key = "${tool.name}-$sizeTarget") {
         it.create(tool, sizeTarget)
     }
     val state by viewModel.state.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
+    // A file handed over on opening (Recent Changes) goes into the tool once, if nothing is loaded yet.
+    LaunchedEffect(viewModel, initialUris) {
+        if (initialUris.isNotEmpty() && viewModel.state.value.files.isEmpty()) viewModel.onFilesPicked(initialUris)
+    }
     val context = LocalContext.current
     val snackbar = remember { SnackbarHostState() }
     val chooser = stringResource(CoreR.string.share_chooser_title)

@@ -77,6 +77,7 @@ import com.mrfilefixit.core.ui.components.CropBox
 import com.mrfilefixit.core.ui.components.ErrorCard
 import com.mrfilefixit.core.ui.components.JobProgressCard
 import com.mrfilefixit.core.ui.components.PdfPagesColumn
+import com.mrfilefixit.core.ui.components.RevealLastItemWhenReady
 import com.mrfilefixit.core.ui.components.SectionCard
 import com.mrfilefixit.core.ui.components.SectionHeader
 import com.mrfilefixit.core.ui.components.SegmentedChoice
@@ -86,6 +87,7 @@ import com.mrfilefixit.core.ui.components.windowHeight
 import com.mrfilefixit.core.ui.format.formatBytes
 import com.mrfilefixit.core.ui.permission.rememberPhotoAccess
 import com.mrfilefixit.core.ui.preview.AllPreviews
+import com.mrfilefixit.core.ui.save.rememberSaveLauncher
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
 import com.mrfilefixit.feature.resume.R
@@ -118,6 +120,8 @@ internal fun ResumeEditorScreen(
     val resume = state.resume ?: return
     val template = remember(resume.templateId) { ResumeTemplates.byId(resume.templateId) }
     val listState = rememberLazyListState()
+    // A finished export is the last item: bring it into view so Save and Share are right there.
+    RevealLastItemWhenReady(listState, (state.export as? JobState.Success)?.value?.path)
     // Export is tapped at the bottom of the screen while the result card sits far down the list, so the list
     // scrolls to the result (or the error) once, the moment it arrives.
     val outcomeKey = when (val job = state.export) {
@@ -492,7 +496,7 @@ private fun ExportBar(job: JobState<OutputFile>, actions: ResumeEditorActions) {
 
 @Composable
 private fun ExportResult(output: OutputFile, actions: ResumeEditorActions, modifier: Modifier = Modifier) {
-    val saver = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(output.mimeType)) { uri ->
+    val saver = rememberSaveLauncher(output.mimeType) { uri ->
         if (uri != null) actions.onSave(uri.toString())
     }
     val isPdf = output.mimeType == DocumentFormat.PDF.mimeType

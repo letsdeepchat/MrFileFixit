@@ -7,18 +7,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Handshake
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
@@ -40,6 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import com.mrfilefixit.app.R
 import com.mrfilefixit.core.domain.support.Donation
+import com.mrfilefixit.core.ui.components.PrimaryActionButton
 import com.mrfilefixit.core.ui.components.SectionCard
 import com.mrfilefixit.core.ui.components.ToolScaffold
 import com.mrfilefixit.core.ui.theme.Dimens
@@ -51,7 +50,7 @@ import kotlinx.coroutines.launch
  * stays free and unlocked whether or not anyone supports.
  */
 @Composable
-fun SupportScreen(onBack: () -> Unit) {
+fun SupportScreen(onBack: () -> Unit, onBecomeSponsor: () -> Unit = {}) {
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     val say: (String) -> Unit = { message -> scope.launch { snackbar.showSnackbar(message) } }
@@ -85,6 +84,20 @@ fun SupportScreen(onBack: () -> Unit) {
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.testTag("support_free_note"),
                 )
+                SectionCard(Modifier.fillMaxWidth().testTag("support_sponsor")) {
+                    Text(
+                        stringResource(R.string.support_sponsor_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    Text(stringResource(R.string.support_sponsor_body), style = MaterialTheme.typography.bodyMedium)
+                    PrimaryActionButton(
+                        text = stringResource(R.string.support_sponsor_button),
+                        onClick = onBecomeSponsor,
+                        icon = Icons.Filled.Handshake,
+                        modifier = Modifier.testTag("support_become_sponsor"),
+                    )
+                }
                 CopyCard(
                     title = stringResource(R.string.support_upi_title),
                     idLabel = stringResource(R.string.support_upi_id_label),
@@ -117,6 +130,7 @@ fun SupportScreen(onBack: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                SponsorsCard(Modifier.fillMaxWidth())
                 Text(
                     stringResource(R.string.support_thanks),
                     style = MaterialTheme.typography.titleSmall,
@@ -162,7 +176,8 @@ private fun CopyCard(
                 )
             }
         }
-        Button(
+        PrimaryActionButton(
+            text = buttonLabel,
             onClick = {
                 scope.launch {
                     clipboard.setClipEntry(ClipEntry(plainClip(clipLabel, id)))
@@ -170,15 +185,9 @@ private fun CopyCard(
                     say(copiedMessage)
                 }
             },
-            shape = RoundedCornerShape(Dimens.ButtonCorner),
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = Dimens.PrimaryButtonHeight)
-                .testTag("support_copy_$tag"),
-        ) {
-            Icon(Icons.Filled.ContentCopy, contentDescription = null)
-            Text(buttonLabel, Modifier.padding(start = Dimens.SpaceS))
-        }
+            icon = Icons.Filled.ContentCopy,
+            modifier = Modifier.testTag("support_copy_$tag"),
+        )
     }
 }
 

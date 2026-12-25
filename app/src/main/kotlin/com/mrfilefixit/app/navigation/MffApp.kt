@@ -11,6 +11,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.DocumentScanner
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.PictureAsPdf
@@ -22,12 +23,15 @@ import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.boundsInWindow
@@ -52,16 +56,26 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import androidx.window.core.layout.WindowSizeClass
 import com.mrfilefixit.app.BuildConfig
 import com.mrfilefixit.app.R
 import com.mrfilefixit.app.help.HelpScreen
 import com.mrfilefixit.app.home.HomeScreen
+import com.mrfilefixit.app.home.HomeTool
+import com.mrfilefixit.app.more.MoreScreen
 import com.mrfilefixit.app.rating.RatingDialog
 import com.mrfilefixit.app.rating.openPlayListing
+import com.mrfilefixit.app.recent.LocalRecentServices
+import com.mrfilefixit.app.recent.RecentFileScreen
+import com.mrfilefixit.app.recent.RecentHistoryScreen
+import com.mrfilefixit.app.recent.SavedFileSnackbar
 import com.mrfilefixit.app.settings.SettingsScreen
+import com.mrfilefixit.app.support.SponsorScreen
 import com.mrfilefixit.app.support.SupportScreen
 import com.mrfilefixit.app.walkthrough.WalkthroughScreen
+import com.mrfilefixit.core.domain.recent.RecentFeature
+import com.mrfilefixit.core.ui.components.bounceOnChange
 import com.mrfilefixit.core.ui.navigation.InnerScreenTracker
 import com.mrfilefixit.core.ui.navigation.SwipePolicy
 import com.mrfilefixit.core.ui.navigation.SwipeableTabs
@@ -82,7 +96,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
-/** The six main tabs, side by side in one pager. */
+/** The five main tabs, side by side in one pager. */
 @Serializable
 data object MainTabsRoute
 
@@ -95,22 +109,47 @@ data object SupportRoute
 @Serializable
 data object HelpRoute
 
+/** Resume & Biodata, opened from More (and Home). Used to be a tab; it is the same screen. */
+@Serializable
+data object ResumeHubRoute
+
+/** Exam forms (picker and exam flow), opened from More (and Home). Used to be a tab; it is the same screen. */
+@Serializable
+data object ExamsRoute
+
+/** Every Recent Changes entry, opened from "More" under the Home list and from the More tab. */
+@Serializable
+data object RecentHistoryRoute
+
+/** One recent file: preview, Share, Save again, and Edit in the tool it came from. */
+@Serializable
+data class RecentFileRoute(val id: String)
+
+/** Become a Sponsor, opened from Support the developer. */
+@Serializable
+data object SponsorRoute
+
 /**
- * [label] is the full name used on home cards; [shortLabel] is the one-word caption for the navigation
- * bar, so all six items fit at 320 dp (53 dp each) without wrapping or pushing the last item off screen.
+ * [label] is the full name used on home cards; [shortLabel] is the one-word caption for the navigation bar. Five items
+ * give each one 64 dp at 320 dp, so captions never wrap and every target is well over 48 dp.
  */
 enum class TopLevelDestination(
     val icon: ImageVector,
     @StringRes val label: Int,
     @StringRes val shortLabel: Int,
 ) {
-    // Priority order, also used for the swipe order and the home cards: Scan, Images, PDF, Resume, Exam forms.
+    // Priority order, also used for the swipe order: the three core tools, then More (Resume, Exams, Support, Help).
     HOME(Icons.Filled.Home, R.string.nav_home, R.string.nav_home),
     SCAN(Icons.Filled.DocumentScanner, R.string.nav_scan, R.string.nav_scan),
     IMAGE(Icons.Filled.Image, R.string.nav_image, R.string.nav_image_short),
     PDF(Icons.Filled.PictureAsPdf, R.string.nav_pdf, R.string.nav_pdf_short),
-    RESUME(Icons.Filled.Description, R.string.nav_resume, R.string.nav_resume_short),
-    EXAM(Icons.Filled.Badge, R.string.nav_exam, R.string.nav_exam_short),
+    MORE(Icons.Filled.GridView, R.string.nav_more, R.string.nav_more),
+}
+
+/** Tools that are screens of their own rather than tabs (they live under More). */
+enum class MoreTool(val icon: ImageVector, @StringRes val label: Int) {
+    RESUME(Icons.Filled.Description, R.string.nav_resume),
+    EXAM(Icons.Filled.Badge, R.string.nav_exam),
 }
 
 /**
@@ -158,7 +197,7 @@ fun MffApp(
 
 /**
  * App shell. [NavigationSuiteScaffold] picks a bottom bar on phones and a navigation rail on tablets and
- * foldables. The six main tabs live in one swipeable pager ([SwipeableTabs]) that follows the bar and drives
+ * foldables. The five main tabs live in one swipeable pager ([SwipeableTabs]) that follows the bar and drives
  * it; Settings, Help, Support, text recognition and tools opened from an exam are pushed on top with a back button.
  */
 @Suppress("LongParameterList")
@@ -175,7 +214,7 @@ private fun AppShell(
     val backStackEntry by navController.currentBackStackEntryAsState()
     val destination = backStackEntry?.destination
     val selected = selectedTab(destination, pagerState)
-    // Six labels fit at normal text sizes. With large text (130% and up) they would be cut off, so only the selected
+    // Five labels fit at normal text sizes. With large text (130% and up) they would be cut off, so only the selected
     // item keeps its label and the others are read out from their icons' descriptions.
     val adaptiveInfo = currentWindowAdaptiveInfo()
     val layoutType = navigationLayout(adaptiveInfo)
@@ -187,6 +226,11 @@ private fun AppShell(
     // sideways it would push the last tab off the rail. So every tab is an icon, read out by its description, and the
     // selected one is marked by its pill.
     val iconsOnly = largeText
+    // Every tap on a tab plays the icon's press animation (the bar does not expose its press state).
+    val taps = remember { mutableStateMapOf<TopLevelDestination, Int>() }
+    val services = LocalRecentServices.current
+    val feature = currentFeature(destination, selected)
+    LaunchedEffect(feature) { services.onFeatureShown(feature) }
     NavigationSuiteScaffold(
         layoutType = layoutType,
         // Exposes test tags as resource ids so UiAutomator (Baseline Profile, Macrobenchmark) can find them.
@@ -201,6 +245,7 @@ private fun AppShell(
                 item(
                     selected = selected == top,
                     onClick = {
+                        taps[top] = (taps[top] ?: 0) + 1
                         // From a pushed screen, go back to the tabs first.
                         if (destination?.hasRoute(MainTabsRoute::class) == false) {
                             navController.popBackStack(MainTabsRoute, inclusive = false)
@@ -210,7 +255,11 @@ private fun AppShell(
                     icon = {
                         val description = stringResource(top.label)
                             .takeIf { iconsOnly || (compactLabels && selected != top) }
-                        Icon(top.icon, contentDescription = description)
+                        Icon(
+                            top.icon,
+                            contentDescription = description,
+                            modifier = Modifier.bounceOnChange(taps[top] ?: 0),
+                        )
                     },
                     alwaysShowLabel = !compactLabels,
                     label = if (iconsOnly) {
@@ -235,38 +284,75 @@ private fun AppShell(
         // opens, which pushed fields up and left an empty band above the keyboard (resume location field).
         val density = LocalDensity.current
         var belowContent by remember { mutableStateOf(0.dp) }
-        NavHost(
-            navController = navController,
-            startDestination = MainTabsRoute,
-            modifier = Modifier
-                .onGloballyPositioned { coordinates ->
-                    val rootHeight = coordinates.findRootCoordinates().size.height
-                    val gap = (rootHeight - coordinates.boundsInWindow().bottom).coerceAtLeast(0f)
-                    belowContent = with(density) { gap.toDp() }
+        Box {
+            NavHost(
+                navController = navController,
+                startDestination = MainTabsRoute,
+                modifier = Modifier
+                    .onGloballyPositioned { coordinates ->
+                        val rootHeight = coordinates.findRootCoordinates().size.height
+                        val gap = (rootHeight - coordinates.boundsInWindow().bottom).coerceAtLeast(0f)
+                        belowContent = with(density) { gap.toDp() }
+                    }
+                    .consumeWindowInsets(PaddingValues(bottom = belowContent)),
+            ) {
+                composable<MainTabsRoute> {
+                    MainTabs(navController, pagerState, scope, covered, ratingPromptDue, onRatingAnswered)
                 }
-                .consumeWindowInsets(PaddingValues(bottom = belowContent)),
-        ) {
-            composable<MainTabsRoute> {
-                MainTabs(navController, pagerState, scope, covered, ratingPromptDue, onRatingAnswered)
+                // Exam shortcuts open the tool on its own screen with the exam's limits; Back returns to the exam.
+                imageScreen(onOpenOcr = { navController.openOcr() }, onExit = { navController.popBackStack() })
+                pdfScreen(onOpenOcr = { navController.openOcr() }, onExit = { navController.popBackStack() })
+                ocrScreen(onBack = { navController.popBackStack() })
+                composable<SettingsRoute> {
+                    SettingsScreen(
+                        onBack = { navController.popBackStack() },
+                        onOpenHelp = { navController.navigate(HelpRoute) { launchSingleTop = true } },
+                        onOpenSupport = { navController.navigate(SupportRoute) { launchSingleTop = true } }
+                            .takeIf { SUPPORT_ENABLED },
+                    )
+                }
+                composable<HelpRoute> {
+                    HelpScreen(
+                        onBack = { navController.popBackStack() },
+                        onShowWalkthrough = onShowWalkthrough,
+                        onOpenSponsor = { navController.navigate(SponsorRoute) { launchSingleTop = true } }
+                            .takeIf { SUPPORT_ENABLED },
+                    )
+                }
+                if (SUPPORT_ENABLED) {
+                    composable<SupportRoute> {
+                        SupportScreen(
+                            onBack = { navController.popBackStack() },
+                            onBecomeSponsor = { navController.navigate(SponsorRoute) { launchSingleTop = true } },
+                        )
+                    }
+                    composable<SponsorRoute> { SponsorScreen(onBack = { navController.popBackStack() }) }
+                }
+                composable<ResumeHubRoute> { ResumeTab(onBack = { navController.popBackStack() }) }
+                composable<ExamsRoute> {
+                    ExamListDetail(
+                        onPrepareInImageTools = { examId, kind -> navController.openExamImages(examId, kind.name) },
+                        onCompressPdf = { minKb, maxKb -> navController.openExamCompress(minKb, maxKb) },
+                        onBack = { navController.popBackStack() },
+                    )
+                }
+                composable<RecentHistoryRoute> {
+                    RecentHistoryScreen(
+                        onBack = { navController.popBackStack() },
+                        onOpen = { id -> navController.navigate(RecentFileRoute(id)) { launchSingleTop = true } },
+                    )
+                }
+                composable<RecentFileRoute> { entry ->
+                    RecentFileScreen(
+                        id = entry.toRoute<RecentFileRoute>().id,
+                        onBack = { navController.popBackStack() },
+                        onEditImage = { uri -> navController.navigate(ImageRoute(uris = listOf(uri))) },
+                        onEditPdf = { uri -> navController.navigate(PdfRoute(uris = listOf(uri))) },
+                        onExtractText = { uri -> navController.openOcr(listOf(uri)) },
+                    )
+                }
             }
-            // Exam shortcuts open the tool on its own screen with the exam's limits; Back returns to the exam.
-            imageScreen(onOpenOcr = { navController.openOcr() }, onExit = { navController.popBackStack() })
-            pdfScreen(onOpenOcr = { navController.openOcr() }, onExit = { navController.popBackStack() })
-            ocrScreen(onBack = { navController.popBackStack() })
-            composable<SettingsRoute> {
-                SettingsScreen(
-                    onBack = { navController.popBackStack() },
-                    onOpenHelp = { navController.navigate(HelpRoute) { launchSingleTop = true } },
-                    onOpenSupport = { navController.navigate(SupportRoute) { launchSingleTop = true } }
-                        .takeIf { SUPPORT_ENABLED },
-                )
-            }
-            composable<HelpRoute> {
-                HelpScreen(onBack = { navController.popBackStack() }, onShowWalkthrough = onShowWalkthrough)
-            }
-            if (SUPPORT_ENABLED) {
-                composable<SupportRoute> { SupportScreen(onBack = { navController.popBackStack() }) }
-            }
+            SavedFileSnackbar(Modifier.align(Alignment.BottomCenter))
         }
     }
 }
@@ -308,27 +394,32 @@ private fun MainTabs(
     SwipeableTabs(pagerState, trackers) { page ->
         when (TopLevelDestination.entries[page]) {
             TopLevelDestination.HOME -> HomeScreen(
-                onOpen = { scope.showTab(pagerState, it.ordinal) },
+                onOpen = { tool ->
+                    when (tool) {
+                        HomeTool.SCAN -> scope.showTab(pagerState, TopLevelDestination.SCAN.ordinal)
+                        HomeTool.IMAGE -> scope.showTab(pagerState, TopLevelDestination.IMAGE.ordinal)
+                        HomeTool.PDF -> scope.showTab(pagerState, TopLevelDestination.PDF.ordinal)
+                        HomeTool.RESUME -> navController.openMoreTool(MoreTool.RESUME)
+                        HomeTool.EXAM -> navController.openMoreTool(MoreTool.EXAM)
+                    }
+                },
                 onOpenSettings = { navController.navigate(SettingsRoute) { launchSingleTop = true } },
                 onOpenSupport = { navController.navigate(SupportRoute) { launchSingleTop = true } }
                     .takeIf { SUPPORT_ENABLED },
-            )
-            TopLevelDestination.EXAM -> ExamListDetail(
-                onPrepareInImageTools = { examId, kind ->
-                    navController.navigate(ImageRoute(examId = examId, document = kind.name)) {
-                        launchSingleTop = true
-                    }
-                },
-                onCompressPdf = { minKb, maxKb ->
-                    navController.navigate(PdfRoute(tool = PDF_COMPRESS, minKb = minKb, maxKb = maxKb)) {
-                        launchSingleTop = true
-                    }
-                },
+                onOpenRecent = { id -> navController.navigate(RecentFileRoute(id)) { launchSingleTop = true } },
+                onOpenRecentHistory = { navController.navigate(RecentHistoryRoute) { launchSingleTop = true } },
             )
             TopLevelDestination.PDF -> PdfListDetail(PdfRoute(), onOpenOcr = { navController.openOcr() })
             TopLevelDestination.IMAGE -> ImageTab(onOpenOcr = { navController.openOcr() })
             TopLevelDestination.SCAN -> ScanTab(onOpenOcr = { navController.openOcr(it) })
-            TopLevelDestination.RESUME -> ResumeTab()
+            TopLevelDestination.MORE -> MoreScreen(
+                onOpenTool = { navController.openMoreTool(it) },
+                onOpenSupport = { navController.navigate(SupportRoute) { launchSingleTop = true } }
+                    .takeIf { SUPPORT_ENABLED },
+                onOpenHelp = { navController.navigate(HelpRoute) { launchSingleTop = true } },
+                onOpenRecentHistory = { navController.navigate(RecentHistoryRoute) { launchSingleTop = true } },
+                onOpenSettings = { navController.navigate(SettingsRoute) { launchSingleTop = true } },
+            )
         }
     }
 }
@@ -359,18 +450,47 @@ private fun HomeDialogs(active: Boolean, ratingPromptDue: Boolean, onRatingAnswe
     }
 }
 
-/** The bar item to highlight: the pager's tab, or the tab a pushed tool screen belongs to. */
+/**
+ * The bar item to highlight: the pager's tab, or the tab a pushed screen belongs to. Everything that lives under More
+ * (Resume, Exams, Support and Sponsor, Help, Recent Changes) keeps More highlighted, also when opened from Home.
+ */
 private fun selectedTab(destination: NavDestination?, pagerState: PagerState): TopLevelDestination? = when {
     destination == null || destination.hasRoute(MainTabsRoute::class) ->
         TopLevelDestination.entries[pagerState.targetPage]
     destination.hasRoute(ImageRoute::class) -> TopLevelDestination.IMAGE
     destination.hasRoute(PdfRoute::class) -> TopLevelDestination.PDF
-    homeRoutes.any { destination.hasRoute(it) } -> TopLevelDestination.HOME
+    moreRoutes.any { destination.hasRoute(it) } -> TopLevelDestination.MORE
+    destination.hasRoute(SettingsRoute::class) -> TopLevelDestination.HOME
     else -> TopLevelDestination.entries[pagerState.currentPage]
 }
 
-/** Screens pushed from Home. */
-private val homeRoutes = listOf(SettingsRoute::class, HelpRoute::class, SupportRoute::class)
+/** Screens that belong to the More tab. */
+private val moreRoutes = listOf(
+    ResumeHubRoute::class,
+    ExamsRoute::class,
+    SupportRoute::class,
+    SponsorRoute::class,
+    HelpRoute::class,
+    RecentHistoryRoute::class,
+    RecentFileRoute::class,
+)
+
+/** The tool on screen, so files saved or shared from it are tagged in Recent Changes. Null outside the tools. */
+private fun currentFeature(destination: NavDestination?, selected: TopLevelDestination?): RecentFeature? = when {
+    destination == null -> null
+    destination.hasRoute(ImageRoute::class) -> RecentFeature.IMAGE
+    destination.hasRoute(PdfRoute::class) -> RecentFeature.PDF
+    destination.hasRoute(OcrRoute::class) -> RecentFeature.OCR
+    destination.hasRoute(ResumeHubRoute::class) -> RecentFeature.RESUME
+    destination.hasRoute(ExamsRoute::class) -> RecentFeature.EXAM
+    destination.hasRoute(MainTabsRoute::class) -> when (selected) {
+        TopLevelDestination.SCAN -> RecentFeature.SCAN
+        TopLevelDestination.IMAGE -> RecentFeature.IMAGE
+        TopLevelDestination.PDF -> RecentFeature.PDF
+        else -> null
+    }
+    else -> null
+}
 
 /** Neighbouring tabs slide in; farther ones jump, so the pages in between are not built for nothing. */
 private fun CoroutineScope.showTab(pagerState: PagerState, page: Int) {
@@ -387,11 +507,27 @@ private fun NavHostController.openOcr(uris: List<String> = emptyList()) {
     navigate(OcrRoute(uris)) { launchSingleTop = true }
 }
 
+private fun NavHostController.openMoreTool(tool: MoreTool) {
+    when (tool) {
+        MoreTool.RESUME -> navigate(ResumeHubRoute) { launchSingleTop = true }
+        MoreTool.EXAM -> navigate(ExamsRoute) { launchSingleTop = true }
+    }
+}
+
+/** Exam shortcuts open the tool on its own screen with the exam's limits; Back returns to the exam. */
+private fun NavHostController.openExamImages(examId: String, document: String) {
+    navigate(ImageRoute(examId = examId, document = document)) { launchSingleTop = true }
+}
+
+private fun NavHostController.openExamCompress(minKb: Int, maxKb: Int) {
+    navigate(PdfRoute(tool = PDF_COMPRESS, minKb = minKb, maxKb = maxKb)) { launchSingleTop = true }
+}
+
 private const val PDF_COMPRESS = "COMPRESS"
 
 private const val LARGE_FONT_SCALE = 1.3f
 
-/** Below this window height the rail shows only the selected tab's label, so all six tabs fit. */
+/** Below this window height the rail shows only the selected tab's label, so all five tabs fit. */
 private const val TALL_RAIL_DP = 480
 
 /** 11 sp medium with slight tracking: readable, and short enough that every caption stays on one line. */

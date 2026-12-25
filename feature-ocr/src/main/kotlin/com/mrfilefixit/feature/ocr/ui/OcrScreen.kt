@@ -45,8 +45,10 @@ import com.mrfilefixit.core.ui.components.SectionCard
 import com.mrfilefixit.core.ui.components.SectionHeader
 import com.mrfilefixit.core.ui.components.ToolScaffold
 import com.mrfilefixit.core.ui.components.UploadDropZone
+import com.mrfilefixit.core.ui.components.revealWhenReady
 import com.mrfilefixit.core.ui.format.formatBytes
 import com.mrfilefixit.core.ui.preview.AllPreviews
+import com.mrfilefixit.core.ui.save.rememberSaveLauncher
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
 import com.mrfilefixit.feature.ocr.R
@@ -185,7 +187,7 @@ private fun RecognizeStep(state: OcrUiState, actions: OcrActions, modifier: Modi
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ResultCard(result: OcrResult, actions: OcrActions, modifier: Modifier) {
-    SectionCard(modifier.testTag("ocr_result")) {
+    SectionCard(modifier.revealWhenReady(result.hashCode().toString()).testTag("ocr_result")) {
         SectionHeader(pluralStringResource(R.plurals.ocr_result_title, result.pageCount, result.pageCount))
         Text(
             stringResource(R.string.ocr_detected, OcrText.script(result.script)),
@@ -254,7 +256,7 @@ private fun ExportCard(state: OcrUiState, actions: OcrActions, modifier: Modifie
 
 @Composable
 private fun ExportedFile(output: OutputFile, actions: OcrActions) {
-    val saver = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(output.mimeType)) { uri ->
+    val saver = rememberSaveLauncher(output.mimeType) { uri ->
         if (uri != null) actions.onSave(uri.toString())
     }
     Column(Modifier.testTag("ocr_exported"), verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {

@@ -87,9 +87,10 @@ internal fun ExamCatalogScreen(
     selectedId: String?,
     actions: ExamCatalogActions,
     modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
 ) {
     Column(modifier.fillMaxSize()) {
-        ToolTopAppBar(stringResource(R.string.exam_title))
+        ToolTopAppBar(stringResource(R.string.exam_title), onBack = onBack)
         Box(Modifier.weight(1f)) {
             when (state) {
                 ExamPickerUiState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))

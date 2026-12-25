@@ -20,13 +20,15 @@ data class StatusColors(val pass: Color, val fail: Color)
 val LocalStatusColors = staticCompositionLocalOf { StatusColors(PassLight, FailLight) }
 
 /**
- * App theme: Material 3, dynamic color on Android 12+, dark mode. Typography uses the default
- * scale in `sp`, so it follows the user's font size (tested up to 200%).
+ * App theme: Material 3 with the brand-blue scheme ([LightColors], [DarkColors]), optional dynamic colour on Android
+ * 12+ ("Use wallpaper colours", off by default), and dark mode. Typography uses the default scale in `sp`, so it
+ * follows the user's font size (tested up to 200%). [themeMode] defaults to SYSTEM only for previews; the app passes
+ * the saved choice, which is Light until the user picks another.
  */
 @Composable
 fun MffTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val dark = when (themeMode) {

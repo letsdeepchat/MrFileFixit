@@ -7,8 +7,6 @@
     <string name="nav_image">이미지 도구</string>
     <string name="nav_scan">스캔</string>
     <string name="nav_resume">이력서 및 바이오데이터</string>
-    <string name="nav_resume_short">이력서</string>
-    <string name="nav_exam_short">시험</string>
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">이미지</string>
     <string name="nav_settings">설정</string>
@@ -87,7 +85,7 @@
     <string name="help_contact_body">Google Play에서 앱 페이지를 여세요. 개발자 연락처가 나와 있습니다.</string>
     <string name="help_contact_button">Google Play 열기</string>
     <string name="faq_saved_q">저장한 파일은 어디에 있나요?</string>
-    <string name="faq_saved_a">저장을 누를 때 선택한 폴더에 있습니다(예: Downloads). 공유는 결과를 다른 앱으로 바로 보냅니다.</string>
+    <string name="faq_saved_a">Android 10 이상에서는 저장하면 파일이 Download/Mr File Fixit에 들어갑니다. 이전 휴대전화에서는 폴더를 직접 선택합니다. 홈의 최근 변경에서 각 파일이 어디에 있는지 확인할 수 있습니다. 공유는 결과를 다른 앱으로 바로 보냅니다.</string>
     <string name="faq_upload_q">내 파일이 업로드되나요?</string>
     <string name="faq_upload_a">아니요. 앱에 인터넷 권한이 없습니다. 파일은 휴대폰에서 처리되며 절대 업로드되지 않습니다.</string>
     <string name="faq_rejected_q">양식에서 내 사진을 거부합니다. 어떻게 하나요?</string>
@@ -98,4 +96,98 @@
     <string name="faq_open_a">PDF에 비밀번호가 있으면 먼저 PDF 도구에서 잠금을 해제하세요. 50MB가 넘거나 손상된 파일은 열 수 없으니 파일을 다시 다운로드해 보세요.</string>
     <string name="faq_scan_q">스캐너가 시작되지 않습니다</string>
     <string name="faq_scan_a">스캐너는 Google Play 서비스의 일부이며 처음 준비할 때 인터넷이 필요할 수 있습니다. Google Play 서비스를 업데이트한 뒤 다시 시도하거나 빠른 사진을 사용하세요.</string>
+    <!-- Navigation: five tabs, More holds Resume, Exams, Support and Help -->
+    <string name="nav_more">더보기</string>
+    <!-- Recent Changes (Home, history, reopened file) -->
+    <string name="home_recent_title">최근 변경</string>
+    <string name="home_recent_more">더보기</string>
+    <string name="home_recent_empty">아직 최근 파일이 없습니다. 최근 편집, 스캔, PDF가 여기에 표시됩니다.</string>
+    <string name="recent_title">최근 변경</string>
+    <string name="recent_history_empty">아직 아무것도 없습니다. 저장하거나 공유한 파일이 여기에 표시됩니다.</string>
+    <string name="recent_clear">모두 지우기</string>
+    <string name="recent_clear_title">최근 변경을 지울까요?</string>
+    <string name="recent_clear_body">목록과 앱 안에 보관된 비공개 사본이 지워집니다. 폴더에 저장한 파일은 그대로 남습니다.</string>
+    <string name="recent_clear_confirm">지우기</string>
+    <string name="recent_cancel">취소</string>
+    <string name="recent_just_now">방금</string>
+    <string name="recent_today">오늘 %1$s</string>
+    <string name="recent_saved">저장됨</string>
+    <string name="recent_shared">공유됨</string>
+    <!-- File format, Saved or Shared, and when, e.g. "PDF · Saved · 2 min ago". -->
+    <string name="recent_meta">%1$s · %2$s · %3$s</string>
+    <!-- The tool, then where the file is, e.g. "Image tools · In Download/Mr File Fixit". -->
+    <string name="recent_feature_place">%1$s · %2$s</string>
+    <string name="recent_where_folder">%1$s에 있음</string>
+    <string name="recent_where_picked">선택한 폴더에 있음</string>
+    <string name="recent_where_shared">공유됨, 폴더에 저장되지 않음</string>
+    <string name="recent_feature_ocr">텍스트 인식</string>
+    <string name="recent_missing_title">파일을 사용할 수 없음</string>
+    <string name="recent_missing_body">이 파일은 더 이상 이 기기에서 사용할 수 없습니다. 이동되었거나 삭제되었을 수 있습니다.</string>
+    <string name="recent_remove">최근 변경에서 삭제</string>
+    <string name="recent_save_again">다시 저장</string>
+    <string name="recent_open_with">다른 앱으로 열기</string>
+    <string name="recent_edit_image">이미지 도구에서 편집</string>
+    <string name="recent_edit_pdf">PDF 도구에서 편집</string>
+    <string name="recent_extract_text">텍스트 추출</string>
+    <string name="recent_preview_unavailable">이 파일 형식은 미리 볼 수 없습니다. 다른 앱으로 열기를 눌러 확인하세요.</string>
+    <string name="recent_open_failed">이 휴대전화에는 이 파일을 열 수 있는 앱이 없습니다.</string>
+    <string name="saved_to_folder">%1$s에 저장됨</string>
+    <string name="saved_open">열기</string>
+    <string name="saved_share">공유</string>
+    <!-- More tab -->
+    <string name="more_title">더보기</string>
+    <string name="more_tools">도구</string>
+    <string name="more_files">내 파일</string>
+    <string name="more_support_help">후원 및 도움말</string>
+    <string name="more_recent_body">최근에 저장하거나 공유한 모든 항목</string>
+    <string name="more_folder_title">저장된 파일 폴더</string>
+    <string name="more_folder_body">저장한 파일은 %1$s에 들어갑니다. 파일 앱에서 열어 보세요.</string>
+    <string name="more_folder_body_legacy">이 Android 버전에서는 저장할 때마다 폴더를 선택합니다.</string>
+    <string name="more_support_body">선택적 후원과 스폰서십</string>
+    <string name="more_help_body">자주 묻는 질문과 둘러보기</string>
+    <string name="more_settings_body">테마, 언어, 개인정보</string>
+    <!-- Become a Sponsor -->
+    <string name="support_sponsor_title">스폰서 되기</string>
+    <string name="support_sponsor_body">단체와 후원자는 무료 앱의 지속적인 개발을 지원하고 여기에서 감사 표시를 받을 수 있습니다.</string>
+    <string name="support_sponsor_button">스폰서 되기</string>
+    <string name="sponsors_title">스폰서</string>
+    <string name="sponsors_empty">첫 번째 스폰서가 되어 주세요.</string>
+    <string name="sponsors_featured">후원</string>
+    <string name="sponsor_title">스폰서 되기</string>
+    <string name="sponsor_mission">Mr File Fixit은 광고, 프리미엄, 로그인 없이 모두에게 무료로 유지됩니다. 스폰서십은 지속적인 개발 비용을 충당하는 데 도움이 됩니다.</string>
+    <string name="sponsor_tier_community">커뮤니티 스폰서</string>
+    <string name="sponsor_tier_featured">연간 주요 스폰서</string>
+    <string name="sponsor_quarterly">분기별 (3개월)</string>
+    <string name="sponsor_annual">연간 (12개월)</string>
+    <string name="sponsor_includes">포함</string>
+    <string name="sponsor_excludes">포함되지 않음</string>
+    <string name="sponsor_benefit_name">개발자 후원의 스폰서 섹션에 이름 또는 브랜드를 텍스트로 표시</string>
+    <string name="sponsor_benefit_featured">스폰서 섹션에 이름과 로고가 들어간 눈에 띄는 \"후원\" 표시</string>
+    <string name="sponsor_benefit_duration">약정한 기간 동안만 표시</string>
+    <string name="sponsor_not_features">추가 또는 숨겨진 기능, 광고 변경, 우선 또는 독점 이용 없음</string>
+    <string name="sponsor_not_control">기능, 로드맵, 편집 결정에 대한 발언권 없음</string>
+    <string name="sponsor_not_data">어떤 사용자의 데이터에도 접근 불가</string>
+    <string name="sponsor_notice_title">규정 준수 및 독립성</string>
+    <string name="sponsor_notice_voluntary">스폰서십은 전적으로 자발적입니다.</string>
+    <string name="sponsor_notice_no_features">숨겨진 기능이나 프리미엄 기능을 열어 주지 않고, 누구에게도 광고를 없애 주지 않으며, 스폰서에게 앱 내 이점을 주지 않습니다. 모든 사용자는 완전히 같은 앱을 사용합니다.</string>
+    <string name="sponsor_notice_no_control">스폰서는 편집 권한, 로드맵 결정권, 사용자 데이터 접근 권한을 갖지 않습니다.</string>
+    <string name="sponsor_contact_title">스폰서 문의</string>
+    <string name="sponsor_contact_body">개발자에게 이메일을 보내 등급을 선택하세요. 모든 내용은 앱 밖에서 이메일로 협의합니다.</string>
+    <string name="sponsor_contact_button">스폰서 문의</string>
+    <string name="sponsor_copy_email">이메일 복사</string>
+    <string name="sponsor_email_copied">이메일 주소를 복사했습니다</string>
+    <string name="sponsor_no_email_app">이메일 앱을 찾지 못해 주소를 복사했습니다.</string>
+    <!-- Help: sponsorship and privacy -->
+    <string name="help_sponsor_section">스폰서십 및 개인정보</string>
+    <string name="faq_sponsor_q">어떻게 스폰서가 될 수 있나요?</string>
+    <string name="faq_sponsor_a">자발적인 두 가지 등급이 있습니다. %1$s는 분기별 감사 표시, %2$s는 로고가 포함된 연간 주요 표시이며 둘 다 개발자 후원에 표시됩니다. 개발자에게 연락하세요:</string>
+    <string name="faq_sponsor_tiers_button">스폰서십 등급 보기</string>
+    <string name="faq_sponsor_receive_q">스폰서는 무엇을 받고, 무엇을 받지 않나요?</string>
+    <string name="faq_sponsor_receive_a">스폰서는 약정한 기간 동안만 앱 안에서 공개 감사 표시를 받습니다. 추가 기능, 우선 이용, 잠긴 기능은 받지 않으며 기능, 로드맵, 편집 결정을 좌우할 수 없습니다.</string>
+    <string name="faq_paid_q">Mr File Fixit이 유료 앱이 되나요?</string>
+    <string name="faq_paid_a">아니요. 앱은 모두에게 무료로 유지되며, 개발자를 후원하거나 스폰서가 되든 안 되든 모든 사용자가 똑같은 기능을 사용합니다.</string>
+    <string name="faq_privacy_q">내 데이터와 개인정보는 어떻게 보호되나요?</string>
+    <string name="faq_privacy_a">파일은 휴대전화에서 처리되며 업로드되지 않습니다. 앱에는 인터넷 권한이 없으므로 Android 자체가 어떤 것도 보내지 못하게 막습니다. 최근 변경은 최근 저장하거나 공유한 파일의 비공개 사본을 앱 안에만 보관하며 언제든 지울 수 있습니다. 스폰서십이나 후원으로 문서, 스캔, 이미지, PDF, 개인 데이터에 접근할 수 없으며 누구에게도 이 보호 조치가 바뀌지 않습니다.</string>
+    <string name="privacy_recent_title">최근 변경은 휴대전화에만 남습니다</string>
+    <string name="privacy_recent_body">다시 열 수 있도록 앱이 최근 저장하거나 공유한 파일 %1$d개의 비공개 사본을 보관합니다. 업로드되거나 백업되지 않으며, 최근 변경에서 모두 지우기를 누르면 삭제됩니다.</string>
 </resources>

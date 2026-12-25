@@ -7,8 +7,6 @@
     <string name="nav_image">أدوات الصور</string>
     <string name="nav_scan">مسح ضوئي</string>
     <string name="nav_resume">السيرة الذاتية والبيانات الشخصية</string>
-    <string name="nav_resume_short">السيرة الذاتية</string>
-    <string name="nav_exam_short">الامتحانات</string>
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">الصور</string>
     <string name="nav_settings">الإعدادات</string>
@@ -87,7 +85,7 @@
     <string name="help_contact_body">افتح صفحتنا على Google Play، حيث تجد بيانات التواصل مع المطوّر.</string>
     <string name="help_contact_button">فتح Google Play</string>
     <string name="faq_saved_q">أين ملفاتي المحفوظة؟</string>
-    <string name="faq_saved_a">في المجلد الذي تختاره عند النقر على حفظ، مثل Downloads. أما المشاركة فترسل النتيجة مباشرة إلى تطبيق آخر.</string>
+    <string name="faq_saved_a">على Android 10 والإصدارات الأحدث، يضع الحفظ الملف في Download/Mr File Fixit. على الهواتف الأقدم تختار المجلد بنفسك. يعرض قسم التغييرات الأخيرة في الصفحة الرئيسية مكان كل ملف. أما المشاركة فترسل النتيجة مباشرة إلى تطبيق آخر.</string>
     <string name="faq_upload_q">هل يتم رفع ملفاتي؟</string>
     <string name="faq_upload_a">لا. لا يملك التطبيق إذن الإنترنت. تتم معالجة ملفاتك على هاتفك ولا يتم رفعها أبدًا.</string>
     <string name="faq_rejected_q">النموذج يرفض صورتي. ماذا أفعل؟</string>
@@ -98,4 +96,98 @@
     <string name="faq_open_a">إذا كان ملف PDF محميًا بكلمة مرور، فافتح قفله أولًا في أدوات PDF. لا يمكن فتح الملفات التي تزيد على ٥٠ ميغابايت أو الملفات التالفة، لذا جرّب تنزيل الملف مجددًا.</string>
     <string name="faq_scan_q">الماسح الضوئي لا يبدأ</string>
     <string name="faq_scan_a">الماسح الضوئي جزء من خدمات Google Play، وقد تحتاج إلى الإنترنت في المرة الأولى لتجهيزه. حدّث خدمات Google Play وحاول مجددًا، أو استخدم الصورة السريعة.</string>
+    <!-- Navigation: five tabs, More holds Resume, Exams, Support and Help -->
+    <string name="nav_more">المزيد</string>
+    <!-- Recent Changes (Home, history, reopened file) -->
+    <string name="home_recent_title">التغييرات الأخيرة</string>
+    <string name="home_recent_more">المزيد</string>
+    <string name="home_recent_empty">لا توجد ملفات حديثة بعد. ستظهر هنا أحدث تعديلاتك ومسوحاتك وملفات PDF.</string>
+    <string name="recent_title">التغييرات الأخيرة</string>
+    <string name="recent_history_empty">لا شيء هنا بعد. ستظهر هنا الملفات التي تحفظها أو تشاركها.</string>
+    <string name="recent_clear">مسح الكل</string>
+    <string name="recent_clear_title">هل تريد مسح التغييرات الأخيرة؟</string>
+    <string name="recent_clear_body">سيؤدي هذا إلى مسح القائمة والنسخ الخاصة المحفوظة داخل التطبيق. تبقى الملفات التي حفظتها في مجلداتك كما هي.</string>
+    <string name="recent_clear_confirm">مسح</string>
+    <string name="recent_cancel">إلغاء</string>
+    <string name="recent_just_now">الآن</string>
+    <string name="recent_today">اليوم، %1$s</string>
+    <string name="recent_saved">تم الحفظ</string>
+    <string name="recent_shared">تمت المشاركة</string>
+    <!-- File format, Saved or Shared, and when, e.g. "PDF · Saved · 2 min ago". -->
+    <string name="recent_meta">%1$s · %2$s · %3$s</string>
+    <!-- The tool, then where the file is, e.g. "Image tools · In Download/Mr File Fixit". -->
+    <string name="recent_feature_place">%1$s · %2$s</string>
+    <string name="recent_where_folder">في %1$s</string>
+    <string name="recent_where_picked">في المجلد الذي اخترته</string>
+    <string name="recent_where_shared">تمت المشاركة، ولم يُحفظ في مجلد</string>
+    <string name="recent_feature_ocr">التعرّف على النص</string>
+    <string name="recent_missing_title">الملف غير متاح</string>
+    <string name="recent_missing_body">لم يعد هذا الملف متاحًا على هذا الجهاز. ربما تم نقله أو حذفه.</string>
+    <string name="recent_remove">إزالة من التغييرات الأخيرة</string>
+    <string name="recent_save_again">الحفظ مرة أخرى</string>
+    <string name="recent_open_with">فتح باستخدام</string>
+    <string name="recent_edit_image">التعديل في أدوات الصور</string>
+    <string name="recent_edit_pdf">التعديل في أدوات PDF</string>
+    <string name="recent_extract_text">استخراج النص</string>
+    <string name="recent_preview_unavailable">لا تتوفر معاينة لهذا النوع من الملفات. اضغط على فتح باستخدام لعرضه في تطبيق آخر.</string>
+    <string name="recent_open_failed">لا يوجد تطبيق على هذا الهاتف يمكنه فتح هذا الملف.</string>
+    <string name="saved_to_folder">تم الحفظ في %1$s</string>
+    <string name="saved_open">فتح</string>
+    <string name="saved_share">مشاركة</string>
+    <!-- More tab -->
+    <string name="more_title">المزيد</string>
+    <string name="more_tools">الأدوات</string>
+    <string name="more_files">ملفاتك</string>
+    <string name="more_support_help">الدعم والمساعدة</string>
+    <string name="more_recent_body">كل ما حفظته أو شاركته مؤخرًا</string>
+    <string name="more_folder_title">مجلد الملفات المحفوظة</string>
+    <string name="more_folder_body">تُحفظ ملفاتك في %1$s. افتحه في تطبيق الملفات.</string>
+    <string name="more_folder_body_legacy">في إصدار Android هذا تختار المجلد في كل مرة تحفظ فيها.</string>
+    <string name="more_support_body">دعم اختياري ورعاية</string>
+    <string name="more_help_body">إجابات الأسئلة الشائعة والجولة التعريفية</string>
+    <string name="more_settings_body">المظهر واللغة والخصوصية</string>
+    <!-- Become a Sponsor -->
+    <string name="support_sponsor_title">كن راعيًا</string>
+    <string name="support_sponsor_body">يمكن للمؤسسات والداعمين المساعدة في تمويل التطوير المستمر لهذا التطبيق المجاني والظهور هنا.</string>
+    <string name="support_sponsor_button">كن راعيًا</string>
+    <string name="sponsors_title">الرعاة</string>
+    <string name="sponsors_empty">كن أول راعٍ.</string>
+    <string name="sponsors_featured">برعاية</string>
+    <string name="sponsor_title">كن راعيًا</string>
+    <string name="sponsor_mission">يبقى Mr File Fixit مجانيًا للجميع، بلا إعلانات ولا نسخة مميزة ولا تسجيل دخول. تساعد الرعاية في تغطية تكاليف تطويره المستمر.</string>
+    <string name="sponsor_tier_community">راعٍ مجتمعي</string>
+    <string name="sponsor_tier_featured">راعٍ سنوي مميز</string>
+    <string name="sponsor_quarterly">ربع سنوي (3 أشهر)</string>
+    <string name="sponsor_annual">سنوي (12 شهرًا)</string>
+    <string name="sponsor_includes">يشمل</string>
+    <string name="sponsor_excludes">لا يشمل</string>
+    <string name="sponsor_benefit_name">اسمك أو علامتك التجارية كنص في قسم الرعاة ضمن ادعم المطوّر</string>
+    <string name="sponsor_benefit_featured">إشارة بارزة \"برعاية\" مع اسمك وشعارك في قسم الرعاة</string>
+    <string name="sponsor_benefit_duration">يُعرض خلال المدة المتفق عليها فقط</string>
+    <string name="sponsor_not_features">لا ميزات إضافية أو مخفية، ولا تغيير في الإعلانات، ولا وصول مبكر أو حصري</string>
+    <string name="sponsor_not_control">لا رأي في الميزات أو خطة التطوير أو القرارات التحريرية</string>
+    <string name="sponsor_not_data">لا وصول إلى بيانات أي مستخدم</string>
+    <string name="sponsor_notice_title">الامتثال والاستقلالية</string>
+    <string name="sponsor_notice_voluntary">الرعاية طوعية تمامًا.</string>
+    <string name="sponsor_notice_no_features">لا تفتح الرعاية أي ميزات مخفية أو مميزة، ولا تزيل الإعلانات لأي أحد، ولا تمنح الرعاة أي أفضلية داخل التطبيق. يحصل الجميع على التطبيق نفسه تمامًا.</string>
+    <string name="sponsor_notice_no_control">لا يملك الرعاة أي سيطرة تحريرية أو سلطة على خطة التطوير أو وصول إلى بيانات المستخدمين.</string>
+    <string name="sponsor_contact_title">تواصل للرعاية</string>
+    <string name="sponsor_contact_body">راسل المطوّر عبر البريد الإلكتروني لاختيار فئة. يُتفق على كل شيء عبر البريد خارج التطبيق.</string>
+    <string name="sponsor_contact_button">تواصل للرعاية</string>
+    <string name="sponsor_copy_email">نسخ البريد الإلكتروني</string>
+    <string name="sponsor_email_copied">تم نسخ عنوان البريد الإلكتروني</string>
+    <string name="sponsor_no_email_app">لم يُعثر على تطبيق بريد إلكتروني، لذا تم نسخ العنوان.</string>
+    <!-- Help: sponsorship and privacy -->
+    <string name="help_sponsor_section">الرعاية والخصوصية</string>
+    <string name="faq_sponsor_q">كيف يمكنني أن أصبح راعيًا؟</string>
+    <string name="faq_sponsor_a">هناك فئتان طوعيتان: %1$s مقابل شكر ربع سنوي، و%2$s مقابل إشارة سنوية مميزة مع شعارك، وكلتاهما تظهر في ادعم المطوّر. راسل المطوّر على:</string>
+    <string name="faq_sponsor_tiers_button">عرض فئات الرعاية</string>
+    <string name="faq_sponsor_receive_q">ماذا يحصل الرعاة عليه وماذا لا يحصلون؟</string>
+    <string name="faq_sponsor_receive_a">يحصل الرعاة على شكر علني داخل التطبيق خلال المدة المتفق عليها فقط. لا يحصلون على ميزات إضافية أو أولوية أو ميزات مقفلة، ولا يتحكمون في الميزات أو خطة التطوير أو القرارات التحريرية.</string>
+    <string name="faq_paid_q">هل سيصبح Mr File Fixit تطبيقًا مدفوعًا؟</string>
+    <string name="faq_paid_a">لا. يبقى التطبيق مجانيًا للجميع، ويحصل كل مستخدم على الميزات نفسها تمامًا سواء دعم المطوّر أو رعاه أم لا.</string>
+    <string name="faq_privacy_q">كيف تتم حماية بياناتي وخصوصيتي؟</string>
+    <string name="faq_privacy_a">تتم معالجة ملفاتك على هاتفك ولا تُرفع أبدًا. لا يملك التطبيق إذن الإنترنت، لذا يمنعه Android نفسه من إرسال أي شيء. تحتفظ التغييرات الأخيرة بنسخ خاصة من آخر الملفات التي حفظتها أو شاركتها داخل التطبيق فقط، ويمكنك مسحها في أي وقت. لا تمنح الرعاية أو الدعم أبدًا وصولًا إلى مستنداتك أو مسوحاتك أو صورك أو ملفات PDF أو بياناتك الشخصية، ولا تغيّر هذه الضمانات لأي أحد.</string>
+    <string name="privacy_recent_title">تبقى التغييرات الأخيرة على هاتفك</string>
+    <string name="privacy_recent_body">يحتفظ التطبيق بنسخة خاصة من آخر %1$d ملفًا حفظتها أو شاركتها لتتمكن من فتحها مجددًا. لا تُرفع ولا يُنسخ احتياطيًا أبدًا، ويحذفها زر مسح الكل في التغييرات الأخيرة.</string>
 </resources>

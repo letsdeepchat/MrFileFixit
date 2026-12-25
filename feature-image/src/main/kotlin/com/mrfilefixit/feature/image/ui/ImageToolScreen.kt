@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -69,6 +70,7 @@ import com.mrfilefixit.core.ui.components.JobProgressCard
 import com.mrfilefixit.core.ui.components.KeepHorizontalScroll
 import com.mrfilefixit.core.ui.components.PdfPageStrip
 import com.mrfilefixit.core.ui.components.PrimaryActionButton
+import com.mrfilefixit.core.ui.components.RevealLastItemWhenReady
 import com.mrfilefixit.core.ui.components.SectionCard
 import com.mrfilefixit.core.ui.components.SectionHeader
 import com.mrfilefixit.core.ui.components.StickyActionBar
@@ -85,6 +87,7 @@ import com.mrfilefixit.core.ui.navigation.ReportInnerScreen
 import com.mrfilefixit.core.ui.navigation.rememberGuardedBack
 import com.mrfilefixit.core.ui.permission.rememberPhotoAccess
 import com.mrfilefixit.core.ui.preview.AllPreviews
+import com.mrfilefixit.core.ui.save.rememberSaveLauncher
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
 import com.mrfilefixit.core.ui.thumbnail.Thumbnail
@@ -194,7 +197,11 @@ private fun LoadedContent(
     onChange: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val listState = rememberLazyListState()
+    // A finished result is the last item: bring its preview into view as soon as it is ready.
+    RevealLastItemWhenReady(listState, state.outputs.firstOrNull()?.path?.takeIf { state.isDone })
     LazyColumn(
+        state = listState,
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(Dimens.ScreenPadding),
         verticalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
@@ -617,7 +624,7 @@ private fun Results(state: ImageToolUiState, actions: ImageToolActions, modifier
     val failures = state.outcome?.failures.orEmpty()
     var pendingSave by remember { mutableStateOf<Int?>(null) }
     val saveType = outputs.map { it.mimeType }.distinct().singleOrNull() ?: ANY_IMAGE
-    val saver = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(saveType)) { uri ->
+    val saver = rememberSaveLauncher(saveType) { uri ->
         val index = pendingSave
         if (uri != null && index != null) actions.onSave(index, uri.toString())
         pendingSave = null

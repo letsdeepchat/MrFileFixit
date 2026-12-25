@@ -7,8 +7,6 @@
     <string name="nav_image">ఇమేజ్ టూల్స్</string>
     <string name="nav_scan">స్కాన్</string>
     <string name="nav_resume">రెజ్యూమ్ &amp; బయోడేటా</string>
-    <string name="nav_resume_short">రెజ్యూమ్</string>
-    <string name="nav_exam_short">పరీక్షలు</string>
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">చిత్రాలు</string>
     <string name="nav_settings">సెట్టింగ్‌లు</string>
@@ -87,7 +85,7 @@
     <string name="help_contact_body">Google Playలో మా పేజీని తెరవండి. డెవలపర్ సంప్రదింపు వివరాలు అక్కడ ఉన్నాయి.</string>
     <string name="help_contact_button">Google Play తెరవండి</string>
     <string name="faq_saved_q">నేను సేవ్ చేసిన ఫైల్‌లు ఎక్కడ ఉన్నాయి?</string>
-    <string name="faq_saved_a">సేవ్ చేసేటప్పుడు మీరు ఎంచుకున్న ఫోల్డర్‌లో, ఉదాహరణకు Downloads. షేర్ చేస్తే ఫలితం నేరుగా మరొక యాప్‌కు వెళ్తుంది.</string>
+    <string name="faq_saved_a">Android 10 మరియు ఆ తర్వాతి వెర్షన్‌లలో, సేవ్ చేస్తే ఫైల్ Download/Mr File Fixit లోకి వెళ్తుంది. పాత ఫోన్‌లలో ఫోల్డర్‌ను మీరే ఎంచుకుంటారు. హోమ్‌లోని ఇటీవలి మార్పులు ప్రతి ఫైల్ ఎక్కడికి వెళ్లిందో చూపిస్తాయి. షేర్ ఫలితాన్ని నేరుగా మరో యాప్‌కు పంపుతుంది.</string>
     <string name="faq_upload_q">నా ఫైల్‌లు అప్‌లోడ్ అవుతాయా?</string>
     <string name="faq_upload_a">లేదు. యాప్‌కు ఇంటర్నెట్ అనుమతి లేదు. మీ ఫైల్‌లు మీ ఫోన్‌లోనే ప్రాసెస్ అవుతాయి, ఎప్పుడూ అప్‌లోడ్ కావు.</string>
     <string name="faq_rejected_q">ఫారమ్ నా ఫోటోను తిరస్కరిస్తోంది. ఏం చేయాలి?</string>
@@ -98,4 +96,98 @@
     <string name="faq_open_a">PDFకు పాస్‌వర్డ్ ఉంటే, ముందుగా PDF టూల్స్‌లో అన్‌లాక్ చేయండి. 50 MB కంటే పెద్ద ఫైల్‌లు, దెబ్బతిన్న ఫైల్‌లు తెరుచుకోవు, కాబట్టి ఫైల్‌ను మళ్లీ డౌన్‌లోడ్ చేసి చూడండి.</string>
     <string name="faq_scan_q">స్కానర్ ప్రారంభం కావడం లేదు</string>
     <string name="faq_scan_a">స్కానర్ Google Play servicesలో భాగం; మొదటిసారి సిద్ధం కావడానికి దానికి ఇంటర్నెట్ అవసరం కావచ్చు. Google Play servicesను అప్‌డేట్ చేసి మళ్లీ ప్రయత్నించండి, లేదా క్విక్ ఫోటో వాడండి.</string>
+    <!-- Navigation: five tabs, More holds Resume, Exams, Support and Help -->
+    <string name="nav_more">మరిన్ని</string>
+    <!-- Recent Changes (Home, history, reopened file) -->
+    <string name="home_recent_title">ఇటీవలి మార్పులు</string>
+    <string name="home_recent_more">మరిన్ని</string>
+    <string name="home_recent_empty">ఇంకా ఇటీవలి ఫైల్‌లు లేవు. మీ తాజా ఎడిట్‌లు, స్కాన్‌లు, PDFలు ఇక్కడ కనిపిస్తాయి.</string>
+    <string name="recent_title">ఇటీవలి మార్పులు</string>
+    <string name="recent_history_empty">ఇక్కడ ఇంకా ఏమీ లేదు. మీరు సేవ్ లేదా షేర్ చేసే ఫైల్‌లు ఇక్కడ కనిపిస్తాయి.</string>
+    <string name="recent_clear">అన్నీ తొలగించు</string>
+    <string name="recent_clear_title">ఇటీవలి మార్పులను తొలగించాలా?</string>
+    <string name="recent_clear_body">ఇది జాబితాను, యాప్ లోపల ఉంచిన ప్రైవేట్ కాపీలను తొలగిస్తుంది. మీ ఫోల్డర్‌లలో సేవ్ చేసిన ఫైల్‌లు అలాగే ఉంటాయి.</string>
+    <string name="recent_clear_confirm">తొలగించు</string>
+    <string name="recent_cancel">రద్దు చేయి</string>
+    <string name="recent_just_now">ఇప్పుడే</string>
+    <string name="recent_today">ఈరోజు, %1$s</string>
+    <string name="recent_saved">సేవ్ చేయబడింది</string>
+    <string name="recent_shared">షేర్ చేయబడింది</string>
+    <!-- File format, Saved or Shared, and when, e.g. "PDF · Saved · 2 min ago". -->
+    <string name="recent_meta">%1$s · %2$s · %3$s</string>
+    <!-- The tool, then where the file is, e.g. "Image tools · In Download/Mr File Fixit". -->
+    <string name="recent_feature_place">%1$s · %2$s</string>
+    <string name="recent_where_folder">%1$s లో</string>
+    <string name="recent_where_picked">మీరు ఎంచుకున్న ఫోల్డర్‌లో</string>
+    <string name="recent_where_shared">షేర్ చేయబడింది, ఫోల్డర్‌లో సేవ్ కాలేదు</string>
+    <string name="recent_feature_ocr">టెక్స్ట్ గుర్తింపు</string>
+    <string name="recent_missing_title">ఫైల్ అందుబాటులో లేదు</string>
+    <string name="recent_missing_body">ఈ ఫైల్ ఇకపై ఈ పరికరంలో అందుబాటులో లేదు. అది తరలించబడి లేదా తొలగించబడి ఉండవచ్చు.</string>
+    <string name="recent_remove">ఇటీవలి మార్పుల నుండి తీసివేయి</string>
+    <string name="recent_save_again">మళ్లీ సేవ్ చేయి</string>
+    <string name="recent_open_with">దీనితో తెరువు</string>
+    <string name="recent_edit_image">ఇమేజ్ టూల్స్‌లో ఎడిట్ చేయి</string>
+    <string name="recent_edit_pdf">PDF టూల్స్‌లో ఎడిట్ చేయి</string>
+    <string name="recent_extract_text">టెక్స్ట్ తీయి</string>
+    <string name="recent_preview_unavailable">ఈ రకం ఫైల్‌కు ప్రివ్యూ లేదు. మరో యాప్‌లో చూడటానికి దీనితో తెరువు నొక్కండి.</string>
+    <string name="recent_open_failed">ఈ ఫోన్‌లో ఈ ఫైల్‌ను తెరవగల యాప్ ఏదీ లేదు.</string>
+    <string name="saved_to_folder">%1$s లో సేవ్ చేయబడింది</string>
+    <string name="saved_open">తెరువు</string>
+    <string name="saved_share">షేర్ చేయి</string>
+    <!-- More tab -->
+    <string name="more_title">మరిన్ని</string>
+    <string name="more_tools">టూల్స్</string>
+    <string name="more_files">మీ ఫైల్‌లు</string>
+    <string name="more_support_help">సహాయం మరియు మద్దతు</string>
+    <string name="more_recent_body">మీరు ఇటీవల సేవ్ లేదా షేర్ చేసిన అన్నీ</string>
+    <string name="more_folder_title">సేవ్ చేసిన ఫైల్‌ల ఫోల్డర్</string>
+    <string name="more_folder_body">మీరు సేవ్ చేసే ఫైల్‌లు %1$s లోకి వెళ్తాయి. దాన్ని మీ Files యాప్‌లో తెరవండి.</string>
+    <string name="more_folder_body_legacy">ఈ Android వెర్షన్‌లో ప్రతిసారి సేవ్ చేసేటప్పుడు ఫోల్డర్‌ను మీరే ఎంచుకుంటారు.</string>
+    <string name="more_support_body">ఐచ్ఛిక మద్దతు మరియు స్పాన్సర్‌షిప్</string>
+    <string name="more_help_body">సాధారణ ప్రశ్నలకు సమాధానాలు మరియు గైడ్</string>
+    <string name="more_settings_body">థీమ్, భాష మరియు గోప్యత</string>
+    <!-- Become a Sponsor -->
+    <string name="support_sponsor_title">స్పాన్సర్ అవ్వండి</string>
+    <string name="support_sponsor_body">సంస్థలు, మద్దతుదారులు ఉచిత యాప్ నిరంతర అభివృద్ధికి నిధులు అందించి ఇక్కడ గుర్తింపు పొందవచ్చు.</string>
+    <string name="support_sponsor_button">స్పాన్సర్ అవ్వండి</string>
+    <string name="sponsors_title">స్పాన్సర్‌లు</string>
+    <string name="sponsors_empty">మొదటి స్పాన్సర్ అవ్వండి.</string>
+    <string name="sponsors_featured">స్పాన్సర్ చేసినవారు</string>
+    <string name="sponsor_title">స్పాన్సర్ అవ్వండి</string>
+    <string name="sponsor_mission">Mr File Fixit అందరికీ ఉచితంగానే ఉంటుంది, ప్రకటనలు, ప్రీమియం, సైన్-ఇన్ లేకుండా. స్పాన్సర్‌షిప్ దాని నిరంతర అభివృద్ధి ఖర్చుకు సహాయపడుతుంది.</string>
+    <string name="sponsor_tier_community">కమ్యూనిటీ స్పాన్సర్</string>
+    <string name="sponsor_tier_featured">ఫీచర్డ్ వార్షిక స్పాన్సర్</string>
+    <string name="sponsor_quarterly">త్రైమాసిక (3 నెలలు)</string>
+    <string name="sponsor_annual">వార్షిక (12 నెలలు)</string>
+    <string name="sponsor_includes">చేర్చబడింది</string>
+    <string name="sponsor_excludes">చేర్చబడలేదు</string>
+    <string name="sponsor_benefit_name">డెవలపర్‌కు మద్దతు ఇవ్వండి లోని స్పాన్సర్‌ల విభాగంలో మీ పేరు లేదా బ్రాండ్ టెక్స్ట్‌గా</string>
+    <string name="sponsor_benefit_featured">స్పాన్సర్‌ల విభాగంలో మీ పేరు, లోగోతో ప్రముఖ \"స్పాన్సర్ చేసినవారు\" గుర్తింపు</string>
+    <string name="sponsor_benefit_duration">అంగీకరించిన కాలానికి మాత్రమే చూపబడుతుంది</string>
+    <string name="sponsor_not_features">అదనపు లేదా దాచిన ఫీచర్‌లు లేవు, ప్రకటనల్లో మార్పు లేదు, ముందస్తు లేదా ప్రత్యేక యాక్సెస్ లేదు</string>
+    <string name="sponsor_not_control">ఫీచర్‌లు, రోడ్‌మ్యాప్ లేదా సంపాదకీయ నిర్ణయాలపై అధికారం లేదు</string>
+    <string name="sponsor_not_data">ఏ వినియోగదారు డేటాకూ యాక్సెస్ లేదు</string>
+    <string name="sponsor_notice_title">నియమాలు మరియు స్వతంత్రత</string>
+    <string name="sponsor_notice_voluntary">స్పాన్సర్‌షిప్ పూర్తిగా స్వచ్ఛందం.</string>
+    <string name="sponsor_notice_no_features">ఇది దాచిన లేదా ప్రీమియం ఫీచర్‌లను అన్‌లాక్ చేయదు, ఎవరికీ ప్రకటనలు తీసివేయదు, స్పాన్సర్‌లకు యాప్‌లో ఎలాంటి ప్రయోజనం ఇవ్వదు. అందరికీ ఒకే యాప్ లభిస్తుంది.</string>
+    <string name="sponsor_notice_no_control">స్పాన్సర్‌లకు సంపాదకీయ నియంత్రణ, రోడ్‌మ్యాప్ అధికారం లేదా వినియోగదారు డేటా యాక్సెస్ ఉండదు.</string>
+    <string name="sponsor_contact_title">స్పాన్సర్ చేయడానికి సంప్రదించండి</string>
+    <string name="sponsor_contact_body">స్థాయిని ఎంచుకోవడానికి డెవలపర్‌కు ఇమెయిల్ చేయండి. అన్నీ యాప్ బయట ఇమెయిల్ ద్వారా అంగీకరించబడతాయి.</string>
+    <string name="sponsor_contact_button">స్పాన్సర్ చేయడానికి సంప్రదించండి</string>
+    <string name="sponsor_copy_email">ఇమెయిల్ కాపీ చేయి</string>
+    <string name="sponsor_email_copied">ఇమెయిల్ చిరునామా కాపీ చేయబడింది</string>
+    <string name="sponsor_no_email_app">ఇమెయిల్ యాప్ కనబడలేదు, కాబట్టి చిరునామా కాపీ చేయబడింది.</string>
+    <!-- Help: sponsorship and privacy -->
+    <string name="help_sponsor_section">స్పాన్సర్‌షిప్ మరియు గోప్యత</string>
+    <string name="faq_sponsor_q">నేను స్పాన్సర్ ఎలా అవ్వగలను?</string>
+    <string name="faq_sponsor_a">రెండు స్వచ్ఛంద స్థాయిలు ఉన్నాయి: త్రైమాసిక కృతజ్ఞతకు %1$s, లోగోతో కూడిన ఫీచర్డ్ వార్షిక గుర్తింపుకు %2$s, రెండూ డెవలపర్‌కు మద్దతు ఇవ్వండి లో చూపబడతాయి. డెవలపర్‌కు ఇక్కడ రాయండి:</string>
+    <string name="faq_sponsor_tiers_button">స్పాన్సర్‌షిప్ స్థాయిలు చూడండి</string>
+    <string name="faq_sponsor_receive_q">స్పాన్సర్‌లకు ఏమి లభిస్తుంది, ఏమి లభించదు?</string>
+    <string name="faq_sponsor_receive_a">స్పాన్సర్‌లకు అంగీకరించిన కాలానికి మాత్రమే యాప్‌లో బహిరంగ కృతజ్ఞత లభిస్తుంది. అదనపు ఫీచర్‌లు, ప్రాధాన్య యాక్సెస్ లేదా లాక్ చేసిన ఫీచర్‌లు లభించవు, ఫీచర్‌లు, రోడ్‌మ్యాప్ లేదా సంపాదకీయ నిర్ణయాలపై నియంత్రణ ఉండదు.</string>
+    <string name="faq_paid_q">Mr File Fixit చెల్లింపు యాప్‌గా మారుతుందా?</string>
+    <string name="faq_paid_a">లేదు. యాప్ అందరికీ ఉచితంగానే ఉంటుంది, డెవలపర్‌కు మద్దతు ఇచ్చినా స్పాన్సర్ చేసినా లేకపోయినా ప్రతి వినియోగదారుకు ఒకే ఫీచర్‌లు లభిస్తాయి.</string>
+    <string name="faq_privacy_q">నా డేటా మరియు గోప్యత ఎలా రక్షించబడతాయి?</string>
+    <string name="faq_privacy_a">మీ ఫైల్‌లు మీ ఫోన్‌లోనే ప్రాసెస్ అవుతాయి, ఎప్పుడూ అప్‌లోడ్ కావు. యాప్‌కు ఇంటర్నెట్ అనుమతి లేదు, కాబట్టి Android స్వయంగా ఏదీ పంపకుండా ఆపుతుంది. ఇటీవలి మార్పులు మీరు ఇటీవల సేవ్ లేదా షేర్ చేసిన ఫైల్‌ల ప్రైవేట్ కాపీలను యాప్ లోపల మాత్రమే ఉంచుతాయి, వాటిని ఎప్పుడైనా తొలగించవచ్చు. స్పాన్సర్‌షిప్ లేదా మద్దతు మీ పత్రాలు, స్కాన్‌లు, చిత్రాలు, PDFలు లేదా వ్యక్తిగత డేటాకు యాక్సెస్ ఇవ్వదు, ఈ రక్షణలను ఎవరికీ మార్చదు.</string>
+    <string name="privacy_recent_title">ఇటీవలి మార్పులు మీ ఫోన్‌లోనే ఉంటాయి</string>
+    <string name="privacy_recent_body">మళ్లీ తెరవడానికి వీలుగా, మీరు ఇటీవల సేవ్ లేదా షేర్ చేసిన %1$d ఫైల్‌ల ప్రైవేట్ కాపీని యాప్ ఉంచుతుంది. అవి అప్‌లోడ్ లేదా బ్యాకప్ కావు, ఇటీవలి మార్పులలో అన్నీ తొలగించు వాటిని తొలగిస్తుంది.</string>
 </resources>

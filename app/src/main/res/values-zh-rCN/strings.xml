@@ -7,8 +7,6 @@
     <string name="nav_image">图片工具</string>
     <string name="nav_scan">扫描</string>
     <string name="nav_resume">简历和个人资料</string>
-    <string name="nav_resume_short">简历</string>
-    <string name="nav_exam_short">考试</string>
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">图片</string>
     <string name="nav_settings">设置</string>
@@ -87,7 +85,7 @@
     <string name="help_contact_body">打开我们的 Google Play 页面，那里列有开发者的联系方式。</string>
     <string name="help_contact_button">打开 Google Play</string>
     <string name="faq_saved_q">我保存的文件在哪里？</string>
-    <string name="faq_saved_a">在你点按“保存”时选择的文件夹中，例如 Downloads。“分享”则会将结果直接发送到其他应用。</string>
+    <string name="faq_saved_a">在 Android 10 及更高版本上，保存会把文件放到 Download/Mr File Fixit。在较旧的手机上由你选择文件夹。首页的最近更改会显示每个文件的位置。分享则会把结果直接发送到其他应用。</string>
     <string name="faq_upload_q">我的文件会被上传吗？</string>
     <string name="faq_upload_a">不会。本应用没有联网权限。你的文件在手机上处理，从不上传。</string>
     <string name="faq_rejected_q">表格不接受我的照片，怎么办？</string>
@@ -98,4 +96,98 @@
     <string name="faq_open_a">如果 PDF 有密码，请先在 PDF 工具中解锁。超过 50 MB 的文件和损坏的文件无法打开，请尝试重新下载该文件。</string>
     <string name="faq_scan_q">扫描仪无法启动</string>
     <string name="faq_scan_a">扫描仪是 Google Play 服务的一部分，首次使用时可能需要联网准备。请更新 Google Play 服务后重试，或使用快速拍照。</string>
+    <!-- Navigation: five tabs, More holds Resume, Exams, Support and Help -->
+    <string name="nav_more">更多</string>
+    <!-- Recent Changes (Home, history, reopened file) -->
+    <string name="home_recent_title">最近更改</string>
+    <string name="home_recent_more">更多</string>
+    <string name="home_recent_empty">还没有最近的文件。你最新的编辑、扫描和 PDF 会显示在这里。</string>
+    <string name="recent_title">最近更改</string>
+    <string name="recent_history_empty">这里还没有内容。你保存或分享的文件会显示在这里。</string>
+    <string name="recent_clear">全部清除</string>
+    <string name="recent_clear_title">清除最近更改？</string>
+    <string name="recent_clear_body">这会清除列表以及保存在应用内的私有副本。你保存到文件夹中的文件不会受影响。</string>
+    <string name="recent_clear_confirm">清除</string>
+    <string name="recent_cancel">取消</string>
+    <string name="recent_just_now">刚刚</string>
+    <string name="recent_today">今天 %1$s</string>
+    <string name="recent_saved">已保存</string>
+    <string name="recent_shared">已分享</string>
+    <!-- File format, Saved or Shared, and when, e.g. "PDF · Saved · 2 min ago". -->
+    <string name="recent_meta">%1$s · %2$s · %3$s</string>
+    <!-- The tool, then where the file is, e.g. "Image tools · In Download/Mr File Fixit". -->
+    <string name="recent_feature_place">%1$s · %2$s</string>
+    <string name="recent_where_folder">位于 %1$s</string>
+    <string name="recent_where_picked">位于你选择的文件夹</string>
+    <string name="recent_where_shared">已分享，未保存到文件夹</string>
+    <string name="recent_feature_ocr">文字识别</string>
+    <string name="recent_missing_title">文件不可用</string>
+    <string name="recent_missing_body">此文件在本设备上已不可用，可能已被移动或删除。</string>
+    <string name="recent_remove">从最近更改中移除</string>
+    <string name="recent_save_again">再次保存</string>
+    <string name="recent_open_with">打开方式</string>
+    <string name="recent_edit_image">在图片工具中编辑</string>
+    <string name="recent_edit_pdf">在 PDF 工具中编辑</string>
+    <string name="recent_extract_text">提取文字</string>
+    <string name="recent_preview_unavailable">此类文件无法预览。点按“打开方式”在其他应用中查看。</string>
+    <string name="recent_open_failed">此手机上没有应用可以打开此文件。</string>
+    <string name="saved_to_folder">已保存到 %1$s</string>
+    <string name="saved_open">打开</string>
+    <string name="saved_share">分享</string>
+    <!-- More tab -->
+    <string name="more_title">更多</string>
+    <string name="more_tools">工具</string>
+    <string name="more_files">你的文件</string>
+    <string name="more_support_help">支持与帮助</string>
+    <string name="more_recent_body">你最近保存或分享的所有内容</string>
+    <string name="more_folder_title">已保存文件的文件夹</string>
+    <string name="more_folder_body">你保存的文件会放到 %1$s。可在文件管理应用中打开。</string>
+    <string name="more_folder_body_legacy">在此 Android 版本上，每次保存时由你选择文件夹。</string>
+    <string name="more_support_body">自愿支持与赞助</string>
+    <string name="more_help_body">常见问题解答和使用引导</string>
+    <string name="more_settings_body">主题、语言和隐私</string>
+    <!-- Become a Sponsor -->
+    <string name="support_sponsor_title">成为赞助者</string>
+    <string name="support_sponsor_body">机构和支持者可以资助这款免费应用的持续开发，并在此获得致谢。</string>
+    <string name="support_sponsor_button">成为赞助者</string>
+    <string name="sponsors_title">赞助者</string>
+    <string name="sponsors_empty">成为第一位赞助者。</string>
+    <string name="sponsors_featured">赞助方</string>
+    <string name="sponsor_title">成为赞助者</string>
+    <string name="sponsor_mission">Mr File Fixit 对所有人保持免费，没有广告、没有高级版、无需登录。赞助用于支付持续开发的费用。</string>
+    <string name="sponsor_tier_community">社区赞助者</string>
+    <string name="sponsor_tier_featured">年度特别赞助者</string>
+    <string name="sponsor_quarterly">按季度（3 个月）</string>
+    <string name="sponsor_annual">按年（12 个月）</string>
+    <string name="sponsor_includes">包含</string>
+    <string name="sponsor_excludes">不包含</string>
+    <string name="sponsor_benefit_name">在“支持开发者”的赞助者部分以文字显示你的名称或品牌</string>
+    <string name="sponsor_benefit_featured">在赞助者部分以你的名称和标志显示醒目的“赞助方”致谢</string>
+    <string name="sponsor_benefit_duration">仅在约定期限内显示</string>
+    <string name="sponsor_not_features">没有额外或隐藏功能，不改变广告，没有抢先或独家使用权</string>
+    <string name="sponsor_not_control">对功能、路线图或编辑决定没有发言权</string>
+    <string name="sponsor_not_data">无法访问任何用户的数据</string>
+    <string name="sponsor_notice_title">合规与独立</string>
+    <string name="sponsor_notice_voluntary">赞助完全出于自愿。</string>
+    <string name="sponsor_notice_no_features">赞助不会解锁隐藏或高级功能，不会为任何人移除广告，也不会让赞助者在应用中获得任何优势。每位用户得到的应用完全相同。</string>
+    <string name="sponsor_notice_no_control">赞助者没有编辑控制权、路线图决定权，也无法访问用户数据。</string>
+    <string name="sponsor_contact_title">联系赞助</string>
+    <string name="sponsor_contact_body">发邮件给开发者选择赞助档位。所有事宜都通过邮件在应用外商定。</string>
+    <string name="sponsor_contact_button">联系赞助</string>
+    <string name="sponsor_copy_email">复制邮箱</string>
+    <string name="sponsor_email_copied">邮箱地址已复制</string>
+    <string name="sponsor_no_email_app">未找到邮件应用，已为你复制地址。</string>
+    <!-- Help: sponsorship and privacy -->
+    <string name="help_sponsor_section">赞助与隐私</string>
+    <string name="faq_sponsor_q">如何成为赞助者？</string>
+    <string name="faq_sponsor_a">有两个自愿档位：%1$s 获得季度致谢，%2$s 获得带标志的年度特别致谢，均显示在“支持开发者”中。请写信给开发者：</string>
+    <string name="faq_sponsor_tiers_button">查看赞助档位</string>
+    <string name="faq_sponsor_receive_q">赞助者会得到什么，不会得到什么？</string>
+    <string name="faq_sponsor_receive_a">赞助者仅在约定期限内获得应用内的公开致谢。他们不会获得额外功能、优先权或锁定功能，也无法控制功能、路线图或编辑决定。</string>
+    <string name="faq_paid_q">Mr File Fixit 会变成付费应用吗？</string>
+    <string name="faq_paid_a">不会。应用对所有人保持免费，无论是否支持或赞助开发者，每位用户获得的功能都完全相同。</string>
+    <string name="faq_privacy_q">我的数据和隐私如何受到保护？</string>
+    <string name="faq_privacy_a">你的文件在手机上处理，从不上传。应用没有联网权限，因此 Android 本身会阻止它发送任何内容。最近更改只在应用内保存你最近保存或分享文件的私有副本，你可以随时清除。赞助或支持永远不会获得你的文档、扫描件、图片、PDF 或个人数据的访问权，也不会为任何人改变这些保护措施。</string>
+    <string name="privacy_recent_title">最近更改保留在你的手机上</string>
+    <string name="privacy_recent_body">应用会为你最近保存或分享的 %1$d 个文件保留私有副本，方便你再次打开。它们从不上传或备份，在最近更改中点按“全部清除”即可删除。</string>
 </resources>
