@@ -98,7 +98,6 @@
     <string name="error_empty_output">The result came out empty, so nothing was saved. Try again or pick another file.</string>
     <string name="error_photo_required">Add at least one photo to make the biodata.</string>
     <string name="error_no_person_found">No person was found in this photo. Remove background works on photos of people, such as portraits, selfies and exam photos.</string>
-    <string name="error_metadata_not_removed">Some details were still in the cleaned file when it was read back, so it was not kept as clean. Try again, or convert the photo to JPEG first.</string>
     <!-- Before / after preview -->
     <string name="preview_title">Preview</string>
     <string name="preview_before">Before</string>

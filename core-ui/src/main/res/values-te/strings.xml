@@ -84,7 +84,6 @@
     <string name="error_empty_output">ఫలితం ఖాళీగా వచ్చింది, కాబట్టి ఏదీ సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి లేదా వేరే ఫైల్ ఎంచుకోండి.</string>
     <string name="error_photo_required">బయోడేటా తయారు చేయడానికి కనీసం ఒక ఫోటో జోడించండి.</string>
     <string name="error_no_person_found">ఈ ఫోటోలో ఎవరూ కనిపించలేదు. బ్యాక్‌గ్రౌండ్ తీసివేత పోర్ట్రెయిట్‌లు, సెల్ఫీలు, పరీక్ష ఫోటోల వంటి వ్యక్తుల ఫోటోలపై పనిచేస్తుంది.</string>
-    <string name="error_metadata_not_removed">మళ్లీ చదివినప్పుడు శుభ్రం చేసిన ఫైల్‌లో కొన్ని వివరాలు ఇంకా ఉన్నాయి, కాబట్టి దాన్ని శుభ్రమైన ఫైల్‌గా ఉంచలేదు. మళ్లీ ప్రయత్నించండి లేదా ముందుగా ఫోటోను JPEGకి మార్చండి.</string>
     <string name="preview_title">ప్రివ్యూ</string>
     <string name="preview_before">ముందు</string>
     <string name="preview_after">తర్వాత</string>

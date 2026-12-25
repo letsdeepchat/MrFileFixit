@@ -20,6 +20,8 @@
     <string name="scan_script_KOREAN">한국어</string>
     <string name="scan_open_ocr">검색 가능한 PDF, Word 및 더 많은 언어</string>
     <string name="scan_recognize">텍스트 인식</string>
+    <string name="scan_selected_title">선택한 파일</string>
+    <string name="scan_selected_next">이제 아래의 텍스트 인식을 탭하세요.</string>
     <plurals name="scan_text_result">
         <item quantity="other">인식한 텍스트(%1$d페이지)</item>
     </plurals>

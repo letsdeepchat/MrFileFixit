@@ -24,6 +24,8 @@
     <string name="scan_script_KOREAN">Coreano</string>
     <string name="scan_open_ocr">PDF con búsqueda, Word y más idiomas</string>
     <string name="scan_recognize">Reconocer texto</string>
+    <string name="scan_selected_title">Seleccionado</string>
+    <string name="scan_selected_next">Ahora toca Reconocer texto abajo.</string>
     <plurals name="scan_text_result">
         <item quantity="one">Texto reconocido (%1$d página)</item>
         <item quantity="many">Texto reconocido (%1$d páginas)</item>

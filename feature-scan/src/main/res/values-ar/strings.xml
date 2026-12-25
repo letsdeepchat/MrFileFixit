@@ -30,6 +30,8 @@
     <string name="scan_script_KOREAN">الكورية</string>
     <string name="scan_open_ocr">PDF قابل للبحث وWord ولغات أكثر</string>
     <string name="scan_recognize">التعرف على النص</string>
+    <string name="scan_selected_title">المحدد</string>
+    <string name="scan_selected_next">الآن اضغط على التعرف على النص بالأسفل.</string>
     <plurals name="scan_text_result">
         <item quantity="zero">النص المتعرَّف عليه (%1$d صفحة)</item>
         <item quantity="one">النص المتعرَّف عليه (صفحة واحدة، %1$d)</item>

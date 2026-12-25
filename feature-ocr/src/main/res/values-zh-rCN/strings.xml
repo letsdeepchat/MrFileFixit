@@ -23,6 +23,8 @@
     <string name="ocr_script_hint_KOREAN">韩文，以及页面上的英文单词。</string>
     <string name="ocr_models_note">所有语言模型都内置在应用中，因此识别可离线进行，无需下载。</string>
     <string name="ocr_recognize">识别文字</string>
+    <string name="ocr_selected_title">已选择</string>
+    <string name="ocr_selected_next">接下来，点按下方的“识别文字”。</string>
     <plurals name="ocr_result_title">
         <item quantity="other">来自 %d 页的文字</item>
     </plurals>

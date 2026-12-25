@@ -82,7 +82,6 @@
     <string name="error_empty_output">结果为空，因此未保存任何内容。请重试或选择其他文件。</string>
     <string name="error_photo_required">请至少添加一张照片来制作个人资料。</string>
     <string name="error_no_person_found">照片中没有找到人物。“移除背景”适用于人物照片，例如肖像、自拍和考试照片。</string>
-    <string name="error_metadata_not_removed">重新读取清理后的文件时仍发现部分信息，因此未将其作为已清理文件保留。请重试，或先将照片转换为 JPEG。</string>
     <string name="preview_title">预览</string>
     <string name="preview_before">处理前</string>
     <string name="preview_after">处理后</string>

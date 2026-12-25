@@ -187,8 +187,6 @@ data class ProcessedImage(
     val format: ImageFormat,
     val quality: Int?,
     val padded: Boolean,
-    /** "Remove metadata": the check of the written file against what was asked to go. */
-    val metadataCheck: MetadataCheck? = null,
 )
 
 private const val MAX_SCALE_PERCENT = 400

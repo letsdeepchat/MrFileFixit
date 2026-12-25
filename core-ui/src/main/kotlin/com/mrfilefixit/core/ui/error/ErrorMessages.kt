@@ -61,7 +61,6 @@ fun appErrorMessage(error: AppError): String = when (error) {
     AppError.EmptyOutput -> stringResource(R.string.error_empty_output)
     AppError.PhotoRequired -> stringResource(R.string.error_photo_required)
     AppError.NoPersonFound -> stringResource(R.string.error_no_person_found)
-    AppError.MetadataNotRemoved -> stringResource(R.string.error_metadata_not_removed)
     // The exception's class name only (never a file name or content), so a report says what failed.
     is AppError.Unexpected ->
         if (error.type.isBlank()) {

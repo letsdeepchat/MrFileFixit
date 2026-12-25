@@ -84,7 +84,6 @@
     <string name="error_empty_output">ഫലം ശൂന്യമായതിനാൽ ഒന്നും സേവ് ചെയ്തില്ല. വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ മറ്റൊരു ഫയൽ തിരഞ്ഞെടുക്കുക.</string>
     <string name="error_photo_required">ബയോഡാറ്റ ഉണ്ടാക്കാൻ കുറഞ്ഞത് ഒരു ഫോട്ടോ ചേർക്കുക.</string>
     <string name="error_no_person_found">ഈ ഫോട്ടോയിൽ ആരെയും കണ്ടെത്തിയില്ല. പശ്ചാത്തലം നീക്കൽ പോർട്രെയ്റ്റുകൾ, സെൽഫികൾ, പരീക്ഷാ ഫോട്ടോകൾ പോലുള്ള ആളുകളുടെ ഫോട്ടോകളിൽ പ്രവർത്തിക്കുന്നു.</string>
-    <string name="error_metadata_not_removed">വീണ്ടും വായിച്ചപ്പോൾ വൃത്തിയാക്കിയ ഫയലിൽ ചില വിവരങ്ങൾ ഇപ്പോഴും ഉണ്ടായിരുന്നു, അതിനാൽ അത് വൃത്തിയുള്ളതായി സൂക്ഷിച്ചില്ല. വീണ്ടും ശ്രമിക്കുക, അല്ലെങ്കിൽ ആദ്യം ഫോട്ടോ JPEG ആക്കുക.</string>
     <string name="preview_title">പ്രിവ്യൂ</string>
     <string name="preview_before">മുമ്പ്</string>
     <string name="preview_after">ശേഷം</string>

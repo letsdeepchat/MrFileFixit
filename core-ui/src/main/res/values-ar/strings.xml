@@ -92,7 +92,6 @@
     <string name="error_empty_output">جاءت النتيجة فارغة، لذا لم يُحفظ شيء. حاول مرة أخرى أو اختر ملفًا آخر.</string>
     <string name="error_photo_required">أضف صورة واحدة على الأقل لإنشاء البيانات الشخصية.</string>
     <string name="error_no_person_found">لم يُعثر على أي شخص في هذه الصورة. تعمل إزالة الخلفية على صور الأشخاص، مثل الصور الشخصية وصور السيلفي وصور الامتحانات.</string>
-    <string name="error_metadata_not_removed">عند قراءة الملف المنظَّف مرة أخرى كانت بعض التفاصيل لا تزال فيه، لذلك لم يُحفظ كملف نظيف. حاول مرة أخرى، أو حوّل الصورة إلى JPEG أولًا.</string>
     <string name="preview_title">معاينة</string>
     <string name="preview_before">قبل</string>
     <string name="preview_after">بعد</string>

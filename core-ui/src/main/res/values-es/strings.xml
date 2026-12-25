@@ -86,7 +86,6 @@
     <string name="error_empty_output">El resultado salió vacío, así que no se guardó nada. Inténtalo de nuevo o elige otro archivo.</string>
     <string name="error_photo_required">Añade al menos una foto para crear la biodata.</string>
     <string name="error_no_person_found">No se encontró ninguna persona en esta foto. Quitar fondo funciona con fotos de personas, como retratos, selfies y fotos de examen.</string>
-    <string name="error_metadata_not_removed">Al volver a leer el archivo limpio aún tenía algunos datos, así que no se guardó como limpio. Inténtalo de nuevo o convierte primero la foto a JPEG.</string>
     <string name="preview_title">Vista previa</string>
     <string name="preview_before">Antes</string>
     <string name="preview_after">Después</string>

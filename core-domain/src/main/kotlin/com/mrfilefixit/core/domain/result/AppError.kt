@@ -81,12 +81,6 @@ sealed interface AppError {
     /** Remove background found no person in the photo, so there is nothing to keep in front. */
     data object NoPersonFound : AppError
 
-    /**
-     * "Remove metadata" wrote a file, but reading it back found details the user asked to remove (see
-     * [com.mrfilefixit.core.domain.image.MetadataCheck]). The file is not offered as clean.
-     */
-    data object MetadataNotRemoved : AppError
-
     /** Anything else. [type] is the exception class name, never its message. */
     data class Unexpected(val type: String) : AppError
 

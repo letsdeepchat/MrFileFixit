@@ -23,6 +23,8 @@
     <string name="ocr_script_hint_KOREAN">कोरियाई हंगुल, पेज पर अंग्रेज़ी शब्दों के साथ.</string>
     <string name="ocr_models_note">सभी भाषा मॉडल ऐप में ही हैं, इसलिए पहचान ऑफ़लाइन होती है और कभी डाउनलोड की ज़रूरत नहीं होती.</string>
     <string name="ocr_recognize">टेक्स्ट पहचानें</string>
+    <string name="ocr_selected_title">चुनी गई फ़ाइल</string>
+    <string name="ocr_selected_next">अब नीचे टेक्स्ट पहचानें पर टैप करें।</string>
     <plurals name="ocr_result_title">
         <item quantity="one">%d पेज का टेक्स्ट</item>
         <item quantity="other">%d पेज का टेक्स्ट</item>

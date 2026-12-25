@@ -12,7 +12,6 @@ image or a batch; batches above `BatchPolicy.INLINE_LIMIT` run in WorkManager so
 | Edit | A look (original, high-contrast black and white, document), brightness, contrast and saturation, a line of text in a chosen font and colour, and the exam name and date bar. Live before/after preview. |
 | Enhance | Two switches that work on their own or together: **Pixel clarity** (Natural Enhance: denoise, clarity, gentle spot healing, auto contrast and vibrance) and **Beautify** (skin smoothing, balanced exposure and a light warm grade). A 0–100% strength slider and optional 2x or 4x Lanczos upscaling. Live before/after preview. |
 | Remove background | Cuts out the person (MediaPipe multiclass selfie model run with LiteRT, bundled) and puts white, exam blue, a see-through background, any colour or a picked photo behind them. Live before/after preview. |
-| Remove metadata | Lists what the photo carries (EXIF, GPS, XMP, comments) and removes it losslessly; the result is read back to check that nothing is left. |
 | Text (OCR) | Opens the OCR screen ([OCR.md](OCR.md)). |
 
 ## Edit

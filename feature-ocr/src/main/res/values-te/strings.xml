@@ -24,6 +24,8 @@
     <string name="ocr_script_hint_KOREAN">కొరియన్ హంగుల్, పేజీలోని ఆంగ్ల పదాలతో.</string>
     <string name="ocr_models_note">అన్ని భాషా మోడల్‌లు యాప్‌లో అంతర్నిర్మితం, కాబట్టి గుర్తింపు ఆఫ్‌లైన్‌లో పనిచేస్తుంది, డౌన్‌లోడ్ అవసరం లేదు.</string>
     <string name="ocr_recognize">వచనాన్ని గుర్తించు</string>
+    <string name="ocr_selected_title">ఎంచుకున్న ఫైల్</string>
+    <string name="ocr_selected_next">ఇప్పుడు కింద ఉన్న వచనాన్ని గుర్తించు నొక్కండి.</string>
     <plurals name="ocr_result_title">
         <item quantity="one">%d పేజీ నుండి వచనం</item>
         <item quantity="other">%d పేజీల నుండి వచనం</item>

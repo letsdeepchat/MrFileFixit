@@ -22,6 +22,8 @@
     <string name="scan_script_KOREAN">കൊറിയൻ</string>
     <string name="scan_open_ocr">തിരയാവുന്ന PDF, Word, കൂടുതൽ ഭാഷകൾ</string>
     <string name="scan_recognize">ടെക്സ്റ്റ് തിരിച്ചറിയുക</string>
+    <string name="scan_selected_title">തിരഞ്ഞെടുത്ത ഫയൽ</string>
+    <string name="scan_selected_next">ഇനി താഴെയുള്ള ടെക്സ്റ്റ് തിരിച്ചറിയുക ടാപ്പ് ചെയ്യുക.</string>
     <plurals name="scan_text_result">
         <item quantity="one">തിരിച്ചറിഞ്ഞ ടെക്സ്റ്റ് (%1$d പേജ്)</item>
         <item quantity="other">തിരിച്ചറിഞ്ഞ ടെക്സ്റ്റ് (%1$d പേജുകൾ)</item>

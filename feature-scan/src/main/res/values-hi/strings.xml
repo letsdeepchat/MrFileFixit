@@ -21,6 +21,8 @@
     <string name="scan_script_KOREAN">कोरियाई</string>
     <string name="scan_open_ocr">खोजने योग्य PDF, Word और दूसरी भाषाएँ</string>
     <string name="scan_recognize">टेक्स्ट पहचानें</string>
+    <string name="scan_selected_title">चुनी गई फ़ाइल</string>
+    <string name="scan_selected_next">अब नीचे टेक्स्ट पहचानें पर टैप करें।</string>
     <plurals name="scan_text_result">
         <item quantity="one">पहचाना गया टेक्स्ट (%1$d पेज)</item>
         <item quantity="other">पहचाना गया टेक्स्ट (%1$d पेज)</item>

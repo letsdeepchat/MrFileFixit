@@ -24,6 +24,8 @@
     <string name="ocr_script_hint_KOREAN">கொரிய ஹங்குல், பக்கத்தில் உள்ள ஆங்கிலச் சொற்களுடன்.</string>
     <string name="ocr_models_note">அனைத்து மொழி மாதிரிகளும் ஆப்பில் உள்ளமைந்துள்ளன, எனவே அறிதல் ஆஃப்லைனில் வேலை செய்யும், பதிவிறக்கம் தேவையில்லை.</string>
     <string name="ocr_recognize">உரையை அறி</string>
+    <string name="ocr_selected_title">தேர்ந்தெடுத்த கோப்பு</string>
+    <string name="ocr_selected_next">இப்போது கீழே உள்ள உரையை அறி என்பதைத் தட்டவும்.</string>
     <plurals name="ocr_result_title">
         <item quantity="one">%d பக்கத்திலிருந்து உரை</item>
         <item quantity="other">%d பக்கங்களிலிருந்து உரை</item>
