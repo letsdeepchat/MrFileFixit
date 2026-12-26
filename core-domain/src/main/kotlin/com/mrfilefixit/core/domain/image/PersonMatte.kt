@@ -5,9 +5,12 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * Turns the coarse person mask of a segmentation model into a clean cut-out, with two classic matting steps
- * that run in plain code, no extra model:
+ * Turns the coarse person mask of a segmentation model into a clean cut-out, with classic matting steps that run
+ * in plain code, no extra model:
  *
+ * 0. **Mask clean-up ([MaskRefinement]).** Only mask connected to the subject is kept (no specks, no stray
+ *    background objects), and the model's uncertain rim is checked against the colours of the sure person and the
+ *    sure background, so gaps between arm and body open up and a raised hand stays solid.
  * 1. **Edge refinement (guided filter, He et al.).** The mask is filtered with the photo's own colours as the
  *    guide, so the outline snaps to the real edges of hair, ears and shoulders instead of the model's blurry,
  *    low-resolution blob, and see-through strands of hair get partial alpha. The filter's coefficients are
@@ -21,6 +24,8 @@ import kotlin.math.roundToInt
 class PersonMatte private constructor(
     private val grid: Grid,
     private val coefficients: Array<FloatArray>,
+    /** 1 where the small copy's matte belongs to the subject, 0 for cut-off islands; read bilinearly. */
+    private val keep: FloatArray,
     private val front: Array<FloatArray>,
     private val back: Array<FloatArray>,
     private val edge: Float,
@@ -63,7 +68,7 @@ class PersonMatte private constructor(
             at.read(coefficients[G]) * channel(argb, GREEN_SHIFT) +
             at.read(coefficients[B]) * channel(argb, 0) +
             at.read(coefficients[OFFSET])
-        return BackgroundMath.alpha(q.coerceIn(0f, 1f), edge)
+        return BackgroundMath.alpha(q.coerceIn(0f, 1f), edge) * at.read(keep)
     }
 
     private fun foregroundAt(argb: Int, alpha: Float, at: Sample): Int {
@@ -115,12 +120,18 @@ class PersonMatte private constructor(
         /** Long side of the small copy [from] expects; the person mask is read at this size too. */
         const val GRID_SIDE = 640
 
-        /** Guided filter window: radius per this many pixels of the small copy's long side. */
-        private const val RADIUS_SHARE = 40
+        /**
+         * Guided filter window: radius per this many pixels of the small copy's long side. A smaller window than
+         * before (it was 1/40) keeps narrow gaps, such as between a hand and the body, from being bridged.
+         */
+        private const val RADIUS_SHARE = 80
         private const val MIN_RADIUS = 2
 
         /** Regularisation: lower follows colour edges more closely, higher keeps more of the model's mask. */
-        private const val EPS = 5e-4f
+        private const val EPS = 1e-3f
+
+        /** After filtering, matte above this that is not connected to the subject is an island and goes. */
+        private const val ISLAND_LOW = 0.05f
 
         /** Blur-fusion window radii (wide, then fine) as shares of the small copy's long side. */
         private const val WIDE_SHARE = 0.07f
@@ -168,12 +179,16 @@ class PersonMatte private constructor(
             require(small.size == n && confidence.size == n && n > 0) { "Copy and mask must be width * height" }
             val image = Array(CHANNELS) { c -> FloatArray(n) { channel(small[it], SHIFTS[c]) } }
             val radius = max(MIN_RADIUS, (max(width, height).toFloat() / RADIUS_SHARE).roundToInt())
-            val coefficients = guidedFilter(image, confidence, width, height, radius)
-            val alpha = FloatArray(n) { i ->
+            val cleaned = MaskRefinement.refine(image, confidence, width, height)
+            val coefficients = guidedFilter(image, cleaned, width, height, radius)
+            val filtered = FloatArray(n) { i ->
                 var q = coefficients[OFFSET][i]
                 for (c in 0 until CHANNELS) q += coefficients[c][i] * image[c][i]
                 BackgroundMath.alpha(q.coerceIn(0f, 1f), edge)
             }
+            val subject = MaskRefinement.keepConnected(filtered, width, height, low = ISLAND_LOW)
+            val keep = FloatArray(n) { if (subject[it] > 0f) 1f else 0f }
+            val alpha = subject
             val wide = max(FINE_RADIUS, (max(width, height) * WIDE_SHARE).roundToInt())
             val first = blurFusion(image, image, image, alpha, width, height, wide)
             val second = blurFusion(image, first.foreground, first.background, alpha, width, height, FINE_RADIUS)
@@ -181,6 +196,7 @@ class PersonMatte private constructor(
             return PersonMatte(
                 Grid(width, height, imageWidth, imageHeight),
                 coefficients,
+                keep,
                 second.blurredForeground,
                 second.background,
                 edge,

@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import com.mrfilefixit.core.domain.file.OutputFile
 import com.mrfilefixit.core.domain.job.JobState
 import com.mrfilefixit.core.domain.ocr.OcrExportFormat
@@ -126,11 +127,25 @@ internal fun OcrScreen(
 @Composable
 private fun FilesCard(state: OcrUiState, onChange: () -> Unit, modifier: Modifier) {
     SectionCard(modifier) {
-        SectionHeader(pluralStringResource(R.plurals.ocr_files, state.files.size, state.files.size))
+        SectionHeader(stringResource(R.string.ocr_selected_title))
         state.files.take(MAX_LISTED).forEach { file ->
-            Text(file.displayName, style = MaterialTheme.typography.bodyMedium, maxLines = 1)
+            Text(
+                file.displayName,
+                style = MaterialTheme.typography.bodyMedium,
+                maxLines = 1,
+                overflow = TextOverflow.MiddleEllipsis,
+            )
         }
-        if (state.files.size > MAX_LISTED) Text("...", style = MaterialTheme.typography.bodyMedium)
+        if (state.files.size > MAX_LISTED) {
+            Text(pluralStringResource(R.plurals.ocr_files, state.files.size, state.files.size))
+        }
+        if (state.ocr is JobState.Idle) {
+            Text(
+                stringResource(R.string.ocr_selected_next),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         OutlinedButton(onClick = onChange, modifier = Modifier.heightIn(min = Dimens.MinTouchTarget)) {
             Text(stringResource(R.string.ocr_change_files))
         }
@@ -178,7 +193,10 @@ private fun RecognizeStep(state: OcrUiState, actions: OcrActions, modifier: Modi
                 stringResource(R.string.ocr_recognize),
                 onClick = actions.onRecognize,
                 enabled = state.canRecognize,
-                modifier = Modifier.testTag("ocr_recognize"),
+                // A fresh pick scrolls here, so the next step is on screen.
+                modifier = Modifier
+                    .revealWhenReady(state.files.takeIf { it.isNotEmpty() }?.joinToString { it.uri })
+                    .testTag("ocr_recognize"),
             )
         }
     }

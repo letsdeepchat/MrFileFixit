@@ -64,7 +64,7 @@ class ImageProcessorTest {
             InputLimits.DEFAULT,
             dispatchers,
             NoOpLogger,
-            BackgroundRemoval(),
+            BackgroundRemoval(PersonSegmenter(context)),
             OverlayTypefaces(context),
         )
     }

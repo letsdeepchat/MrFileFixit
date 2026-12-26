@@ -22,6 +22,8 @@
     <string name="scan_script_KOREAN">கொரியன்</string>
     <string name="scan_open_ocr">தேடக்கூடிய PDF, Word மற்றும் கூடுதல் மொழிகள்</string>
     <string name="scan_recognize">உரையை அறி</string>
+    <string name="scan_selected_title">தேர்ந்தெடுத்த கோப்பு</string>
+    <string name="scan_selected_next">இப்போது கீழே உள்ள உரையை அறி என்பதைத் தட்டவும்.</string>
     <plurals name="scan_text_result">
         <item quantity="one">அறிந்த உரை (%1$d பக்கம்)</item>
         <item quantity="other">அறிந்த உரை (%1$d பக்கங்கள்)</item>

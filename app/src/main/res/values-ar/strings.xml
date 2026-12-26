@@ -77,8 +77,8 @@
     <string name="walkthrough_scan_body">استخدم الكاميرا لإنشاء ملف PDF واضح لكشف الدرجات أو الشهادة، أو انسخ النص منها.</string>
     <string name="walkthrough_back">رجوع</string>
     <string name="walkthrough_step_of">الخطوة %1$d من %2$d</string>
-    <string name="walkthrough_language_title">بدّل بين الإنجليزية والهندية</string>
-    <string name="walkthrough_language_body">انقر على زر EN / हि أعلى الشاشة الرئيسية لتبديل التطبيق بالكامل بين الإنجليزية والهندية في أي وقت. وتضم القائمة نفسها لغات التطبيق الأخرى ومنها العربية، وهي متاحة في الإعدادات أيضًا.</string>
+    <string name="walkthrough_language_title">الإنجليزية والهندية ولغات أخرى</string>
+    <string name="walkthrough_language_body">انقر على EN / हि أعلى الشاشة الرئيسية لتغيير اللغة في أي وقت. وهو متاح في الإعدادات أيضًا.</string>
     <string name="walkthrough_privacy_title">تبقى ملفاتك على هاتفك</string>
     <string name="walkthrough_privacy_body">تتم معالجة كل صورة وملف PDF ومسح ضوئي على هاتفك، ولا يُرفع أي شيء. لا يملك التطبيق إذن الوصول إلى الإنترنت، لذا يمنعه Android نفسه من إرسال ملفاتك إلى أي مكان.</string>
     <string name="walkthrough_sponsor_title">كن راعيًا</string>
@@ -161,6 +161,7 @@
     <string name="support_sponsor_button">كن راعيًا</string>
     <string name="sponsors_title">الرعاة</string>
     <string name="sponsors_empty">كن أول راعٍ.</string>
+    <string name="sponsors_empty_body">يمكن أن يكون اسمك أو شعارك أول ما يظهر هنا.</string>
     <string name="sponsors_featured">برعاية</string>
     <string name="sponsor_title">كن راعيًا</string>
     <string name="sponsor_mission">يبقى Mr File Fixit مجانيًا للجميع، بلا إعلانات ولا نسخة مميزة ولا تسجيل دخول. تساعد الرعاية في تغطية تكاليف تطويره المستمر.</string>

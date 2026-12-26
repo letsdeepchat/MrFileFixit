@@ -22,6 +22,8 @@
     <string name="scan_script_KOREAN">ಕೊರಿಯನ್</string>
     <string name="scan_open_ocr">ಹುಡುಕಬಹುದಾದ PDF, Word ಮತ್ತು ಹೆಚ್ಚಿನ ಭಾಷೆಗಳು</string>
     <string name="scan_recognize">ಪಠ್ಯ ಗುರುತಿಸಿ</string>
+    <string name="scan_selected_title">ಆಯ್ಕೆ ಮಾಡಿದ ಫೈಲ್</string>
+    <string name="scan_selected_next">ಈಗ ಕೆಳಗಿನ ಪಠ್ಯ ಗುರುತಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
     <plurals name="scan_text_result">
         <item quantity="one">ಗುರುತಿಸಿದ ಪಠ್ಯ (%1$d ಪುಟ)</item>
         <item quantity="other">ಗುರುತಿಸಿದ ಪಠ್ಯ (%1$d ಪುಟಗಳು)</item>

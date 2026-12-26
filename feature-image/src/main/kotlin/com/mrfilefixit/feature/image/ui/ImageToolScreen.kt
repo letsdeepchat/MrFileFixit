@@ -139,7 +139,10 @@ internal fun ImageToolScreen(
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(MAX_PICK)) { uris ->
         actions.onPick(uris.map { it.toString() })
     }
-    val pick = rememberPhotoAccess {
+    val pick = rememberPhotoAccess(
+        onSelected = { uris -> actions.onPick(uris.map { it.toString() }) },
+        maxItems = MAX_PICK,
+    ) {
         picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
     ToolScaffold(
@@ -378,7 +381,6 @@ private fun ToolOptions(state: ImageToolUiState, actions: ImageToolActions, modi
         ImageTool.ENHANCE -> EnhanceOptionsCards(state, actions, modifier)
         ImageTool.BACKGROUND -> BackgroundOptionsCards(state, actions, modifier)
         ImageTool.ERASE -> EraseOptionsCard(state, actions, modifier)
-        ImageTool.STRIP_EXIF -> MetadataOptionsCard(state, actions, modifier)
     }
 }
 
@@ -706,7 +708,6 @@ private fun toolLabel(tool: ImageTool): String = stringResource(
         ImageTool.ENHANCE -> R.string.image_tool_ENHANCE
         ImageTool.BACKGROUND -> R.string.image_tool_BACKGROUND
         ImageTool.ERASE -> R.string.image_tool_ERASE
-        ImageTool.STRIP_EXIF -> R.string.image_tool_STRIP_EXIF
     },
 )
 

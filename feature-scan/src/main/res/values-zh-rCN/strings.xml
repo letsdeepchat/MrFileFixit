@@ -20,6 +20,8 @@
     <string name="scan_script_KOREAN">韩语</string>
     <string name="scan_open_ocr">可搜索 PDF、Word 和更多语言</string>
     <string name="scan_recognize">识别文字</string>
+    <string name="scan_selected_title">已选择</string>
+    <string name="scan_selected_next">接下来，点按下方的“识别文字”。</string>
     <plurals name="scan_text_result">
         <item quantity="other">识别的文字（%1$d 页）</item>
     </plurals>

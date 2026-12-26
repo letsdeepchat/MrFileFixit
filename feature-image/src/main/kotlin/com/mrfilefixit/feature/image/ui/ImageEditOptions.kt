@@ -3,6 +3,7 @@ package com.mrfilefixit.feature.image.ui
 import com.mrfilefixit.core.domain.image.BackgroundFill
 import com.mrfilefixit.core.domain.image.BackgroundReplace
 import com.mrfilefixit.core.domain.image.ColorAdjust
+import com.mrfilefixit.core.domain.image.ColourFill
 import com.mrfilefixit.core.domain.image.EncodeTarget
 import com.mrfilefixit.core.domain.image.EraseStroke
 import com.mrfilefixit.core.domain.image.ImageEffects
@@ -13,6 +14,7 @@ import com.mrfilefixit.core.domain.image.ObjectErase
 import com.mrfilefixit.core.domain.image.OverlayFont
 import com.mrfilefixit.core.domain.image.OverlayPosition
 import com.mrfilefixit.core.domain.image.PhotoStamp
+import com.mrfilefixit.core.domain.image.StrokeFill
 import com.mrfilefixit.core.domain.image.TextOverlay
 
 /** The Edit tab: a look, three sliders, an optional line of styled text and the exam name and date bar. */
@@ -155,18 +157,62 @@ data class BackgroundOptions(
     }
 }
 
-/** The Erase object tab: the strokes painted over what should go, and the brush for the next stroke. */
+/**
+ * The Erase object tab. [strokes] are what has been painted, in order: Auto-erase strokes (filled from the
+ * surroundings) and colour strokes (painted with [colour] at [opacity] and [softness]) can be mixed. [redo] holds
+ * strokes taken back with Undo until a new stroke is painted. Nothing touches the photo until it is processed, so
+ * every change can be undone; the saved photo applies the same normalised strokes at full resolution.
+ */
 data class EraseOptions(
     val strokes: List<EraseStroke> = emptyList(),
     val brush: EraseBrush = EraseBrush.MEDIUM,
+    val mode: EraseMode = EraseMode.AUTO,
+    /** The colour picked with the eyedropper, for [EraseMode.COLOUR]. */
+    val colour: ColourFill.Sample? = null,
+    /** Colour brush radius as a share of the picture's shorter side; starts small for precise work. */
+    val colourRadius: Float = DEFAULT_COLOUR_RADIUS,
+    val opacity: Float = DEFAULT_OPACITY,
+    val softness: Float = DEFAULT_SOFTNESS,
+    val redo: List<EraseStroke> = emptyList(),
 ) {
     val isReady: Boolean get() = !ObjectErase(strokes).isEmpty
+    val canUndo: Boolean get() = strokes.isNotEmpty()
+    val canRedo: Boolean get() = redo.isNotEmpty()
+
+    /** The radius of the next stroke in the current mode. */
+    val brushRadius: Float get() = if (mode == EraseMode.AUTO) brush.radius else colourRadius
 
     fun toEffects(): ImageEffects = ImageEffects(erase = ObjectErase(strokes))
+
+    /** The stroke for a finger path [points] in the current mode; null in colour mode before a colour is picked. */
+    fun strokeFor(points: List<Float>): EraseStroke? = when (mode) {
+        EraseMode.AUTO -> EraseStroke(points, brush.radius)
+        EraseMode.COLOUR -> colour?.let { picked ->
+            EraseStroke(points, colourRadius, StrokeFill(picked.argb, opacity, softness, picked.grain))
+        }
+    }
+
+    /** A new stroke; it clears what Undo had taken back. */
+    fun withStroke(stroke: EraseStroke): EraseOptions = copy(strokes = strokes + stroke, redo = emptyList())
+
+    fun undo(): EraseOptions =
+        if (strokes.isEmpty()) this else copy(strokes = strokes.dropLast(1), redo = redo + strokes.last())
+
+    fun redoLast(): EraseOptions =
+        if (redo.isEmpty()) this else copy(strokes = strokes + redo.last(), redo = redo.dropLast(1))
+
+    /** Back to the untouched photo; the picked colour and brush settings stay. */
+    fun reset(): EraseOptions = copy(strokes = emptyList(), redo = emptyList())
 
     companion object {
         /** High quality: the fill should not pick up compression blocks on top. */
         val QUALITY = EncodeTarget.Quality(92)
+
+        const val MIN_COLOUR_RADIUS = 0.004f
+        const val MAX_COLOUR_RADIUS = 0.06f
+        const val DEFAULT_COLOUR_RADIUS = 0.012f
+        const val DEFAULT_OPACITY = 0.85f
+        const val DEFAULT_SOFTNESS = 0.6f
 
         /** The picture's own format when it is one we write losslessly or well; JPEG otherwise (HEIC, GIF...). */
         fun formatFor(mimeType: String?): ImageFormat = when (val own = ImageFormat.fromMimeType(mimeType)) {
@@ -175,6 +221,9 @@ data class EraseOptions(
         }
     }
 }
+
+/** Auto erase fills from the surroundings; Fill with colour paints a colour picked with the eyedropper. */
+enum class EraseMode { AUTO, COLOUR }
 
 /** Brush radius as a share of the picture's shorter side. */
 enum class EraseBrush(val radius: Float) { SMALL(0.015f), MEDIUM(0.035f), LARGE(0.07f) }

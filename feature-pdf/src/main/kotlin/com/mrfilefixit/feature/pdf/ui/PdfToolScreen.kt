@@ -132,7 +132,10 @@ internal fun PdfToolScreen(
     val pickImages = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { uris ->
         actions.onPick(uris.map { it.toString() })
     }
-    val pickPhotos = rememberPhotoAccess {
+    val pickPhotos = rememberPhotoAccess(
+        onSelected = { uris -> actions.onPick(uris.map { it.toString() }) },
+        maxItems = PHOTO_HANDOFF_MAX,
+    ) {
         pickImages.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
     val pick = {
@@ -768,3 +771,6 @@ private fun PdfToolWatermarkPreview() {
         )
     }
 }
+
+/** At most this many photos the user just selected on Android's limited-access screen go straight to the tool. */
+private const val PHOTO_HANDOFF_MAX = 50

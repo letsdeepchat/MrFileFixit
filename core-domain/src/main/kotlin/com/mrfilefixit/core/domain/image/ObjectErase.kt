@@ -15,11 +15,20 @@ import kotlinx.serialization.Serializable
 data class ObjectErase(val strokes: List<EraseStroke>) {
     val isEmpty: Boolean get() = strokes.none { it.points.size >= 2 }
 
-    /** The painted area as a [width] × [height] mask (row-major, true = erase), grown by [growPixels]. */
+    /** Strokes filled from the surroundings (Auto erase). */
+    val autoStrokes: List<EraseStroke> get() = strokes.filter { it.fill == null }
+
+    /** Strokes painted with a picked colour ("Fill with colour"), in the order they were drawn. */
+    val colourStrokes: List<EraseStroke> get() = strokes.filter { it.fill != null && it.points.size >= 2 }
+
+    /**
+     * The Auto-erase area as a [width] × [height] mask (row-major, true = erase), grown by [growPixels]. Colour
+     * strokes are not part of it: [ColourFill] paints those.
+     */
     fun rasterize(width: Int, height: Int, growPixels: Int = GROW_PIXELS): BooleanArray {
         val mask = BooleanArray(width * height)
         val side = min(width, height).toFloat()
-        strokes.forEach { stroke ->
+        autoStrokes.forEach { stroke ->
             // The brush edge is grown by a share of its own size as well, so an object's soft edge, anti-aliased
             // outline and contact shadow go with it instead of staying behind as a halo.
             val brush = stroke.radius * side
@@ -66,14 +75,29 @@ data class ObjectErase(val strokes: List<EraseStroke>) {
     }
 }
 
-/** One finger path: x and y pairs (x0, y0, x1, y1, ...) normalised to the picture, and the brush radius. */
+/**
+ * One finger path: x and y pairs (x0, y0, x1, y1, ...) normalised to the picture, and the brush radius. With a
+ * [fill] the path is painted with that picked colour instead of being filled from the surroundings.
+ */
 @Serializable
-data class EraseStroke(val points: List<Float>, val radius: Float) {
+data class EraseStroke(val points: List<Float>, val radius: Float, val fill: StrokeFill? = null) {
     init {
         require(radius > 0f && radius <= MAX_RADIUS) { "Brush radius must be in (0, $MAX_RADIUS]" }
     }
 
     companion object {
         const val MAX_RADIUS = 0.25f
+    }
+}
+
+/**
+ * How a "Fill with colour" stroke is painted: the picked colour [argb], how strongly it covers ([opacity] 0..1),
+ * how much of the brush edge fades out ([softness] 0..1, 0 = hard edge) and the fine grain to add back ([grain],
+ * the brightness spread of the picked spot, 0..1), so the fill has the skin's or paper's texture, not a flat sticker.
+ */
+@Serializable
+data class StrokeFill(val argb: Int, val opacity: Float, val softness: Float, val grain: Float = 0f) {
+    init {
+        require(opacity in 0f..1f && softness in 0f..1f && grain in 0f..1f) { "Fill values must be in 0..1" }
     }
 }

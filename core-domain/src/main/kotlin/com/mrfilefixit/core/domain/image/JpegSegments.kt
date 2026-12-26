@@ -7,9 +7,9 @@ import java.io.ByteArrayOutputStream
 /**
  * Byte-level JPEG helpers that work without decoding pixels.
  *
- * - [stripMetadata] removes EXIF/XMP (APP1), ICC-free APP2..APP15 vendor blocks, comments and trailers after
- *   the image, keeping APP0 (JFIF) and the ICC profile in APP2 (with its device fields blanked) so colours
- *   stay correct.
+ * - [stripMetadata] removes EXIF/XMP (APP1), ICC-free APP2..APP15 vendor blocks (FlashPix, MPF, IPTC in APP13),
+ *   comments and trailers after the image, keeping APP0 (JFIF), Adobe's colour-transform APP14 and the ICC
+ *   profile in APP2 (with its device fields blanked) so colours stay correct.
  * - [padToSize] appends COM (comment) segments after SOI so a file reaches a portal's minimum size.
  *   Pixels are untouched; decoders ignore COM segments.
  */
@@ -21,6 +21,7 @@ object JpegSegments {
     private const val APP0 = 0xE0
     private const val APP1 = 0xE1
     private const val APP2 = 0xE2
+    private const val APP14 = 0xEE
     private const val APP15 = 0xEF
     private const val COM = 0xFE
     private const val TEM = 0x01
@@ -31,6 +32,7 @@ object JpegSegments {
     const val MAX_SEGMENT_PAYLOAD = 0xFFFF - 2
     private const val SEGMENT_OVERHEAD = 4
     private val ICC_TAG = "ICC_PROFILE".toByteArray(Charsets.US_ASCII)
+    private val ADOBE_TAG = "Adobe".toByteArray(Charsets.US_ASCII)
 
     /** Marker (2) + length (2) + "ICC_PROFILE\u0000" (12) + chunk number (1) + chunk count (1). */
     private const val ICC_SEGMENT_HEADER = 18
@@ -111,6 +113,11 @@ object JpegSegments {
                 val dataEnd = entropyDataEnd(bytes, end)
                 out.write(bytes, pos, dataEnd - pos)
                 if (dataEnd >= bytes.size) DONE else dataEnd // truncated after the scan: keep what there is
+            }
+            // Adobe's APP14 only says how colours are stored (needed for CMYK / YCCK files); it names nobody.
+            marker == APP14 && startsWith(bytes, pos + 4, ADOBE_TAG) -> {
+                out.write(bytes, pos, end - pos)
+                end
             }
             marker == APP2 && startsWith(bytes, pos + 4, ICC_TAG) -> {
                 val segment = bytes.copyOfRange(pos, end)

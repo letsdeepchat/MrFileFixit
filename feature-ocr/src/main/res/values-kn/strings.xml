@@ -24,6 +24,8 @@
     <string name="ocr_script_hint_KOREAN">ಕೊರಿಯನ್ ಹಂಗುಲ್, ಪುಟದಲ್ಲಿನ ಇಂಗ್ಲಿಷ್ ಪದಗಳೊಂದಿಗೆ.</string>
     <string name="ocr_models_note">ಎಲ್ಲಾ ಭಾಷಾ ಮಾದರಿಗಳು ಆ್ಯಪ್‌ನಲ್ಲೇ ಅಂತರ್ನಿರ್ಮಿತವಾಗಿವೆ, ಹಾಗಾಗಿ ಗುರುತಿಸುವಿಕೆ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಮತ್ತು ಡೌನ್‌ಲೋಡ್ ಬೇಕಿಲ್ಲ.</string>
     <string name="ocr_recognize">ಪಠ್ಯ ಗುರುತಿಸಿ</string>
+    <string name="ocr_selected_title">ಆಯ್ಕೆ ಮಾಡಿದ ಫೈಲ್</string>
+    <string name="ocr_selected_next">ಈಗ ಕೆಳಗಿನ ಪಠ್ಯ ಗುರುತಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
     <plurals name="ocr_result_title">
         <item quantity="one">%d ಪುಟದಿಂದ ಪಠ್ಯ</item>
         <item quantity="other">%d ಪುಟಗಳಿಂದ ಪಠ್ಯ</item>

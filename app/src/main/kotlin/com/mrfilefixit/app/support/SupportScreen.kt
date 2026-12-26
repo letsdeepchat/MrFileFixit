@@ -130,7 +130,7 @@ fun SupportScreen(onBack: () -> Unit, onBecomeSponsor: () -> Unit = {}) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                SponsorsCard(Modifier.fillMaxWidth())
+                SponsorsCard(Modifier.fillMaxWidth(), onBecomeSponsor = onBecomeSponsor)
                 Text(
                     stringResource(R.string.support_thanks),
                     style = MaterialTheme.typography.titleSmall,

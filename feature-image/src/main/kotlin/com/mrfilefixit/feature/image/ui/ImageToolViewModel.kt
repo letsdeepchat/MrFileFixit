@@ -27,7 +27,6 @@ import com.mrfilefixit.core.domain.image.ImageInfo
 import com.mrfilefixit.core.domain.image.ImageOp
 import com.mrfilefixit.core.domain.image.ImageProcessor
 import com.mrfilefixit.core.domain.image.ImageRequest
-import com.mrfilefixit.core.domain.image.MetadataGroup
 import com.mrfilefixit.core.domain.image.NormalizedRect
 import com.mrfilefixit.core.domain.image.OutputSpec
 import com.mrfilefixit.core.domain.image.ResizeMode
@@ -63,7 +62,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class ImageTool { RESIZE, CROP, ROTATE, COMPRESS, CONVERT, EDIT, ENHANCE, BACKGROUND, ERASE, STRIP_EXIF }
+enum class ImageTool { RESIZE, CROP, ROTATE, COMPRESS, CONVERT, EDIT, ENHANCE, BACKGROUND, ERASE }
 
 data class ImageOptions(
     val width: String = "1080",
@@ -85,8 +84,6 @@ data class ImageOptions(
     val background: BackgroundOptions = BackgroundOptions(),
     /** Erase object: what the user painted over. */
     val erase: EraseOptions = EraseOptions(),
-    /** Remove metadata: the kinds of detail to take out. */
-    val removeMetadata: Set<MetadataGroup> = MetadataGroup.ALL,
 )
 
 /** Edits on the Resize form. Width and height stay in the photo's ratio while [ImageOptions.keepAspect] is on. */
@@ -140,7 +137,6 @@ data class ImageToolUiState(
     val canRun: Boolean
         get() = files.isNotEmpty() && (tool != ImageTool.CROP || files.size == 1) &&
             (tool != ImageTool.BACKGROUND || options.background.isReady) &&
-            (tool != ImageTool.STRIP_EXIF || options.removeMetadata.isNotEmpty()) &&
             (tool != ImageTool.ERASE || (files.size == 1 && options.erase.isReady))
     val activePreset: ResizePreset? get() = presets.firstOrNull { it.id == options.presetId }
 
@@ -611,12 +607,6 @@ class ImageToolViewModel @Inject constructor(
                 output = OutputSpec(EraseOptions.formatFor(s.files.firstOrNull()?.mimeType), EraseOptions.QUALITY),
                 suffix = "-erased",
                 effects = o.erase.toEffects(),
-            )
-            ImageTool.STRIP_EXIF -> ImageBatchSpec(
-                emptyList(),
-                OutputSpec(ImageFormat.JPEG, EncodeTarget.Original),
-                "-clean",
-                removeMetadata = o.removeMetadata,
             )
         }
     }

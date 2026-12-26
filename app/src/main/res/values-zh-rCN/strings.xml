@@ -77,8 +77,8 @@
     <string name="walkthrough_scan_body">用相机将成绩单或证书制成清晰的 PDF，或复制其中的文字。</string>
     <string name="walkthrough_back">上一步</string>
     <string name="walkthrough_step_of">第 %1$d 步，共 %2$d 步</string>
-    <string name="walkthrough_language_title">在英语和印地语之间切换</string>
-    <string name="walkthrough_language_body">点按首页顶部的 EN / हि 按钮，即可随时在英语和印地语之间切换整个应用。同一菜单中还列出了应用的其他语言（包括中文），设置中也有此选项。</string>
+    <string name="walkthrough_language_title">英语、印地语及更多语言</string>
+    <string name="walkthrough_language_body">点按首页顶部的 EN / हि，随时切换语言。设置中也可以更改。</string>
     <string name="walkthrough_privacy_title">您的文件始终留在手机上</string>
     <string name="walkthrough_privacy_body">每张照片、每个 PDF 和每次扫描都在您的手机上处理，不会上传任何内容。应用没有联网权限，因此 Android 系统本身会阻止它把您的文件发送到任何地方。</string>
     <string name="walkthrough_sponsor_title">成为赞助者</string>
@@ -161,6 +161,7 @@
     <string name="support_sponsor_button">成为赞助者</string>
     <string name="sponsors_title">赞助者</string>
     <string name="sponsors_empty">成为第一位赞助者。</string>
+    <string name="sponsors_empty_body">您的名称或标志可以成为这里展示的第一个。</string>
     <string name="sponsors_featured">赞助方</string>
     <string name="sponsor_title">成为赞助者</string>
     <string name="sponsor_mission">Mr File Fixit 对所有人保持免费，没有广告、没有高级版、无需登录。赞助用于支付持续开发的费用。</string>

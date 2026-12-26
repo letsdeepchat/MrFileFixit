@@ -101,8 +101,8 @@
     <string name="walkthrough_scan_body">Use the camera to make a clean PDF of a marksheet or certificate, or copy the text out of it.</string>
     <string name="walkthrough_back">Back</string>
     <string name="walkthrough_step_of">Step %1$d of %2$d</string>
-    <string name="walkthrough_language_title">Switch between English and Hindi</string>
-    <string name="walkthrough_language_body">Tap the EN / हि button at the top of Home to switch the whole app between English and Hindi at any time. The same menu lists the app\'s other languages, and Settings has it too.</string>
+    <string name="walkthrough_language_title">English, Hindi and more languages</string>
+    <string name="walkthrough_language_body">Tap EN / हि at the top of Home to switch languages anytime. Settings has it too.</string>
     <string name="walkthrough_privacy_title">Your files stay on your phone</string>
     <string name="walkthrough_privacy_body">Every photo, PDF and scan is processed on your phone, and nothing is uploaded. The app has no internet permission, so Android itself stops it from sending your files anywhere.</string>
     <string name="walkthrough_sponsor_title">Become a Sponsor</string>
@@ -185,6 +185,7 @@
     <string name="support_sponsor_button">Become a sponsor</string>
     <string name="sponsors_title">Sponsors</string>
     <string name="sponsors_empty">Be the first sponsor.</string>
+    <string name="sponsors_empty_body">Your name or logo could be the first one shown here.</string>
     <string name="sponsors_featured">Sponsored by</string>
     <string name="sponsor_title">Become a sponsor</string>
     <string name="sponsor_mission">Mr File Fixit stays free for everyone, with no ads, no premium and no sign-in. Sponsorship helps pay for its ongoing development.</string>

@@ -6,6 +6,8 @@ import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,8 +29,10 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Gavel
+import androidx.compose.material.icons.filled.Handshake
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -59,12 +63,14 @@ import com.mrfilefixit.core.domain.support.SponsorRecognition
 import com.mrfilefixit.core.domain.support.SponsorTier
 import com.mrfilefixit.core.domain.support.Sponsorship
 import com.mrfilefixit.core.domain.support.emailBody
+import com.mrfilefixit.core.ui.components.IconBadge
 import com.mrfilefixit.core.ui.components.PrimaryActionButton
 import com.mrfilefixit.core.ui.components.SectionCard
 import com.mrfilefixit.core.ui.components.SectionHeader
 import com.mrfilefixit.core.ui.components.ToolScaffold
 import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.theme.Dimens
+import com.mrfilefixit.core.ui.theme.LocalBrandColors
 import com.mrfilefixit.core.ui.theme.MffTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -225,23 +231,19 @@ private fun ContactCard(snackbar: SnackbarHostState, scope: CoroutineScope) {
 
 /**
  * The Sponsors acknowledgment, shown on Support the developer and on Become a Sponsor. Featured sponsors come first
- * with their logo; until there is a real sponsor it only says "Be the first sponsor". Nothing is ever made up.
+ * with their logo; until there is a real sponsor it shows the "Be the first sponsor" invitation ([FirstSponsorCard]).
+ * Nothing is ever made up. [onBecomeSponsor] adds a button that opens Become a Sponsor (Support screen only).
  */
 @Composable
-internal fun SponsorsCard(modifier: Modifier = Modifier) {
+internal fun SponsorsCard(modifier: Modifier = Modifier, onBecomeSponsor: (() -> Unit)? = null) {
     val sponsors = Sponsorship.currentSponsors
+    if (sponsors.isEmpty()) {
+        FirstSponsorCard(modifier, onBecomeSponsor)
+        return
+    }
     val tiers = Sponsorship.tiers.associateBy { it.id }
     SectionCard(modifier.testTag("sponsors")) {
         SectionHeader(stringResource(R.string.sponsors_title))
-        if (sponsors.isEmpty()) {
-            Text(
-                stringResource(R.string.sponsors_empty),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.testTag("sponsors_empty"),
-            )
-            return@SectionCard
-        }
         val (featured, community) = sponsors.partition {
             tiers[it.tierId]?.recognition == SponsorRecognition.FEATURED_WITH_LOGO
         }
@@ -258,6 +260,72 @@ internal fun SponsorsCard(modifier: Modifier = Modifier) {
             }
         }
         community.forEach { sponsor -> Text(sponsor.name, style = MaterialTheme.typography.bodyLarge) }
+    }
+}
+
+/**
+ * "Be the first sponsor", made to stand out without looking like an ad: an elevated card with the brand blue + pink
+ * gradient as its border and a soft tint of the same blend behind it, a star badge and a large headline. Colours
+ * come from [LocalBrandColors] and the colour scheme, so light, dark and wallpaper colours all keep their contrast:
+ * text sits on the card surface in onSurface / onSurfaceVariant, and the tint stays light enough not to change that.
+ * Everything wraps instead of clipping at large font sizes.
+ */
+@Composable
+private fun FirstSponsorCard(modifier: Modifier, onBecomeSponsor: (() -> Unit)?) {
+    val brand = LocalBrandColors.current
+    val shape = RoundedCornerShape(Dimens.CardCorner)
+    ElevatedCard(
+        modifier = modifier
+            .testTag("sponsors")
+            .border(BorderStroke(FIRST_BORDER.dp, brand.buttonBrush), shape),
+        shape = shape,
+        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = FIRST_ELEVATION.dp),
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .background(brand.badgeBrush, alpha = FIRST_TINT)
+                .padding(Dimens.SectionPadding),
+            verticalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.semantics(mergeDescendants = true) {},
+            ) {
+                IconBadge(Icons.Filled.Star, size = Dimens.IconBadgeSmall)
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        stringResource(R.string.sponsors_title),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        stringResource(R.string.sponsors_empty),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier
+                            .semantics { heading() }
+                            .testTag("sponsors_empty"),
+                    )
+                }
+            }
+            Text(
+                stringResource(R.string.sponsors_empty_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (onBecomeSponsor != null) {
+                PrimaryActionButton(
+                    text = stringResource(R.string.support_sponsor_button),
+                    onClick = onBecomeSponsor,
+                    icon = Icons.Filled.Handshake,
+                    modifier = Modifier.testTag("sponsors_become"),
+                )
+            }
+        }
     }
 }
 
@@ -301,6 +369,11 @@ internal object SponsorLogos {
 
 private const val YEAR = 12
 private const val LOGO = 48
+private const val FIRST_BORDER = 2
+private const val FIRST_ELEVATION = 3
+
+/** Strength of the brand tint behind the first-sponsor card: noticeable, but text contrast stays that of the card. */
+private const val FIRST_TINT = 0.45f
 
 @AllPreviews
 @Composable

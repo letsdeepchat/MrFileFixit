@@ -28,6 +28,8 @@
     <string name="ocr_script_hint_KOREAN">الهانغول الكورية، مع الكلمات الإنجليزية في الصفحة.</string>
     <string name="ocr_models_note">كل نماذج اللغات مدمجة في التطبيق، لذا يعمل التعرف دون اتصال ولا يحتاج إلى تنزيل أبدًا.</string>
     <string name="ocr_recognize">التعرف على النص</string>
+    <string name="ocr_selected_title">المحدد</string>
+    <string name="ocr_selected_next">الآن اضغط على التعرف على النص بالأسفل.</string>
     <plurals name="ocr_result_title">
         <item quantity="zero">نص من %d صفحة</item>
         <item quantity="one">نص من صفحة واحدة (%d)</item>

@@ -3,9 +3,6 @@ package com.mrfilefixit.core.processing.image
 import android.graphics.Bitmap
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.segmentation.Segmentation
-import com.google.mlkit.vision.segmentation.selfie.SelfieSegmenterOptions
 import com.mrfilefixit.core.domain.image.BackgroundFill
 import com.mrfilefixit.core.domain.image.BackgroundMath
 import com.mrfilefixit.core.domain.image.BackgroundReplace
@@ -16,15 +13,15 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.tasks.await
 
 /**
- * Remove background on this phone: ML Kit selfie segmentation (its model is bundled in the app, so nothing is
- * downloaded and nothing leaves the phone) finds the person on a copy about [PersonMatte.GRID_SIDE] pixels on
- * its long side, then [PersonMatte] snaps that coarse mask to the photo's real edges and cleans the old
- * background's colour out of hair and shoulder edges, and the rest of the photo is replaced at full size.
+ * Remove background on this phone: [PersonSegmenter] (the bundled MediaPipe multiclass model on LiteRT, so nothing
+ * is downloaded and nothing leaves the phone) finds the person on an upright copy about [PersonMatte.GRID_SIDE]
+ * pixels on its long side (EXIF rotation is already applied when the photo is decoded), then [PersonMatte] keeps
+ * only the subject, checks the uncertain rim by colour, snaps the mask to the photo's real edges and cleans the
+ * old background's colour out of hair and shoulder edges, and the rest of the photo is replaced at full size.
  */
-internal class BackgroundRemoval @Inject constructor() {
+internal class BackgroundRemoval @Inject constructor(private val segmenter: PersonSegmenter) {
     suspend fun matte(bitmap: Bitmap, edge: Float): PersonMatte {
         val scale = min(1f, PersonMatte.GRID_SIDE.toFloat() / max(bitmap.width, bitmap.height))
         val input = if (scale < 1f) {
@@ -35,28 +32,15 @@ internal class BackgroundRemoval @Inject constructor() {
         } else {
             bitmap
         }
-        val options = SelfieSegmenterOptions.Builder()
-            .setDetectorMode(SelfieSegmenterOptions.SINGLE_IMAGE_MODE)
-            .build()
-        val segmenter = Segmentation.getClient(options)
         return try {
-            val mask = segmenter.process(InputImage.fromBitmap(input, 0)).await()
-            val values = FloatArray(mask.width * mask.height)
-            mask.buffer.rewind()
-            mask.buffer.asFloatBuffer().get(values)
+            val confidence = segmenter.personProbability(input)
+            coroutineContext.ensureActive()
             val w = input.width
             val h = input.height
             val pixels = IntArray(w * h)
             input.getPixels(pixels, 0, w, 0, 0, w, h)
-            // The mask is normally the input's size; resample it when a model version returns another size.
-            val confidence = if (mask.width == w && mask.height == h) {
-                values
-            } else {
-                FloatArray(w * h) { BackgroundMath.sample(values, mask.width, mask.height, w, h, it % w, it / w) }
-            }
             PersonMatte.from(pixels, w, h, confidence, bitmap.width, bitmap.height, edge)
         } finally {
-            segmenter.close()
             if (input !== bitmap) input.recycle()
         }
     }

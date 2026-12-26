@@ -22,6 +22,8 @@
     <string name="scan_script_KOREAN">కొరియన్</string>
     <string name="scan_open_ocr">శోధించదగిన PDF, Word మరియు మరిన్ని భాషలు</string>
     <string name="scan_recognize">వచనాన్ని గుర్తించు</string>
+    <string name="scan_selected_title">ఎంచుకున్న ఫైల్</string>
+    <string name="scan_selected_next">ఇప్పుడు కింద ఉన్న వచనాన్ని గుర్తించు నొక్కండి.</string>
     <plurals name="scan_text_result">
         <item quantity="one">గుర్తించిన వచనం (%1$d పేజీ)</item>
         <item quantity="other">గుర్తించిన వచనం (%1$d పేజీలు)</item>

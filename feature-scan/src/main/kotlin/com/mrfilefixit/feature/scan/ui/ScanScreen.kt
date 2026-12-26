@@ -38,6 +38,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.TextSnippet
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.DocumentScanner
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.VerifiedUser
@@ -71,6 +72,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
@@ -269,6 +271,7 @@ internal fun ScanScreen(
                         onClick = pickForOcr,
                         modifier = Modifier.testTag("scan_storage"),
                     )
+                    if (state.ocrFiles.isNotEmpty()) SelectedFilesCard(state.ocrFiles.map { it.displayName })
                     state.inputError?.let { error ->
                         ErrorCard(error, onRetry = null)
                         // The camera hint only helps when Play services itself is switched off. When the scanner
@@ -548,11 +551,6 @@ private fun ScanOutputs(
 @Composable
 private fun OcrSection(state: ScanUiState, actions: ScanActions, onOpenOcr: (List<String>) -> Unit) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
-        if (state.ocrFiles.isNotEmpty()) {
-            Text(
-                pluralStringResource(R.plurals.scan_ocr_files, state.ocrFiles.size, state.ocrFiles.size),
-            )
-        }
         Text(stringResource(R.string.scan_script), style = MaterialTheme.typography.titleSmall)
         ChoiceGrid(
             options = OcrScript.entries,
@@ -572,7 +570,10 @@ private fun OcrSection(state: ScanUiState, actions: ScanActions, onOpenOcr: (Lis
                     stringResource(R.string.scan_recognize),
                     onClick = actions.onRecognize,
                     enabled = state.canRecognize,
-                    modifier = Modifier.testTag("scan_recognize"),
+                    // A fresh pick from storage scrolls here, so the next step is on screen.
+                    modifier = Modifier
+                        .revealWhenReady(state.ocrFiles.takeIf { it.isNotEmpty() }?.joinToString { it.uri })
+                        .testTag("scan_recognize"),
                 )
             }
         }
@@ -588,6 +589,45 @@ private fun OcrSection(state: ScanUiState, actions: ScanActions, onOpenOcr: (Lis
         }
     }
 }
+
+/** What was picked from storage, right under the card that picked it, and what to tap next. */
+@Composable
+private fun SelectedFilesCard(names: List<String>) {
+    OutlinedCard(Modifier.fillMaxWidth().testTag("scan_selected")) {
+        Column(Modifier.padding(Dimens.SpaceM), verticalArrangement = Arrangement.spacedBy(Dimens.SpaceXs)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Text(
+                    stringResource(R.string.scan_selected_title),
+                    Modifier.padding(start = Dimens.SpaceS),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+            }
+            names.take(MAX_SELECTED_LISTED).forEach { name ->
+                Text(
+                    name,
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.MiddleEllipsis,
+                    modifier = Modifier.testTag("scan_selected_name"),
+                )
+            }
+            if (names.size > MAX_SELECTED_LISTED) {
+                Text(
+                    pluralStringResource(R.plurals.scan_ocr_files, names.size, names.size),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+            Text(
+                stringResource(R.string.scan_selected_next),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+private const val MAX_SELECTED_LISTED = 5
 
 @Composable
 private fun TextResult(text: String, pageCount: Int, actions: ScanActions) {

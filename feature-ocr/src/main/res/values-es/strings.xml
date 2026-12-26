@@ -25,6 +25,8 @@
     <string name="ocr_script_hint_KOREAN">Hangul coreano, con palabras en inglés en la página.</string>
     <string name="ocr_models_note">Todos los modelos de idioma están integrados en la app, así que el reconocimiento funciona sin conexión y nunca necesita descargas.</string>
     <string name="ocr_recognize">Reconocer texto</string>
+    <string name="ocr_selected_title">Seleccionado</string>
+    <string name="ocr_selected_next">Ahora toca Reconocer texto abajo.</string>
     <plurals name="ocr_result_title">
         <item quantity="one">Texto de %d página</item>
         <item quantity="many">Texto de %d páginas</item>

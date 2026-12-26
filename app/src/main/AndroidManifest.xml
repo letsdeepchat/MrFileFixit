@@ -66,7 +66,7 @@
 
     <!--
       No internet at all. The app's own code never used the network; INTERNET only arrived merged from ML Kit, whose
-      bundled models (text recognition, selfie segmentation) run fully offline. Without it ML Kit's anonymous usage
+      bundled text recognition models run fully offline. Without it ML Kit's anonymous usage
       statistics cannot be sent either, so "nothing leaves the phone" is enforced by Android, and CI fails if a
       library brings it back. The document scanner runs inside Google Play services, in its own process.
     -->

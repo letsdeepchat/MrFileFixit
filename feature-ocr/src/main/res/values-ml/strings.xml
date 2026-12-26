@@ -24,6 +24,8 @@
     <string name="ocr_script_hint_KOREAN">കൊറിയൻ ഹംഗുൽ, പേജിലെ ഇംഗ്ലീഷ് വാക്കുകൾക്കൊപ്പം.</string>
     <string name="ocr_models_note">എല്ലാ ഭാഷാ മോഡലുകളും ആപ്പിൽ ബിൽറ്റ്-ഇൻ ആണ്, അതിനാൽ തിരിച്ചറിയൽ ഓഫ്‌ലൈനിൽ പ്രവർത്തിക്കുന്നു, ഡൗൺലോഡ് ആവശ്യമില്ല.</string>
     <string name="ocr_recognize">ടെക്സ്റ്റ് തിരിച്ചറിയുക</string>
+    <string name="ocr_selected_title">തിരഞ്ഞെടുത്ത ഫയൽ</string>
+    <string name="ocr_selected_next">ഇനി താഴെയുള്ള ടെക്സ്റ്റ് തിരിച്ചറിയുക ടാപ്പ് ചെയ്യുക.</string>
     <plurals name="ocr_result_title">
         <item quantity="one">%d പേജിൽ നിന്നുള്ള ടെക്സ്റ്റ്</item>
         <item quantity="other">%d പേജുകളിൽ നിന്നുള്ള ടെക്സ്റ്റ്</item>

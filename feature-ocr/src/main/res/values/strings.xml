@@ -23,6 +23,8 @@
     <string name="ocr_script_hint_KOREAN">Korean Hangul, with English words on the page.</string>
     <string name="ocr_models_note">All language models are built into the app, so recognition works offline and never needs a download.</string>
     <string name="ocr_recognize">Recognize text</string>
+    <string name="ocr_selected_title">Selected</string>
+    <string name="ocr_selected_next">Next, tap Recognize text below.</string>
     <plurals name="ocr_result_title">
         <item quantity="one">Text from %d page</item>
         <item quantity="other">Text from %d pages</item>
