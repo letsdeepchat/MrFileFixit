@@ -148,4 +148,11 @@
     <string name="image_enhance_clarity_hint">ಹ್ಯಾಲೋ ಇಲ್ಲದೆ ವಿವರಗಳನ್ನು ಮರಳಿ ತಂದು ಅಂಚುಗಳನ್ನು ತೀಕ್ಷ್ಣಗೊಳಿಸುತ್ತದೆ, ಶಬ್ದ ಕಡಿಮೆ ಮಾಡಿ ಕಾಂಟ್ರಾಸ್ಟ್ ಸಮತೋಲನಗೊಳಿಸುತ್ತದೆ. ಚರ್ಮ ಸಹಜ ಬಣ್ಣದಲ್ಲೇ ಇರುತ್ತದೆ.</string>
     <string name="image_enhance_beautify">ಸೌಂದರ್ಯ</string>
     <string name="image_enhance_beautify_hint">ಪೋರ್ಟ್ರೇಟ್ ನೋಟ: ಕಣ್ಣು, ಕೂದಲು ಮತ್ತು ಅಂಚುಗಳನ್ನು ಸ್ಪಷ್ಟವಾಗಿಟ್ಟು ಚರ್ಮವನ್ನು ಮೃದುಗೊಳಿಸುತ್ತದೆ, ಎಕ್ಸ್‌ಪೋಶರ್ ಸಮತೋಲನಗೊಳಿಸಿ ಬೆಚ್ಚಗಿನ ಬಣ್ಣ ಸೇರಿಸುತ್ತದೆ.</string>
+    <string name="image_preset_custom">ಕಸ್ಟಮ್ ಗಾತ್ರ</string>
+    <string name="image_size_error_empty">ಗಾತ್ರ ನಮೂದಿಸಿ</string>
+    <string name="image_size_error_min">ಕನಿಷ್ಠ %1$d px</string>
+    <string name="image_size_error_max">ಗರಿಷ್ಠ %1$d px</string>
+    <string name="image_size_error_pixels">ತುಂಬಾ ದೊಡ್ಡದು: %1$d ಮೆಗಾಪಿಕ್ಸೆಲ್‌ಗಿಂತ ಕಡಿಮೆ ಇರಿಸಿ</string>
+    <string name="image_resize_result">ಹೊಸ ಗಾತ್ರ %1$d × %2$d px</string>
+    <string name="image_rotate_preview_state">ಪ್ರಿವ್ಯೂ ಗಡಿಯಾರದ ದಿಕ್ಕಿನಲ್ಲಿ %1$d° ತಿರುಗಿದೆ</string>
 </resources>

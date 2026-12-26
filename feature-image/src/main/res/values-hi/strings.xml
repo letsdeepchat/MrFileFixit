@@ -148,4 +148,11 @@
     <string name="image_enhance_clarity_hint">बारीकियाँ वापस लाता है और किनारों को बिना हेलो के शार्प करता है, नॉइज़ घटाता है और कंट्रास्ट संतुलित करता है। त्वचा का रंग प्राकृतिक रहता है।</string>
     <string name="image_enhance_beautify">ब्यूटीफ़ाई</string>
     <string name="image_enhance_beautify_hint">पोर्ट्रेट लुक: आँखें, बाल और किनारे शार्प रखते हुए त्वचा को मुलायम करता है, एक्सपोज़र संतुलित करता है और हल्का गर्म रंग देता है।</string>
+    <string name="image_preset_custom">कस्टम साइज़</string>
+    <string name="image_size_error_empty">साइज़ डालें</string>
+    <string name="image_size_error_min">कम से कम %1$d px</string>
+    <string name="image_size_error_max">ज़्यादा से ज़्यादा %1$d px</string>
+    <string name="image_size_error_pixels">बहुत बड़ा: %1$d मेगापिक्सल से कम रखें</string>
+    <string name="image_resize_result">नया साइज़ %1$d × %2$d px</string>
+    <string name="image_rotate_preview_state">प्रीव्यू घड़ी की दिशा में %1$d° घुमाया गया</string>
 </resources>

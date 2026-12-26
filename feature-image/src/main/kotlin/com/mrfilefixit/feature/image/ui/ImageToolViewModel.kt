@@ -73,7 +73,11 @@ data class ImageOptions(
     /** Crop frame aspect (w / h); null = image's own aspect. */
     val cropAspect: Float? = null,
     val crop: NormalizedRect = NormalizedRect.FULL,
-    val degrees: Int = 90,
+    /**
+     * Rotate: clockwise turn from the original picture (90, 180 or 270), applied once on Process. 0 means no angle is
+     * chosen yet: the preview shows the picture as it is and Process waits for a choice.
+     */
+    val degrees: Int = 0,
     val quality: Int = 80,
     val targetKb: String = "",
     val format: ImageFormat = ImageFormat.JPEG,
@@ -95,6 +99,9 @@ sealed interface ResizeEdit {
     data class KeepAspect(val keep: Boolean) : ResizeEdit
 
     data class Preset(val preset: ResizePreset) : ResizeEdit
+
+    /** The "Custom resize" chip: leave any preset and type the size. */
+    data object Custom : ResizeEdit
 }
 
 data class ImageToolUiState(
@@ -137,7 +144,24 @@ data class ImageToolUiState(
     val canRun: Boolean
         get() = files.isNotEmpty() && (tool != ImageTool.CROP || files.size == 1) &&
             (tool != ImageTool.BACKGROUND || options.background.isReady) &&
-            (tool != ImageTool.ERASE || (files.size == 1 && options.erase.isReady))
+            (tool != ImageTool.ERASE || (files.size == 1 && options.erase.isReady)) &&
+            (tool != ImageTool.RESIZE || resizeErrors.let { it.first == null && it.second == null }) &&
+            (tool != ImageTool.ROTATE || options.degrees % FULL_TURN != 0)
+
+    /** Problems with the typed Resize width and height, shown under each field; (null, null) when both are usable. */
+    val resizeErrors: Pair<ResizeSizeError?, ResizeSizeError?>
+        get() = ResizeBounds.errors(options.width, options.height)
+
+    /** The size Resize will produce, for the readout under the fields; null while a field has an error. */
+    val resizeTarget: Pair<Int, Int>?
+        get() {
+            val (widthError, heightError) = resizeErrors
+            if (widthError != null || heightError != null) return null
+            val width = options.width.toIntOrNull() ?: return null
+            val height = options.height.toIntOrNull() ?: return null
+            return width to height
+        }
+
     val activePreset: ResizePreset? get() = presets.firstOrNull { it.id == options.presetId }
 
     /**
@@ -158,6 +182,7 @@ data class ImageToolUiState(
 }
 
 private const val FRAME_SHAPE_TOLERANCE = 0.02f
+private const val FULL_TURN = 360
 
 /**
  * [beforeUri] is the first image scaled to preview size; [afterUri] the same with the tab's effects applied, or
@@ -273,6 +298,17 @@ class ImageToolViewModel @Inject constructor(
                 presetId = edit.preset.id,
                 format = if (edit.preset.spec != null) ImageFormat.JPEG else o.format,
             )
+            // Starts from the size in use (the last preset's, or what was typed) when it is usable, otherwise from the
+            // photo's own size, so the fields never open empty or invalid.
+            ResizeEdit.Custom -> {
+                val (widthError, heightError) = ResizeBounds.errors(o.width, o.height)
+                if (widthError == null && heightError == null) {
+                    o.copy(presetId = null)
+                } else {
+                    val (width, height) = ResizeBounds.fit(info?.width ?: DEFAULT_SIDE, info?.height ?: DEFAULT_SIDE)
+                    o.copy(width = width.toString(), height = height.toString(), presetId = null)
+                }
+            }
         }
         s.copy(options = synced)
     }
@@ -312,7 +348,8 @@ class ImageToolViewModel @Inject constructor(
                             livePreview = null,
                             ranTool = null,
                             delivered = false,
-                            options = it.options.copy(crop = NormalizedRect.FULL, erase = EraseOptions()),
+                            // A new picture also starts upright: the Rotate angle and its preview go back to 0.
+                            options = it.options.copy(crop = NormalizedRect.FULL, erase = EraseOptions(), degrees = 0),
                         )
                     }
                     // Say "too large" right away instead of after Process; a batch still runs and skips that file.
@@ -648,7 +685,10 @@ class ImageToolViewModel @Inject constructor(
         workObserver?.cancel()
         discardOutputs()
         discardPreview()
-        mutableState.update { ImageToolUiState(tool = it.tool, presets = it.presets, options = it.options) }
+        // Start over keeps the other tools' settings, but the Rotate angle (and so its live preview) goes back to 0.
+        mutableState.update {
+            ImageToolUiState(tool = it.tool, presets = it.presets, options = it.options.copy(degrees = 0))
+        }
     }
 
     private fun discardOutputs() {

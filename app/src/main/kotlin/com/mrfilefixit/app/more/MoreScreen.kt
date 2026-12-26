@@ -1,5 +1,6 @@
 package com.mrfilefixit.app.more
 
+import android.content.ClipData
 import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,24 +16,37 @@ import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.VolunteerActivism
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.mrfilefixit.app.R
 import com.mrfilefixit.app.navigation.MoreTool
 import com.mrfilefixit.app.recent.NavigationRow
-import com.mrfilefixit.core.domain.file.APP_SAVE_FOLDER_NAME
 import com.mrfilefixit.core.ui.components.SectionHeader
 import com.mrfilefixit.core.ui.components.ToolScaffold
 import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * The More tab: the tools that left the navigation bar (Resume & Biodata, Exam forms), your files (Recent Changes and
  * where saved files go), and support and help. Every row keeps a 56 dp target and its icon plays the press animation.
+ * Tapping "Saved files folder" opens Download/Mr File Fixit in a file manager ([SavedFolderOpener]); if the phone has
+ * no app that takes it, a snackbar shows the path with a Copy action.
  */
 @Composable
 internal fun MoreScreen(
@@ -42,7 +56,12 @@ internal fun MoreScreen(
     onOpenRecentHistory: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
-    ToolScaffold(title = stringResource(R.string.more_title), modifier = Modifier.testTag("more")) { padding ->
+    val openSavedFolder = rememberSavedFolderAction()
+    ToolScaffold(
+        title = stringResource(R.string.more_title),
+        modifier = Modifier.testTag("more"),
+        snackbarHost = { SnackbarHost(openSavedFolder.snackbar) },
+    ) { padding ->
         Box(
             Modifier
                 .fillMaxSize()
@@ -80,15 +99,17 @@ internal fun MoreScreen(
                     onClick = onOpenRecentHistory,
                     modifier = Modifier.testTag("more_recent"),
                 )
+                val hasAppFolder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
                 NavigationRow(
                     icon = Icons.Filled.FolderOpen,
                     title = stringResource(R.string.more_folder_title),
-                    body = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        stringResource(R.string.more_folder_body, "Download/$APP_SAVE_FOLDER_NAME")
+                    body = if (hasAppFolder) {
+                        stringResource(R.string.more_folder_body, SavedFolderOpener.FOLDER_LABEL)
                     } else {
                         stringResource(R.string.more_folder_body_legacy)
                     },
-                    onClick = null,
+                    // Before Android 10 there is no fixed folder (Save asks each time), so there is nothing to open.
+                    onClick = if (hasAppFolder) openSavedFolder.onClick else null,
                     modifier = Modifier.testTag("more_folder"),
                 )
 
@@ -116,6 +137,40 @@ internal fun MoreScreen(
                     onClick = onOpenSettings,
                     modifier = Modifier.testTag("more_settings"),
                 )
+            }
+        }
+    }
+}
+
+/** The "Saved files folder" tap: open the folder, or say where it is and offer to copy the path. */
+private class SavedFolderAction(val snackbar: SnackbarHostState, val onClick: () -> Unit)
+
+@Composable
+private fun rememberSavedFolderAction(): SavedFolderAction {
+    val context = LocalContext.current
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
+    val snackbar = remember { SnackbarHostState() }
+    val notOpened = stringResource(R.string.more_folder_not_opened, SavedFolderOpener.FOLDER_LABEL)
+    val copyLabel = stringResource(R.string.more_folder_copy_path)
+    val copied = stringResource(R.string.more_folder_path_copied)
+    return remember(context, clipboard, scope, snackbar, notOpened, copyLabel, copied) {
+        SavedFolderAction(snackbar) {
+            scope.launch {
+                withContext(Dispatchers.IO) { SavedFolderOpener.ensureFolderExists() }
+                if (SavedFolderOpener.open(context)) return@launch
+                val result = snackbar.showSnackbar(
+                    message = notOpened,
+                    actionLabel = copyLabel,
+                    withDismissAction = true,
+                    duration = SnackbarDuration.Long,
+                )
+                if (result == SnackbarResult.ActionPerformed) {
+                    val path = SavedFolderOpener.FOLDER_LABEL
+                    clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(path, path)))
+                    // Android 13+ shows its own "Copied" confirmation.
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) snackbar.showSnackbar(copied)
+                }
             }
         }
     }

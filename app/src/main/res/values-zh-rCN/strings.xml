@@ -152,6 +152,9 @@
     <string name="more_folder_title">已保存文件的文件夹</string>
     <string name="more_folder_body">你保存的文件会放到 %1$s。可在文件管理应用中打开。</string>
     <string name="more_folder_body_legacy">在此 Android 版本上，每次保存时由你选择文件夹。</string>
+    <string name="more_folder_not_opened">无法从这里打开文件夹。请在“文件”应用中前往 %1$s。</string>
+    <string name="more_folder_copy_path">复制路径</string>
+    <string name="more_folder_path_copied">已复制路径</string>
     <string name="more_support_body">自愿支持与赞助</string>
     <string name="more_help_body">常见问题解答和使用引导</string>
     <string name="more_settings_body">主题、语言和隐私</string>

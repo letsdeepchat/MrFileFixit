@@ -152,6 +152,9 @@
     <string name="more_folder_title">Carpeta de archivos guardados</string>
     <string name="more_folder_body">Los archivos que guardas van a %1$s. Ábrela en tu app de archivos.</string>
     <string name="more_folder_body_legacy">En esta versión de Android eliges la carpeta cada vez que guardas.</string>
+    <string name="more_folder_not_opened">No se pudo abrir la carpeta desde aquí. En tu app Archivos, ve a %1$s.</string>
+    <string name="more_folder_copy_path">Copiar ruta</string>
+    <string name="more_folder_path_copied">Ruta copiada</string>
     <string name="more_support_body">Apoyo opcional y patrocinio</string>
     <string name="more_help_body">Respuestas a preguntas frecuentes y el recorrido</string>
     <string name="more_settings_body">Tema, idioma y privacidad</string>

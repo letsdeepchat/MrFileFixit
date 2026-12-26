@@ -152,6 +152,9 @@
     <string name="more_folder_title">저장된 파일 폴더</string>
     <string name="more_folder_body">저장한 파일은 %1$s에 들어갑니다. 파일 앱에서 열어 보세요.</string>
     <string name="more_folder_body_legacy">이 Android 버전에서는 저장할 때마다 폴더를 선택합니다.</string>
+    <string name="more_folder_not_opened">여기에서 폴더를 열 수 없습니다. 파일 앱에서 %1$s(으)로 이동하세요.</string>
+    <string name="more_folder_copy_path">경로 복사</string>
+    <string name="more_folder_path_copied">경로를 복사했습니다</string>
     <string name="more_support_body">선택적 후원과 스폰서십</string>
     <string name="more_help_body">자주 묻는 질문과 둘러보기</string>
     <string name="more_settings_body">테마, 언어, 개인정보</string>

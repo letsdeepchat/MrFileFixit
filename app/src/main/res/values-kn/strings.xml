@@ -152,6 +152,9 @@
     <string name="more_folder_title">ಉಳಿಸಿದ ಫೈಲ್‌ಗಳ ಫೋಲ್ಡರ್</string>
     <string name="more_folder_body">ನೀವು ಉಳಿಸುವ ಫೈಲ್‌ಗಳು %1$s ಗೆ ಹೋಗುತ್ತವೆ. ಅದನ್ನು ನಿಮ್ಮ Files ಆ್ಯಪ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ.</string>
     <string name="more_folder_body_legacy">ಈ Android ಆವೃತ್ತಿಯಲ್ಲಿ ಪ್ರತಿ ಬಾರಿ ಉಳಿಸುವಾಗ ಫೋಲ್ಡರ್ ಅನ್ನು ನೀವೇ ಆಯ್ಕೆ ಮಾಡುತ್ತೀರಿ.</string>
+    <string name="more_folder_not_opened">ಇಲ್ಲಿಂದ ಫೋಲ್ಡರ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ನಿಮ್ಮ Files ಆ್ಯಪ್‌ನಲ್ಲಿ %1$s ಗೆ ಹೋಗಿ.</string>
+    <string name="more_folder_copy_path">ಪಾತ್ ನಕಲಿಸಿ</string>
+    <string name="more_folder_path_copied">ಪಾತ್ ನಕಲಿಸಲಾಗಿದೆ</string>
     <string name="more_support_body">ಐಚ್ಛಿಕ ಬೆಂಬಲ ಮತ್ತು ಪ್ರಾಯೋಜಕತ್ವ</string>
     <string name="more_help_body">ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಗಳು ಮತ್ತು ಮಾರ್ಗದರ್ಶನ</string>
     <string name="more_settings_body">ಥೀಮ್, ಭಾಷೆ ಮತ್ತು ಗೌಪ್ಯತೆ</string>
