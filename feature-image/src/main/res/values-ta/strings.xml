@@ -148,4 +148,11 @@
     <string name="image_enhance_clarity_hint">ஒளிவட்டம் இல்லாமல் விவரங்களை மீட்டு ஓரங்களைக் கூர்மையாக்குகிறது, இரைச்சலைக் குறைத்து மாறுபாட்டைச் சமன் செய்கிறது. தோல் இயற்கையான நிறத்தில் இருக்கும்.</string>
     <string name="image_enhance_beautify">அழகூட்டல்</string>
     <string name="image_enhance_beautify_hint">போர்ட்ரெய்ட் தோற்றம்: கண்கள், முடி, ஓரங்களைக் கூர்மையாக வைத்து தோலை மென்மையாக்குகிறது, ஒளிர்வைச் சமன் செய்து இதமான வண்ணச் சாயலைச் சேர்க்கிறது.</string>
+    <string name="image_preset_custom">தனிப்பயன் அளவு</string>
+    <string name="image_size_error_empty">அளவை உள்ளிடவும்</string>
+    <string name="image_size_error_min">குறைந்தது %1$d px</string>
+    <string name="image_size_error_max">அதிகபட்சம் %1$d px</string>
+    <string name="image_size_error_pixels">மிகப் பெரியது: %1$d மெகாபிக்சலுக்குக் கீழ் வைக்கவும்</string>
+    <string name="image_resize_result">புதிய அளவு %1$d × %2$d px</string>
+    <string name="image_rotate_preview_state">முன்னோட்டம் கடிகாரத் திசையில் %1$d° சுழற்றப்பட்டது</string>
 </resources>

@@ -176,6 +176,9 @@
     <string name="more_folder_title">Saved files folder</string>
     <string name="more_folder_body">Files you save go to %1$s. Open it in your Files app.</string>
     <string name="more_folder_body_legacy">On this Android version you choose the folder each time you save.</string>
+    <string name="more_folder_not_opened">Couldn\'t open the folder here. In your Files app, go to %1$s.</string>
+    <string name="more_folder_copy_path">Copy path</string>
+    <string name="more_folder_path_copied">Path copied</string>
     <string name="more_support_body">Optional support, and becoming a sponsor</string>
     <string name="more_help_body">Answers to common questions and the walkthrough</string>
     <string name="more_settings_body">Theme, language and privacy</string>

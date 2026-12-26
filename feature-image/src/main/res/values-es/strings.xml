@@ -152,4 +152,11 @@
     <string name="image_enhance_clarity_hint">Recupera detalle y define bordes sin halos, reduce el ruido y equilibra el contraste. La piel conserva su tono natural.</string>
     <string name="image_enhance_beautify">Embellecer</string>
     <string name="image_enhance_beautify_hint">Estilo retrato: suaviza la piel manteniendo nítidos los ojos, el pelo y los contornos, equilibra la exposición y añade un tono cálido.</string>
+    <string name="image_preset_custom">Tamaño personalizado</string>
+    <string name="image_size_error_empty">Introduce un tamaño</string>
+    <string name="image_size_error_min">Mínimo %1$d px</string>
+    <string name="image_size_error_max">Máximo %1$d px</string>
+    <string name="image_size_error_pixels">Demasiado grande: menos de %1$d megapíxeles</string>
+    <string name="image_resize_result">Quedará en %1$d × %2$d px</string>
+    <string name="image_rotate_preview_state">Vista previa girada %1$d° a la derecha</string>
 </resources>

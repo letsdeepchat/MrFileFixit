@@ -152,6 +152,9 @@
     <string name="more_folder_title">సేవ్ చేసిన ఫైల్‌ల ఫోల్డర్</string>
     <string name="more_folder_body">మీరు సేవ్ చేసే ఫైల్‌లు %1$s లోకి వెళ్తాయి. దాన్ని మీ Files యాప్‌లో తెరవండి.</string>
     <string name="more_folder_body_legacy">ఈ Android వెర్షన్‌లో ప్రతిసారి సేవ్ చేసేటప్పుడు ఫోల్డర్‌ను మీరే ఎంచుకుంటారు.</string>
+    <string name="more_folder_not_opened">ఇక్కడి నుండి ఫోల్డర్‌ను తెరవలేకపోయాం. మీ Files యాప్‌లో %1$sకు వెళ్లండి.</string>
+    <string name="more_folder_copy_path">పాత్‌ను కాపీ చేయండి</string>
+    <string name="more_folder_path_copied">పాత్ కాపీ అయింది</string>
     <string name="more_support_body">ఐచ్ఛిక మద్దతు మరియు స్పాన్సర్‌షిప్</string>
     <string name="more_help_body">సాధారణ ప్రశ్నలకు సమాధానాలు మరియు గైడ్</string>
     <string name="more_settings_body">థీమ్, భాష మరియు గోప్యత</string>

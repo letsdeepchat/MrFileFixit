@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -64,7 +63,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -90,6 +88,7 @@ import com.mrfilefixit.core.ui.R as CoreR
 import com.mrfilefixit.core.ui.components.BeforeAfterCard
 import com.mrfilefixit.core.ui.components.ChoiceGrid
 import com.mrfilefixit.core.ui.components.ErrorCard
+import com.mrfilefixit.core.ui.components.IconBadge
 import com.mrfilefixit.core.ui.components.ImageFacts
 import com.mrfilefixit.core.ui.components.JobProgressCard
 import com.mrfilefixit.core.ui.components.PrimaryActionButton
@@ -336,7 +335,7 @@ private fun quickPhotoTarget(context: Context): Uri? = try {
     null
 }
 
-/** Large tappable entry point: gradient icon, title, one-line explanation and a chevron. */
+/** Large tappable entry point: brand icon badge, title, one-line explanation and a chevron. */
 @Composable
 private fun HeroCard(
     icon: ImageVector,
@@ -358,15 +357,8 @@ private fun HeroCard(
             horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(
-                Modifier
-                    .size(Dimens.IconBadge)
-                    .clip(RoundedCornerShape(Dimens.ButtonCorner))
-                    .background(Brush.linearGradient(listOf(colors.primary, colors.tertiary))),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(icon, contentDescription = null, tint = colors.onPrimary)
-            }
+            // Same blue + light pink badge as the Home tiles, from the shared brand tokens (light, dark and wallpaper).
+            IconBadge(icon)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Dimens.SpaceXs)) {
                 Text(title, style = MaterialTheme.typography.titleMedium)
                 Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)

@@ -148,4 +148,11 @@
     <string name="image_enhance_clarity_hint">ഹാലോ ഇല്ലാതെ വിശദാംശങ്ങൾ വീണ്ടെടുത്ത് അരികുകൾ ഷാർപ്പ് ചെയ്യുന്നു, നോയ്സ് കുറച്ച് കോൺട്രാസ്റ്റ് സന്തുലിതമാക്കുന്നു. ചർമ്മം സ്വാഭാവിക നിറത്തിൽ തുടരും.</string>
     <string name="image_enhance_beautify">സൗന്ദര്യം</string>
     <string name="image_enhance_beautify_hint">പോർട്രെയ്റ്റ് ലുക്ക്: കണ്ണുകൾ, മുടി, അരികുകൾ വ്യക്തമായി നിലനിർത്തി ചർമ്മം മൃദുവാക്കുന്നു, എക്സ്പോഷർ സന്തുലിതമാക്കി ഊഷ്മള നിറം ചേർക്കുന്നു.</string>
+    <string name="image_preset_custom">കസ്റ്റം വലുപ്പം</string>
+    <string name="image_size_error_empty">വലുപ്പം നൽകുക</string>
+    <string name="image_size_error_min">കുറഞ്ഞത് %1$d px</string>
+    <string name="image_size_error_max">പരമാവധി %1$d px</string>
+    <string name="image_size_error_pixels">വളരെ വലുത്: %1$d മെഗാപിക്സലിൽ താഴെ വയ്ക്കുക</string>
+    <string name="image_resize_result">പുതിയ വലുപ്പം %1$d × %2$d px</string>
+    <string name="image_rotate_preview_state">പ്രിവ്യൂ ഘടികാരദിശയിൽ %1$d° തിരിച്ചു</string>
 </resources>

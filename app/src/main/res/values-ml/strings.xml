@@ -152,6 +152,9 @@
     <string name="more_folder_title">സേവ് ചെയ്ത ഫയലുകളുടെ ഫോൾഡർ</string>
     <string name="more_folder_body">നിങ്ങൾ സേവ് ചെയ്യുന്ന ഫയലുകൾ %1$s-ൽ എത്തും. അത് നിങ്ങളുടെ Files ആപ്പിൽ തുറക്കുക.</string>
     <string name="more_folder_body_legacy">ഈ Android പതിപ്പിൽ ഓരോ തവണ സേവ് ചെയ്യുമ്പോഴും ഫോൾഡർ നിങ്ങൾ തിരഞ്ഞെടുക്കും.</string>
+    <string name="more_folder_not_opened">ഇവിടെ നിന്ന് ഫോൾഡർ തുറക്കാനായില്ല. നിങ്ങളുടെ Files ആപ്പിൽ %1$s എന്നതിലേക്ക് പോകുക.</string>
+    <string name="more_folder_copy_path">പാത്ത് പകർത്തുക</string>
+    <string name="more_folder_path_copied">പാത്ത് പകർത്തി</string>
     <string name="more_support_body">ഐച്ഛിക പിന്തുണയും സ്പോൺസർഷിപ്പും</string>
     <string name="more_help_body">സാധാരണ ചോദ്യങ്ങൾക്കുള്ള ഉത്തരങ്ങളും വാക്ക്ത്രൂവും</string>
     <string name="more_settings_body">തീം, ഭാഷ, സ്വകാര്യത</string>

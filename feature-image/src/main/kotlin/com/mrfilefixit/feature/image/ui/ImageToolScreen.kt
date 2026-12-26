@@ -45,11 +45,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import com.mrfilefixit.core.domain.exam.DocumentKind
@@ -262,8 +266,13 @@ private fun SelectedFiles(state: ImageToolUiState, onChange: () -> Unit, modifie
                 Text(stringResource(CoreR.string.action_change))
             }
         }
-        // The first picked image large right away (tap for full screen with zoom), the rest as thumbnails.
-        val aspect = state.firstInfo?.let { it.width.toFloat() / it.height.coerceAtLeast(1) } ?: 1f
+        // The first picked image large right away (tap for full screen with zoom), the rest as thumbnails. On the
+        // Rotate tab it turns live with the chosen angle; the file itself is only turned, once, by Process.
+        val degrees = if (state.tool == ImageTool.ROTATE) state.options.degrees else 0
+        val imageAspect = (state.firstInfo?.let { it.width.toFloat() / it.height.coerceAtLeast(1) } ?: 1f)
+            .coerceIn(MIN_ASPECT, MAX_ASPECT)
+        val aspect = turnedAspect(imageAspect, degrees)
+        val turnedState = stringResource(R.string.image_rotate_preview_state, degrees)
         Box(
             Modifier
                 .fillMaxWidth()
@@ -272,13 +281,16 @@ private fun SelectedFiles(state: ImageToolUiState, onChange: () -> Unit, modifie
         ) {
             Box(
                 Modifier
-                    .aspectRatio(aspect.coerceIn(MIN_ASPECT, MAX_ASPECT), matchHeightConstraintsFirst = aspect < 1f)
+                    .aspectRatio(aspect, matchHeightConstraintsFirst = aspect < 1f)
                     .clip(RoundedCornerShape(Dimens.ButtonCorner))
                     .background(MaterialTheme.colorScheme.surfaceVariant)
                     .clickable(onClickLabel = stringResource(CoreR.string.preview_open_full)) { zoom = true }
+                    .semantics { if (degrees != 0) stateDescription = turnedState }
                     .testTag("image_picked_preview"),
             ) {
-                UriImage(first.uri, stringResource(CoreR.string.preview_original))
+                TurnedPreview(degrees, Modifier.fillMaxSize().testTag("image_rotate_preview")) {
+                    UriImage(first.uri, stringResource(CoreR.string.preview_original))
+                }
                 ExpandPreviewButton(onClick = { zoom = true }, modifier = Modifier.align(Alignment.TopEnd))
             }
         }
@@ -384,57 +396,34 @@ private fun ToolOptions(state: ImageToolUiState, actions: ImageToolActions, modi
     }
 }
 
-/** Width and height side by side, the aspect toggle as one row, then one-tap size presets. */
+/**
+ * One-tap sizes first ("Custom resize", then the presets), then width and height side by side with the aspect
+ * toggle. "Custom resize" is selected whenever no preset is: tapping it focuses Width (the keyboard opens and the
+ * field scrolls into view), and typing in either field while a preset is selected switches back to it. Each field
+ * shows its own error, and the size Resize will make is read out under them.
+ */
 @Composable
 private fun ResizeOptions(state: ImageToolUiState, actions: ImageToolActions, modifier: Modifier = Modifier) {
     val o = state.options
+    val widthFocus = remember { FocusRequester() }
+    val (widthError, heightError) = state.resizeErrors
     SectionCard(modifier) {
-        SectionHeader(stringResource(R.string.image_target_dimensions))
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            NumberField(
-                o.width,
-                { actions.onResize(ResizeEdit.Width(it)) },
-                stringResource(R.string.image_width),
-                Modifier
-                    .weight(1f)
-                    .testTag("resize_width"),
-                suffix = stringResource(R.string.image_unit_px),
-                imeAction = ImeAction.Next,
-            )
-            // Decorative: shows whether the two sides are linked. Each field announces its own label and the
-            // switch below announces the state.
-            val colors = MaterialTheme.colorScheme
-            Icon(
-                if (o.keepAspect) Icons.Filled.Link else Icons.Filled.LinkOff,
-                contentDescription = null,
-                tint = if (o.keepAspect) colors.primary else colors.onSurfaceVariant,
-                modifier = Modifier.clearAndSetSemantics {},
-            )
-            NumberField(
-                o.height,
-                { actions.onResize(ResizeEdit.Height(it)) },
-                stringResource(R.string.image_height),
-                Modifier
-                    .weight(1f)
-                    .testTag("resize_height"),
-                suffix = stringResource(R.string.image_unit_px),
-            )
-        }
-        SwitchRow(
-            label = stringResource(R.string.image_keep_aspect),
-            checked = o.keepAspect,
-            onChecked = { actions.onResize(ResizeEdit.KeepAspect(it)) },
-            supporting = stringResource(R.string.image_keep_aspect_hint),
-            modifier = Modifier.testTag("resize_keep_aspect"),
-        )
         SectionHeader(stringResource(R.string.image_presets))
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
             verticalArrangement = Arrangement.spacedBy(Dimens.SpaceXs),
         ) {
+            FilterChip(
+                selected = o.presetId == null,
+                onClick = {
+                    actions.onResize(ResizeEdit.Custom)
+                    widthFocus.requestFocus()
+                },
+                label = { Text(stringResource(R.string.image_preset_custom)) },
+                modifier = Modifier
+                    .heightIn(min = Dimens.MinTouchTarget)
+                    .testTag("preset_custom"),
+            )
             state.presets.forEach { preset ->
                 val label = presetLabel(preset)
                 val size = stringResource(R.string.image_size_px, preset.width, preset.height)
@@ -448,6 +437,60 @@ private fun ResizeOptions(state: ImageToolUiState, actions: ImageToolActions, mo
                 )
             }
         }
+        SectionHeader(stringResource(R.string.image_target_dimensions), Modifier.padding(top = Dimens.SpaceS))
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
+            verticalAlignment = Alignment.Top,
+        ) {
+            NumberField(
+                o.width,
+                { actions.onResize(ResizeEdit.Width(it)) },
+                stringResource(R.string.image_width),
+                Modifier
+                    .weight(1f)
+                    .focusRequester(widthFocus)
+                    .testTag("resize_width"),
+                suffix = stringResource(R.string.image_unit_px),
+                imeAction = ImeAction.Next,
+                error = sizeErrorText(widthError),
+            )
+            // Decorative: shows whether the two sides are linked. Each field announces its own label and the
+            // switch below announces the state.
+            val colors = MaterialTheme.colorScheme
+            Icon(
+                if (o.keepAspect) Icons.Filled.Link else Icons.Filled.LinkOff,
+                contentDescription = null,
+                tint = if (o.keepAspect) colors.primary else colors.onSurfaceVariant,
+                modifier = Modifier
+                    .padding(top = Dimens.SpaceM)
+                    .clearAndSetSemantics {},
+            )
+            NumberField(
+                o.height,
+                { actions.onResize(ResizeEdit.Height(it)) },
+                stringResource(R.string.image_height),
+                Modifier
+                    .weight(1f)
+                    .testTag("resize_height"),
+                suffix = stringResource(R.string.image_unit_px),
+                error = sizeErrorText(heightError),
+            )
+        }
+        state.resizeTarget?.let { (width, height) ->
+            Text(
+                stringResource(R.string.image_resize_result, width, height),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.testTag("resize_result"),
+            )
+        }
+        SwitchRow(
+            label = stringResource(R.string.image_keep_aspect),
+            checked = o.keepAspect,
+            onChecked = { actions.onResize(ResizeEdit.KeepAspect(it)) },
+            supporting = stringResource(R.string.image_keep_aspect_hint),
+            modifier = Modifier.testTag("resize_keep_aspect"),
+        )
         val frame = state.resizeFrame
         val file = state.files.singleOrNull()
         val info = state.firstInfo
@@ -480,6 +523,15 @@ private fun ResizeOptions(state: ImageToolUiState, actions: ImageToolActions, mo
             )
         }
     }
+}
+
+@Composable
+private fun sizeErrorText(error: ResizeSizeError?): String? = when (error) {
+    null -> null
+    ResizeSizeError.EMPTY -> stringResource(R.string.image_size_error_empty)
+    ResizeSizeError.TOO_SMALL -> stringResource(R.string.image_size_error_min, ResizeBounds.MIN_SIDE)
+    ResizeSizeError.TOO_LARGE -> stringResource(R.string.image_size_error_max, ResizeBounds.MAX_SIDE)
+    ResizeSizeError.TOO_MANY_PIXELS -> stringResource(R.string.image_size_error_pixels, ResizeBounds.MAX_MEGAPIXELS)
 }
 
 @Composable
@@ -522,11 +574,14 @@ private fun NumberField(
     modifier: Modifier = Modifier,
     suffix: String? = null,
     imeAction: ImeAction = ImeAction.Done,
+    error: String? = null,
 ) {
     OutlinedTextField(
         value = value,
         onValueChange = onValue,
         label = { Text(label) },
+        isError = error != null,
+        supportingText = error?.let { message -> { Text(message) } },
         suffix = if (suffix != null) {
             { Text(suffix) }
         } else {

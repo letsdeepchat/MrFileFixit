@@ -148,4 +148,11 @@
     <string name="image_enhance_clarity_hint">హాలోలు లేకుండా వివరాలను తిరిగి తెచ్చి అంచులను షార్ప్ చేస్తుంది, నాయిస్ తగ్గించి కాంట్రాస్ట్‌ను సమతుల్యం చేస్తుంది. చర్మం సహజ రంగులో ఉంటుంది.</string>
     <string name="image_enhance_beautify">అందం</string>
     <string name="image_enhance_beautify_hint">పోర్ట్రెయిట్ లుక్: కళ్లు, జుట్టు, అంచులను స్పష్టంగా ఉంచుతూ చర్మాన్ని మృదువుగా చేస్తుంది, ఎక్స్‌పోజర్ సమతుల్యం చేసి వెచ్చని రంగు ఛాయ జోడిస్తుంది.</string>
+    <string name="image_preset_custom">కస్టమ్ పరిమాణం</string>
+    <string name="image_size_error_empty">పరిమాణం నమోదు చేయండి</string>
+    <string name="image_size_error_min">కనీసం %1$d px</string>
+    <string name="image_size_error_max">గరిష్ఠం %1$d px</string>
+    <string name="image_size_error_pixels">చాలా పెద్దది: %1$d మెగాపిక్సెల్‌ల కంటే తక్కువ ఉంచండి</string>
+    <string name="image_resize_result">కొత్త పరిమాణం %1$d × %2$d px</string>
+    <string name="image_rotate_preview_state">ప్రివ్యూ సవ్యదిశలో %1$d° తిప్పబడింది</string>
 </resources>

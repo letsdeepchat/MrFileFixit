@@ -153,6 +153,9 @@
     <string name="more_folder_title">सेव की गई फ़ाइलों का फ़ोल्डर</string>
     <string name="more_folder_body">सेव की गई फ़ाइलें %1$s में जाती हैं। इसे Files ऐप में खोलें।</string>
     <string name="more_folder_body_legacy">इस Android वर्शन पर हर बार सेव करते समय फ़ोल्डर आप चुनते हैं।</string>
+    <string name="more_folder_not_opened">फ़ोल्डर यहाँ से नहीं खुल सका। अपने Files ऐप में %1$s पर जाएँ।</string>
+    <string name="more_folder_copy_path">पाथ कॉपी करें</string>
+    <string name="more_folder_path_copied">पाथ कॉपी हो गया</string>
     <string name="more_support_body">वैकल्पिक सहयोग और स्पॉन्सर बनना</string>
     <string name="more_help_body">आम सवालों के जवाब और वॉकथ्रू</string>
     <string name="more_settings_body">थीम, भाषा और प्राइवेसी</string>

@@ -152,6 +152,9 @@
     <string name="more_folder_title">مجلد الملفات المحفوظة</string>
     <string name="more_folder_body">تُحفظ ملفاتك في %1$s. افتحه في تطبيق الملفات.</string>
     <string name="more_folder_body_legacy">في إصدار Android هذا تختار المجلد في كل مرة تحفظ فيها.</string>
+    <string name="more_folder_not_opened">تعذّر فتح المجلد من هنا. في تطبيق الملفات، انتقل إلى %1$s.</string>
+    <string name="more_folder_copy_path">نسخ المسار</string>
+    <string name="more_folder_path_copied">تم نسخ المسار</string>
     <string name="more_support_body">دعم اختياري ورعاية</string>
     <string name="more_help_body">إجابات الأسئلة الشائعة والجولة التعريفية</string>
     <string name="more_settings_body">المظهر واللغة والخصوصية</string>

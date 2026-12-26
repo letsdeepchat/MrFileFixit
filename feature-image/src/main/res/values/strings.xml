@@ -148,4 +148,11 @@
     <string name="image_enhance_clarity_hint">Recovers detail and sharpens edges without halos, reduces noise and balances contrast. Skin keeps its natural tone.</string>
     <string name="image_enhance_beautify">Beautify</string>
     <string name="image_enhance_beautify_hint">Portrait look: smooths skin while keeping eyes, hair and outlines sharp, balances exposure and adds a warm colour grade.</string>
+    <string name="image_preset_custom">Custom resize</string>
+    <string name="image_size_error_empty">Enter a size</string>
+    <string name="image_size_error_min">At least %1$d px</string>
+    <string name="image_size_error_max">At most %1$d px</string>
+    <string name="image_size_error_pixels">Too large: width × height must stay under %1$d MP</string>
+    <string name="image_resize_result">Resized to %1$d × %2$d px</string>
+    <string name="image_rotate_preview_state">Preview turned %1$d° clockwise</string>
 </resources>

@@ -144,4 +144,11 @@
     <string name="image_enhance_clarity_hint">후광 없이 디테일을 살리고 가장자리를 선명하게 하며, 노이즈를 줄이고 대비를 맞춥니다. 피부는 자연스러운 톤을 유지합니다.</string>
     <string name="image_enhance_beautify">뷰티</string>
     <string name="image_enhance_beautify_hint">인물 사진 효과: 눈, 머리카락, 윤곽은 선명하게 두고 피부를 매끄럽게 하며, 노출을 맞추고 따뜻한 색감을 더합니다.</string>
+    <string name="image_preset_custom">사용자 지정 크기</string>
+    <string name="image_size_error_empty">크기를 입력하세요</string>
+    <string name="image_size_error_min">최소 %1$d px</string>
+    <string name="image_size_error_max">최대 %1$d px</string>
+    <string name="image_size_error_pixels">너무 큽니다: %1$d메가픽셀 미만으로 하세요</string>
+    <string name="image_resize_result">결과 크기 %1$d × %2$d px</string>
+    <string name="image_rotate_preview_state">미리보기를 시계 방향으로 %1$d° 회전함</string>
 </resources>

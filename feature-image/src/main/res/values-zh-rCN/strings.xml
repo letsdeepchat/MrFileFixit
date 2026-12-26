@@ -144,4 +144,11 @@
     <string name="image_enhance_clarity_hint">恢复细节、锐化边缘且无光晕，降低噪点并平衡对比度。肤色保持自然。</string>
     <string name="image_enhance_beautify">美颜</string>
     <string name="image_enhance_beautify_hint">人像效果：在保持眼睛、头发和轮廓清晰的同时柔化皮肤，平衡曝光，并加入暖色调。</string>
+    <string name="image_preset_custom">自定义尺寸</string>
+    <string name="image_size_error_empty">请输入尺寸</string>
+    <string name="image_size_error_min">至少 %1$d 像素</string>
+    <string name="image_size_error_max">最多 %1$d 像素</string>
+    <string name="image_size_error_pixels">太大：请小于 %1$d 百万像素</string>
+    <string name="image_resize_result">调整后为 %1$d × %2$d 像素</string>
+    <string name="image_rotate_preview_state">预览已顺时针旋转 %1$d°</string>
 </resources>

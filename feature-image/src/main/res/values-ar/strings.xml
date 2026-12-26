@@ -164,4 +164,11 @@
     <string name="image_enhance_clarity_hint">يستعيد التفاصيل ويحدّد الحواف دون هالات، ويقلل التشويش ويوازن التباين. يحتفظ لون البشرة بطبيعته.</string>
     <string name="image_enhance_beautify">تجميل</string>
     <string name="image_enhance_beautify_hint">مظهر البورتريه: ينعّم البشرة مع إبقاء العينين والشعر والحواف واضحة، ويوازن الإضاءة ويضيف تدرجًا لونيًا دافئًا.</string>
+    <string name="image_preset_custom">تغيير مخصّص للحجم</string>
+    <string name="image_size_error_empty">أدخل الحجم</string>
+    <string name="image_size_error_min">%1$d بكسل على الأقل</string>
+    <string name="image_size_error_max">%1$d بكسل كحد أقصى</string>
+    <string name="image_size_error_pixels">كبير جدًا: اجعله أقل من %1$d ميغابكسل</string>
+    <string name="image_resize_result">سيصبح الحجم %1$d × %2$d بكسل</string>
+    <string name="image_rotate_preview_state">المعاينة مُدارة %1$d° باتجاه عقارب الساعة</string>
 </resources>

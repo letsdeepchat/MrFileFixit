@@ -152,6 +152,9 @@
     <string name="more_folder_title">சேமித்த கோப்புகளின் கோப்புறை</string>
     <string name="more_folder_body">நீங்கள் சேமிக்கும் கோப்புகள் %1$s இல் செல்லும். அதை உங்கள் Files ஆப்பில் திறக்கவும்.</string>
     <string name="more_folder_body_legacy">இந்த Android பதிப்பில் ஒவ்வொரு முறை சேமிக்கும்போதும் கோப்புறையைத் தேர்வு செய்கிறீர்கள்.</string>
+    <string name="more_folder_not_opened">இங்கிருந்து கோப்புறையைத் திறக்க முடியவில்லை. உங்கள் Files ஆப்பில் %1$s க்குச் செல்லவும்.</string>
+    <string name="more_folder_copy_path">பாதையை நகலெடு</string>
+    <string name="more_folder_path_copied">பாதை நகலெடுக்கப்பட்டது</string>
     <string name="more_support_body">விருப்ப ஆதரவு மற்றும் ஸ்பான்சர்ஷிப்</string>
     <string name="more_help_body">பொதுவான கேள்விகளுக்கான பதில்கள் மற்றும் வழிகாட்டல்</string>
     <string name="more_settings_body">தீம், மொழி மற்றும் தனியுரிமை</string>
