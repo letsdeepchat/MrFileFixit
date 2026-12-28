@@ -147,7 +147,7 @@
     <string name="resume_hub_resume_title">प्रोफ़ेशनल रिज़्यूमे बनाएँ</string>
     <string name="resume_hub_resume_body">15 ATS-फ़्रेंडली टेम्पलेट। PDF या Word में एक्सपोर्ट करें।</string>
     <string name="resume_hub_biodata_title">बायोडेटा बनाएँ</string>
-    <string name="resume_hub_biodata_body">1 से 5 फ़ोटो के साथ शादी का बायोडेटा या क्रिएटिव पोर्टफ़ोलियो। PDF या Word में एक्सपोर्ट करें।</string>
+    <string name="resume_hub_biodata_body">फ़ोटो के साथ या बिना, शादी का बायोडेटा या क्रिएटिव पोर्टफ़ोलियो। PDF या Word में एक्सपोर्ट करें।</string>
     <string name="resume_tab_resumes">रिज़्यूमे</string>
     <string name="resume_tab_biodata">बायोडेटा</string>
     <string name="biodata_saved_empty">अभी कोई बायोडेटा सेव नहीं है। ड्राफ़्ट तब तक इसी फ़ोन पर रहते हैं जब तक आप उन्हें न हटाएँ।</string>
@@ -187,8 +187,8 @@
     <string name="biodata_date_ok">ठीक है</string>
     <!-- Biodata photos -->
     <string name="biodata_photos_title">फ़ोटो (%2$d में से %1$d)</string>
-    <string name="biodata_photos_hint_marriage">1 से 5 फ़ोटो जोड़ें। पहली फ़ोटो आपके विवरण के पास मुख्य फ़ोटो होगी; बाकी गैलरी में जाएँगी।</string>
-    <string name="biodata_photos_hint_portfolio">1 से 5 फ़ोटो जोड़ें। पहली आपकी प्रोफ़ाइल फ़ोटो है; बाकी काम के नमूने हैं।</string>
+    <string name="biodata_photos_hint_marriage">वैकल्पिक: 5 तक फ़ोटो जोड़ें। पहली फ़ोटो आपके विवरण के पास मुख्य फ़ोटो होगी; बाकी गैलरी में जाएँगी।</string>
+    <string name="biodata_photos_hint_portfolio">वैकल्पिक: 5 तक फ़ोटो जोड़ें। पहली आपकी प्रोफ़ाइल फ़ोटो है; बाकी काम के नमूने हैं।</string>
     <string name="biodata_photo_add">फ़ोटो जोड़ें</string>
     <string name="biodata_photo_main">मुख्य</string>
     <string name="biodata_photo_cd">फ़ोटो %1$d</string>
@@ -270,4 +270,65 @@
     <string name="biodata_f_social">Instagram / सोशल</string>
     <string name="resume_example">उदाहरण: %1$s</string>
     <string name="resume_untitled">बिना नाम का रिज़्यूमे</string>
+
+    <!-- Premium designs (December 2026) -->
+    <string name="resume_design">डिज़ाइन</string>
+    <string name="resume_design_hint">हर डिज़ाइन में वही जानकारी लगती है, और जो खाली छोड़ेंगे वह अपने-आप हट जाएगा।</string>
+    <string name="resume_design_CLASSIC">क्लासिक</string>
+    <string name="resume_design_EXECUTIVE">एग्ज़िक्यूटिव</string>
+    <string name="resume_design_MODERN">मॉडर्न</string>
+    <string name="resume_design_PROFESSIONAL">प्रोफ़ेशनल</string>
+    <string name="resume_design_CREATIVE">क्रिएटिव</string>
+    <string name="resume_design_SPOTLIGHT">स्पॉटलाइट</string>
+    <string name="resume_design_MINIMAL">मिनिमल</string>
+    <string name="resume_round_photo">गोल फ़ोटो</string>
+    <string name="resume_side_column">साइड कॉलम में दिखाएँ</string>
+    <string name="resume_rating">स्तर</string>
+    <string name="resume_rating_level">स्तर %2$d में से %1$d</string>
+    <string name="resume_export_pptx">PowerPoint एक्सपोर्ट करें</string>
+    <string name="resume_export_pptx_name">PowerPoint फ़ाइल</string>
+    <string name="resume_kind_ACHIEVEMENTS">उपलब्धियाँ</string>
+    <string name="resume_kind_LANGUAGES">भाषाएँ</string>
+    <string name="resume_kind_COURSES">कोर्स</string>
+    <string name="resume_kind_VOLUNTEERING">स्वयंसेवा</string>
+    <string name="resume_kind_INTERESTS">रुचियाँ</string>
+    <string name="resume_default_ACHIEVEMENTS">मुख्य उपलब्धियाँ</string>
+    <string name="resume_default_LANGUAGES">भाषाएँ</string>
+    <string name="resume_default_COURSES">प्रशिक्षण और कोर्स</string>
+    <string name="resume_default_VOLUNTEERING">स्वयंसेवा</string>
+    <string name="resume_default_INTERESTS">रुचियाँ</string>
+    <string name="resume_title_ACHIEVEMENTS">उपलब्धि</string>
+    <string name="resume_title_LANGUAGES">भाषा</string>
+    <string name="resume_title_COURSES">कोर्स का नाम</string>
+    <string name="resume_title_VOLUNTEERING">भूमिका</string>
+    <string name="resume_title_INTERESTS">रुचि</string>
+    <string name="resume_subtitle_ACHIEVEMENTS">आपने क्या हासिल किया</string>
+    <string name="resume_subtitle_LANGUAGES">स्तर, जैसे मातृभाषा या धाराप्रवाह</string>
+    <string name="resume_subtitle_COURSES">संस्था</string>
+    <string name="resume_subtitle_VOLUNTEERING">संगठन</string>
+    <string name="resume_subtitle_INTERESTS">छोटा विवरण</string>
+    <string name="biodata_template_new">नया</string>
+    <string name="biodata_template_royal_maroon">रॉयल मैरून</string>
+    <string name="biodata_template_royal_maroon_desc">गहरा मैरून पेज, सुनहरे नक्काशीदार कोने और गोल फ़ोटो।</string>
+    <string name="biodata_template_royal_purple">रॉयल पर्पल</string>
+    <string name="biodata_template_royal_purple_desc">बैंगनी पेज, सुनहरी गोल हेडिंग और ऊपर फ़ोटो।</string>
+    <string name="biodata_template_saffron">केसरिया कार्ड</string>
+    <string name="biodata_template_saffron_desc">क्रीम पेज, लाल-सुनहरा सजावटी फ़्रेम और लाल हेडिंग।</string>
+    <string name="biodata_template_emerald">एमराल्ड</string>
+    <string name="biodata_template_emerald_desc">पन्ना-हरा पेज और सुनहरा शाही फ़्रेम।</string>
+    <string name="biodata_template_golden">गोल्डन आइवरी</string>
+    <string name="biodata_template_golden_desc">आइवरी पेज, सुनहरी नक्काशी और हल्की सुनहरी पट्टियाँ।</string>
+    <string name="biodata_template_rose">रोज़ गार्डन</string>
+    <string name="biodata_template_rose_desc">हल्का गुलाबी पेज, गुलाब की बेलें और गोल फ़ोटो।</string>
+    <string name="biodata_template_studio">स्टूडियो डार्क</string>
+    <string name="biodata_template_studio_desc">क्रिएटिव काम के लिए गहरा पेज और एम्बर रंग।</string>
+    <string name="biodata_extra_add">अपनी कोई जानकारी जोड़ें</string>
+    <string name="biodata_extra_label">नाम, जैसे शौक</string>
+    <string name="biodata_extra_value">विवरण</string>
+    <string name="biodata_extra_remove">यह जानकारी हटाएँ</string>
+    <string name="biodata_invocation_quick">झटपट चुनें</string>
+    <plurals name="resume_export_slides">
+        <item quantity="one">%1$s · %2$d स्लाइड</item>
+        <item quantity="other">%1$s · %2$d स्लाइड</item>
+    </plurals>
 </resources>

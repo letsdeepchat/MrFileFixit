@@ -303,11 +303,6 @@ class BiodataViewModel @Inject constructor(
 
     private fun renderPreview() {
         val biodata = state.value.biodata ?: return
-        if (biodata.photos.isEmpty()) {
-            previewRunner.cancel()
-            previewRunner.reset()
-            return
-        }
         val jobId = ids.next()
         val old = previewJobId
         previewStale = false

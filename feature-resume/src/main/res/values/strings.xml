@@ -147,7 +147,7 @@
     <string name="resume_hub_resume_title">Create a Professional Resume</string>
     <string name="resume_hub_resume_body">15 ATS-friendly templates. Export as PDF or Word.</string>
     <string name="resume_hub_biodata_title">Create a Biodata</string>
-    <string name="resume_hub_biodata_body">Marriage biodata or a creative portfolio with 1 to 5 photos. Export as PDF or Word.</string>
+    <string name="resume_hub_biodata_body">Marriage biodata or a creative portfolio, with or without photos. Export as PDF or Word.</string>
     <string name="resume_tab_resumes">Resumes</string>
     <string name="resume_tab_biodata">Biodata</string>
     <string name="biodata_saved_empty">No saved biodata yet. Drafts stay on this phone until you delete them.</string>
@@ -187,8 +187,8 @@
     <string name="biodata_date_ok">OK</string>
     <!-- Biodata photos -->
     <string name="biodata_photos_title">Photos (%1$d of %2$d)</string>
-    <string name="biodata_photos_hint_marriage">Add 1 to 5 photos. The first is the main portrait beside your details; the others go in a gallery.</string>
-    <string name="biodata_photos_hint_portfolio">Add 1 to 5 photos. The first is your profile photo; the others are work samples.</string>
+    <string name="biodata_photos_hint_marriage">Optional: add up to 5 photos. The first is the main portrait beside your details; the others go in a gallery.</string>
+    <string name="biodata_photos_hint_portfolio">Optional: add up to 5 photos. The first is your profile photo; the others are work samples.</string>
     <string name="biodata_photo_add">Add photo</string>
     <string name="biodata_photo_main">Main</string>
     <string name="biodata_photo_cd">Photo %1$d</string>
@@ -270,4 +270,70 @@
     <string name="biodata_f_social">Instagram / social</string>
     <string name="resume_example">e.g. %1$s</string>
     <string name="resume_untitled">Untitled resume</string>
+
+    <!-- Premium designs (December 2026) -->
+    <string name="resume_design">Design</string>
+    <string name="resume_design_hint">Every design uses the same details, and anything you leave empty is simply left out.</string>
+    <string name="resume_design_CLASSIC">Classic</string>
+    <string name="resume_design_EXECUTIVE">Executive</string>
+    <string name="resume_design_MODERN">Modern</string>
+    <string name="resume_design_PROFESSIONAL">Professional</string>
+    <string name="resume_design_CREATIVE">Creative</string>
+    <string name="resume_design_SPOTLIGHT">Spotlight</string>
+    <string name="resume_design_MINIMAL">Minimal</string>
+    <string name="resume_round_photo">Round photo</string>
+    <string name="resume_side_column">Show in the side column</string>
+    <string name="resume_rating">Level</string>
+    <string name="resume_rating_level">Level %1$d of %2$d</string>
+    <string name="resume_export_pptx">Export PowerPoint</string>
+    <string name="resume_export_pptx_name">PowerPoint file</string>
+    <string name="resume_kind_ACHIEVEMENTS">Achievements</string>
+    <string name="resume_kind_LANGUAGES">Languages</string>
+    <string name="resume_kind_COURSES">Courses</string>
+    <string name="resume_kind_VOLUNTEERING">Volunteering</string>
+    <string name="resume_kind_INTERESTS">Interests</string>
+    <string name="resume_default_ACHIEVEMENTS">Key Achievements</string>
+    <string name="resume_default_LANGUAGES">Languages</string>
+    <string name="resume_default_COURSES">Training and Courses</string>
+    <string name="resume_default_VOLUNTEERING">Volunteering</string>
+    <string name="resume_default_INTERESTS">Interests</string>
+    <string name="resume_title_ACHIEVEMENTS">Achievement</string>
+    <string name="resume_title_LANGUAGES">Language</string>
+    <string name="resume_title_COURSES">Course name</string>
+    <string name="resume_title_VOLUNTEERING">Role</string>
+    <string name="resume_title_INTERESTS">Interest</string>
+    <string name="resume_subtitle_ACHIEVEMENTS">What you achieved</string>
+    <string name="resume_subtitle_LANGUAGES">Level, e.g. Native or Fluent</string>
+    <string name="resume_subtitle_COURSES">Provider</string>
+    <string name="resume_subtitle_VOLUNTEERING">Organisation</string>
+    <string name="resume_subtitle_INTERESTS">Short description</string>
+    <string name="biodata_template_new">New</string>
+    <string name="biodata_template_royal_maroon">Royal maroon</string>
+    <string name="biodata_template_royal_maroon_desc">Deep maroon page, gold filigree corners and a round photo.</string>
+    <string name="biodata_template_royal_purple">Royal purple</string>
+    <string name="biodata_template_royal_purple_desc">Purple page, gold pill headings and the photo at the top.</string>
+    <string name="biodata_template_saffron">Saffron card</string>
+    <string name="biodata_template_saffron_desc">Cream page, ornate red and gold frame, red tab headings.</string>
+    <string name="biodata_template_emerald">Emerald</string>
+    <string name="biodata_template_emerald_desc">Emerald green page with a gold royal frame.</string>
+    <string name="biodata_template_golden">Golden ivory</string>
+    <string name="biodata_template_golden_desc">Ivory page with gold filigree and soft gold bands.</string>
+    <string name="biodata_template_rose">Rose garden</string>
+    <string name="biodata_template_rose_desc">Blush page with rose sprays and a round photo.</string>
+    <string name="biodata_template_studio">Studio dark</string>
+    <string name="biodata_template_studio_desc">Dark page with amber accents for creative work.</string>
+    <string name="biodata_extra_add">Add your own detail</string>
+    <string name="biodata_extra_label">Label, e.g. Hobbies</string>
+    <string name="biodata_extra_value">Detail</string>
+    <string name="biodata_extra_remove">Remove this detail</string>
+    <string name="biodata_invocation_quick">Quick pick</string>
+    <plurals name="resume_export_slides">
+        <item quantity="one">%1$s · %2$d slide</item>
+        <item quantity="other">%1$s · %2$d slides</item>
+    </plurals>
+    <string name="biodata_invocation_ganesh" translatable="false">॥ श्री गणेशाय नमः ॥</string>
+    <string name="biodata_invocation_om" translatable="false">ॐ</string>
+    <string name="biodata_invocation_bismillah" translatable="false">بسم الله الرحمن الرحيم</string>
+    <string name="biodata_invocation_waheguru" translatable="false">ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ</string>
+    <string name="biodata_invocation_cross" translatable="false">✝</string>
 </resources>

@@ -79,6 +79,7 @@ import com.mrfilefixit.core.domain.biodata.Biodata
 import com.mrfilefixit.core.domain.biodata.BiodataAge
 import com.mrfilefixit.core.domain.biodata.BiodataEdits
 import com.mrfilefixit.core.domain.biodata.BiodataField
+import com.mrfilefixit.core.domain.biodata.BiodataHeading
 import com.mrfilefixit.core.domain.biodata.BiodataKind
 import com.mrfilefixit.core.domain.biodata.BiodataSection
 import com.mrfilefixit.core.domain.biodata.BiodataTemplate
@@ -88,6 +89,7 @@ import com.mrfilefixit.core.domain.biodata.FieldStyle
 import com.mrfilefixit.core.domain.biodata.PhotoLayout
 import com.mrfilefixit.core.domain.convert.DocumentFormat
 import com.mrfilefixit.core.domain.document.BorderStyle
+import com.mrfilefixit.core.domain.document.ImageShape
 import com.mrfilefixit.core.domain.file.OutputFile
 import com.mrfilefixit.core.domain.job.JobState
 import com.mrfilefixit.core.ui.R as CoreR
@@ -130,7 +132,7 @@ internal class BiodataEditorActions(
 )
 
 /**
- * The five biodata designs, grouped by type. Restyling an open draft offers only designs of its own type,
+ * The biodata designs, grouped by type, newest first. Restyling an open draft offers only designs of its own type,
  * so no field is lost.
  */
 @Composable
@@ -189,7 +191,26 @@ private fun BiodataTemplateCard(template: BiodataTemplate, selected: Boolean, on
     ) {
         Column(Modifier.padding(Dimens.SpaceM), verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
             BiodataSketch(template, Modifier.fillMaxWidth())
-            Text(stringResource(BiodataText.templateName(template)), style = MaterialTheme.typography.titleSmall)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
+            ) {
+                Text(
+                    stringResource(BiodataText.templateName(template)),
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                if (template.premium) {
+                    Text(
+                        stringResource(R.string.biodata_template_new),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = colors.onPrimaryContainer,
+                        modifier = Modifier
+                            .background(colors.primaryContainer, RoundedCornerShape(Dimens.ButtonCorner))
+                            .padding(horizontal = Dimens.SpaceS, vertical = 2.dp),
+                    )
+                }
+            }
             Text(
                 stringResource(BiodataText.templateDescription(template)),
                 style = MaterialTheme.typography.bodySmall,
@@ -200,18 +221,27 @@ private fun BiodataTemplateCard(template: BiodataTemplate, selected: Boolean, on
 }
 
 /** A page-shaped sketch of a design: its frame, photo placement and heading colour. Decorative. */
+@Suppress("MagicNumber") // Ornament proportions of the thumbnail.
 @Composable
 internal fun BiodataSketch(template: BiodataTemplate, modifier: Modifier = Modifier) {
     val accent = Color(template.accentArgb)
     val secondary = Color(template.secondaryArgb)
-    val ink = Color(SKETCH_INK)
+    val ink = if (template.backgroundArgb != null) Color(template.textArgb) else Color(SKETCH_INK)
+    val paper = template.backgroundArgb?.let { Color(it) } ?: Color.White
     Canvas(modifier.aspectRatio(PAGE_ASPECT)) {
-        drawRoundRect(Color.White, cornerRadius = CornerRadius(4.dp.toPx()))
+        drawRoundRect(paper, cornerRadius = CornerRadius(4.dp.toPx()))
         val inset = size.width * FRAME_INSET
         val frameSize = Size(size.width - 2 * inset, size.height - 2 * inset)
         when (template.border) {
             BorderStyle.SINGLE -> drawRect(accent, Offset(inset, inset), frameSize, style = Stroke(1f))
-            BorderStyle.DOUBLE, BorderStyle.ORNATE -> {
+            BorderStyle.FLORAL -> {
+                drawRect(secondary, Offset(inset, inset), frameSize, style = Stroke(1f))
+                val r = size.width * CORNER / 2
+                drawCircle(accent, r, Offset(size.width - inset - r / 2, inset + r / 2))
+                drawCircle(secondary, r * 0.6f, Offset(size.width - inset - r * 1.8f, inset + r / 3))
+                drawCircle(accent, r, Offset(inset + r / 2, size.height - inset - r / 2))
+            }
+            BorderStyle.DOUBLE, BorderStyle.ORNATE, BorderStyle.ROYAL, BorderStyle.FILIGREE -> {
                 drawRect(accent, Offset(inset, inset), frameSize, style = Stroke(2f))
                 val gap = inset * INNER_FRAME
                 drawRect(
@@ -245,10 +275,21 @@ internal fun BiodataSketch(template: BiodataTemplate, modifier: Modifier = Modif
             CornerRadius(LINE),
         )
         var y = pad + size.height * TITLE_GAP
-        if (template.photoLayout == PhotoLayout.BESIDE_DETAILS) {
+        if (template.photoLayout == PhotoLayout.PORTRAIT_TOP) {
+            val d = contentWidth * PHOTO_SHARE
+            drawCircle(accent.copy(alpha = PHOTO_ALPHA), d / 2, Offset(size.width / 2, y + d / 2))
+            drawCircle(accent, d / 2, Offset(size.width / 2, y + d / 2), style = Stroke(2f))
+            y += d + size.height * LINE_STEP
+        } else if (template.photoLayout == PhotoLayout.BESIDE_DETAILS) {
             val photoW = contentWidth * PHOTO_SHARE
-            val photoH = photoW / PORTRAIT
-            drawRect(accent.copy(alpha = PHOTO_ALPHA), Offset(size.width - pad - photoW, y), Size(photoW, photoH))
+            val photoH = if (template.photoShape == ImageShape.CIRCLE) photoW else photoW / PORTRAIT
+            if (template.photoShape == ImageShape.CIRCLE) {
+                val c = Offset(size.width - pad - photoW / 2, y + photoW / 2)
+                drawCircle(accent.copy(alpha = PHOTO_ALPHA), photoW / 2, c)
+                drawCircle(accent, photoW / 2, c, style = Stroke(2f))
+            } else {
+                drawRect(accent.copy(alpha = PHOTO_ALPHA), Offset(size.width - pad - photoW, y), Size(photoW, photoH))
+            }
             repeat(DETAIL_LINES) { i ->
                 val lineY = y + i * size.height * LINE_STEP
                 drawRect(ink.copy(alpha = TEXT_ALPHA), Offset(pad, lineY), Size(contentWidth * DETAIL_WIDTH, LINE))
@@ -262,8 +303,15 @@ internal fun BiodataSketch(template: BiodataTemplate, modifier: Modifier = Modif
             drawRect(secondary.copy(alpha = PHOTO_ALPHA), Offset(pad, y), Size(contentWidth, sampleH))
             y += sampleH + size.height * LINE_STEP
         }
+        val pill = template.heading == BiodataHeading.PILL || template.heading == BiodataHeading.TAB
         while (y < size.height - pad - LINE * BOTTOM_LINES) {
-            drawRect(accent, Offset(pad, y), Size(contentWidth * HEADING_WIDTH, LINE))
+            if (pill) {
+                val w = contentWidth * HEADING_WIDTH
+                val x = if (template.heading == BiodataHeading.PILL) (size.width - w) / 2 else pad
+                drawRoundRect(accent, Offset(x, y - LINE), Size(w, LINE * 3), CornerRadius(LINE * 1.5f))
+            } else {
+                drawRect(accent, Offset(pad, y), Size(contentWidth * HEADING_WIDTH, LINE))
+            }
             y += size.height * LINE_STEP
             drawRect(ink.copy(alpha = TEXT_ALPHA), Offset(pad, y), Size(contentWidth, LINE))
             y += size.height * LINE_STEP * 2
@@ -272,7 +320,7 @@ internal fun BiodataSketch(template: BiodataTemplate, modifier: Modifier = Modif
 }
 
 /**
- * The biodata editor: name, photos (1 to 5, framed on add), then each section of the design's type. The
+ * The biodata editor: name, photos (optional, up to 5, framed on add), then each section of the design's type. The
  * cultural and astrological section can be switched off as a whole or field by field. Preview shows the real
  * PDF, made again as you type; PDF and Word export are pinned at the bottom.
  */
@@ -359,6 +407,7 @@ private fun IdentityCard(biodata: Biodata, kind: BiodataKind, actions: BiodataEd
                 onValue = { v -> actions.onEdit { BiodataEdits.setInvocation(it, v) } },
                 label = stringResource(R.string.biodata_invocation),
             )
+            InvocationPresets { text -> actions.onEdit { BiodataEdits.setInvocation(it, text) } }
         }
     }
 }
@@ -388,6 +437,7 @@ private fun SectionEditor(
         section.fields(kind).forEach { field ->
             FieldEditor(biodata, field, onEdit)
         }
+        ExtraDetailsEditor(biodata, section, onEdit)
     }
 }
 
@@ -677,10 +727,6 @@ private fun aspectLabel(aspect: PhotoAspect): String = stringResource(
 @Composable
 private fun LivePreview(state: BiodataUiState, modifier: Modifier) {
     Column(modifier.testTag("biodata_preview"), verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
-        if (state.biodata?.photos.isNullOrEmpty()) {
-            Text(stringResource(R.string.biodata_preview_need_photo), style = MaterialTheme.typography.bodyMedium)
-            return@Column
-        }
         Text(
             stringResource(R.string.biodata_preview_live),
             style = MaterialTheme.typography.bodySmall,

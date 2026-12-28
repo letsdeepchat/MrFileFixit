@@ -46,11 +46,11 @@ class BiodataRendererTest {
     }
 
     @Test
-    fun `the five templates are three marriage and two portfolio designs`() {
-        assertEquals(5, BiodataTemplates.all.size)
-        assertEquals(3, BiodataTemplates.all.count { it.kind == BiodataKind.MARRIAGE })
-        assertEquals(2, BiodataTemplates.all.count { it.kind == BiodataKind.PORTFOLIO })
-        assertEquals(5, BiodataTemplates.all.map { it.id }.toSet().size)
+    fun `the twelve templates are nine marriage and three portfolio designs`() {
+        assertEquals(12, BiodataTemplates.all.size)
+        assertEquals(9, BiodataTemplates.all.count { it.kind == BiodataKind.MARRIAGE })
+        assertEquals(3, BiodataTemplates.all.count { it.kind == BiodataKind.PORTFOLIO })
+        assertEquals(12, BiodataTemplates.all.map { it.id }.toSet().size)
         assertEquals(BiodataTemplates.TRADITIONAL, BiodataTemplates.byId("unknown"))
         assertEquals(BorderStyle.ORNATE, BiodataTemplates.TRADITIONAL.border)
     }
@@ -162,11 +162,41 @@ class BiodataRendererTest {
         assertNotNull(render(filled(BiodataTemplates.MODERN), BiodataTemplates.MODERN).decoration)
     }
 
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("templateIds")
+    fun `every template renders without photos and with only a name`(templateId: String) {
+        val template = BiodataTemplates.byId(templateId)
+        val full = render(filled(template), template)
+        assertTrue(images(full.blocks).isEmpty())
+        assertTrue(text(full).contains("Asha Verma"))
+        assertEquals(template.backgroundArgb, full.decoration?.backgroundArgb)
+        val nameOnly = render(Biodata("n", template.id, name = "Asha"), template)
+        assertTrue(text(nameOnly).contains("Asha"))
+        val empty = render(Biodata("e", template.id), template)
+        assertFalse(text(empty).contains(Biodata.DEFAULT_NAME), "no placeholder name")
+    }
+
+    @Test
+    fun `own details print under their section and marriage biodata has about me`() {
+        val template = BiodataTemplates.ROYAL_MAROON
+        var b = filled(template)
+        b = BiodataExtraEdits.add(b, BiodataSection.FAMILY, "x")
+        b = BiodataExtraEdits.update(b, "x", "Hobbies", "Music and travel")
+        b = BiodataEdits.setValue(b, BiodataField.BIO, "Calm, cheerful and close to family.")
+        val doc = text(render(b, template))
+        assertTrue(doc.contains("Hobbies") && doc.contains("Music and travel"))
+        assertTrue(doc.contains("Calm, cheerful"))
+        assertTrue(doc.indexOf("Hobbies") > doc.indexOf("Family background"))
+    }
+
     private fun render(biodata: Biodata, template: BiodataTemplate): RichDocument =
         BiodataRenderer.render(biodata, template, biodata.photos.map { JPEG }, BiodataLabels.English, today)
 
     companion object {
         private val JPEG = byteArrayOf(1, 2, 3)
+
+        @JvmStatic
+        fun templateIds(): List<String> = BiodataTemplates.all.map { it.id }
 
         @JvmStatic
         fun templatesAndPhotoCounts(): List<Arguments> =

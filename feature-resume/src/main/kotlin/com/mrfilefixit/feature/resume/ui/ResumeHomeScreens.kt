@@ -381,7 +381,7 @@ private fun TemplateCard(template: ResumeTemplate, selected: Boolean, onClick: (
             .testTag("template_${template.id.lowercase()}"),
     ) {
         Column(Modifier.padding(Dimens.SpaceM), verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
-            TemplateSketch(template, Modifier.fillMaxWidth())
+            DesignSketch(template.design, template.accentArgb, Modifier.fillMaxWidth(), template)
             Text(templateName(template), style = MaterialTheme.typography.titleSmall)
             Text(
                 templateDescription(template),
@@ -389,7 +389,10 @@ private fun TemplateCard(template: ResumeTemplate, selected: Boolean, onClick: (
                 color = colors.onSurfaceVariant,
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceXs)) {
-                AssistChip(onClick = onClick, label = { Text(stringResource(R.string.resume_template_ats)) })
+                AssistChip(onClick = onClick, label = { Text(stringResource(TemplateText.design(template.design))) })
+                if (!template.design.twoColumn) {
+                    AssistChip(onClick = onClick, label = { Text(stringResource(R.string.resume_template_ats)) })
+                }
                 if (template.photo) {
                     AssistChip(onClick = onClick, label = { Text(stringResource(R.string.resume_template_photo)) })
                 }

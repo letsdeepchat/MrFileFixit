@@ -35,7 +35,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** All five biodata designs export with one to five photos, as a PDF with selectable text and as a DOCX. */
+/** Every biodata design exports with no photo up to five photos, as a PDF with selectable text and as a DOCX. */
 @RunWith(AndroidJUnit4::class)
 class BiodataExportTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
@@ -101,7 +101,7 @@ class BiodataExportTest {
     }
 
     @Test
-    fun everyDesignExportsWithOneToFivePhotos() = runBlocking {
+    fun everyDesignExportsWithZeroToFivePhotos() = runBlocking {
         BiodataTemplates.all.forEach { template ->
             (Biodata.MIN_PHOTOS..Biodata.MAX_PHOTOS).forEach { count ->
                 val biodata = filled(template, count)

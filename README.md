@@ -26,7 +26,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the architecture diagram, m
 | `feature-image` | Android library | Resize, crop, rotate, compress, convert (including to PDF), edit, enhance, remove background, batch, strip EXIF ([docs/IMAGE_TOOLS.md](docs/IMAGE_TOOLS.md)) |
 | `feature-scan` | Android library | ML Kit document scanner and on-device OCR |
 | `feature-ocr` | Android library | Text recognition for images and PDFs: auto-detect, five scripts, searchable PDF, TXT and Word export ([docs/OCR.md](docs/OCR.md)) |
-| `feature-resume` | Android library | Resume builder: 15 templates, section editor, photo frame, PDF and Word export ([docs/RESUME.md](docs/RESUME.md)) |
+| `feature-resume` | Android library | Resume builder: 15 templates in 7 designs, section editor, round photo, PDF, Word and PowerPoint export; biodata maker with 12 designs ([docs/RESUME.md](docs/RESUME.md)) |
 | `core-ui` | Android library | Material 3 theme, components, previews |
 | `core-domain` | Pure Kotlin (JVM) | Result types, job pipeline, use cases, processor interfaces, pure algorithms |
 | `core-office` | Pure Kotlin (JVM) | DOCX/PPTX/XLSX readers and writers, legacy DOC/PPT/XLS readers, CSV, PDF text layout analysis ([docs/CONVERSIONS.md](docs/CONVERSIONS.md)) |

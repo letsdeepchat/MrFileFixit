@@ -52,9 +52,8 @@ class ExportBiodataUseCase @Inject constructor(
         if (biodata.photos.size > Biodata.MAX_PHOTOS) {
             return failure(AppError.TooManyFiles(biodata.photos.size, Biodata.MAX_PHOTOS))
         }
-        if (biodata.photos.size < Biodata.MIN_PHOTOS) return failure(AppError.PhotoRequired)
+        // Photos are optional: a missing or unreadable photo just leaves its slot out.
         val photos = biodata.photos.map { repository.photo(biodata.id, it.key).getOrNull() }
-        if (photos.all { it == null }) return failure(AppError.PhotoRequired)
         val document = BiodataRenderer.render(biodata, BiodataTemplates.byId(biodata.templateId), photos, labels, today)
         return exporter.export(document, format, outputDir, "${biodata.displayName} $FILE_SUFFIX", progress)
             .requireContent()

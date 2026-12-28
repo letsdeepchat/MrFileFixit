@@ -9,13 +9,14 @@ enum class BiodataKind { MARRIAGE, PORTFOLIO }
 /** Blocks of a biodata, in print order. [kinds] says which biodata types use the section. */
 @Serializable
 enum class BiodataSection(val kinds: Set<BiodataKind>) {
+    /** A few lines about the person ("About myself"), for both kinds. */
+    ABOUT(setOf(BiodataKind.MARRIAGE, BiodataKind.PORTFOLIO)),
     PERSONAL(setOf(BiodataKind.MARRIAGE)),
 
     /** Religion, caste, gotra, rashi and the like. Every field here can be left off the printed biodata. */
     CULTURAL(setOf(BiodataKind.MARRIAGE)),
     EDUCATION_CAREER(setOf(BiodataKind.MARRIAGE)),
     FAMILY(setOf(BiodataKind.MARRIAGE)),
-    ABOUT(setOf(BiodataKind.PORTFOLIO)),
     SKILLS(setOf(BiodataKind.PORTFOLIO)),
     SERVICES(setOf(BiodataKind.PORTFOLIO)),
     EXPERIENCE(setOf(BiodataKind.PORTFOLIO)),
@@ -114,6 +115,15 @@ enum class BiodataField(
     val toggleable: Boolean get() = section == BiodataSection.CULTURAL
 }
 
+/**
+ * A detail the user adds with their own label, such as "Hobbies" or "Current city", printed at the end of
+ * [section]. Nothing about it is required: a row without a value is not printed.
+ */
+@Serializable
+data class BiodataExtra(val id: String, val section: BiodataSection, val label: String = "", val value: String = "") {
+    val printable: Boolean get() = value.isNotBlank()
+}
+
 /** A photo stored with a draft. The first photo is the main portrait (or profile photo). */
 @Serializable
 data class BiodataPhoto(val key: String, val widthPx: Int, val heightPx: Int) {
@@ -138,6 +148,8 @@ data class Biodata(
     val values: Map<BiodataField, String> = emptyMap(),
     val hidden: Set<BiodataField> = emptySet(),
     val photos: List<BiodataPhoto> = emptyList(),
+    /** The user's own labelled details, in the order added. */
+    val extras: List<BiodataExtra> = emptyList(),
     val updatedAtMillis: Long = 0,
 ) {
     val displayName: String get() = name.ifBlank { DEFAULT_NAME }
@@ -149,14 +161,19 @@ data class Biodata(
 
     val canAddPhoto: Boolean get() = photos.size < MAX_PHOTOS
 
-    /** A biodata is made with 1 to [MAX_PHOTOS] photos. */
+    /** A biodata is made with 0 to [MAX_PHOTOS] photos: a photo is welcome but never required. */
     val hasValidPhotos: Boolean get() = photos.size in MIN_PHOTOS..MAX_PHOTOS
 
-    override fun toString(): String = "Biodata(template=$templateId, fields=${values.size}, photos=${photos.size})"
+    /** The extras of [section] that will be printed. */
+    fun extrasIn(section: BiodataSection): List<BiodataExtra> = extras.filter { it.section == section && it.printable }
+
+    override fun toString(): String =
+        "Biodata(template=$templateId, fields=${values.size}, extras=${extras.size}, photos=${photos.size})"
 
     companion object {
         const val DEFAULT_NAME = "Biodata"
-        const val MIN_PHOTOS = 1
+        const val MIN_PHOTOS = 0
+        const val MAX_EXTRAS = 30
         const val MAX_PHOTOS = 5
         const val MAX_LINE = 120
         const val MAX_PARAGRAPH = 1500

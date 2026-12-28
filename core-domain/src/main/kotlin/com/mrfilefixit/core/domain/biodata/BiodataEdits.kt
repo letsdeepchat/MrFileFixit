@@ -63,7 +63,7 @@ object BiodataEdits {
         return if (current.kind == template.kind) biodata.copy(templateId = template.id) else biodata
     }
 
-    private fun clean(text: String, multiline: Boolean, max: Int): String = text
+    internal fun clean(text: String, multiline: Boolean, max: Int): String = text
         .filter { c -> !c.isISOControl() || (multiline && c == '\n') }
         .take(max)
 }

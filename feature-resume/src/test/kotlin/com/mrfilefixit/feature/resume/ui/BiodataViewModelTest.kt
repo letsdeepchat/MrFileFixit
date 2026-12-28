@@ -236,11 +236,11 @@ class BiodataViewModelTest {
     }
 
     @Test
-    fun `export needs a photo, then gives a file that any edit clears`() = runTest(dispatcher) {
+    fun `export works without a photo, then gives a file that any edit clears`() = runTest(dispatcher) {
         val vm = editorWith()
         vm.onExport(DocumentFormat.PDF)
         advanceUntilIdle()
-        assertEquals(AppError.PhotoRequired, (vm.state.value.export as JobState.Failed).error)
+        assertTrue(vm.state.value.export is JobState.Success, "a photo is optional")
         addPhoto(vm)
         vm.onExport(DocumentFormat.DOCX)
         advanceUntilIdle()

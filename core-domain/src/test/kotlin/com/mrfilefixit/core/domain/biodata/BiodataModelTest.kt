@@ -23,9 +23,9 @@ class BiodataModelTest {
     private val today = LocalDate.of(2026, 10, 27)
 
     @Test
-    fun `photos are capped at five and must be at least one`() {
+    fun `photos are optional and capped at five`() {
         var b = Biodata("a", BiodataTemplates.TRADITIONAL.id)
-        assertFalse(b.hasValidPhotos)
+        assertTrue(b.hasValidPhotos)
         repeat(7) { b = BiodataEdits.addPhoto(b, BiodataPhoto("p$it", 10, 10)) }
         assertEquals(Biodata.MAX_PHOTOS, b.photos.size)
         assertTrue(b.hasValidPhotos)
@@ -171,21 +171,47 @@ class BiodataModelTest {
     }
 
     @Test
-    fun `export needs at least one photo and at most five`() = runTest {
+    fun `export works without photos and allows at most five`() = runTest {
         val useCase = ExportBiodataUseCase(FakeRepository(), FakeExporter())
-        assertEquals(
-            Result.Failure(AppError.PhotoRequired),
-            useCase(draft(0), BiodataLabels.English, DocumentFormat.PDF, "/out", today),
-        )
+        assertTrue(useCase(draft(0), BiodataLabels.English, DocumentFormat.PDF, "/out", today) is Result.Success)
         assertEquals(
             Result.Failure(AppError.TooManyFiles(6, 5)),
             useCase(draft(6), BiodataLabels.English, DocumentFormat.PDF, "/out", today),
         )
-        val allMissing = ExportBiodataUseCase(FakeRepository(missing = setOf("p1")), FakeExporter())
-        assertEquals(
-            Result.Failure(AppError.PhotoRequired),
-            allMissing(draft(1), BiodataLabels.English, DocumentFormat.PDF, "/out", today),
+        // A photo file that went missing is left out instead of blocking the export.
+        val exporter = FakeExporter()
+        val allMissing = ExportBiodataUseCase(FakeRepository(missing = setOf("p1")), exporter)
+        assertTrue(allMissing(draft(1), BiodataLabels.English, DocumentFormat.PDF, "/out", today) is Result.Success)
+        assertEquals(0, BiodataRendererTest.images(exporter.document?.blocks.orEmpty()).size)
+    }
+
+    @Test
+    fun `a biodata with only a name still exports`() = runTest {
+        val exporter = FakeExporter()
+        val draft = Biodata("n", BiodataTemplates.ROYAL_PURPLE.id, name = "Asha")
+        val result = ExportBiodataUseCase(FakeRepository(), exporter)(
+            draft,
+            BiodataLabels.English,
+            DocumentFormat.DOCX,
+            "/out",
+            today,
         )
+        assertTrue(result is Result.Success)
+        assertTrue(exporter.document?.blocks.orEmpty().isNotEmpty())
+    }
+
+    @Test
+    fun `own details are added, edited, printed when filled and removed`() {
+        var b = Biodata("e", BiodataTemplates.SAFFRON.id, name = "Asha")
+        b = BiodataExtraEdits.add(b, BiodataSection.FAMILY, "x1")
+        b = BiodataExtraEdits.add(b, BiodataSection.FAMILY, "x1") // same id twice is ignored
+        assertEquals(1, b.extras.size)
+        assertTrue(b.extrasIn(BiodataSection.FAMILY).isEmpty()) // nothing to print yet
+        b = BiodataExtraEdits.update(b, "x1", "Hobbies\u0007", "Music, travel")
+        assertEquals("Hobbies", b.extras.single().label)
+        assertEquals(1, b.extrasIn(BiodataSection.FAMILY).size)
+        b = BiodataExtraEdits.remove(b, "x1")
+        assertTrue(b.extras.isEmpty())
     }
 
     @Test
