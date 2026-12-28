@@ -61,7 +61,19 @@ enum class BorderStyle {
 
     /** Corner brackets only, for a light, modern frame. */
     CORNERS,
+
+    /** Double line with stepped, square corner motifs, as on royal invitation cards. */
+    ROYAL,
+
+    /** Double line with curled flourishes at each corner and a small crest at the top and bottom. */
+    FILIGREE,
+
+    /** A thin frame with flower and leaf sprays at two opposite corners. */
+    FLORAL,
 }
+
+/** How a [DocImage] is cut out. Shapes other than [RECT] are applied by the exporter before writing. */
+enum class ImageShape { RECT, CIRCLE, ROUNDED }
 
 /** A frame around each page, [insetPt] from the paper edge. Colours are packed ARGB. */
 data class PageDecoration(
@@ -69,6 +81,8 @@ data class PageDecoration(
     val colorArgb: Int,
     val accentArgb: Int = colorArgb,
     val insetPt: Float = DEFAULT_INSET,
+    /** Fills the whole page before the frame is drawn (premium biodata designs); null leaves the paper white. */
+    val backgroundArgb: Int? = null,
 ) {
     companion object {
         const val DEFAULT_INSET = 18f
@@ -175,8 +189,16 @@ class DocImage(
     val widthPt: Float,
     val heightPt: Float,
     val align: TextAlign = TextAlign.START,
+    /** CIRCLE and ROUNDED crop the picture to that shape (a square for CIRCLE). */
+    val shape: ImageShape = ImageShape.RECT,
+    /** A ring drawn around a shaped picture; null draws none. */
+    val ringArgb: Int? = null,
 ) : DocBlock {
-    override fun toString(): String = "DocImage($mimeType, ${widthPt}x$heightPt, ${bytes.size} bytes)"
+    /** The same picture with new bytes, as the exporter uses after cutting out the shape. */
+    fun withBytes(bytes: ByteArray, mimeType: String, widthPt: Float = this.widthPt, heightPt: Float = this.heightPt) =
+        DocImage(bytes, mimeType, widthPt, heightPt, align)
+
+    override fun toString(): String = "DocImage($mimeType, ${widthPt}x$heightPt, $shape, ${bytes.size} bytes)"
 }
 
 data object DocPageBreak : DocBlock

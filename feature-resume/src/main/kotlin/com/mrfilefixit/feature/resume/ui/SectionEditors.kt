@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.mrfilefixit.core.domain.resume.ResumeDesign
 import com.mrfilefixit.core.domain.resume.ResumeEdits
 import com.mrfilefixit.core.domain.resume.ResumeEntry
 import com.mrfilefixit.core.domain.resume.ResumeSection
@@ -46,6 +47,7 @@ internal fun SectionEditor(
     sample: SampleSection?,
     isFirst: Boolean,
     isLast: Boolean,
+    design: ResumeDesign,
     actions: ResumeEditorActions,
     modifier: Modifier = Modifier,
 ) {
@@ -73,6 +75,7 @@ internal fun SectionEditor(
                 actions.onEdit { ResumeEdits.removeSection(it, section.id) }
             }
         }
+        SideColumnSwitch(section, design) { column -> update { it.copy(column = column) } }
         when (section.kind) {
             SectionKind.SUMMARY -> EditField(
                 section.text,
@@ -83,6 +86,8 @@ internal fun SectionEditor(
                 example = sample?.text,
             )
             SectionKind.SKILLS -> SkillsEditor(section, sample, actions)
+            SectionKind.ACHIEVEMENTS, SectionKind.LANGUAGES, SectionKind.INTERESTS ->
+                CompactEntriesEditor(section, sample, actions)
             else -> EntriesEditor(section, sample, actions)
         }
     }
@@ -148,6 +153,32 @@ private fun EntriesEditor(section: ResumeSection, sample: SampleSection?, action
                 singleLine = false,
                 example = example?.bullets?.firstOrNull(),
             )
+        }
+    }
+    AddButton(stringResource(R.string.resume_add_entry)) {
+        actions.onEdit { ResumeEdits.addEntry(it, section.id, actions.newId()) }
+    }
+}
+
+/** Short entries: a title and one more line; languages also get a 1–5 star level. */
+@Composable
+private fun CompactEntriesEditor(section: ResumeSection, sample: SampleSection?, actions: ResumeEditorActions) {
+    val titleLabel = TemplateText.entryTitle(section.kind)?.let { stringResource(it) }.orEmpty()
+    val subtitleLabel = TemplateText.entrySubtitle(section.kind)?.let { stringResource(it) }.orEmpty()
+    section.entries.forEachIndexed { index, entry ->
+        val example = sample.exampleEntry(index)
+        EntryCard(section, entry, index, actions) { change ->
+            EditField(entry.title, { v -> change { it.copy(title = v) } }, titleLabel, example = example?.title)
+            EditField(
+                entry.subtitle,
+                { v -> change { it.copy(subtitle = v) } },
+                subtitleLabel,
+                singleLine = section.kind != SectionKind.ACHIEVEMENTS,
+                example = example?.subtitle,
+            )
+            if (section.kind == SectionKind.LANGUAGES) {
+                RatingPicker(entry.rating) { r -> change { it.copy(rating = r) } }
+            }
         }
     }
     AddButton(stringResource(R.string.resume_add_entry)) {

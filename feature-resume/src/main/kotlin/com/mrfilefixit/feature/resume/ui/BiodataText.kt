@@ -88,6 +88,13 @@ internal object BiodataText {
         BiodataTemplates.MODERN.id -> R.string.biodata_template_modern
         BiodataTemplates.PHOTOGRAPHER.id -> R.string.biodata_template_photographer
         BiodataTemplates.CREATIVE.id -> R.string.biodata_template_creative
+        BiodataTemplates.ROYAL_MAROON.id -> R.string.biodata_template_royal_maroon
+        BiodataTemplates.ROYAL_PURPLE.id -> R.string.biodata_template_royal_purple
+        BiodataTemplates.SAFFRON.id -> R.string.biodata_template_saffron
+        BiodataTemplates.EMERALD.id -> R.string.biodata_template_emerald
+        BiodataTemplates.GOLDEN.id -> R.string.biodata_template_golden
+        BiodataTemplates.ROSE.id -> R.string.biodata_template_rose
+        BiodataTemplates.STUDIO.id -> R.string.biodata_template_studio
         else -> R.string.biodata_template_traditional
     }
 
@@ -97,6 +104,13 @@ internal object BiodataText {
         BiodataTemplates.MODERN.id -> R.string.biodata_template_modern_desc
         BiodataTemplates.PHOTOGRAPHER.id -> R.string.biodata_template_photographer_desc
         BiodataTemplates.CREATIVE.id -> R.string.biodata_template_creative_desc
+        BiodataTemplates.ROYAL_MAROON.id -> R.string.biodata_template_royal_maroon_desc
+        BiodataTemplates.ROYAL_PURPLE.id -> R.string.biodata_template_royal_purple_desc
+        BiodataTemplates.SAFFRON.id -> R.string.biodata_template_saffron_desc
+        BiodataTemplates.EMERALD.id -> R.string.biodata_template_emerald_desc
+        BiodataTemplates.GOLDEN.id -> R.string.biodata_template_golden_desc
+        BiodataTemplates.ROSE.id -> R.string.biodata_template_rose_desc
+        BiodataTemplates.STUDIO.id -> R.string.biodata_template_studio_desc
         else -> R.string.biodata_template_traditional_desc
     }
 }

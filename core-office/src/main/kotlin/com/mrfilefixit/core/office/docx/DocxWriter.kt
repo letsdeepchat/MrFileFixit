@@ -44,6 +44,11 @@ class DocxWriter {
         opc.addPart("word/document.xml", CT_DOCUMENT, body)
         opc.addPart("word/styles.xml", CT_STYLES, DocxStyles.styles(document))
         opc.addPart("word/numbering.xml", CT_NUMBERING, DocxStyles.numbering(numbered))
+        // A page colour (designed biodata pages) only shows in Word with this setting.
+        if (document.decoration?.backgroundArgb != null) {
+            rels += RelEntry(nextRelId(), OpcWriter.REL_BASE + "settings", "settings.xml")
+            opc.addPart("word/settings.xml", CT_SETTINGS, settingsXml())
+        }
         opc.addPart("word/_rels/document.xml.rels", null, OpcWriter.relationshipsXml(rels))
         opc.addPart("docProps/core.xml", OpcWriter.CT_CORE, OpcWriter.coreProperties(document.title, document.author))
         opc.addPart("docProps/app.xml", OpcWriter.CT_APP, OpcWriter.appProperties())
@@ -61,6 +66,7 @@ class DocxWriter {
         "xmlns:a" to A_NS,
         "xmlns:pic" to PIC_NS,
     ) {
+        document.decoration?.backgroundArgb?.let { empty("w:background", "w:color" to hex(it)) }
         within("w:body") {
             document.blocks.forEach { block(it, document) }
             sectionProperties(document)
@@ -320,6 +326,10 @@ class DocxWriter {
 
     private fun nextRelId(): String = "rId${rels.size + 1}"
 
+    private fun settingsXml(): XmlWriter = XmlWriter().within("w:settings", "xmlns:w" to W_NS) {
+        empty("w:displayBackgroundShape")
+    }
+
     companion object {
         const val W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
         const val R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
@@ -329,6 +339,8 @@ class DocxWriter {
         private const val CT_DOCUMENT =
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"
         private const val CT_STYLES = "application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"
+        private const val CT_SETTINGS =
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"
         private const val CT_NUMBERING =
             "application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"
         const val BULLET_NUM_ID = 1

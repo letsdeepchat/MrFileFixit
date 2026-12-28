@@ -1,6 +1,7 @@
 package com.mrfilefixit.feature.resume.ui
 
 import androidx.annotation.StringRes
+import com.mrfilefixit.core.domain.resume.ResumeDesign
 import com.mrfilefixit.core.domain.resume.ResumeField
 import com.mrfilefixit.core.domain.resume.ResumeFont
 import com.mrfilefixit.core.domain.resume.ResumePaper
@@ -56,6 +57,11 @@ internal object TemplateText {
         SectionKind.PROJECTS -> R.string.resume_kind_PROJECTS
         SectionKind.CERTIFICATIONS -> R.string.resume_kind_CERTIFICATIONS
         SectionKind.CUSTOM -> R.string.resume_kind_CUSTOM
+        SectionKind.ACHIEVEMENTS -> R.string.resume_kind_ACHIEVEMENTS
+        SectionKind.LANGUAGES -> R.string.resume_kind_LANGUAGES
+        SectionKind.COURSES -> R.string.resume_kind_COURSES
+        SectionKind.VOLUNTEERING -> R.string.resume_kind_VOLUNTEERING
+        SectionKind.INTERESTS -> R.string.resume_kind_INTERESTS
     }
 
     /** Title a new section of [kind] starts with. */
@@ -68,6 +74,11 @@ internal object TemplateText {
         SectionKind.PROJECTS -> R.string.resume_default_PROJECTS
         SectionKind.CERTIFICATIONS -> R.string.resume_default_CERTIFICATIONS
         SectionKind.CUSTOM -> R.string.resume_default_CUSTOM
+        SectionKind.ACHIEVEMENTS -> R.string.resume_default_ACHIEVEMENTS
+        SectionKind.LANGUAGES -> R.string.resume_default_LANGUAGES
+        SectionKind.COURSES -> R.string.resume_default_COURSES
+        SectionKind.VOLUNTEERING -> R.string.resume_default_VOLUNTEERING
+        SectionKind.INTERESTS -> R.string.resume_default_INTERESTS
     }
 
     /** Label of an entry's first field; null for kinds without entries. */
@@ -79,6 +90,11 @@ internal object TemplateText {
         SectionKind.PROJECTS -> R.string.resume_title_PROJECTS
         SectionKind.CERTIFICATIONS -> R.string.resume_title_CERTIFICATIONS
         SectionKind.CUSTOM -> R.string.resume_title_CUSTOM
+        SectionKind.ACHIEVEMENTS -> R.string.resume_title_ACHIEVEMENTS
+        SectionKind.LANGUAGES -> R.string.resume_title_LANGUAGES
+        SectionKind.COURSES -> R.string.resume_title_COURSES
+        SectionKind.VOLUNTEERING -> R.string.resume_title_VOLUNTEERING
+        SectionKind.INTERESTS -> R.string.resume_title_INTERESTS
     }
 
     @StringRes
@@ -89,6 +105,22 @@ internal object TemplateText {
         SectionKind.PROJECTS -> R.string.resume_subtitle_PROJECTS
         SectionKind.CERTIFICATIONS -> R.string.resume_subtitle_CERTIFICATIONS
         SectionKind.CUSTOM -> R.string.resume_subtitle_CUSTOM
+        SectionKind.ACHIEVEMENTS -> R.string.resume_subtitle_ACHIEVEMENTS
+        SectionKind.LANGUAGES -> R.string.resume_subtitle_LANGUAGES
+        SectionKind.COURSES -> R.string.resume_subtitle_COURSES
+        SectionKind.VOLUNTEERING -> R.string.resume_subtitle_VOLUNTEERING
+        SectionKind.INTERESTS -> R.string.resume_subtitle_INTERESTS
+    }
+
+    @StringRes
+    fun design(design: ResumeDesign): Int = when (design) {
+        ResumeDesign.CLASSIC -> R.string.resume_design_CLASSIC
+        ResumeDesign.EXECUTIVE -> R.string.resume_design_EXECUTIVE
+        ResumeDesign.MODERN -> R.string.resume_design_MODERN
+        ResumeDesign.PROFESSIONAL -> R.string.resume_design_PROFESSIONAL
+        ResumeDesign.CREATIVE -> R.string.resume_design_CREATIVE
+        ResumeDesign.SPOTLIGHT -> R.string.resume_design_SPOTLIGHT
+        ResumeDesign.MINIMAL -> R.string.resume_design_MINIMAL
     }
 
     @StringRes

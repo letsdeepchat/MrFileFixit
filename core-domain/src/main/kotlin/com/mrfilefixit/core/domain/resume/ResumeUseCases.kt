@@ -1,6 +1,10 @@
 package com.mrfilefixit.core.domain.resume
 
 import com.mrfilefixit.core.domain.convert.DocumentFormat
+import com.mrfilefixit.core.domain.document.DesignedDocument
+import com.mrfilefixit.core.domain.document.DocImage
+import com.mrfilefixit.core.domain.document.ImageShape
+import com.mrfilefixit.core.domain.document.Presentation
 import com.mrfilefixit.core.domain.document.RichDocument
 import com.mrfilefixit.core.domain.file.FileRef
 import com.mrfilefixit.core.domain.file.OutputFile
@@ -47,6 +51,29 @@ interface DocumentExporter {
 
     /** [RichDocument.appData] of a DOCX this app wrote, or null when it has none. */
     suspend fun readEmbeddedData(source: FileRef): AppResult<String?>
+
+    /**
+     * Writes a designed page (banner, side column) as PDF, or as Word with [DesignedDocument.toFlowDocument].
+     * The default writes the flowing form in both formats.
+     */
+    suspend fun exportDesigned(
+        document: DesignedDocument,
+        format: DocumentFormat,
+        outputDir: String,
+        baseName: String,
+        progress: ProgressReporter = ProgressReporter.NONE,
+    ): AppResult<OutputFile> = export(document.toFlowDocument(), format, outputDir, baseName, progress)
+
+    /** Writes a slide deck as PPTX. */
+    suspend fun exportSlides(
+        presentation: Presentation,
+        outputDir: String,
+        baseName: String,
+        progress: ProgressReporter = ProgressReporter.NONE,
+    ): AppResult<OutputFile> = failure(AppError.UnsupportedFormat(DocumentFormat.PPTX.mimeType))
+
+    /** Cuts [image] to its [DocImage.shape] (a PNG with transparent corners); the default returns it unchanged. */
+    suspend fun shapeImage(image: DocImage): DocImage = image
 }
 
 /** Renders a draft with its template and photo and writes it as PDF or DOCX into [outputDir]. */
@@ -60,9 +87,7 @@ class ExportResumeUseCase @Inject constructor(
         outputDir: String,
         progress: ProgressReporter,
     ): AppResult<OutputFile> {
-        if (format != DocumentFormat.PDF && format != DocumentFormat.DOCX) {
-            return failure(AppError.UnsupportedFormat(format.mimeType))
-        }
+        if (format !in FORMATS) return failure(AppError.UnsupportedFormat(format.mimeType))
         val photo = if (resume.hasPhoto) {
             when (val bytes = repository.photo(resume.id)) {
                 is Result.Success -> bytes.value
@@ -71,13 +96,24 @@ class ExportResumeUseCase @Inject constructor(
         } else {
             null
         }
-        val document = ResumeRenderer.render(resume, ResumeTemplates.byId(resume.templateId), photo)
-        return exporter.export(document, format, outputDir, resume.displayName + RESUME_SUFFIX, progress)
-            .requireContent()
+        val name = resume.displayName + RESUME_SUFFIX
+        if (format == DocumentFormat.PPTX) {
+            val shaped = photo?.let {
+                exporter.shapeImage(DocImage(it, JPEG, SLIDE_PHOTO, SLIDE_PHOTO, shape = ImageShape.CIRCLE))
+            }
+            val deck = ResumeSlides.render(resume, shaped?.bytes, shaped?.mimeType ?: JPEG)
+            return exporter.exportSlides(deck, outputDir, name, progress).requireContent()
+        }
+        val document = ResumeDesigner.render(resume, ResumeTemplates.byId(resume.templateId), photo)
+        return exporter.exportDesigned(document, format, outputDir, name, progress).requireContent()
     }
 
-    private companion object {
-        const val RESUME_SUFFIX = " Resume"
+    companion object {
+        /** What a resume can be exported as. */
+        val FORMATS = listOf(DocumentFormat.PDF, DocumentFormat.DOCX, DocumentFormat.PPTX)
+        private const val RESUME_SUFFIX = " Resume"
+        private const val JPEG = "image/jpeg"
+        private const val SLIDE_PHOTO = 170f
     }
 }
 

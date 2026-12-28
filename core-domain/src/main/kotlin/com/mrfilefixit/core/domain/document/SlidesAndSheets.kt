@@ -26,6 +26,8 @@ sealed interface SlideShape {
         val anchor: VerticalAnchor = VerticalAnchor.TOP,
         /** Default size for runs without their own size. */
         val defaultSizePt: Float = DEFAULT_TEXT_SIZE,
+        /** Wraps lines at the box width. Off by default, as PDF-to-PowerPoint places every line itself. */
+        val wrap: Boolean = false,
     ) : SlideShape
 
     class Picture(override val frame: FrameRect, val bytes: ByteArray, val mimeType: String) : SlideShape {
