@@ -1,0 +1,46 @@
+# Locked features
+
+The owner tested these features and they work. They are **done and locked**. Earlier changes to one feature broke
+others that had been working, so this file exists to stop that from happening again.
+
+## Rules for anyone changing this repository (people and AI sessions)
+
+1. **Do not change a locked feature** unless the owner asks for a change to that exact feature in so many words.
+   A request about another feature is not permission to touch a locked one, even "just a small cleanup".
+2. **Do not edit a locked feature's files as a side effect.** Refactors, renames, formatting passes, dependency
+   bumps, shared-helper changes and "while I was here" fixes that reach into locked code are out of scope.
+3. **Shared files** (for example `ImageToolViewModel.kt`, `ImageToolScreen.kt`, `AndroidImageProcessor.kt`,
+   `ProcessingModule.kt`, navigation, strings) hold both locked and unlocked tools. When working on an unlocked tool,
+   change only the lines that belong to that tool. Do not reorder, rename or restyle code of locked tools.
+4. **Shared building blocks** (theme, `core-ui` components, `Result` / job pipeline, decoding and encoding, temp
+   files, sharing, strings of other tools) are used by locked features. Change them only when the work cannot be
+   done another way, and then say so in the pull request, with what was checked to show that locked features still
+   behave the same.
+5. **Keep the existing tests of locked features passing unchanged.** Do not edit, skip or delete them to make a
+   build green.
+6. To **unlock** a feature, the owner asks for it. Move its row to "Unlocked" below in the same pull request as the
+   change, with the date and the reason. Lock it again when the owner confirms it works.
+
+## Locked (working, do not touch)
+
+Locked on 2026-12-28 at version 1.2.4 (versionCode 21), main commit `be3c4dd`.
+
+| Area | Feature | Main code |
+| --- | --- | --- |
+| App shell | Home, navigation, walkthrough, recent files, rating prompt, language picker (10 languages, EN/हि icon), blue and pink theme, dark mode, Settings, More, Support (donations), Help | `app/` |
+| Exam forms | Exam catalog and picker, 19 exam profiles, photo / signature / thumb / declaration / certificate fixer, live pass/fail checker, disclaimer | `feature-exam/`, `core-domain/.../exam/`, `feature-exam/src/main/assets/exam_rules.json` |
+| PDF tools | Merge, Split, Organize (extract and reorder), Rotate, Delete pages, Images to PDF, PDF to images, Compress, Watermark, Page numbers, Protect, Unlock | `feature-pdf/`, `core-processing/.../pdf/` |
+| Office conversions | Word, PowerPoint and Excel to PDF and back | `core-office/`, `core-processing/.../convert/`, `feature-pdf/` |
+| Image tools | Resize (incl. Custom resize), Crop, Rotate (live preview), Compress, Convert (incl. to PDF), Edit, Remove background, Erase object, batch mode, metadata stripping on export | `feature-image/` (except Enhance), `core-processing/.../image/` (except Enhance rendering), `core-domain/.../image/` (except `enhance/`) |
+| Scan | ML Kit document scanner, scan filters, Enhance scan, quick OCR, scan icons | `feature-scan/`, `core-processing/.../scan/`, `core-domain/.../scan/` |
+| Text recognition | OCR screen: auto-detect, five scripts, searchable PDF, TXT and Word export | `feature-ocr/`, `core-processing/.../ocr/` |
+| Storage and sharing | SAF pickers, saving to Download/Mr File Fixit, opening the saved folder, FileProvider sharing, temp-file cleanup, DataStore preferences | `core-storage/` |
+| Build and release | Convention plugins, version catalog, CI, network-isolation check, R8, Play bundle workflow | `build-logic/`, `gradle/`, `.github/` |
+
+## Unlocked (being worked on)
+
+| Feature | Since | Why | Main code |
+| --- | --- | --- | --- |
+| Image **Enhance** (Pixel clarity, Beautify, 2x/4x upscale) | 2026-12-28 | Results are not good enough; being fixed | `core-domain/.../image/enhance/`, Enhance parts of `core-processing/.../image/ImageEffectsRendering.kt`, Enhance options in `feature-image/` |
+| **Resume** builder | 2026-12-28 | Being upgraded to premium, customisable templates with PDF, Word and PowerPoint export | `feature-resume/`, `core-domain/.../resume/`, `core-office/` resume writers |
+| **Biodata** maker | 2026-12-28 | Same upgrade as Resume | `feature-resume/`, `core-domain/.../biodata/` |
