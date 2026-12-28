@@ -154,6 +154,7 @@ internal fun ResumeEditorScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             item(key = "template") { TemplateCard(state, actions, Modifier.contentWidth()) }
+            item(key = "design") { DesignCard(resume.style, actions, Modifier.contentWidth()) }
             item(key = "style") { StyleCard(resume.style, actions, Modifier.contentWidth()) }
             item(key = "photo") { PhotoCard(state, actions, Modifier.contentWidth()) }
             item(key = "contact") {
@@ -175,6 +176,7 @@ internal fun ResumeEditorScreen(
                     sample = template.sampleFor(section.kind),
                     isFirst = section.id == resume.sections.first().id,
                     isLast = section.id == resume.sections.last().id,
+                    design = resume.style.design,
                     actions = actions,
                     modifier = Modifier.contentWidth(),
                 )
@@ -207,7 +209,8 @@ private fun TemplateCard(state: ResumeUiState, actions: ResumeEditorActions, mod
             horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TemplateSketch(template, Modifier.size(SKETCH_WIDTH.dp, SKETCH_HEIGHT.dp))
+            val style = state.resume?.style ?: return@Row
+            DesignSketch(style.design, style.accentArgb, Modifier.size(SKETCH_WIDTH.dp, SKETCH_HEIGHT.dp), template)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Dimens.SpaceXs)) {
                 Text(
                     stringResource(R.string.resume_current_template, templateName(template)),
@@ -476,21 +479,30 @@ private fun ExportBar(job: JobState<OutputFile>, actions: ResumeEditorActions) {
         if (job is JobState.Running) {
             JobProgressCard(job.progress, actions.onCancelExport)
         } else {
-            Row(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
                 BrandButton(
                     onClick = { actions.onExport(DocumentFormat.PDF) },
                     modifier = Modifier
-                        .weight(1f)
+                        .fillMaxWidth()
                         .heightIn(min = Dimens.PrimaryButtonHeight)
                         .testTag("resume_export_pdf"),
                 ) { Text(stringResource(R.string.resume_export_pdf)) }
-                OutlinedButton(
-                    onClick = { actions.onExport(DocumentFormat.DOCX) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = Dimens.PrimaryButtonHeight)
-                        .testTag("resume_export_docx"),
-                ) { Text(stringResource(R.string.resume_export_docx)) }
+                Row(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
+                    OutlinedButton(
+                        onClick = { actions.onExport(DocumentFormat.DOCX) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = Dimens.MinTouchTarget)
+                            .testTag("resume_export_docx"),
+                    ) { Text(stringResource(R.string.resume_export_docx)) }
+                    OutlinedButton(
+                        onClick = { actions.onExport(DocumentFormat.PPTX) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = Dimens.MinTouchTarget)
+                            .testTag("resume_export_pptx"),
+                    ) { Text(stringResource(R.string.resume_export_pptx)) }
+                }
             }
         }
     }
@@ -506,12 +518,23 @@ private fun ExportResult(output: OutputFile, actions: ResumeEditorActions, modif
         SectionHeader(
             stringResource(
                 R.string.resume_export_ready,
-                stringResource(if (isPdf) R.string.resume_export_pdf_name else R.string.resume_export_docx_name),
+                stringResource(
+                    when (output.mimeType) {
+                        DocumentFormat.PDF.mimeType -> R.string.resume_export_pdf_name
+                        DocumentFormat.PPTX.mimeType -> R.string.resume_export_pptx_name
+                        else -> R.string.resume_export_docx_name
+                    },
+                ),
             ),
         )
         Text(
             output.pageCount?.let {
-                pluralStringResource(R.plurals.resume_export_pages, it, formatBytes(output.sizeBytes), it)
+                val plural = if (output.mimeType == DocumentFormat.PPTX.mimeType) {
+                    R.plurals.resume_export_slides
+                } else {
+                    R.plurals.resume_export_pages
+                }
+                pluralStringResource(plural, it, formatBytes(output.sizeBytes), it)
             } ?: formatBytes(output.sizeBytes),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -600,6 +623,12 @@ private val ACCENTS = listOf(
     0xFFC04C3C.toInt(),
     0xFF844B0E.toInt(),
     0xFF333333.toInt(),
+    0xFF1F3A5F.toInt(),
+    0xFF0E7C86.toInt(),
+    0xFFD81B60.toInt(),
+    0xFF6A1B9A.toInt(),
+    0xFFB8860B.toInt(),
+    0xFF2E7D32.toInt(),
 )
 
 private val PreviewActions = ResumeEditorActions({}, {}, {}, {}, {}, {}, {}, {}, { "id" })
@@ -616,5 +645,8 @@ private fun ResumeEditorPreview() {
     }
 }
 
-/** Items above the export result: template, style, photo, contact, the sections header, then the sections and Add. */
-private const val EXPORT_ITEM_OFFSET = 6
+/**
+ * Items above the export result: template, design, style, photo, contact, the sections header, then the sections
+ * and Add.
+ */
+private const val EXPORT_ITEM_OFFSET = 7

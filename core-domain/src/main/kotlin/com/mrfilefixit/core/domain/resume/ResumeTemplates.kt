@@ -68,6 +68,9 @@ data class ResumeTemplate(
 ) {
     val id: String get() = this.field.name
 
+    /** The page design a new resume from this template starts with; the user can switch it any time. */
+    val design: ResumeDesign get() = ResumeTemplates.designFor(this.field)
+
     /** The sample content for a section of [kind], used as example text in empty fields. */
     fun sampleFor(kind: SectionKind): SampleSection? = sections.firstOrNull { it.kind == kind }
 }
@@ -75,7 +78,32 @@ data class ResumeTemplate(
 /** The 15 bundled templates. Text is English sample content; every word is editable. */
 object ResumeTemplates {
 
-    val all: List<ResumeTemplate> by lazy { ResumeField.entries.map(::buildTemplate) }
+    val all: List<ResumeTemplate> by lazy { ResumeField.entries.map { withLanguages(buildTemplate(it)) } }
 
     fun byId(id: String): ResumeTemplate = all.firstOrNull { it.id == id } ?: all.first()
+
+    /** A spread of designs across the fields, so the gallery shows every look; the academic CV stays classic. */
+    fun designFor(field: ResumeField): ResumeDesign = when (field) {
+        ResumeField.SOFTWARE, ResumeField.OPERATIONS -> ResumeDesign.PROFESSIONAL
+        ResumeField.CORE_ENGINEERING, ResumeField.FINANCE, ResumeField.BUSINESS_ADMIN -> ResumeDesign.EXECUTIVE
+        ResumeField.ARTS, ResumeField.MARKETING, ResumeField.GRAPHIC_DESIGN -> ResumeDesign.CREATIVE
+        ResumeField.DATA_SCIENCE, ResumeField.HEALTHCARE, ResumeField.HUMAN_RESOURCES -> ResumeDesign.MODERN
+        ResumeField.EDUCATION, ResumeField.FRESH_GRADUATE -> ResumeDesign.SPOTLIGHT
+        ResumeField.LEGAL -> ResumeDesign.MINIMAL
+        ResumeField.ACADEMIC_CV -> ResumeDesign.CLASSIC
+    }
+
+    /** Every template offers a Languages section with two rated examples; it is left out when empty. */
+    private fun withLanguages(template: ResumeTemplate): ResumeTemplate {
+        if (template.sections.any { it.kind == SectionKind.LANGUAGES }) return template
+        val languages = SampleSection(
+            SectionKind.LANGUAGES,
+            "Languages",
+            entries = listOf(
+                ResumeEntry(id = "", title = "English", subtitle = "Fluent", rating = ResumeEntry.MAX_RATING),
+                ResumeEntry(id = "", title = "Hindi", subtitle = "Native", rating = ResumeEntry.MAX_RATING),
+            ),
+        )
+        return template.copy(sections = template.sections + languages)
+    }
 }

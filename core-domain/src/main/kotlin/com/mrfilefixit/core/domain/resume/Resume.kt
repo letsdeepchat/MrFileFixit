@@ -52,11 +52,33 @@ enum class SectionKind {
     PROJECTS,
     CERTIFICATIONS,
     CUSTOM,
+
+    /** Key achievements: a short title and one or two lines on what was achieved. */
+    ACHIEVEMENTS,
+
+    /** Languages: the language, a level in words and an optional 1–5 rating shown as dots. */
+    LANGUAGES,
+
+    /** Training and courses, laid out like certifications. */
+    COURSES,
+
+    /** Volunteering, laid out like experience. */
+    VOLUNTEERING,
+
+    /** Interests and hobbies: a title and an optional short line. */
+    INTERESTS,
     ;
 
     /** Summary is free text; every other kind is a list of entries. */
     val isText: Boolean get() = this == SUMMARY
+
+    /** Short entries (no place, dates or bullets): the subtitle is the only other line. */
+    val isCompact: Boolean get() = this == ACHIEVEMENTS || this == LANGUAGES || this == INTERESTS
 }
+
+/** Which column a section goes in when the design has two. AUTO follows the design's own choice. */
+@Serializable
+enum class SectionColumn { AUTO, MAIN, SIDE }
 
 @Serializable
 data class ResumeSection(
@@ -67,6 +89,8 @@ data class ResumeSection(
     /** Body of a SUMMARY section, or an optional intro paragraph for the others. */
     val text: String = "",
     val entries: List<ResumeEntry> = emptyList(),
+    /** Used by two-column designs only. */
+    val column: SectionColumn = SectionColumn.AUTO,
 )
 
 /**
@@ -84,7 +108,13 @@ data class ResumeEntry(
     /** Free text such as "Jun 2021 – Present", so any date style works. */
     val dates: String = "",
     val bullets: List<String> = emptyList(),
-)
+    /** 0 for none, else 1–5; languages show it as dots. */
+    val rating: Int = 0,
+) {
+    companion object {
+        const val MAX_RATING = 5
+    }
+}
 
 @Serializable
 enum class ResumeFont(val family: FontFamily) {
@@ -108,6 +138,10 @@ data class ResumeStyle(
     /** Packed ARGB colour of the name, section headings and rules. */
     val accentArgb: Int = DEFAULT_ACCENT,
     val paper: ResumePaper = ResumePaper.A4,
+    /** The page design. Drafts made before designs existed keep the single-column CLASSIC look. */
+    val design: ResumeDesign = ResumeDesign.CLASSIC,
+    /** Designed layouts (not CLASSIC) show the photo as a circle when true, as a rounded rectangle when false. */
+    val roundPhoto: Boolean = true,
 ) {
     companion object {
         const val MIN_BODY_SIZE = 9f

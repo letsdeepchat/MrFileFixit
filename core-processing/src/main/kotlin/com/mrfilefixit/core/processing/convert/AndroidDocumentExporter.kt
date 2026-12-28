@@ -4,6 +4,9 @@ import android.content.ContentResolver
 import android.content.Context
 import com.mrfilefixit.core.domain.convert.DocumentFormat
 import com.mrfilefixit.core.domain.dispatchers.DispatcherProvider
+import com.mrfilefixit.core.domain.document.DesignedDocument
+import com.mrfilefixit.core.domain.document.DocImage
+import com.mrfilefixit.core.domain.document.Presentation
 import com.mrfilefixit.core.domain.document.RichDocument
 import com.mrfilefixit.core.domain.file.FileRef
 import com.mrfilefixit.core.domain.file.OutputFile
@@ -21,6 +24,7 @@ import com.mrfilefixit.core.office.OfficeFormatException
 import com.mrfilefixit.core.office.OfficeLimitException
 import com.mrfilefixit.core.office.docx.DocxReader
 import com.mrfilefixit.core.office.docx.DocxWriter
+import com.mrfilefixit.core.office.pptx.PptxWriter
 import com.mrfilefixit.core.processing.io.InputRejectedException
 import com.mrfilefixit.core.processing.io.mapEngineError
 import com.mrfilefixit.core.processing.io.newOutputFile
@@ -53,12 +57,13 @@ internal class AndroidDocumentExporter @Inject constructor(
             when (format) {
                 DocumentFormat.PDF -> {
                     val out = newOutputFile(outputDir, baseName, format.extension)
-                    val pages = DocumentPdfWriter(MAX_PAGES).write(document, out) { progress.report(it) }
+                    val shaped = ShapedPictures.apply(document)
+                    val pages = DocumentPdfWriter(MAX_PAGES).write(shaped, out) { progress.report(it) }
                     success(OutputFile(out.absolutePath, out.name, format.mimeType, out.length(), pageCount = pages))
                 }
                 DocumentFormat.DOCX -> {
                     val out = newOutputFile(outputDir, baseName, format.extension)
-                    out.outputStream().use { DocxWriter().write(document, it) }
+                    out.outputStream().use { DocxWriter().write(ShapedPictures.apply(document), it) }
                     progress.report(1f)
                     success(OutputFile(out.absolutePath, out.name, format.mimeType, out.length()))
                 }
@@ -66,6 +71,54 @@ internal class AndroidDocumentExporter @Inject constructor(
             }
         }
     }
+
+    override suspend fun exportDesigned(
+        document: DesignedDocument,
+        format: DocumentFormat,
+        outputDir: String,
+        baseName: String,
+        progress: ProgressReporter,
+    ): AppResult<OutputFile> {
+        // The plain CLASSIC resume keeps exactly the path it always had.
+        if (document.isPlain || format != DocumentFormat.PDF) {
+            return export(document.toFlowDocument(), format, outputDir, baseName, progress)
+        }
+        return withContext(dispatchers.default) {
+            runCatchingAppFlat(::mapExportError) {
+                val out = newOutputFile(outputDir, baseName, format.extension)
+                val pages = ColumnPdfWriter(
+                    MAX_PAGES,
+                ).write(ShapedPictures.apply(document), out) { progress.report(it) }
+                success(OutputFile(out.absolutePath, out.name, format.mimeType, out.length(), pageCount = pages))
+            }
+        }
+    }
+
+    override suspend fun exportSlides(
+        presentation: Presentation,
+        outputDir: String,
+        baseName: String,
+        progress: ProgressReporter,
+    ): AppResult<OutputFile> = withContext(dispatchers.default) {
+        runCatchingAppFlat(::mapExportError) {
+            val format = DocumentFormat.PPTX
+            val out = newOutputFile(outputDir, baseName, format.extension)
+            out.outputStream().use { PptxWriter().write(presentation, it) }
+            progress.report(1f)
+            success(
+                OutputFile(
+                    out.absolutePath,
+                    out.name,
+                    format.mimeType,
+                    out.length(),
+                    pageCount = presentation.slides.size,
+                ),
+            )
+        }
+    }
+
+    override suspend fun shapeImage(image: DocImage): DocImage =
+        withContext(dispatchers.default) { ShapedPictures.image(image) }
 
     override suspend fun readEmbeddedData(source: FileRef): AppResult<String?> = withContext(dispatchers.io) {
         runCatchingAppFlat(::mapExportError) {

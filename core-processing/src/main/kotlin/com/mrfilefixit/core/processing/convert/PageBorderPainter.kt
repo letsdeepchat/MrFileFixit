@@ -17,6 +17,7 @@ internal object PageBorderPainter {
     private const val CORNER_STROKE = 2f
 
     fun draw(canvas: Canvas, decoration: PageDecoration, widthPt: Float, heightPt: Float) {
+        decoration.backgroundArgb?.let { canvas.drawColor(it) }
         val inset = decoration.insetPt
         val outer = RectF(inset, inset, widthPt - inset, heightPt - inset)
         if (outer.width() <= 0f || outer.height() <= 0f) return
@@ -32,6 +33,18 @@ internal object PageBorderPainter {
                 ornaments(canvas, outer, decoration.accentArgb)
             }
             BorderStyle.CORNERS -> corners(canvas, outer, paint)
+            BorderStyle.ROYAL -> {
+                double(canvas, outer, paint, decoration.accentArgb)
+                OrnamentPainter.royalCorners(canvas, outer, decoration.colorArgb, decoration.accentArgb)
+            }
+            BorderStyle.FILIGREE -> {
+                double(canvas, outer, paint, decoration.accentArgb)
+                OrnamentPainter.filigree(canvas, outer, decoration.colorArgb)
+            }
+            BorderStyle.FLORAL -> {
+                canvas.drawRect(outer, paint.apply { strokeWidth = THIN })
+                OrnamentPainter.floral(canvas, outer, decoration.accentArgb, decoration.colorArgb)
+            }
         }
     }
 

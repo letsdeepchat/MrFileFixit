@@ -157,7 +157,7 @@ class PptxWriter {
             within("p:txBody") {
                 within(
                     "a:bodyPr",
-                    "wrap" to "none",
+                    "wrap" to if (shape.wrap) "square" else "none",
                     "lIns" to 0,
                     "tIns" to 0,
                     "rIns" to 0,

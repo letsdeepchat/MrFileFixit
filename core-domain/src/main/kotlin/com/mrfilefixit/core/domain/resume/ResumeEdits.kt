@@ -45,12 +45,12 @@ object ResumeEdits {
         }
 
     /**
-     * Switches to another template's look (font and accent colour) and keeps all content, the user's
+     * Switches to another template's look (font, accent colour and design) and keeps all content, the user's
      * section order, text size and paper.
      */
     fun applyTemplate(resume: Resume, template: ResumeTemplate): Resume = resume.copy(
         templateId = template.id,
-        style = resume.style.copy(font = template.font, accentArgb = template.accentArgb),
+        style = resume.style.copy(font = template.font, accentArgb = template.accentArgb, design = template.design),
     )
 
     /**
@@ -90,7 +90,7 @@ object ResumeFactory {
                 entries = sample.entries.map { it.copy(id = newId()) },
             )
         },
-        style = ResumeStyle(font = template.font, accentArgb = template.accentArgb),
+        style = ResumeStyle(font = template.font, accentArgb = template.accentArgb, design = template.design),
         updatedAtMillis = nowMillis,
     )
 
@@ -112,7 +112,7 @@ object ResumeFactory {
                     entries = if (sample.kind.isText) emptyList() else listOf(ResumeEntry(id = newId())),
                 )
             },
-            style = ResumeStyle(font = template.font, accentArgb = template.accentArgb),
+            style = ResumeStyle(font = template.font, accentArgb = template.accentArgb, design = template.design),
             updatedAtMillis = nowMillis,
         )
 }

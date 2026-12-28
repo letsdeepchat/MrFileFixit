@@ -8,13 +8,19 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.mrfilefixit.core.domain.convert.DocumentFormat
 import com.mrfilefixit.core.domain.dispatchers.DispatcherProvider
+import com.mrfilefixit.core.domain.document.DocImage
 import com.mrfilefixit.core.domain.document.DocParagraph
+import com.mrfilefixit.core.domain.document.ImageShape
 import com.mrfilefixit.core.domain.document.RichDocument
 import com.mrfilefixit.core.domain.file.FileRef
 import com.mrfilefixit.core.domain.result.Result
+import com.mrfilefixit.core.domain.resume.ContactInfo
+import com.mrfilefixit.core.domain.resume.ResumeDesign
+import com.mrfilefixit.core.domain.resume.ResumeDesigner
 import com.mrfilefixit.core.domain.resume.ResumeFactory
 import com.mrfilefixit.core.domain.resume.ResumeJson
 import com.mrfilefixit.core.domain.resume.ResumeRenderer
+import com.mrfilefixit.core.domain.resume.ResumeSlides
 import com.mrfilefixit.core.domain.resume.ResumeTemplates
 import com.mrfilefixit.core.domain.security.InputLimits
 import com.mrfilefixit.core.office.docx.DocxWriter
@@ -23,6 +29,7 @@ import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.text.PDFTextStripper
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.util.zip.ZipFile
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -85,6 +92,65 @@ class ResumeExportTest {
                     section.title in text || section.title.uppercase() in text,
                 )
             }
+        }
+    }
+
+    @Test
+    fun everyDesignExportsPdfWordAndPowerPoint() = runBlocking {
+        var n = 0
+        val photo = photoJpeg()
+        val template = ResumeTemplates.byId("SOFTWARE")
+        ResumeDesign.entries.forEach { design ->
+            val base = ResumeFactory.fromTemplate(template, design.name, 0L) { "d${n++}" }
+            val resume = base.copy(style = base.style.copy(design = design))
+            val designed = ResumeDesigner.render(resume, template, photo)
+
+            val pdfResult = exporter.exportDesigned(designed, DocumentFormat.PDF, dir.path, design.name)
+            val pdf = (pdfResult as Result.Success).value
+            assertTrue("$design pdf pages ${pdf.pageCount}", (pdf.pageCount ?: 0) in 1..3)
+            val text = PDDocument.load(File(pdf.path)).use { PDFTextStripper().getText(it) }
+            assertTrue("$design pdf name", text.contains(resume.contact.fullName, ignoreCase = true))
+            resume.sections.forEach { section ->
+                assertTrue("$design: ${section.title}", section.title in text || section.title.uppercase() in text)
+            }
+
+            val docxResult = exporter.exportDesigned(designed, DocumentFormat.DOCX, dir.path, design.name)
+            val docx = (docxResult as Result.Success).value
+            ZipFile(docx.path).use { zip ->
+                val body = zip.getInputStream(zip.getEntry("word/document.xml")).bufferedReader().readText()
+                assertTrue("$design docx name", body.contains(resume.contact.fullName, ignoreCase = true))
+            }
+
+            val round = exporter.shapeImage(
+                DocImage(photo, "image/jpeg", 100f, 100f, shape = ImageShape.CIRCLE),
+            )
+            val deck = ResumeSlides.render(resume, round.bytes, round.mimeType)
+            val pptx = (exporter.exportSlides(deck, dir.path, design.name) as Result.Success).value
+            assertTrue("$design pptx slides ${pptx.pageCount}", (pptx.pageCount ?: 0) >= 2)
+            ZipFile(pptx.path).use { zip ->
+                val slide = zip.getInputStream(zip.getEntry("ppt/slides/slide1.xml")).bufferedReader().readText()
+                assertTrue("$design pptx name", resume.contact.fullName in slide)
+            }
+        }
+    }
+
+    @Test
+    fun aResumeWithOnlyANameExportsInEveryDesign() = runBlocking {
+        val template = ResumeTemplates.byId("SOFTWARE")
+        val base = ResumeFactory.fromTemplate(template, "min", 0L) { "m" }
+        ResumeDesign.entries.forEach { design ->
+            val resume = base.copy(
+                contact = ContactInfo(fullName = "Ravi Kumar"),
+                sections = emptyList(),
+                style = base.style.copy(design = design),
+            )
+            val designed = ResumeDesigner.render(resume, template, null)
+            listOf(DocumentFormat.PDF, DocumentFormat.DOCX).forEach { format ->
+                val out = exporter.exportDesigned(designed, format, dir.path, "${design.name}-min")
+                assertTrue("$design $format", out is Result.Success)
+            }
+            val pptx = exporter.exportSlides(ResumeSlides.render(resume, null), dir.path, "${design.name}-min")
+            assertTrue(design.name, pptx is Result.Success)
         }
     }
 

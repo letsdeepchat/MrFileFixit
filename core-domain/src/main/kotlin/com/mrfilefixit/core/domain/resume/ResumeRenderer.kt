@@ -71,24 +71,27 @@ object ResumeRenderer {
     private fun headerLines(contact: ContactInfo, ctx: Context, align: TextAlign): List<DocBlock> {
         val band = ctx.template.header == HeaderLayout.BAND
         val blocks = mutableListOf<DocBlock>()
-        val name = contact.fullName.ifBlank { Resume.DEFAULT_NAME }
-        blocks += DocParagraph(
-            listOf(
-                DocRun(
-                    name,
-                    bold = true,
-                    sizePt = (ctx.body * NAME_SCALE).coerceAtMost(NAME_MAX),
-                    colorArgb = if (band) WHITE else ctx.accent,
+        // Nothing is required: a resume without a name simply starts with whatever the user did fill in.
+        val name = contact.fullName.trim()
+        if (name.isNotEmpty()) {
+            blocks += DocParagraph(
+                listOf(
+                    DocRun(
+                        name,
+                        bold = true,
+                        sizePt = (ctx.body * NAME_SCALE).coerceAtMost(NAME_MAX),
+                        colorArgb = if (band) WHITE else ctx.accent,
+                    ),
                 ),
-            ),
-            ParagraphStyle(
-                heading = 1,
-                align = align,
-                spaceAfterPt = if (band) BAND_GAP else 2f,
-                shadingArgb = if (band) ctx.accent else null,
-                lineSpacing = 1f,
-            ),
-        )
+                ParagraphStyle(
+                    heading = 1,
+                    align = align,
+                    spaceAfterPt = if (band) BAND_GAP else 2f,
+                    shadingArgb = if (band) ctx.accent else null,
+                    lineSpacing = 1f,
+                ),
+            )
+        }
         if (contact.headline.isNotBlank()) {
             blocks += DocParagraph(
                 listOf(DocRun(contact.headline.trim(), sizePt = ctx.body * HEADLINE_SCALE, colorArgb = MUTED)),
@@ -127,11 +130,55 @@ object ResumeRenderer {
 
     // region sections
 
-    private fun ResumeSection.hasContent(): Boolean =
+    internal fun ResumeSection.hasContent(): Boolean =
         text.isNotBlank() || entries.any { it.hasContent() }
 
-    private fun ResumeEntry.hasContent(): Boolean =
-        title.isNotBlank() || subtitle.isNotBlank() || dates.isNotBlank() || bullets.any { it.isNotBlank() }
+    internal fun ResumeEntry.hasContent(): Boolean =
+        title.isNotBlank() || subtitle.isNotBlank() || dates.isNotBlank() || bullets.any { it.isNotBlank() } ||
+            location.isNotBlank()
+
+    /** "English — Native  ●●●●○": the language in bold, its level, and the rating as dots in the accent colour. */
+    internal fun languageLine(entry: ResumeEntry, accent: Int, textColor: Int? = null): DocParagraph {
+        val runs = buildList {
+            if (entry.title.isNotBlank()) add(DocRun(entry.title.trim(), bold = true, colorArgb = textColor))
+            if (entry.subtitle.isNotBlank()) {
+                add(DocRun((if (isEmpty()) "" else " – ") + entry.subtitle.trim(), colorArgb = textColor))
+            }
+            dots(entry.rating)?.let { add(DocRun((if (isEmpty()) "" else "  ") + it, colorArgb = accent)) }
+        }
+        return DocParagraph(runs, ParagraphStyle(spaceAfterPt = 3f))
+    }
+
+    /** Rating as five dots, or null when unrated. */
+    internal fun dots(rating: Int): String? {
+        if (rating <= 0) return null
+        val filled = rating.coerceAtMost(ResumeEntry.MAX_RATING)
+        return "●".repeat(filled) + "○".repeat(ResumeEntry.MAX_RATING - filled)
+    }
+
+    /** A bold title with the subtitle (and any bullets) as plain lines under it. */
+    private fun compactEntry(entry: ResumeEntry): List<DocBlock> {
+        val blocks = mutableListOf<DocBlock>()
+        val lines = (listOf(entry.subtitle) + ResumeEdits.bulletsFromText(entry.bullets.joinToString("\n")))
+            .map { it.trim() }.filter { it.isNotEmpty() }
+        if (entry.title.isNotBlank()) {
+            blocks += DocParagraph(
+                listOf(DocRun(entry.title.trim(), bold = true)),
+                ParagraphStyle(
+                    spaceBeforePt = 2f,
+                    spaceAfterPt = if (lines.isEmpty()) ENTRY_AFTER else 1f,
+                    keepWithNext = lines.isNotEmpty(),
+                ),
+            )
+        }
+        lines.forEachIndexed { i, line ->
+            blocks += DocParagraph(
+                listOf(DocRun(line, colorArgb = MUTED)),
+                ParagraphStyle(spaceAfterPt = if (i == lines.lastIndex) ENTRY_AFTER else 1f),
+            )
+        }
+        return blocks
+    }
 
     private fun section(section: ResumeSection, ctx: Context): List<DocBlock> {
         val blocks = mutableListOf<DocBlock>(heading(section.title, ctx))
@@ -139,6 +186,8 @@ object ResumeRenderer {
         val entries = section.entries.filter { it.hasContent() }
         when (section.kind) {
             SectionKind.SKILLS -> entries.forEach { blocks += skillLine(it) }
+            SectionKind.LANGUAGES -> entries.forEach { blocks += languageLine(it, ctx.accent) }
+            SectionKind.ACHIEVEMENTS, SectionKind.INTERESTS -> entries.forEach { blocks += compactEntry(it) }
             else -> entries.forEach { blocks += entry(it) }
         }
         return blocks
