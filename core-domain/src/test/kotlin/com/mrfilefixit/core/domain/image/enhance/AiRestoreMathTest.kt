@@ -1,0 +1,123 @@
+package com.mrfilefixit.core.domain.image.enhance
+
+import kotlin.math.exp
+import kotlin.random.Random
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+
+class AiRestoreMathTest {
+    @Test
+    fun `a soft photo is fed to the model smaller than a sharp one`() {
+        val side = 768
+        val sharp = checker(side, side, cell = 3)
+        // A smooth picture enlarged three times: its detail fits in a third of its size.
+        val soft = LanczosResampler(side / 3, side / 3, side, side).resize(blobs(side / 3, side / 3))
+        val sharpSide = AiRestoreMath.aiLongSide(sharp, side, side, 3000)
+        val softSide = AiRestoreMath.aiLongSide(soft, side, side, 3000)
+        assertEquals(AiRestoreMath.MAX_SIDE, sharpSide)
+        assertTrue(softSide < sharpSide, "soft $softSide, sharp $sharpSide")
+        assertTrue(softSide >= AiRestoreMath.MIN_SIDE)
+    }
+
+    @Test
+    fun `the model never gets a picture larger than the original`() {
+        val pixels = checker(200, 150, cell = 2)
+        assertEquals(200, AiRestoreMath.aiLongSide(pixels, 200, 150, 200))
+        assertEquals(300, AiRestoreMath.aiLongSide(checker(300, 300, 1), 300, 300, 300))
+    }
+
+    @Test
+    fun `tiles cover every pixel exactly once and read inside the picture`() {
+        listOf(500 to 333, 64 to 40, 128 to 128, 129 to 300).forEach { (w, h) ->
+            val covered = IntArray(w * h)
+            AiRestoreMath.tiles(w, h).forEach { t ->
+                assertTrue(t.readX >= 0 && t.readY >= 0)
+                assertTrue(t.keepX >= t.readX && t.keepY >= t.readY)
+                assertTrue(t.keepX + t.keepW <= t.readX + AiRestoreMath.TILE)
+                assertTrue(t.keepY + t.keepH <= t.readY + AiRestoreMath.TILE)
+                for (y in t.keepY until t.keepY + t.keepH) {
+                    for (x in t.keepX until t.keepX + t.keepW) covered[y * w + x]++
+                }
+            }
+            assertTrue(covered.all { it == 1 }, "$w x $h")
+        }
+    }
+
+    @Test
+    fun `tiles away from the border keep context on every side`() {
+        val pad = AiRestoreMath.TILE_PAD
+        AiRestoreMath.tiles(600, 400).forEach { t ->
+            if (t.keepX > 0) assertTrue(t.keepX - t.readX >= pad)
+            if (t.keepY > 0) assertTrue(t.keepY - t.readY >= pad)
+            if (t.keepX + t.keepW < 600) assertTrue(t.readX + AiRestoreMath.TILE - (t.keepX + t.keepW) >= pad)
+            if (t.keepY + t.keepH < 400) assertTrue(t.readY + AiRestoreMath.TILE - (t.keepY + t.keepH) >= pad)
+        }
+    }
+
+    @Test
+    fun `zero strength keeps the original and full strength takes the model result`() {
+        val original = intArrayOf(argb(100, 120, 140), argb(10, 20, 30))
+        val ai = intArrayOf(argb(110, 130, 150), argb(40, 50, 60))
+        val zero = original.copyOf()
+        AiRestoreMath.combine(zero, ai, original, 0, 2, 0f, 3f)
+        assertEquals(original.toList(), zero.toList())
+        val full = original.copyOf()
+        // low == original: there is no detail beyond what the model saw, so the result is the model's.
+        AiRestoreMath.combine(full, ai, original, 0, 2, 1f, 3f)
+        assertEquals(ai.toList(), full.toList())
+    }
+
+    @Test
+    fun `fine detail the model did not see is put back but small noise is not`() {
+        val low = intArrayOf(argb(100, 100, 100), argb(100, 100, 100))
+        val original = intArrayOf(argb(150, 150, 150), argb(101, 101, 101))
+        val ai = low.copyOf()
+        val out = original.copyOf()
+        AiRestoreMath.combine(out, ai, low, 0, 2, 1f, 3f)
+        assertEquals(100 + (AiRestoreMath.DETAIL_SHARE * 50).toInt(), red(out[0]))
+        assertEquals(100, red(out[1]), "noise came back")
+    }
+
+    @Test
+    fun `alpha is kept`() {
+        val original = intArrayOf(0x40000000 or (90 shl 16) or (90 shl 8) or 90)
+        AiRestoreMath.combine(original, intArrayOf(argb(200, 200, 200)), original.copyOf(), 0, 1, 1f, 3f)
+        assertEquals(0x40, original[0] ushr 24)
+    }
+
+    @Test
+    fun `fingerprint tells pictures apart`() {
+        val a = checker(20, 10, 2)
+        val b = a.copyOf().also { it[5] = it[5] xor 1 }
+        assertEquals(AiRestoreMath.fingerprint(a, 20, 10), AiRestoreMath.fingerprint(a.copyOf(), 20, 10))
+        assertTrue(AiRestoreMath.fingerprint(a, 20, 10) != AiRestoreMath.fingerprint(b, 20, 10))
+        assertTrue(AiRestoreMath.fingerprint(a, 20, 10) != AiRestoreMath.fingerprint(a, 10, 20))
+    }
+
+    private fun checker(w: Int, h: Int, cell: Int): IntArray = IntArray(w * h) { i ->
+        val v = if (((i % w) / cell + (i / w) / cell) % 2 == 0) 40 else 210
+        argb(v, v, v)
+    }
+
+    /** A smooth picture: a few soft Gaussian blobs. */
+    private fun blobs(w: Int, h: Int): IntArray {
+        val random = Random(7)
+        val centres = List(12) { Triple(random.nextInt(w), random.nextInt(h), 8 + random.nextInt(24)) }
+        return IntArray(w * h) { i ->
+            val x = i % w
+            val y = i / w
+            var v = 60.0
+            centres.forEach { (cx, cy, r) ->
+                val d2 = ((x - cx) * (x - cx) + (y - cy) * (y - cy)).toDouble()
+                v += 120 * exp(-d2 / (2.0 * r * r))
+            }
+            val c = v.toInt().coerceIn(0, 255)
+            argb(c, c, c)
+        }
+    }
+
+    private fun argb(r: Int, g: Int, b: Int): Int = (0xFF shl 24) or (r shl 16) or (g shl 8) or b
+
+    private fun red(p: Int): Int = (p shr 16) and 0xFF
+}

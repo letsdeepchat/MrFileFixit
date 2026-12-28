@@ -105,7 +105,16 @@ data class EnhanceOptions(
     val scale: Int = 1,
     val clarity: Boolean = true,
     val beautify: Boolean = false,
+    /**
+     * JPEG / WebP quality of the saved photo. Enhance keeps its own, high by default: the shared 80 that suits
+     * Convert re-compressed an enhanced photo into a smaller, softer file than the one picked.
+     */
+    val quality: Int = DEFAULT_QUALITY,
 ) {
+    companion object {
+        const val DEFAULT_QUALITY = 95
+    }
+
     /** Nothing to do: both switches off and original size. */
     val isNone: Boolean get() = !clarity && !beautify && scale == 1
 

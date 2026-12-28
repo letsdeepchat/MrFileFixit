@@ -66,6 +66,7 @@ class ImageProcessorTest {
             NoOpLogger,
             BackgroundRemoval(PersonSegmenter(context)),
             OverlayTypefaces(context),
+            AiRestorer(context),
         )
     }
 

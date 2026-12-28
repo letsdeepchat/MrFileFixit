@@ -116,7 +116,7 @@
     <string name="image_enhance_strength">ತೀವ್ರತೆ: %1$d%%</string>
     <string name="image_enhance_scale">ಔಟ್‌ಪುಟ್ ಗಾತ್ರ</string>
     <string name="image_enhance_scale_original">ಮೂಲ ಗಾತ್ರ</string>
-    <string name="image_enhance_note">2× ಮತ್ತು 4× ಸುಧಾರಿಸುವ ಮೊದಲು Lanczos ರೀಸ್ಯಾಂಪ್ಲಿಂಗ್‌ನಿಂದ ದೊಡ್ಡದಾಗಿಸುತ್ತವೆ. ಉದ್ದದ ಬದಿ ಗರಿಷ್ಠ %1$d px. ಎಲ್ಲವೂ ಈ ಫೋನ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ.</string>
+    <string name="image_enhance_note">ಪಿಕ್ಸೆಲ್ ಸ್ಪಷ್ಟತೆ ಆನ್ ಆಗಿದ್ದಾಗ AI ಮಾದರಿ 2× ಮತ್ತು 4× ಸೇರಿ ಫೋಟೋವನ್ನು ಮರುನಿರ್ಮಿಸುತ್ತದೆ. ಮೊದಲ ಪ್ರಿವ್ಯೂಗೆ ಕೆಲವು ಸೆಕೆಂಡುಗಳು ಬೇಕಾಗಬಹುದು. ಉದ್ದದ ಬದಿ ಗರಿಷ್ಠ %1$d px. ಎಲ್ಲವೂ ಈ ಫೋನ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ.</string>
     <string name="image_enhance_preview_note">ಕಡಿಮೆ ಗಾತ್ರದ ಪೂರ್ವವೀಕ್ಷಣೆ. ಉಳಿಸುವ ಫೋಟೋವನ್ನು ಪೂರ್ಣ ರೆಸಲ್ಯೂಶನ್‌ನಲ್ಲಿ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲಾಗುತ್ತದೆ.</string>
     <string name="image_tool_ERASE">ವಸ್ತು ಅಳಿಸಿ</string>
     <string name="image_erase_title">ತೆಗೆಯಬೇಕಾದುದರ ಮೇಲೆ ಬಣ್ಣ ಹಚ್ಚಿ</string>
@@ -145,7 +145,7 @@
     <string name="image_crop_custom_hint">ನೀವು ಉಳಿಸಬೇಕಾದುದನ್ನು ನಿಖರವಾಗಿ ಚೌಕಟ್ಟಿಸಲು ಮೂಲೆಗಳು ಅಥವಾ ಅಂಚುಗಳನ್ನು ಎಳೆಯಿರಿ. ಚೌಕಟ್ಟು ಸರಿಸಲು ಒಳಗಿನಿಂದ ಎಳೆಯಿರಿ.</string>
     <string name="image_resize_frame">ಚೌಕಟ್ಟು</string>
     <string name="image_enhance_clarity">ಪಿಕ್ಸೆಲ್ ಸ್ಪಷ್ಟತೆ</string>
-    <string name="image_enhance_clarity_hint">ಹ್ಯಾಲೋ ಇಲ್ಲದೆ ವಿವರಗಳನ್ನು ಮರಳಿ ತಂದು ಅಂಚುಗಳನ್ನು ತೀಕ್ಷ್ಣಗೊಳಿಸುತ್ತದೆ, ಶಬ್ದ ಕಡಿಮೆ ಮಾಡಿ ಕಾಂಟ್ರಾಸ್ಟ್ ಸಮತೋಲನಗೊಳಿಸುತ್ತದೆ. ಚರ್ಮ ಸಹಜ ಬಣ್ಣದಲ್ಲೇ ಇರುತ್ತದೆ.</string>
+    <string name="image_enhance_clarity_hint">ಫೋನ್‌ನಲ್ಲೇ ನಡೆಯುವ AI ಮಸುಕಾದ, ಕಡಿಮೆ ರೆಸಲ್ಯೂಶನ್ ಮತ್ತು ಶಬ್ದವಿರುವ ಫೋಟೋಗಳನ್ನು ಸ್ವಚ್ಛ ಮತ್ತು ತೀಕ್ಷ್ಣವಾಗಿಸುತ್ತದೆ, ನಂತರ ಕಾಂಟ್ರಾಸ್ಟ್ ಮತ್ತು ಬಣ್ಣವನ್ನು ಸಮತೋಲನಗೊಳಿಸುತ್ತದೆ. ಏನನ್ನೂ ಅಪ್‌ಲೋಡ್ ಮಾಡುವುದಿಲ್ಲ.</string>
     <string name="image_enhance_beautify">ಸೌಂದರ್ಯ</string>
     <string name="image_enhance_beautify_hint">ಪೋರ್ಟ್ರೇಟ್ ನೋಟ: ಕಣ್ಣು, ಕೂದಲು ಮತ್ತು ಅಂಚುಗಳನ್ನು ಸ್ಪಷ್ಟವಾಗಿಟ್ಟು ಚರ್ಮವನ್ನು ಮೃದುಗೊಳಿಸುತ್ತದೆ, ಎಕ್ಸ್‌ಪೋಶರ್ ಸಮತೋಲನಗೊಳಿಸಿ ಬೆಚ್ಚಗಿನ ಬಣ್ಣ ಸೇರಿಸುತ್ತದೆ.</string>
     <string name="image_preset_custom">ಕಸ್ಟಮ್ ಗಾತ್ರ</string>

@@ -26,6 +26,7 @@ import com.mrfilefixit.core.processing.scan.ScanFiltering
 import kotlin.coroutines.coroutineContext
 import kotlin.math.max
 import kotlin.math.min
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ensureActive
 
 /**
@@ -43,14 +44,21 @@ internal object ImageEffectsRendering {
 
     /**
      * Returns [source] itself when there is nothing to do, otherwise a new bitmap ([source] is recycled).
-     * [fonts] gives the typeface of each overlay font.
+     * [fonts] gives the typeface of each overlay font. [restorer] runs Enhance's AI restore (null: classic only), and
+     * [progress] gets 0..1 while it runs.
      */
-    suspend fun apply(source: Bitmap, effects: ImageEffects, fonts: (OverlayFont) -> Typeface): Bitmap {
+    suspend fun apply(
+        source: Bitmap,
+        effects: ImageEffects,
+        restorer: AiRestorer? = null,
+        progress: (Float) -> Unit = {},
+        fonts: (OverlayFont) -> Typeface,
+    ): Bitmap {
         if (effects.isNone) return source
         var bitmap = source
         effects.erase?.takeUnless { it.isEmpty }?.let { bitmap = replace(bitmap, ObjectErasing.apply(bitmap, it)) }
         coroutineContext.ensureActive()
-        effects.enhance?.let { bitmap = replace(bitmap, enhance(bitmap, it)) }
+        effects.enhance?.let { bitmap = replace(bitmap, enhance(bitmap, it, restorer, progress)) }
         coroutineContext.ensureActive()
         if (effects.filter == ImageFilter.DOCUMENT) {
             bitmap = replace(bitmap, ScanFiltering.apply(bitmap, ScanFilter.DOCUMENT_CLEAN))
@@ -76,12 +84,22 @@ internal object ImageEffectsRendering {
     }
 
     /**
-     * Enhance: a Lanczos upscale when asked for, Beautify's skin smoothing when on, the luminance pipeline
+     * Enhance. With Pixel clarity on and the AI model available, [AiRestorer] restores the picture (the model's 4x
+     * result from the size the photo's real detail fits in, plus the original's fine detail), then Beautify's skin
+     * smoothing when on, auto contrast and vibrance, and Beautify's grade. The classic pipeline below is
+     * the fallback when the model cannot run.
+     *
+     * Classic: a Lanczos upscale when asked for, Beautify's skin smoothing when on, the luminance pipeline
      * (denoise, sharpen, spot healing, detail recovery), large-scale clarity ([LocalContrast]) and auto contrast and
      * vibrance ([ToneVibrance]) when Pixel clarity is on, then Beautify's exposure and colour grade, all band by
      * band on the (mutable) result so a large photo is never copied as a whole pixel array twice.
      */
-    private suspend fun enhance(source: Bitmap, enhance: NaturalEnhance): Bitmap {
+    private suspend fun enhance(
+        source: Bitmap,
+        enhance: NaturalEnhance,
+        restorer: AiRestorer?,
+        progress: (Float) -> Unit,
+    ): Bitmap {
         val (targetW, targetH) = ImageEffectMath.enhancedSize(source.width, source.height, enhance)
         val out = when {
             targetW != source.width || targetH != source.height -> lanczos(source, targetW, targetH)
@@ -89,6 +107,7 @@ internal object ImageEffectsRendering {
             else -> mutableCopy(source)
         }
         if (enhance.strength <= 0f) return out
+        val ai = enhance.clarity && restorer != null && restoreWithAi(restorer, source, out, enhance.strength, progress)
         val width = out.width
         val read = { top: Int, count: Int, into: IntArray, offset: Int ->
             out.getPixels(into, offset, width, 0, top, width, count)
@@ -99,11 +118,12 @@ internal object ImageEffectsRendering {
         if (enhance.beautify) {
             Beautifier.smoothInBands(width, out.height, enhance.strength, BAND, read, write)
         }
-        if (enhance.clarity) {
+        val classic = enhance.clarity && !ai
+        if (classic) {
             NaturalEnhancer.enhanceInBands(width, out.height, enhance.strength, BAND, read, write)
         }
         val tone = if (enhance.clarity) ToneVibrance.from(sample(out), enhance.strength) else null
-        val clarity = if (enhance.clarity) clarity(out, enhance.strength) else null
+        val clarity = if (classic) clarity(out, enhance.strength) else null
         val grade = if (enhance.beautify) Beautifier.Grade.from(sample(out), enhance.strength) else null
         if (tone == null && grade == null) return out
         val band = IntArray(width * min(BAND, out.height))
@@ -119,6 +139,27 @@ internal object ImageEffectsRendering {
             top += count
         }
         return out
+    }
+
+    /**
+     * Runs [AiRestorer] on [out]; false (and [out] unchanged) when the model cannot run on this phone, for example
+     * when memory is short, so the classic pipeline takes over.
+     */
+    private suspend fun restoreWithAi(
+        restorer: AiRestorer,
+        source: Bitmap,
+        out: Bitmap,
+        strength: Float,
+        progress: (Float) -> Unit,
+    ): Boolean = try {
+        restorer.restore(source, out, strength, progress)
+        true
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        false
+    } catch (e: OutOfMemoryError) {
+        false
     }
 
     /** Clarity for [bitmap], built from a copy scaled to about [LocalContrast.GRID_SIDE] on its long side. */

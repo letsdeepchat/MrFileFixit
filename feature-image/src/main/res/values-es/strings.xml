@@ -120,7 +120,7 @@
     <string name="image_enhance_strength">Intensidad: %1$d%%</string>
     <string name="image_enhance_scale">Tamaño de salida</string>
     <string name="image_enhance_scale_original">Tamaño original</string>
-    <string name="image_enhance_note">2× y 4× amplían con remuestreo Lanczos antes de mejorar. El lado largo se limita a %1$d px. Todo se ejecuta en este teléfono.</string>
+    <string name="image_enhance_note">Con Claridad de píxeles activada, el modelo de IA reconstruye la foto, también en 2× y 4×. La primera vista previa puede tardar unos segundos. El lado largo se limita a %1$d px. Todo se ejecuta en este teléfono.</string>
     <string name="image_enhance_preview_note">Vista previa a tamaño reducido. La foto guardada se procesa a resolución completa.</string>
     <string name="image_tool_ERASE">Borrar objeto</string>
     <string name="image_erase_title">Pinta encima de lo que quieres quitar</string>
@@ -149,7 +149,7 @@
     <string name="image_crop_custom_hint">Arrastra las esquinas o los bordes para encuadrar exactamente lo que quieres conservar. Arrastra desde dentro para mover el marco.</string>
     <string name="image_resize_frame">Encuadre</string>
     <string name="image_enhance_clarity">Claridad de píxeles</string>
-    <string name="image_enhance_clarity_hint">Recupera detalle y define bordes sin halos, reduce el ruido y equilibra el contraste. La piel conserva su tono natural.</string>
+    <string name="image_enhance_clarity_hint">La IA del teléfono convierte fotos borrosas, de baja resolución o con ruido en fotos limpias y nítidas, y equilibra el contraste y el color. No se sube nada.</string>
     <string name="image_enhance_beautify">Embellecer</string>
     <string name="image_enhance_beautify_hint">Estilo retrato: suaviza la piel manteniendo nítidos los ojos, el pelo y los contornos, equilibra la exposición y añade un tono cálido.</string>
     <string name="image_preset_custom">Tamaño personalizado</string>

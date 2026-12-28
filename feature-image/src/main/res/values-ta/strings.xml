@@ -116,7 +116,7 @@
     <string name="image_enhance_strength">வலிமை: %1$d%%</string>
     <string name="image_enhance_scale">வெளியீட்டு அளவு</string>
     <string name="image_enhance_scale_original">அசல் அளவு</string>
-    <string name="image_enhance_note">2× மற்றும் 4× மேம்படுத்தும் முன் Lanczos மறுமாதிரியால் பெரிதாக்கும். நீண்ட பக்கம் அதிகபட்சம் %1$d px. அனைத்தும் இந்த போனிலேயே இயங்கும்.</string>
+    <string name="image_enhance_note">பிக்சல் தெளிவு இயக்கத்தில் இருக்கும்போது AI மாதிரி 2× மற்றும் 4× உட்பட புகைப்படத்தை மீண்டும் உருவாக்குகிறது. முதல் முன்னோட்டத்திற்குச் சில வினாடிகள் ஆகலாம். நீண்ட பக்கம் அதிகபட்சம் %1$d px. அனைத்தும் இந்த போனிலேயே இயங்கும்.</string>
     <string name="image_enhance_preview_note">குறைந்த அளவில் முன்னோட்டம். சேமிக்கப்படும் புகைப்படம் முழுத் தெளிவுத்திறனில் செயலாக்கப்படும்.</string>
     <string name="image_tool_ERASE">பொருளை அழி</string>
     <string name="image_erase_title">அகற்ற வேண்டியதன் மீது வரையவும்</string>
@@ -145,7 +145,7 @@
     <string name="image_crop_custom_hint">வைத்திருக்க விரும்புவதைத் துல்லியமாகச் சட்டகமிட மூலைகளை அல்லது ஓரங்களை இழுக்கவும். சட்டகத்தை நகர்த்த உள்ளே இழுக்கவும்.</string>
     <string name="image_resize_frame">சட்டகமிடல்</string>
     <string name="image_enhance_clarity">பிக்சல் தெளிவு</string>
-    <string name="image_enhance_clarity_hint">ஒளிவட்டம் இல்லாமல் விவரங்களை மீட்டு ஓரங்களைக் கூர்மையாக்குகிறது, இரைச்சலைக் குறைத்து மாறுபாட்டைச் சமன் செய்கிறது. தோல் இயற்கையான நிறத்தில் இருக்கும்.</string>
+    <string name="image_enhance_clarity_hint">போனிலேயே இயங்கும் AI மங்கலான, குறைந்த தெளிவுத்திறன் மற்றும் இரைச்சல் உள்ள புகைப்படங்களைச் சுத்தமாகவும் கூர்மையாகவும் மீட்டமைத்து, மாறுபாடு மற்றும் நிறத்தைச் சமன் செய்கிறது. எதுவும் பதிவேற்றப்படாது.</string>
     <string name="image_enhance_beautify">அழகூட்டல்</string>
     <string name="image_enhance_beautify_hint">போர்ட்ரெய்ட் தோற்றம்: கண்கள், முடி, ஓரங்களைக் கூர்மையாக வைத்து தோலை மென்மையாக்குகிறது, ஒளிர்வைச் சமன் செய்து இதமான வண்ணச் சாயலைச் சேர்க்கிறது.</string>
     <string name="image_preset_custom">தனிப்பயன் அளவு</string>
