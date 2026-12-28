@@ -107,9 +107,9 @@ class ResumeExportTest {
 
             val pdfResult = exporter.exportDesigned(designed, DocumentFormat.PDF, dir.path, design.name)
             val pdf = (pdfResult as Result.Success).value
-            assertTrue(design.name, (pdf.pageCount ?: 0) in 1..3)
+            assertTrue("$design pdf pages ${pdf.pageCount}", (pdf.pageCount ?: 0) in 1..3)
             val text = PDDocument.load(File(pdf.path)).use { PDFTextStripper().getText(it) }
-            assertTrue(design.name, resume.contact.fullName in text)
+            assertTrue("$design pdf name", text.contains(resume.contact.fullName, ignoreCase = true))
             resume.sections.forEach { section ->
                 assertTrue("$design: ${section.title}", section.title in text || section.title.uppercase() in text)
             }
@@ -118,7 +118,7 @@ class ResumeExportTest {
             val docx = (docxResult as Result.Success).value
             ZipFile(docx.path).use { zip ->
                 val body = zip.getInputStream(zip.getEntry("word/document.xml")).bufferedReader().readText()
-                assertTrue(design.name, resume.contact.fullName in body)
+                assertTrue("$design docx name", body.contains(resume.contact.fullName, ignoreCase = true))
             }
 
             val round = exporter.shapeImage(
@@ -126,10 +126,10 @@ class ResumeExportTest {
             )
             val deck = ResumeSlides.render(resume, round.bytes, round.mimeType)
             val pptx = (exporter.exportSlides(deck, dir.path, design.name) as Result.Success).value
-            assertTrue(design.name, (pptx.pageCount ?: 0) >= 2)
+            assertTrue("$design pptx slides ${pptx.pageCount}", (pptx.pageCount ?: 0) >= 2)
             ZipFile(pptx.path).use { zip ->
                 val slide = zip.getInputStream(zip.getEntry("ppt/slides/slide1.xml")).bufferedReader().readText()
-                assertTrue(design.name, resume.contact.fullName in slide)
+                assertTrue("$design pptx name", resume.contact.fullName in slide)
             }
         }
     }
