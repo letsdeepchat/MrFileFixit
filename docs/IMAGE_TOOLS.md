@@ -10,7 +10,7 @@ image or a batch; batches above `BatchPolicy.INLINE_LIMIT` run in WorkManager so
 | Rotate, Compress | Rotate turns in 90° steps and flips, so it has no framing step. |
 | Convert | JPG, PNG, WebP and HEIC output (HEIC needs a hardware encoder). HEIC, WebP, PNG and JPG input. **PDF** puts every picked image into one PDF, a page per image at the image's own size. |
 | Edit | A look (original, high-contrast black and white, document), brightness, contrast and saturation, a line of text in a chosen font and colour, and the exam name and date bar. Live before/after preview. |
-| Enhance | Two switches that work on their own or together: **Pixel clarity** (Natural Enhance: denoise, clarity, gentle spot healing, auto contrast and vibrance) and **Beautify** (skin smoothing, balanced exposure and a light warm grade). A 0–100% strength slider and optional 2x or 4x Lanczos upscaling. Live before/after preview. |
+| Enhance | Two switches that work on their own or together: **Pixel clarity** (on-device AI restore with a bundled Real-ESRGAN model, then auto contrast and vibrance; the classic Natural Enhance is the fallback) and **Beautify** (skin smoothing, balanced exposure and a light warm grade). A 0–100% strength slider and optional 2x or 4x Lanczos upscaling. Live before/after preview. |
 | Remove background | Cuts out the person (MediaPipe multiclass selfie model run with LiteRT, bundled) and puts white, exam blue, a see-through background, any colour or a picked photo behind them. Live before/after preview. |
 | Text (OCR) | Opens the OCR screen ([OCR.md](OCR.md)). |
 
@@ -39,6 +39,30 @@ image or a batch; batches above `BatchPolicy.INLINE_LIMIT` run in WorkManager so
   too small it is padded.
 
 ## Enhance
+
+### AI restore (Pixel clarity)
+
+Pixel clarity runs **Real-ESRGAN general x4v3** (BSD-3-Clause, about 2.4 MB with float16 weights,
+`core-processing/src/main/assets/models/realesr_general_x4v3_fp16.tflite`, built by
+`tools/ai-model/build_realesr_tflite.py`) on the phone with LiteRT, on the CPU with 4 threads. Nothing is downloaded and
+no pixel leaves the phone (`AiRestorer`, maths in `core-domain/.../image/enhance/AiRestoreMath.kt`).
+
+1. **Find the photo's real resolution.** A soft photo saved at 1600 px often holds no more detail than a sharp 400 px
+   one. On a copy of at most 768 px, the smallest long side (256 to 512 px) that the photo can be shrunk to and
+   enlarged back from while losing at most 2 levels of luminance (RMS) is the size the model gets. A sharp photo
+   gets 512 px. Fed at that size the model rebuilds the blur into clean edges; fed at full size it would keep it.
+2. **Restore.** The model enlarges that copy 4x, in 128 x 128 tiles with 10 px of shared context so seams do not show.
+3. **Detail transfer.** The original's own fine detail that the small copy did not carry (original minus the small
+   copy enlarged) is added back at 80%, with noise coring that follows the measured noise level, so a sharp, large
+   photo keeps every real detail and grain does not return.
+4. **Strength** mixes the result with the original (default 80%). Auto contrast and vibrance (`ToneVibrance`) follow,
+   then Beautify's steps when that switch is on.
+
+2x and 4x come out of the same model result. The live preview keeps the last model result (up to 2048 x 2048), so
+moving the Strength slider does not run the model again. The model takes a few seconds on a mid-range phone. If it
+cannot run (for example when memory is short), Enhance falls back to the classic pipeline below.
+
+### Classic Natural Enhance (fallback)
 
 Natural Enhance (`core-domain/.../image/enhance/NaturalEnhancer.kt`) restores clarity without changing colour or
 skin tone. It works only on luminance (Y of BT.601 YCbCr) and adds the final change equally to R, G and B, so Cb and

@@ -112,7 +112,7 @@
     <string name="image_enhance_strength">强度：%1$d%%</string>
     <string name="image_enhance_scale">输出尺寸</string>
     <string name="image_enhance_scale_original">原始尺寸</string>
-    <string name="image_enhance_note">2× 和 4× 会先用 Lanczos 重采样放大再增强。长边上限为 %1$d 像素。全部在本手机上运行。</string>
+    <string name="image_enhance_note">开启像素清晰后，AI 模型会重建照片，包括 2× 和 4×。首次预览可能需要几秒钟。长边上限为 %1$d 像素。全部在本手机上运行。</string>
     <string name="image_enhance_preview_note">预览为缩小尺寸。保存的照片会以全分辨率处理。</string>
     <string name="image_tool_ERASE">消除物体</string>
     <string name="image_erase_title">涂抹要移除的内容</string>
@@ -141,7 +141,7 @@
     <string name="image_crop_custom_hint">拖动角或边，精确框选要保留的部分。在框内拖动可移动框。</string>
     <string name="image_resize_frame">取景</string>
     <string name="image_enhance_clarity">像素清晰</string>
-    <string name="image_enhance_clarity_hint">恢复细节、锐化边缘且无光晕，降低噪点并平衡对比度。肤色保持自然。</string>
+    <string name="image_enhance_clarity_hint">手机上的 AI 将模糊、低分辨率和有噪点的照片修复为干净清晰的照片，再平衡对比度和色彩。不会上传任何内容。</string>
     <string name="image_enhance_beautify">美颜</string>
     <string name="image_enhance_beautify_hint">人像效果：在保持眼睛、头发和轮廓清晰的同时柔化皮肤，平衡曝光，并加入暖色调。</string>
     <string name="image_preset_custom">自定义尺寸</string>

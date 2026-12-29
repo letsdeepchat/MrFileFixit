@@ -43,15 +43,20 @@ object ResumeSlides {
 
     private fun profileSlide(resume: Resume, photo: ByteArray?, mime: String, accent: Int): Slide {
         val shapes = mutableListOf<SlideShape>()
-        val panelFill = ResumeDesigner.shade(accent, PANEL_SHADE)
-        shapes += SlideShape.Box(FrameRect(0f, 0f, PANEL_WIDTH, H), panelFill, null)
+        val contact = contactLines(resume.contact)
+        // The coloured side panel holds the photo and contact lines. With neither, it would be an empty dark
+        // block (the PDF and Word files show no sidebar then), so the name and summary use the full width instead.
+        val hasPanel = photo != null || contact.isNotEmpty()
+        if (hasPanel) {
+            val panelFill = ResumeDesigner.shade(accent, PANEL_SHADE)
+            shapes += SlideShape.Box(FrameRect(0f, 0f, PANEL_WIDTH, H), panelFill, null)
+        }
         var panelY = PAD
         if (photo != null) {
             val x = (PANEL_WIDTH - PHOTO) / 2
             shapes += SlideShape.Picture(FrameRect(x, PAD + 10f, PHOTO, PHOTO), photo, mime)
             panelY = PAD + 10f + PHOTO + 24f
         }
-        val contact = contactLines(resume.contact)
         if (contact.isNotEmpty()) {
             shapes += SlideShape.TextBox(
                 frame = FrameRect(PAD, panelY, PANEL_WIDTH - 2 * PAD, H - panelY - PAD),
@@ -62,7 +67,7 @@ object ResumeSlides {
                 wrap = true,
             )
         }
-        val x = PANEL_WIDTH + PAD
+        val x = if (hasPanel) PANEL_WIDTH + PAD else PAD
         val width = W - x - PAD
         val right = mutableListOf<DocParagraph>()
         val name = resume.contact.fullName.trim()

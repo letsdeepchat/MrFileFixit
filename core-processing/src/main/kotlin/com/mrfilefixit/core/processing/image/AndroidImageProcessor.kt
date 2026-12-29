@@ -28,6 +28,7 @@ import com.mrfilefixit.core.domain.image.ProcessedImage
 import com.mrfilefixit.core.domain.image.QualitySearch
 import com.mrfilefixit.core.domain.image.RectTransforms
 import com.mrfilefixit.core.domain.image.ResizeMode
+import com.mrfilefixit.core.domain.image.pixelSpan
 import com.mrfilefixit.core.domain.image.sampleSizeFor
 import com.mrfilefixit.core.domain.job.ProgressReporter
 import com.mrfilefixit.core.domain.logging.AppLogger
@@ -62,6 +63,7 @@ internal class AndroidImageProcessor @Inject constructor(
     private val logger: AppLogger,
     private val backgroundRemoval: BackgroundRemoval,
     private val typefaces: OverlayTypefaces,
+    private val aiRestorer: AiRestorer,
 ) : ImageProcessor {
 
     override fun canEncode(format: ImageFormat): Boolean = encoding.canEncode(format)
@@ -116,7 +118,10 @@ internal class AndroidImageProcessor @Inject constructor(
                 }
                 coroutineContext.ensureActive()
                 val bitmap = try {
-                    ImageEffectsRendering.apply(rendered, request.effects) { typefaces[it] }
+                    val effectsProgress = { f: Float -> progress.report(PROGRESS_DECODED / 2 * (1 + f)) }
+                    ImageEffectsRendering.apply(rendered, request.effects, aiRestorer, effectsProgress) {
+                        typefaces[it]
+                    }
                 } catch (e: Throwable) {
                     if (!rendered.isRecycled) rendered.recycle()
                     throw e
@@ -190,8 +195,8 @@ internal class AndroidImageProcessor @Inject constructor(
         maxPixels: Long? = null,
     ): Bitmap {
         val rawRect = RectTransforms.displayToRaw(plan.crop, raw.exifRotation, raw.flipped, plan.rotation)
-        val regionW = (rawRect.width * raw.width).toInt().coerceAtLeast(1)
-        val regionH = (rawRect.height * raw.height).toInt().coerceAtLeast(1)
+        val regionW = pixelSpan(rawRect.width, raw.width)
+        val regionH = pixelSpan(rawRect.height, raw.height)
         val quarterTurns = RectTransforms.quarterTurns(raw.exifRotation + plan.rotation)
         val uprightW = if (quarterTurns % 2 == 0) regionW else regionH
         val uprightH = if (quarterTurns % 2 == 0) regionH else regionW

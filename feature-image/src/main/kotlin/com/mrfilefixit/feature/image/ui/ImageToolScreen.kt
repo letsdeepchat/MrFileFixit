@@ -558,10 +558,15 @@ private fun kindLabel(kind: DocumentKind): String = stringResource(
 
 @Composable
 private fun QualitySlider(quality: Int, actions: ImageToolActions) {
+    QualitySlider(quality) { v -> actions.onOptions { it.copy(quality = v) } }
+}
+
+@Composable
+private fun QualitySlider(quality: Int, onQuality: (Int) -> Unit) {
     Text(stringResource(R.string.image_quality, quality))
     Slider(
         value = quality.toFloat(),
-        onValueChange = { v -> actions.onOptions { it.copy(quality = v.toInt()) } },
+        onValueChange = { v -> onQuality(v.toInt()) },
         valueRange = MIN_QUALITY..MAX_QUALITY,
     )
 }
@@ -595,10 +600,17 @@ private fun NumberField(
 
 /**
  * The image formats as chips, with the HEIC note and the quality slider. With [offerPdf], a PDF chip makes one
- * document from all the picked images instead.
+ * document from all the picked images instead. A tool with its own quality (Enhance) passes [quality] and
+ * [onQuality]; otherwise the shared quality is shown and changed.
  */
 @Composable
-internal fun FormatChips(o: ImageOptions, actions: ImageToolActions, offerPdf: Boolean = false) {
+internal fun FormatChips(
+    o: ImageOptions,
+    actions: ImageToolActions,
+    offerPdf: Boolean = false,
+    quality: Int = o.quality,
+    onQuality: ((Int) -> Unit)? = null,
+) {
     val pdf = offerPdf && o.toPdf
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
@@ -629,7 +641,9 @@ internal fun FormatChips(o: ImageOptions, actions: ImageToolActions, offerPdf: B
     if (o.format == ImageFormat.HEIC && !actions.canEncode(ImageFormat.HEIC)) {
         Text(stringResource(R.string.image_heic_unavailable), color = MaterialTheme.colorScheme.error)
     }
-    if (o.format.supportsQuality) QualitySlider(o.quality, actions)
+    if (o.format.supportsQuality) {
+        if (onQuality == null) QualitySlider(quality, actions) else QualitySlider(quality, onQuality)
+    }
 }
 
 @Composable
