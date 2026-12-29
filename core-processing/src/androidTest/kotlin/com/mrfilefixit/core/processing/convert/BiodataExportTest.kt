@@ -120,8 +120,11 @@ class BiodataExportTest {
                 val docx = (exporter.export(document, DocumentFormat.DOCX, dir.path, name) as Result.Success).value
                 assertTrue(name, docx.sizeBytes > 0)
                 ZipFile(docx.path).use { zip ->
-                    val media = zip.entries().toList().count { it.name.startsWith("word/media/") }
-                    assertEquals(name, count, media)
+                    val media = zip.entries().toList().map { it.name }.filter { it.startsWith("word/media/") }
+                    // The page frame drawn behind the text is one more picture besides the photos.
+                    val frame = "word/media/page-frame.png"
+                    assertEquals(name, document.decoration != null, frame in media)
+                    assertEquals(name, count, media.count { it != frame })
                     val body = zip.getInputStream(zip.getEntry("word/document.xml")).bufferedReader().readText()
                     assertTrue(name, "Asha Verma" in body)
                 }
