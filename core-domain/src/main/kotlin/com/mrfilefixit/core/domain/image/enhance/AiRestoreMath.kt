@@ -1,6 +1,7 @@
 package com.mrfilefixit.core.domain.image.enhance
 
 import kotlin.math.abs
+import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -43,6 +44,12 @@ object AiRestoreMath {
 
     /** Levels a restored value may go past both the original and the model before it counts as a halo. */
     const val HALO_MARGIN = 2
+
+    /** Levels a restored value may go past the original's local range (see [LocalRange]). */
+    const val RANGE_MARGIN = 4
+
+    /** Widest neighbourhood [LocalRange] looks at, in output pixels. */
+    const val MAX_HALO_RADIUS = 12
 
     private val CANDIDATES = intArrayOf(256, 288, 320, 384, 448, 512)
 
@@ -119,6 +126,7 @@ object AiRestoreMath {
         count: Int,
         strength: Float,
         coring: Float,
+        range: LocalRange? = null,
     ) {
         val s = strength.coerceIn(0f, 1f)
         for (i in offset until offset + count) {
@@ -131,7 +139,8 @@ object AiRestoreMath {
                 val oc = (o shr shift) and CHANNEL
                 val ac = (a shr shift) and CHANNEL
                 val detail = (oc - ((l shr shift) and CHANNEL)).toFloat()
-                val restored = limitHalo(ac + DETAIL_SHARE * core(detail, coring), oc, ac)
+                var restored = limitHalo(ac + DETAIL_SHARE * core(detail, coring), oc, ac)
+                if (range != null) restored = range.limit(restored, i - offset, shift)
                 val v = (oc + s * (restored - oc)).roundToInt().coerceIn(0, CHANNEL)
                 out = out or (v shl shift)
                 shift -= BYTE_BITS
@@ -150,6 +159,95 @@ object AiRestoreMath {
         val lo = min(original, ai) - HALO_MARGIN
         val hi = max(original, ai) + HALO_MARGIN
         return restored.coerceIn(lo.toFloat(), hi.toFloat())
+    }
+
+    /**
+     * Radius of the neighbourhood [LocalRange] looks at, for an output whose long side is [outputLongSide] made from
+     * a model input whose long side is [aiSide]: one model pixel, enlarged to the output, is the widest an edge the
+     * model sharpens can have been blurred, so a crisp edge always stays inside the original's local range.
+     */
+    fun haloRadius(outputLongSide: Int, aiSide: Int): Int =
+        ceil(outputLongSide.toFloat() / max(1, aiSide)).toInt().coerceIn(1, MAX_HALO_RADIUS)
+
+    /**
+     * Per channel minimum and maximum of the original picture around each pixel of a band, within [radius] pixels
+     * (a square window). [limit] keeps a restored value inside that range plus [RANGE_MARGIN]: the model and the
+     * detail put back may make an edge crisper, but never draw a rim brighter or a band darker than anything the
+     * original has next to it. Those rims, a few pixels wide along hard edges, are the halo.
+     *
+     * [pixels] holds `rows` rows of `width` packed ARGB pixels; the band is the [count] rows from row [first], and the
+     * rows around it are context (as many as the picture has, up to [radius]).
+     */
+    class LocalRange(pixels: IntArray, width: Int, rows: Int, radius: Int, first: Int, count: Int) {
+        private val lows = IntArray(count * width)
+        private val highs = IntArray(count * width)
+
+        init {
+            require(pixels.size >= width * rows && first >= 0 && first + count <= rows) { "band outside the rows" }
+            val n = width * rows
+            val channel = IntArray(n)
+            val hMin = IntArray(n)
+            val hMax = IntArray(n)
+            val line = IntArray(max(width, rows))
+            val lineMin = IntArray(line.size)
+            val lineMax = IntArray(line.size)
+            val scratchA = IntArray(line.size)
+            val scratchB = IntArray(line.size)
+            var shift = RED_SHIFT
+            while (shift >= 0) {
+                for (i in 0 until n) channel[i] = (pixels[i] shr shift) and CHANNEL
+                for (y in 0 until rows) {
+                    channel.copyInto(line, 0, y * width, y * width + width)
+                    sliding(line, width, radius, lineMin, scratchA, scratchB, takeMax = false)
+                    sliding(line, width, radius, lineMax, scratchA, scratchB, takeMax = true)
+                    lineMin.copyInto(hMin, y * width, 0, width)
+                    lineMax.copyInto(hMax, y * width, 0, width)
+                }
+                for (x in 0 until width) {
+                    for (y in 0 until rows) line[y] = hMin[y * width + x]
+                    sliding(line, rows, radius, lineMin, scratchA, scratchB, takeMax = false)
+                    for (y in 0 until rows) line[y] = hMax[y * width + x]
+                    sliding(line, rows, radius, lineMax, scratchA, scratchB, takeMax = true)
+                    for (y in 0 until count) {
+                        val i = y * width + x
+                        lows[i] = lows[i] or (lineMin[first + y] shl shift)
+                        highs[i] = highs[i] or (lineMax[first + y] shl shift)
+                    }
+                }
+                shift -= BYTE_BITS
+            }
+        }
+
+        /** [value] of the channel at [shift] of band pixel [index], kept within the local range plus the margin. */
+        fun limit(value: Float, index: Int, shift: Int): Float {
+            val lo = ((lows[index] shr shift) and CHANNEL) - RANGE_MARGIN
+            val hi = ((highs[index] shr shift) and CHANNEL) + RANGE_MARGIN
+            return value.coerceIn(lo.toFloat(), hi.toFloat())
+        }
+
+        private companion object {
+            /**
+             * Minimum (or maximum) of every window of `2 * radius + 1` values of [src], clipped at the ends, in
+             * three passes whatever the radius (van Herk / Gil-Werman). At the very ends the window can reach a few
+             * values further, which only widens the range there.
+             */
+            @Suppress("LongParameterList")
+            fun sliding(
+                src: IntArray,
+                n: Int,
+                radius: Int,
+                out: IntArray,
+                g: IntArray,
+                h: IntArray,
+                takeMax: Boolean,
+            ) {
+                val w = 2 * radius + 1
+                fun pick(a: Int, b: Int) = if (takeMax) max(a, b) else min(a, b)
+                for (i in 0 until n) g[i] = if (i % w == 0) src[i] else pick(g[i - 1], src[i])
+                for (i in n - 1 downTo 0) h[i] = if (i == n - 1 || (i + 1) % w == 0) src[i] else pick(h[i + 1], src[i])
+                for (i in 0 until n) out[i] = pick(h[max(0, i - radius)], g[min(n - 1, i + radius)])
+            }
+        }
     }
 
     /** Soft coring: differences below [coring] fade to zero, so noise is not put back. */

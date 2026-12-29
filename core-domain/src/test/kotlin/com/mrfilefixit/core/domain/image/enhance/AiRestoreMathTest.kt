@@ -93,6 +93,70 @@ class AiRestoreMathTest {
     }
 
     @Test
+    fun `the model's own rim along an edge is kept inside the original's local range`() {
+        // One row: a bright plateau (200) next to a dark one (40). The model draws a rim of 235 and a dip of 10.
+        val width = 12
+        val original = IntArray(width) { if (it < 6) argb(200, 200, 200) else argb(40, 40, 40) }
+        val ai = IntArray(width) { x ->
+            when (x) {
+                5 -> argb(235, 235, 235)
+                6 -> argb(10, 10, 10)
+                else -> original[x]
+            }
+        }
+        val range = AiRestoreMath.LocalRange(original, width, 1, 2, 0, 1)
+        val out = original.copyOf()
+        AiRestoreMath.combine(out, ai, original.copyOf(), 0, width, 1f, 3f, range)
+        assertEquals(200 + AiRestoreMath.RANGE_MARGIN, red(out[5]), "bright rim")
+        assertEquals(40 - AiRestoreMath.RANGE_MARGIN, red(out[6]), "dark dip")
+        assertEquals(200, red(out[0]))
+        assertEquals(40, red(out[11]))
+    }
+
+    @Test
+    fun `local range matches a brute force window minimum and maximum`() {
+        val width = 17
+        val rows = 9
+        val pixels = IntArray(width * rows) { i -> argb((i * 37) % 256, (i * 91) % 256, (i * 13) % 256) }
+        val radius = 2
+        val first = 3
+        val count = 4
+        val range = AiRestoreMath.LocalRange(pixels, width, rows, radius, first, count)
+        for (y in 0 until count) {
+            for (x in 0 until width) {
+                var lo = 255
+                var hi = 0
+                for (dy in -radius..radius) {
+                    for (dx in -radius..radius) {
+                        val yy = first + y + dy
+                        val xx = x + dx
+                        if (yy in 0 until rows && xx in 0 until width) {
+                            val v = red(pixels[yy * width + xx])
+                            lo = minOf(lo, v)
+                            hi = maxOf(hi, v)
+                        }
+                    }
+                }
+                val i = y * width + x
+                // Inside the picture the window is exact; at the ends it may only be wider.
+                assertTrue(range.limit(-100f, i, 16) <= lo - AiRestoreMath.RANGE_MARGIN, "low at $x,$y")
+                assertTrue(range.limit(400f, i, 16) >= hi + AiRestoreMath.RANGE_MARGIN, "high at $x,$y")
+                if (x in radius until width - radius * 3) {
+                    assertEquals((lo - AiRestoreMath.RANGE_MARGIN).toFloat(), range.limit(-100f, i, 16), "low at $x,$y")
+                    assertEquals((hi + AiRestoreMath.RANGE_MARGIN).toFloat(), range.limit(400f, i, 16), "high at $x,$y")
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `halo radius follows how far the model input was enlarged`() {
+        assertEquals(6, AiRestoreMath.haloRadius(2700, 512))
+        assertEquals(1, AiRestoreMath.haloRadius(400, 512))
+        assertEquals(AiRestoreMath.MAX_HALO_RADIUS, AiRestoreMath.haloRadius(12000, 256))
+    }
+
+    @Test
     fun `alpha is kept`() {
         val original = intArrayOf(0x40000000 or (90 shl 16) or (90 shl 8) or 90)
         AiRestoreMath.combine(original, intArrayOf(argb(200, 200, 200)), original.copyOf(), 0, 1, 1f, 3f)

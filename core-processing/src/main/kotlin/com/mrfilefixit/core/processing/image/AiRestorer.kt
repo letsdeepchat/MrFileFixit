@@ -53,15 +53,35 @@ internal class AiRestorer @Inject constructor(@ApplicationContext private val co
         val height = out.height
         val aiRows = Enlarger(ai.pixels, ai.width, ai.height, width, height)
         val lowRows = Enlarger(small.pixels, small.width, small.height, width, height)
+        val radius = AiRestoreMath.haloRadius(max(width, height), side)
+        // The original rows just above the band: the band above has already been overwritten in [out].
+        var above = IntArray(0)
         var top = 0
         while (top < height) {
             coroutineContext.ensureActive()
             val bottom = min(height, top + BAND)
-            val count = (bottom - top) * width
-            val band = IntArray(count)
-            out.getPixels(band, 0, width, 0, top, width, bottom - top)
-            AiRestoreMath.combine(band, aiRows.rows(top, bottom), lowRows.rows(top, bottom), 0, count, strength, coring)
-            out.setPixels(band, 0, width, 0, top, width, bottom - top)
+            val rows = bottom - top
+            val count = rows * width
+            val belowRows = min(radius, height - bottom)
+            val aboveRows = above.size / width
+            val context = IntArray((aboveRows + rows + belowRows) * width)
+            above.copyInto(context)
+            out.getPixels(context, aboveRows * width, width, 0, top, width, rows + belowRows)
+            val range = AiRestoreMath.LocalRange(context, width, aboveRows + rows + belowRows, radius, aboveRows, rows)
+            val band = context.copyOfRange(aboveRows * width, aboveRows * width + count)
+            val keep = min(radius, aboveRows + rows)
+            above = context.copyOfRange((aboveRows + rows - keep) * width, (aboveRows + rows) * width)
+            AiRestoreMath.combine(
+                band,
+                aiRows.rows(top, bottom),
+                lowRows.rows(top, bottom),
+                0,
+                count,
+                strength,
+                coring,
+                range,
+            )
+            out.setPixels(band, 0, width, 0, top, width, rows)
             top = bottom
         }
     }
