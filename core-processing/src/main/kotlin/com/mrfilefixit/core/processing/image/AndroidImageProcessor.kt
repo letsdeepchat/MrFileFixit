@@ -24,11 +24,11 @@ import com.mrfilefixit.core.domain.image.NormalizedRect
 import com.mrfilefixit.core.domain.image.OutputGeometry
 import com.mrfilefixit.core.domain.image.OutputSpec
 import com.mrfilefixit.core.domain.image.PngChunks
-import com.mrfilefixit.core.domain.image.pixelSpan
 import com.mrfilefixit.core.domain.image.ProcessedImage
 import com.mrfilefixit.core.domain.image.QualitySearch
 import com.mrfilefixit.core.domain.image.RectTransforms
 import com.mrfilefixit.core.domain.image.ResizeMode
+import com.mrfilefixit.core.domain.image.pixelSpan
 import com.mrfilefixit.core.domain.image.sampleSizeFor
 import com.mrfilefixit.core.domain.job.ProgressReporter
 import com.mrfilefixit.core.domain.logging.AppLogger

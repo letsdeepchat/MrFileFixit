@@ -347,13 +347,7 @@ internal class PdfBoxPdfProcessor @Inject constructor(
     }
 
     internal fun openDocument(file: File, password: String?): PDDocument {
-        val doc = try {
-            PDDocument.load(file, password.orEmpty(), MemoryUsageSetting.setupTempFileOnly())
-        } catch (e: InvalidPasswordException) {
-            throw if (password == null) InputRejectedException(AppError.PasswordRequired) else e
-        } catch (e: IOException) {
-            throw damaged(e)
-        }
+        val doc = load(file, password)
         if (password == null && doc.isEncrypted) {
             doc.close()
             throw InputRejectedException(AppError.PasswordRequired)
@@ -364,6 +358,14 @@ internal class PdfBoxPdfProcessor @Inject constructor(
             throw InputRejectedException(check.error)
         }
         return doc
+    }
+
+    private fun load(file: File, password: String?): PDDocument = try {
+        PDDocument.load(file, password.orEmpty(), MemoryUsageSetting.setupTempFileOnly())
+    } catch (e: InvalidPasswordException) {
+        throw if (password == null) InputRejectedException(AppError.PasswordRequired) else e
+    } catch (e: IOException) {
+        throw damaged(e)
     }
 
     /**
