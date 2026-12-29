@@ -142,8 +142,10 @@ class AiRestoreMathTest {
                 assertTrue(range.limit(-100f, i, 16, 255) <= lo - AiRestoreMath.RANGE_MARGIN, "low at $x,$y")
                 assertTrue(range.limit(400f, i, 16, 0) >= hi + AiRestoreMath.RANGE_MARGIN, "high at $x,$y")
                 if (x in radius until width - radius * 3) {
-                    assertEquals((lo - AiRestoreMath.RANGE_MARGIN).toFloat(), range.limit(-100f, i, 16, 255), "low at $x,$y")
-                    assertEquals((hi + AiRestoreMath.RANGE_MARGIN).toFloat(), range.limit(400f, i, 16, 0), "high at $x,$y")
+                    val low = range.limit(-100f, i, 16, 255)
+                    val high = range.limit(400f, i, 16, 0)
+                    assertEquals((lo - AiRestoreMath.RANGE_MARGIN).toFloat(), low, "low at $x,$y")
+                    assertEquals((hi + AiRestoreMath.RANGE_MARGIN).toFloat(), high, "high at $x,$y")
                 }
             }
         }
