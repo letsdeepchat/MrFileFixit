@@ -121,7 +121,7 @@ class AiRestoreMathTest {
         val radius = 2
         val first = 3
         val count = 4
-        val range = AiRestoreMath.LocalRange(pixels, width, rows, radius, first, count)
+        val range = AiRestoreMath.LocalRange(pixels, width, rows, radius, first, count, smooth = false)
         for (y in 0 until count) {
             for (x in 0 until width) {
                 var lo = 255
@@ -139,14 +139,25 @@ class AiRestoreMathTest {
                 }
                 val i = y * width + x
                 // Inside the picture the window is exact; at the ends it may only be wider.
-                assertTrue(range.limit(-100f, i, 16) <= lo - AiRestoreMath.RANGE_MARGIN, "low at $x,$y")
-                assertTrue(range.limit(400f, i, 16) >= hi + AiRestoreMath.RANGE_MARGIN, "high at $x,$y")
+                assertTrue(range.limit(-100f, i, 16, 255) <= lo - AiRestoreMath.RANGE_MARGIN, "low at $x,$y")
+                assertTrue(range.limit(400f, i, 16, 0) >= hi + AiRestoreMath.RANGE_MARGIN, "high at $x,$y")
                 if (x in radius until width - radius * 3) {
-                    assertEquals((lo - AiRestoreMath.RANGE_MARGIN).toFloat(), range.limit(-100f, i, 16), "low at $x,$y")
-                    assertEquals((hi + AiRestoreMath.RANGE_MARGIN).toFloat(), range.limit(400f, i, 16), "high at $x,$y")
+                    assertEquals((lo - AiRestoreMath.RANGE_MARGIN).toFloat(), range.limit(-100f, i, 16, 255), "low at $x,$y")
+                    assertEquals((hi + AiRestoreMath.RANGE_MARGIN).toFloat(), range.limit(400f, i, 16, 0), "high at $x,$y")
                 }
             }
         }
+    }
+
+    @Test
+    fun `a single bright point of real detail is kept, but grain does not widen the range`() {
+        val width = 5
+        val original = IntArray(width * width) { argb(100, 100, 100) }.also { it[12] = argb(130, 130, 130) }
+        val range = AiRestoreMath.LocalRange(original, width, width, 2, 0, width)
+        // The point itself may keep its own value.
+        assertEquals(130f, range.limit(130f, 12, 16, 130))
+        // Its neighbours may not be pushed up to the grain: the 3 x 3 average around them is about 103.
+        assertEquals(103f + AiRestoreMath.RANGE_MARGIN, range.limit(130f, 11, 16, 100))
     }
 
     @Test

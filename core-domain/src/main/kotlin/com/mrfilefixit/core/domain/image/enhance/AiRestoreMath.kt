@@ -46,7 +46,7 @@ object AiRestoreMath {
     const val HALO_MARGIN = 2
 
     /** Levels a restored value may go past the original's local range (see [LocalRange]). */
-    const val RANGE_MARGIN = 4
+    const val RANGE_MARGIN = 1
 
     /** Widest neighbourhood [LocalRange] looks at, in output pixels. */
     const val MAX_HALO_RADIUS = 12
@@ -116,8 +116,11 @@ object AiRestoreMath {
     /**
      * Final pixels for [count] pixels from [offset], written into [original]: `restored = ai + share * core(original
      * - low)` then `original + strength * (restored - original)`, per channel. [ai] is the model's result, [low] the
-     * shrunken copy the model saw, both enlarged to the output size. Alpha of [original] is kept.
+     * shrunken copy the model saw, both enlarged to the output size. Alpha of [original] is kept. Each restored value
+     * is kept between the original and the model ([limitHalo]) and, with [range], inside the original's local range,
+     * so hard edges get no bright rim or dark band.
      */
+    @Suppress("LongParameterList")
     fun combine(
         original: IntArray,
         ai: IntArray,
@@ -140,7 +143,7 @@ object AiRestoreMath {
                 val ac = (a shr shift) and CHANNEL
                 val detail = (oc - ((l shr shift) and CHANNEL)).toFloat()
                 var restored = limitHalo(ac + DETAIL_SHARE * core(detail, coring), oc, ac)
-                if (range != null) restored = range.limit(restored, i - offset, shift)
+                if (range != null) restored = range.limit(restored, i - offset, shift, oc)
                 val v = (oc + s * (restored - oc)).roundToInt().coerceIn(0, CHANNEL)
                 out = out or (v shl shift)
                 shift -= BYTE_BITS
@@ -175,10 +178,23 @@ object AiRestoreMath {
      * detail put back may make an edge crisper, but never draw a rim brighter or a band darker than anything the
      * original has next to it. Those rims, a few pixels wide along hard edges, are the halo.
      *
+     * With [smooth] the range is taken over a 3 x 3 average of the original, so single noisy pixels do not widen it:
+     * otherwise the pixels along an edge could all sit at the darkest or brightest grain of their neighbourhood,
+     * which shows as a thin band.
+     *
      * [pixels] holds `rows` rows of `width` packed ARGB pixels; the band is the [count] rows from row [first], and the
      * rows around it are context (as many as the picture has, up to [radius]).
      */
-    class LocalRange(pixels: IntArray, width: Int, rows: Int, radius: Int, first: Int, count: Int) {
+    @Suppress("LongParameterList")
+    class LocalRange(
+        pixels: IntArray,
+        width: Int,
+        rows: Int,
+        radius: Int,
+        first: Int,
+        count: Int,
+        smooth: Boolean = true,
+    ) {
         private val lows = IntArray(count * width)
         private val highs = IntArray(count * width)
 
@@ -196,6 +212,7 @@ object AiRestoreMath {
             var shift = RED_SHIFT
             while (shift >= 0) {
                 for (i in 0 until n) channel[i] = (pixels[i] shr shift) and CHANNEL
+                if (smooth) boxBlur3(channel, width, rows, hMin)
                 for (y in 0 until rows) {
                     channel.copyInto(line, 0, y * width, y * width + width)
                     sliding(line, width, radius, lineMin, scratchA, scratchB, takeMax = false)
@@ -218,14 +235,40 @@ object AiRestoreMath {
             }
         }
 
-        /** [value] of the channel at [shift] of band pixel [index], kept within the local range plus the margin. */
-        fun limit(value: Float, index: Int, shift: Int): Float {
-            val lo = ((lows[index] shr shift) and CHANNEL) - RANGE_MARGIN
-            val hi = ((highs[index] shr shift) and CHANNEL) + RANGE_MARGIN
+        /**
+         * [value] of the channel at [shift] of band pixel [index], kept within the local range plus the margin. The
+         * pixel's own [original] value is always allowed, so a fine bright or dark point of real detail stays.
+         */
+        fun limit(value: Float, index: Int, shift: Int, original: Int): Float {
+            val lo = min((lows[index] shr shift) and CHANNEL, original) - RANGE_MARGIN
+            val hi = max((highs[index] shr shift) and CHANNEL, original) + RANGE_MARGIN
             return value.coerceIn(lo.toFloat(), hi.toFloat())
         }
 
         private companion object {
+            /** 3 x 3 mean of [values] (`width x rows`) in place, repeating the edge pixels; [scratch] is as large. */
+            fun boxBlur3(values: IntArray, width: Int, rows: Int, scratch: IntArray) {
+                for (y in 0 until rows) {
+                    val row = y * width
+                    for (x in 0 until width) {
+                        val l = values[row + max(0, x - 1)]
+                        val r = values[row + min(width - 1, x + 1)]
+                        scratch[row + x] = l + values[row + x] + r
+                    }
+                }
+                for (y in 0 until rows) {
+                    val up = max(0, y - 1) * width
+                    val down = min(rows - 1, y + 1) * width
+                    val row = y * width
+                    for (x in 0 until width) {
+                        values[row + x] = (scratch[up + x] + scratch[row + x] + scratch[down + x] + BOX_HALF) / BOX_AREA
+                    }
+                }
+            }
+
+            const val BOX_AREA = 9
+            const val BOX_HALF = 4
+
             /**
              * Minimum (or maximum) of every window of `2 * radius + 1` values of [src], clipped at the ends, in
              * three passes whatever the radius (van Herk / Gil-Werman). At the very ends the window can reach a few
