@@ -620,7 +620,7 @@ class ImageToolViewModel @Inject constructor(
             )
             ImageTool.ENHANCE -> ImageBatchSpec(
                 operations = emptyList(),
-                output = OutputSpec(o.format, quality),
+                output = OutputSpec(o.format, EncodeTarget.Quality(o.enhance.quality.coerceIn(1, MAX_QUALITY))),
                 suffix = "-enhanced",
                 effects = o.enhance.toEffects(),
             )

@@ -138,7 +138,7 @@ private fun StampCard(edit: EditOptions, update: ((EditOptions) -> EditOptions) 
 
 /**
  * The Enhance tab: Pixel clarity and Beautify switches (either, both or neither), one strength (0 to 100%) with a
- * live before / after preview, the output size (original, 2x or 4x with Lanczos resampling), then the format.
+ * live before / after preview, the output size (original, 2x or 4x), then the format with Enhance's own quality.
  */
 @Composable
 internal fun EnhanceOptionsCards(state: ImageToolUiState, actions: ImageToolActions, modifier: Modifier = Modifier) {
@@ -186,7 +186,11 @@ internal fun EnhanceOptionsCards(state: ImageToolUiState, actions: ImageToolActi
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        FormatCard(state, actions)
+        // Enhance saves at its own high quality, so an enhanced photo is not re-compressed smaller than the original.
+        SectionCard(Modifier.fillMaxWidth()) {
+            SectionHeader(stringResource(R.string.image_format))
+            FormatChips(state.options, actions, quality = enhance.quality) { q -> update { it.copy(quality = q) } }
+        }
     }
 }
 

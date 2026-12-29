@@ -167,7 +167,7 @@ data class NaturalEnhance(
     }
 
     companion object {
-        const val DEFAULT_STRENGTH = 0.6f
+        const val DEFAULT_STRENGTH = 0.8f
         val SCALES = listOf(1, 2, 4)
 
         /** Long side cap of an upscaled result, so a 4x upscale stays within a phone's memory. */

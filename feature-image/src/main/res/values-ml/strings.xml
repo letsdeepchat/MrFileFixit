@@ -116,7 +116,7 @@
     <string name="image_enhance_strength">തീവ്രത: %1$d%%</string>
     <string name="image_enhance_scale">ഔട്ട്പുട്ട് വലുപ്പം</string>
     <string name="image_enhance_scale_original">ഒറിജിനൽ വലുപ്പം</string>
-    <string name="image_enhance_note">2×, 4× എന്നിവ മെച്ചപ്പെടുത്തുന്നതിന് മുമ്പ് Lanczos റീസാമ്പ്ലിംഗ് ഉപയോഗിച്ച് വലുതാക്കുന്നു. നീളമുള്ള വശം പരമാവധി %1$d px. എല്ലാം ഈ ഫോണിൽ തന്നെ പ്രവർത്തിക്കുന്നു.</string>
+    <string name="image_enhance_note">പിക്സൽ വ്യക്തത ഓണായിരിക്കുമ്പോൾ AI മോഡൽ 2×, 4× ഉൾപ്പെടെ ഫോട്ടോ പുനർനിർമ്മിക്കുന്നു. ആദ്യ പ്രിവ്യൂവിന് കുറച്ച് സെക്കൻഡുകൾ എടുത്തേക്കാം. നീളമുള്ള വശം പരമാവധി %1$d px. എല്ലാം ഈ ഫോണിൽ തന്നെ പ്രവർത്തിക്കുന്നു.</string>
     <string name="image_enhance_preview_note">കുറഞ്ഞ വലുപ്പത്തിലുള്ള പ്രിവ്യൂ. സേവ് ചെയ്യുന്ന ഫോട്ടോ പൂർണ്ണ റെസല്യൂഷനിൽ പ്രോസസ്സ് ചെയ്യും.</string>
     <string name="image_tool_ERASE">വസ്തു മായ്ക്കുക</string>
     <string name="image_erase_title">നീക്കേണ്ടതിന് മുകളിൽ വരയ്ക്കുക</string>
@@ -145,7 +145,7 @@
     <string name="image_crop_custom_hint">സൂക്ഷിക്കേണ്ടത് കൃത്യമായി ഫ്രെയിം ചെയ്യാൻ കോണുകളോ അരികുകളോ വലിക്കുക. ഫ്രെയിം നീക്കാൻ ഉള്ളിൽ നിന്ന് വലിക്കുക.</string>
     <string name="image_resize_frame">ഫ്രെയിമിംഗ്</string>
     <string name="image_enhance_clarity">പിക്സൽ വ്യക്തത</string>
-    <string name="image_enhance_clarity_hint">ഹാലോ ഇല്ലാതെ വിശദാംശങ്ങൾ വീണ്ടെടുത്ത് അരികുകൾ ഷാർപ്പ് ചെയ്യുന്നു, നോയ്സ് കുറച്ച് കോൺട്രാസ്റ്റ് സന്തുലിതമാക്കുന്നു. ചർമ്മം സ്വാഭാവിക നിറത്തിൽ തുടരും.</string>
+    <string name="image_enhance_clarity_hint">ഫോണിൽ തന്നെ പ്രവർത്തിക്കുന്ന AI മങ്ങിയതും കുറഞ്ഞ റെസല്യൂഷനുള്ളതും നോയ്സുള്ളതുമായ ഫോട്ടോകളെ വൃത്തിയുള്ളതും ഷാർപ്പുമാക്കുന്നു, തുടർന്ന് കോൺട്രാസ്റ്റും നിറവും സന്തുലിതമാക്കുന്നു. ഒന്നും അപ്‌ലോഡ് ചെയ്യുന്നില്ല.</string>
     <string name="image_enhance_beautify">സൗന്ദര്യം</string>
     <string name="image_enhance_beautify_hint">പോർട്രെയ്റ്റ് ലുക്ക്: കണ്ണുകൾ, മുടി, അരികുകൾ വ്യക്തമായി നിലനിർത്തി ചർമ്മം മൃദുവാക്കുന്നു, എക്സ്പോഷർ സന്തുലിതമാക്കി ഊഷ്മള നിറം ചേർക്കുന്നു.</string>
     <string name="image_preset_custom">കസ്റ്റം വലുപ്പം</string>

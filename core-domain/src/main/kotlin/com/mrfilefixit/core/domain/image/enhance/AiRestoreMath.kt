@@ -1,0 +1,174 @@
+package com.mrfilefixit.core.domain.image.enhance
+
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+import kotlin.math.sqrt
+
+/**
+ * The pure maths around AI restore (the bundled Real-ESRGAN model that Pixel clarity runs on the phone).
+ *
+ * A restoration model works best when it sees the picture at the size its real detail fits in. A soft photo saved
+ * at 1600 px often holds no more detail than a sharp 400 px one; shown at 1600 px the model treats the blur as
+ * intended and leaves it, shown at 400 px it rebuilds crisp edges four times larger. So:
+ *
+ * 1. [aiLongSide] measures that size: the smallest long side the picture can be shrunk to and enlarged back from
+ *    without visibly losing anything ([MAX_LOSS] levels of luminance, root mean square).
+ * 2. The model runs on the picture at that size and enlarges it four times.
+ * 3. [combine] puts back the original's own fine detail that the shrunken copy did not carry ("detail transfer"),
+ *    with noise coring so grain does not return, then mixes the result with the original by the strength slider.
+ *    A sharp large photo therefore keeps every real detail, and a soft one gets the model's clean edges.
+ */
+object AiRestoreMath {
+    /** The model's input tile and how much context each tile reads around the part it keeps. */
+    const val TILE = 128
+    const val TILE_PAD = 10
+    const val SCALE = 4
+
+    /** Long side limits of the picture fed to the model: enough for faces, small enough to run in seconds. */
+    const val MIN_SIDE = 256
+    const val MAX_SIDE = 512
+
+    /** Long side of the copy that [aiLongSide] measures on. */
+    const val SAMPLE_SIDE = 768
+
+    /** Luminance levels (RMS) a shrink-and-enlarge may lose and still count as "nothing lost". */
+    const val MAX_LOSS = 2f
+
+    /** Share of the original's fine detail put back, and its noise coring. */
+    const val DETAIL_SHARE = 0.8f
+    const val DETAIL_CORING = 3f
+    const val DETAIL_NOISE_FACTOR = 2.5f
+
+    private val CANDIDATES = intArrayOf(256, 288, 320, 384, 448, 512)
+
+    /**
+     * Long side to feed the model, for a picture whose long side is [sourceLongSide], measured on [sample]
+     * (`sampleWidth x sampleHeight` packed ARGB, the picture scaled to at most [SAMPLE_SIDE]).
+     */
+    fun aiLongSide(sample: IntArray, sampleWidth: Int, sampleHeight: Int, sourceLongSide: Int): Int {
+        require(sample.size == sampleWidth * sampleHeight) { "sample must be width * height" }
+        val sampleLong = max(sampleWidth, sampleHeight)
+        val cap = min(sourceLongSide, MAX_SIDE)
+        if (cap <= MIN_SIDE) return max(1, cap)
+        for (side in CANDIDATES) {
+            if (side >= cap || side >= sampleLong) break
+            if (shrinkLoss(sample, sampleWidth, sampleHeight, side) <= MAX_LOSS) return side
+        }
+        return cap
+    }
+
+    /** Luminance RMS lost by shrinking [pixels] to a long side of [side] and enlarging back. */
+    fun shrinkLoss(pixels: IntArray, width: Int, height: Int, side: Int): Float {
+        val (w, h) = fit(width, height, side)
+        val small = LanczosResampler(width, height, w, h).resize(pixels)
+        val back = LanczosResampler(w, h, width, height).resize(small)
+        var sum = 0.0
+        for (i in pixels.indices) {
+            val d = luma(pixels[i]) - luma(back[i])
+            sum += d * d
+        }
+        return sqrt(sum / pixels.size).toFloat()
+    }
+
+    /** [width] x [height] scaled so its long side is [side], at least 1 x 1. */
+    fun fit(width: Int, height: Int, side: Int): Pair<Int, Int> {
+        val scale = side.toFloat() / max(width, height)
+        return max(1, (width * scale).roundToInt()) to max(1, (height * scale).roundToInt())
+    }
+
+    /** One model tile: read [TILE] x [TILE] from ([readX], [readY]), keep the [keep] part of its result. */
+    data class Tile(val readX: Int, val readY: Int, val keepX: Int, val keepY: Int, val keepW: Int, val keepH: Int)
+
+    /**
+     * Tiles covering a `width x height` picture. Every kept part has at least [TILE_PAD] pixels of real context on
+     * each side that is not the picture's border, so tile seams do not show. A picture smaller than a tile is read
+     * from (0, 0) and the caller pads the rest by repeating edge pixels.
+     */
+    fun tiles(width: Int, height: Int): List<Tile> {
+        require(width > 0 && height > 0) { "Sizes must be positive" }
+        val step = TILE - 2 * TILE_PAD
+        val out = ArrayList<Tile>()
+        for (y in 0 until height step step) {
+            for (x in 0 until width step step) {
+                val readX = (x - TILE_PAD).coerceIn(0, max(0, width - TILE))
+                val readY = (y - TILE_PAD).coerceIn(0, max(0, height - TILE))
+                out += Tile(readX, readY, x, y, min(step, width - x), min(step, height - y))
+            }
+        }
+        return out
+    }
+
+    /** Coring threshold for the detail put back, from the picture's noise level. */
+    fun detailCoring(noiseSigma: Float): Float = DETAIL_CORING + DETAIL_NOISE_FACTOR * noiseSigma
+
+    /**
+     * Final pixels for [count] pixels from [offset], written into [original]: `restored = ai + share * core(original
+     * - low)` then `original + strength * (restored - original)`, per channel. [ai] is the model's result, [low] the
+     * shrunken copy the model saw, both enlarged to the output size. Alpha of [original] is kept.
+     */
+    fun combine(
+        original: IntArray,
+        ai: IntArray,
+        low: IntArray,
+        offset: Int,
+        count: Int,
+        strength: Float,
+        coring: Float,
+    ) {
+        val s = strength.coerceIn(0f, 1f)
+        for (i in offset until offset + count) {
+            val o = original[i]
+            val a = ai[i]
+            val l = low[i]
+            var out = o and ALPHA_MASK
+            var shift = RED_SHIFT
+            while (shift >= 0) {
+                val oc = (o shr shift) and CHANNEL
+                val detail = (oc - ((l shr shift) and CHANNEL)).toFloat()
+                val restored = ((a shr shift) and CHANNEL) + DETAIL_SHARE * core(detail, coring)
+                val v = (oc + s * (restored - oc)).roundToInt().coerceIn(0, CHANNEL)
+                out = out or (v shl shift)
+                shift -= BYTE_BITS
+            }
+            original[i] = out
+        }
+    }
+
+    /** Soft coring: differences below [coring] fade to zero, so noise is not put back. */
+    fun core(detail: Float, coring: Float): Float {
+        val magnitude = abs(detail)
+        return if (magnitude >= coring || coring <= 0f) detail else detail * magnitude / coring
+    }
+
+    /** Noise level (luminance standard deviation) of a picture, as Pixel clarity measures it. */
+    fun noiseSigma(pixels: IntArray, width: Int, height: Int): Float {
+        val y = FloatArray(pixels.size) { luma(pixels[it]) }
+        return NoiseEstimate().apply { addRows(y, width, height, 0, height) }.sigma
+    }
+
+    /** 64-bit FNV-1a hash of pixels and size, to recognise the same picture again (the live preview's cache). */
+    fun fingerprint(pixels: IntArray, width: Int, height: Int): Long {
+        var h = FNV_OFFSET
+        fun mix(v: Int) {
+            h = (h xor (v.toLong() and INT_MASK)) * FNV_PRIME
+        }
+        mix(width)
+        mix(height)
+        for (p in pixels) mix(p)
+        return h
+    }
+
+    private fun luma(argb: Int): Float =
+        NaturalEnhancer.luma((argb shr RED_SHIFT) and CHANNEL, (argb shr GREEN_SHIFT) and CHANNEL, argb and CHANNEL)
+
+    private const val CHANNEL = 255
+    private const val RED_SHIFT = 16
+    private const val GREEN_SHIFT = 8
+    private const val BYTE_BITS = 8
+    private const val ALPHA_MASK = -0x1000000
+    private const val FNV_OFFSET = -0x340d631b7bdddcdbL
+    private const val FNV_PRIME = 0x100000001b3L
+    private const val INT_MASK = 0xFFFFFFFFL
+}

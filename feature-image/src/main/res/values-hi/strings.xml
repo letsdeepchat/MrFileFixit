@@ -116,7 +116,7 @@
     <string name="image_enhance_strength">असर: %1$d%%</string>
     <string name="image_enhance_scale">आउटपुट साइज़</string>
     <string name="image_enhance_scale_original">मूल साइज़</string>
-    <string name="image_enhance_note">2× और 4× एन्हांस करने से पहले Lanczos रीसैंपलिंग से बड़ा करते हैं। लंबी साइड अधिकतम %1$d px। सब कुछ इसी फ़ोन पर होता है।</string>
+    <string name="image_enhance_note">पिक्सेल क्लैरिटी चालू होने पर AI मॉडल फ़ोटो को दोबारा बनाता है, 2× और 4× भी। पहला प्रीव्यू कुछ सेकंड ले सकता है। लंबी साइड अधिकतम %1$d px। सब कुछ इसी फ़ोन पर होता है।</string>
     <string name="image_enhance_preview_note">प्रीव्यू छोटे साइज़ पर है। सेव होने वाली फ़ोटो पूरे रेज़ोल्यूशन पर प्रोसेस होती है।</string>
     <string name="image_tool_ERASE">चीज़ हटाएँ</string>
     <string name="image_erase_title">जो हटाना है उस पर पेंट करें</string>
@@ -145,7 +145,7 @@
     <string name="image_crop_custom_hint">जो हिस्सा रखना है, उसे चुनने के लिए कोनों या किनारों को खींचें। फ़्रेम खिसकाने के लिए अंदर से खींचें।</string>
     <string name="image_resize_frame">फ़्रेमिंग</string>
     <string name="image_enhance_clarity">पिक्सेल क्लैरिटी</string>
-    <string name="image_enhance_clarity_hint">बारीकियाँ वापस लाता है और किनारों को बिना हेलो के शार्प करता है, नॉइज़ घटाता है और कंट्रास्ट संतुलित करता है। त्वचा का रंग प्राकृतिक रहता है।</string>
+    <string name="image_enhance_clarity_hint">फ़ोन पर ही चलने वाला AI धुंधली, कम रिज़ॉल्यूशन और नॉइज़ वाली फ़ोटो को साफ़ और शार्प बनाता है, फिर कंट्रास्ट और रंग संतुलित करता है। कुछ भी अपलोड नहीं होता।</string>
     <string name="image_enhance_beautify">ब्यूटीफ़ाई</string>
     <string name="image_enhance_beautify_hint">पोर्ट्रेट लुक: आँखें, बाल और किनारे शार्प रखते हुए त्वचा को मुलायम करता है, एक्सपोज़र संतुलित करता है और हल्का गर्म रंग देता है।</string>
     <string name="image_preset_custom">कस्टम साइज़</string>

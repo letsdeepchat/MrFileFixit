@@ -132,7 +132,7 @@
     <string name="image_enhance_strength">الشدة: %1$d%%</string>
     <string name="image_enhance_scale">حجم الإخراج</string>
     <string name="image_enhance_scale_original">الحجم الأصلي</string>
-    <string name="image_enhance_note">يكبّر ٢× و٤× بإعادة تشكيل Lanczos قبل التحسين. أقصى طول للضلع الأطول %1$d بكسل. كل شيء يعمل على هذا الهاتف.</string>
+    <string name="image_enhance_note">عند تشغيل وضوح البكسل يعيد نموذج الذكاء الاصطناعي بناء الصورة، بما في ذلك ٢× و٤×. قد تستغرق المعاينة الأولى بضع ثوانٍ. أقصى طول للضلع الأطول %1$d بكسل. كل شيء يعمل على هذا الهاتف.</string>
     <string name="image_enhance_preview_note">معاينة بحجم مصغّر. تُعالَج الصورة المحفوظة بالدقة الكاملة.</string>
     <string name="image_tool_ERASE">محو عنصر</string>
     <string name="image_erase_title">لوّن فوق ما تريد إزالته</string>
@@ -161,7 +161,7 @@
     <string name="image_crop_custom_hint">اسحب الزوايا أو الحواف لتأطير ما تريد الاحتفاظ به بدقة. اسحب من الداخل لتحريك الإطار.</string>
     <string name="image_resize_frame">التأطير</string>
     <string name="image_enhance_clarity">وضوح البكسل</string>
-    <string name="image_enhance_clarity_hint">يستعيد التفاصيل ويحدّد الحواف دون هالات، ويقلل التشويش ويوازن التباين. يحتفظ لون البشرة بطبيعته.</string>
+    <string name="image_enhance_clarity_hint">يعيد الذكاء الاصطناعي على الهاتف بناء الصور الضبابية ومنخفضة الدقة والمشوشة لتصبح نظيفة وحادة، ثم يوازن التباين والألوان. لا يُرفع أي شيء.</string>
     <string name="image_enhance_beautify">تجميل</string>
     <string name="image_enhance_beautify_hint">مظهر البورتريه: ينعّم البشرة مع إبقاء العينين والشعر والحواف واضحة، ويوازن الإضاءة ويضيف تدرجًا لونيًا دافئًا.</string>
     <string name="image_preset_custom">تغيير مخصّص للحجم</string>
