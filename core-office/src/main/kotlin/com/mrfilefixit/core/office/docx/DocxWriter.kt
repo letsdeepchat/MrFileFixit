@@ -29,10 +29,26 @@ class DocxWriter {
     private var lastListKind = ListKind.NONE
     private var currentNumId = BULLET_NUM_ID
 
-    fun write(document: RichDocument, output: OutputStream) {
+    /** Relationship id of the header that carries [write]'s page art, when there is one. */
+    private var pageArtHeaderId: String? = null
+
+    /**
+     * [pageArt] is an optional transparent PNG the size of the page (a designed biodata frame with its corner
+     * ornaments). It is placed behind the text in the page header, so Word repeats it on every page, as in the PDF.
+     */
+    fun write(document: RichDocument, output: OutputStream, pageArt: ByteArray? = null) {
         val opc = OpcWriter(output)
         rels += RelEntry(nextRelId(), OpcWriter.REL_BASE + "styles", "styles.xml")
         rels += RelEntry(nextRelId(), OpcWriter.REL_BASE + "numbering", "numbering.xml")
+        if (pageArt != null) {
+            val id = nextRelId()
+            rels += RelEntry(id, OpcWriter.REL_BASE + "header", "header1.xml")
+            pageArtHeaderId = id
+            opc.addPart("word/header1.xml", CT_HEADER, pageArtHeaderXml(document))
+            val headerRels = listOf(RelEntry("rId1", OpcWriter.REL_BASE + "image", "media/$PAGE_ART"))
+            opc.addPart("word/_rels/header1.xml.rels", null, OpcWriter.relationshipsXml(headerRels))
+            media += Triple(PAGE_ART, "image/png", pageArt)
+        }
         val body = documentXml(document)
         media.forEach { (name, mime, bytes) ->
             opc.addMedia("word/media/$name", name.substringAfterLast('.'), mime, bytes)
@@ -307,9 +323,60 @@ class DocxWriter {
         }
     }
 
+    /** A header holding only the page art, anchored at the page's top-left corner, behind the text. */
+    private fun pageArtHeaderXml(document: RichDocument): XmlWriter = XmlWriter().within(
+        "w:hdr",
+        "xmlns:w" to W_NS,
+        "xmlns:r" to R_NS,
+        "xmlns:wp" to WP_NS,
+        "xmlns:a" to A_NS,
+        "xmlns:pic" to PIC_NS,
+    ) {
+        val cx = emu(document.page.widthPt)
+        val cy = emu(document.page.heightPt)
+        within("w:p") {
+            within("w:pPr") {
+                empty("w:spacing", "w:before" to 0, "w:after" to 0, "w:line" to SINGLE_LINE, "w:lineRule" to "auto")
+                // A 1 pt paragraph, so the header never grows into the page's top margin.
+                within("w:rPr") { empty("w:sz", "w:val" to 2) }
+            }
+            within("w:r") {
+                within("w:rPr") { empty("w:sz", "w:val" to 2) }
+                within("w:drawing") {
+                    within(
+                        "wp:anchor",
+                        "distT" to 0,
+                        "distB" to 0,
+                        "distL" to 0,
+                        "distR" to 0,
+                        "simplePos" to 0,
+                        "relativeHeight" to 0,
+                        "behindDoc" to 1,
+                        "locked" to 1,
+                        "layoutInCell" to 1,
+                        "allowOverlap" to 1,
+                    ) {
+                        empty("wp:simplePos", "x" to 0, "y" to 0)
+                        within("wp:positionH", "relativeFrom" to "page") { element("wp:posOffset", "0") }
+                        within("wp:positionV", "relativeFrom" to "page") { element("wp:posOffset", "0") }
+                        empty("wp:extent", "cx" to cx, "cy" to cy)
+                        empty("wp:effectExtent", "l" to 0, "t" to 0, "r" to 0, "b" to 0)
+                        empty("wp:wrapNone")
+                        empty("wp:docPr", "id" to PAGE_ART_DRAWING_ID, "name" to "Page frame")
+                        within("wp:cNvGraphicFramePr") { empty("a:graphicFrameLocks", "noChangeAspect" to 1) }
+                        within("a:graphic") {
+                            within("a:graphicData", "uri" to PIC_NS) { picture(PAGE_ART, "rId1", cx, cy) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     private fun XmlWriter.sectionProperties(document: RichDocument) {
         val page = document.page
         within("w:sectPr") {
+            pageArtHeaderId?.let { empty("w:headerReference", "w:type" to "default", "r:id" to it) }
             empty("w:pgSz", "w:w" to twips(page.widthPt), "w:h" to twips(page.heightPt))
             empty(
                 "w:pgMar",
@@ -341,6 +408,9 @@ class DocxWriter {
         private const val CT_STYLES = "application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"
         private const val CT_SETTINGS =
             "application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"
+        private const val CT_HEADER = "application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"
+        private const val PAGE_ART = "page-frame.png"
+        private const val PAGE_ART_DRAWING_ID = 10_000
         private const val CT_NUMBERING =
             "application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"
         const val BULLET_NUM_ID = 1

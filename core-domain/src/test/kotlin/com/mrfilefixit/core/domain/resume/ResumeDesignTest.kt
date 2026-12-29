@@ -118,6 +118,16 @@ class ResumeDesignTest {
     }
 
     @Test
+    fun `a name-only deck has no empty side panel`() {
+        val nameOnly = Resume("n", template.id, contact = ContactInfo(fullName = "Asha Verma"))
+        val shapes = ResumeSlides.render(nameOnly, null).slides.single().shapes
+        assertTrue(shapes.none { it is SlideShape.Box }, "no dark sidebar without photo or contact")
+        val withPhone = nameOnly.copy(contact = nameOnly.contact.copy(phone = "98765 43210"))
+        val panel = ResumeSlides.render(withPhone, null).slides.single().shapes
+        assertEquals(1, panel.count { it is SlideShape.Box }, "contact lines still get the side panel")
+    }
+
+    @Test
     fun `old drafts without a design keep the classic look`() {
         val json = """{"id":"a","templateId":"SOFTWARE"}"""
         assertEquals(ResumeDesign.CLASSIC, ResumeJson.decode(json)?.style?.design)

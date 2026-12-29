@@ -24,6 +24,7 @@ import com.mrfilefixit.core.domain.image.NormalizedRect
 import com.mrfilefixit.core.domain.image.OutputGeometry
 import com.mrfilefixit.core.domain.image.OutputSpec
 import com.mrfilefixit.core.domain.image.PngChunks
+import com.mrfilefixit.core.domain.image.pixelSpan
 import com.mrfilefixit.core.domain.image.ProcessedImage
 import com.mrfilefixit.core.domain.image.QualitySearch
 import com.mrfilefixit.core.domain.image.RectTransforms
@@ -194,8 +195,8 @@ internal class AndroidImageProcessor @Inject constructor(
         maxPixels: Long? = null,
     ): Bitmap {
         val rawRect = RectTransforms.displayToRaw(plan.crop, raw.exifRotation, raw.flipped, plan.rotation)
-        val regionW = (rawRect.width * raw.width).toInt().coerceAtLeast(1)
-        val regionH = (rawRect.height * raw.height).toInt().coerceAtLeast(1)
+        val regionW = pixelSpan(rawRect.width, raw.width)
+        val regionH = pixelSpan(rawRect.height, raw.height)
         val quarterTurns = RectTransforms.quarterTurns(raw.exifRotation + plan.rotation)
         val uprightW = if (quarterTurns % 2 == 0) regionW else regionH
         val uprightH = if (quarterTurns % 2 == 0) regionH else regionW

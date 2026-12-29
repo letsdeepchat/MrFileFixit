@@ -49,6 +49,7 @@ import com.tom_roush.pdfbox.pdmodel.encryption.StandardProtectionPolicy
 import com.tom_roush.pdfbox.pdmodel.graphics.image.JPEGFactory
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
+import java.io.IOException
 import javax.inject.Inject
 import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.ensureActive
@@ -89,6 +90,8 @@ internal class PdfBoxPdfProcessor @Inject constructor(
                     }
                 } catch (_: SecurityException) {
                     success(PdfInfo(pageCount = 0, encrypted = true, sizeBytes = source.sizeBytes ?: 0))
+                } catch (e: IOException) {
+                    throw damaged(e)
                 }
             } ?: failure(AppError.FileNotFound)
         }
@@ -307,6 +310,8 @@ internal class PdfBoxPdfProcessor @Inject constructor(
                 PdfRenderer(fd)
             } catch (_: SecurityException) {
                 throw InputRejectedException(AppError.PasswordRequired)
+            } catch (e: IOException) {
+                throw damaged(e)
             }
             renderer.use {
                 limits.checkPageCount(it.pageCount).throwIfFailure()
@@ -346,6 +351,8 @@ internal class PdfBoxPdfProcessor @Inject constructor(
             PDDocument.load(file, password.orEmpty(), MemoryUsageSetting.setupTempFileOnly())
         } catch (e: InvalidPasswordException) {
             throw if (password == null) InputRejectedException(AppError.PasswordRequired) else e
+        } catch (e: IOException) {
+            throw damaged(e)
         }
         if (password == null && doc.isEncrypted) {
             doc.close()
@@ -358,6 +365,13 @@ internal class PdfBoxPdfProcessor @Inject constructor(
         }
         return doc
     }
+
+    /**
+     * A PDF that PDFBox or PdfRenderer cannot parse is damaged or incomplete: show the friendly "damaged file" message
+     * instead of a technical IOException code. A full disk still reports as storage full.
+     */
+    private fun damaged(e: IOException): IOException =
+        if (AppError.fromThrowable(e) == AppError.StorageFull) e else InputRejectedException(AppError.CorruptFile)
 
     private fun mapPdfError(throwable: Throwable): AppError =
         if (throwable is InvalidPasswordException) AppError.WrongPassword else mapEngineError(throwable)

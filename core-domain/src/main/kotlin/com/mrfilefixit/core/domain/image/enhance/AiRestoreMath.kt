@@ -41,6 +41,9 @@ object AiRestoreMath {
     const val DETAIL_CORING = 3f
     const val DETAIL_NOISE_FACTOR = 2.5f
 
+    /** Levels a restored value may go past both the original and the model before it counts as a halo. */
+    const val HALO_MARGIN = 2
+
     private val CANDIDATES = intArrayOf(256, 288, 320, 384, 448, 512)
 
     /**
@@ -126,14 +129,27 @@ object AiRestoreMath {
             var shift = RED_SHIFT
             while (shift >= 0) {
                 val oc = (o shr shift) and CHANNEL
+                val ac = (a shr shift) and CHANNEL
                 val detail = (oc - ((l shr shift) and CHANNEL)).toFloat()
-                val restored = ((a shr shift) and CHANNEL) + DETAIL_SHARE * core(detail, coring)
+                val restored = limitHalo(ac + DETAIL_SHARE * core(detail, coring), oc, ac)
                 val v = (oc + s * (restored - oc)).roundToInt().coerceIn(0, CHANNEL)
                 out = out or (v shl shift)
                 shift -= BYTE_BITS
             }
             original[i] = out
         }
+    }
+
+    /**
+     * Keeps a restored channel value between the original's and the model's (plus [HALO_MARGIN]). Along a hard edge
+     * the model already draws the edge crisply and the original's own edge detail points the same way; adding both
+     * overshoots into a bright or dark rim (the halo). Fine texture the model smoothed away lies between the two
+     * values, so it is still put back in full.
+     */
+    fun limitHalo(restored: Float, original: Int, ai: Int): Float {
+        val lo = min(original, ai) - HALO_MARGIN
+        val hi = max(original, ai) + HALO_MARGIN
+        return restored.coerceIn(lo.toFloat(), hi.toFloat())
     }
 
     /** Soft coring: differences below [coring] fade to zero, so noise is not put back. */

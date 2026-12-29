@@ -1,6 +1,7 @@
 package com.mrfilefixit.core.domain.image
 
 import kotlin.math.floor
+import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 /**
@@ -173,6 +174,12 @@ data class OutputGeometry(
             }
     }
 }
+
+/**
+ * Pixels covered by a normalised [fraction] of a [size]-pixel side. Rounds rather than truncates, so float error in
+ * a crop rect (0.74999994 x 4000 = 2999.9998) does not lose a pixel and a 1:1 crop stays exactly square.
+ */
+fun pixelSpan(fraction: Float, size: Int): Int = (fraction * size).roundToInt().coerceIn(1, size.coerceAtLeast(1))
 
 /** Largest power-of-two sample size that still leaves at least [targetW] x [targetH] pixels. */
 fun sampleSizeFor(sourceW: Int, sourceH: Int, targetW: Int, targetH: Int): Int {

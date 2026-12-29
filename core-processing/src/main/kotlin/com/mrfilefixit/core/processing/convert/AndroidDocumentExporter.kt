@@ -63,7 +63,10 @@ internal class AndroidDocumentExporter @Inject constructor(
                 }
                 DocumentFormat.DOCX -> {
                     val out = newOutputFile(outputDir, baseName, format.extension)
-                    out.outputStream().use { DocxWriter().write(ShapedPictures.apply(document), it) }
+                    val shaped = ShapedPictures.apply(document)
+                    // Designed biodata frames and ornaments, drawn like the PDF's, behind the Word text.
+                    val pageArt = PageArt.png(shaped)
+                    out.outputStream().use { DocxWriter().write(shaped, it, pageArt) }
                     progress.report(1f)
                     success(OutputFile(out.absolutePath, out.name, format.mimeType, out.length()))
                 }

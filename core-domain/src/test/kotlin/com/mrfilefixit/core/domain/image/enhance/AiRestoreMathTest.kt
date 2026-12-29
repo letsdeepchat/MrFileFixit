@@ -80,6 +80,19 @@ class AiRestoreMathTest {
     }
 
     @Test
+    fun `a hard edge the model already sharpened gets no halo`() {
+        // Bright side of an edge: the model drew it at 200, the original is 180 and the shrunken copy 140.
+        // Without the limit, 200 + 0.8 * 40 = 232 would be a bright rim brighter than either picture.
+        val low = intArrayOf(argb(140, 140, 140), argb(60, 60, 60))
+        val original = intArrayOf(argb(180, 180, 180), argb(30, 30, 30))
+        val ai = intArrayOf(argb(200, 200, 200), argb(20, 20, 20))
+        val out = original.copyOf()
+        AiRestoreMath.combine(out, ai, low, 0, 2, 1f, 3f)
+        assertEquals(200 + AiRestoreMath.HALO_MARGIN, red(out[0]), "bright rim")
+        assertEquals(20 - AiRestoreMath.HALO_MARGIN, red(out[1]), "dark rim")
+    }
+
+    @Test
     fun `alpha is kept`() {
         val original = intArrayOf(0x40000000 or (90 shl 16) or (90 shl 8) or 90)
         AiRestoreMath.combine(original, intArrayOf(argb(200, 200, 200)), original.copyOf(), 0, 1, 1f, 3f)
