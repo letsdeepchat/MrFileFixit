@@ -16,7 +16,7 @@
     <string name="home_pdf_body">合并、拆分、压缩、加密等</string>
     <string name="home_image_body">调整尺寸、裁剪、转换和压缩图片</string>
     <string name="home_scan_body">将文档扫描为 PDF 并复制文字</string>
-    <string name="home_resume_body">15 个模板的 ATS 简历，以及婚恋和作品集个人资料，可导出 PDF 或 Word</string>
+    <string name="home_resume_body">15 个模板的 ATS 简历，可导出 PDF、Word 或 PowerPoint，另有婚恋和作品集个人资料</string>
     <string name="settings_theme">主题</string>
     <string name="settings_theme_system">跟随系统</string>
     <string name="settings_theme_light">浅色</string>
@@ -34,6 +34,8 @@
     <string name="privacy_cache_body">工作副本保存在应用的私有缓存中，离开工具时即删除。应用关闭时留下的内容会在下次启动时清除。</string>
     <string name="privacy_metadata_title">元数据会被移除</string>
     <string name="privacy_metadata_body">导出图片时会去除位置、相机信息和其他 EXIF 数据。</string>
+    <string name="privacy_policy_title">隐私政策</string>
+    <string name="privacy_policy_link_body">阅读完整政策，无需联网即可打开。</string>
     <string name="settings_version">版本 %1$s</string>
     <string name="home_support_title">支持与付款</string>
     <string name="home_support_body">支持开发者，让所有工具保持免费并开发高级功能</string>

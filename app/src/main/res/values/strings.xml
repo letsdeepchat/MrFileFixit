@@ -18,7 +18,7 @@
     <string name="home_pdf_body">Merge, split, compress, protect and more</string>
     <string name="home_image_body">Resize, crop, convert and compress images</string>
     <string name="home_scan_body">Scan documents to PDF and copy text</string>
-    <string name="home_resume_body">ATS resumes from 15 templates, plus marriage and portfolio biodata, as PDF or Word</string>
+    <string name="home_resume_body">ATS resumes from 15 templates as PDF, Word or PowerPoint, plus marriage and portfolio biodata</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_system">System default</string>
     <string name="settings_theme_light">Light</string>
@@ -56,6 +56,8 @@
     <string name="privacy_cache_body">Working copies are kept in the app\'s private cache and deleted when you leave a tool. Anything left behind when the app is closed is removed the next time it starts.</string>
     <string name="privacy_metadata_title">Metadata is removed</string>
     <string name="privacy_metadata_body">Location, camera details and other EXIF data are stripped from images when you export them.</string>
+    <string name="privacy_policy_title">Privacy policy</string>
+    <string name="privacy_policy_link_body">Read the full policy. It opens without internet.</string>
     <string name="settings_version">Version %1$s</string>
     <!-- Home quick cards -->
     <string name="home_support_title">Support &amp; Payment</string>

@@ -16,7 +16,7 @@
     <string name="home_pdf_body">విలీనం, విభజన, కంప్రెస్, రక్షణ మరియు మరిన్ని</string>
     <string name="home_image_body">చిత్రాల పరిమాణం మార్చండి, కత్తిరించండి, మార్చండి, కంప్రెస్ చేయండి</string>
     <string name="home_scan_body">పత్రాలను PDFగా స్కాన్ చేసి వచనాన్ని కాపీ చేయండి</string>
-    <string name="home_resume_body">15 టెంప్లేట్‌లతో ATS రెజ్యూమ్‌లు, అలాగే వివాహ మరియు పోర్ట్‌ఫోలియో బయోడేటా, PDF లేదా Wordగా</string>
+    <string name="home_resume_body">15 టెంప్లేట్‌లతో ATS రెజ్యూమ్‌లు PDF, Word లేదా PowerPointగా, అలాగే వివాహ మరియు పోర్ట్‌ఫోలియో బయోడేటా</string>
     <string name="settings_theme">థీమ్</string>
     <string name="settings_theme_system">సిస్టమ్ డిఫాల్ట్</string>
     <string name="settings_theme_light">లైట్</string>
@@ -34,6 +34,8 @@
     <string name="privacy_cache_body">పని కాపీలు యాప్ ప్రైవేట్ కాష్‌లో ఉంచబడి, మీరు టూల్ నుండి బయటకు వెళ్లినప్పుడు తొలగించబడతాయి. యాప్ మూసినప్పుడు మిగిలినవి తదుపరి ప్రారంభంలో తొలగించబడతాయి.</string>
     <string name="privacy_metadata_title">మెటాడేటా తొలగించబడుతుంది</string>
     <string name="privacy_metadata_body">చిత్రాలను ఎగుమతి చేసేటప్పుడు స్థానం, కెమెరా వివరాలు మరియు ఇతర EXIF డేటా తొలగించబడతాయి.</string>
+    <string name="privacy_policy_title">గోప్యతా విధానం</string>
+    <string name="privacy_policy_link_body">పూర్తి విధానాన్ని చదవండి. ఇంటర్నెట్ లేకుండానే తెరుచుకుంటుంది.</string>
     <string name="settings_version">వెర్షన్ %1$s</string>
     <string name="home_support_title">మద్దతు &amp; చెల్లింపు</string>
     <string name="home_support_body">అన్ని టూల్స్‌ను ఉచితంగా ఉంచడానికి మరియు అధునాతన ఫీచర్‌లను నిర్మించడానికి డెవలపర్‌కు మద్దతు ఇవ్వండి</string>

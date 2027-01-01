@@ -16,7 +16,7 @@
     <string name="home_pdf_body">دمج وتقسيم وضغط وحماية والمزيد</string>
     <string name="home_image_body">تغيير حجم الصور وقصها وتحويلها وضغطها</string>
     <string name="home_scan_body">مسح المستندات إلى PDF ونسخ النص</string>
-    <string name="home_resume_body">سير ذاتية متوافقة مع ATS من ١٥ قالبًا، بالإضافة إلى بيانات الزواج والملف الشخصي، بصيغة PDF أو Word</string>
+    <string name="home_resume_body">سير ذاتية متوافقة مع ATS من ١٥ قالبًا بصيغة PDF أو Word أو PowerPoint، بالإضافة إلى بيانات الزواج والملف الشخصي</string>
     <string name="settings_theme">المظهر</string>
     <string name="settings_theme_system">الإعداد الافتراضي للنظام</string>
     <string name="settings_theme_light">فاتح</string>
@@ -34,6 +34,8 @@
     <string name="privacy_cache_body">تُحفظ نسخ العمل في ذاكرة التخزين المؤقت الخاصة بالتطبيق وتُحذف عند مغادرة الأداة. وأي شيء يتبقى عند إغلاق التطبيق يُحذف في المرة التالية التي يبدأ فيها.</string>
     <string name="privacy_metadata_title">تتم إزالة البيانات الوصفية</string>
     <string name="privacy_metadata_body">تُزال بيانات الموقع وتفاصيل الكاميرا وبيانات EXIF الأخرى من الصور عند تصديرها.</string>
+    <string name="privacy_policy_title">سياسة الخصوصية</string>
+    <string name="privacy_policy_link_body">اقرأ السياسة كاملة. تفتح دون اتصال بالإنترنت.</string>
     <string name="settings_version">الإصدار %1$s</string>
     <string name="home_support_title">الدعم والدفع</string>
     <string name="home_support_body">ادعم المطوّر لنُبقي كل الأدوات مجانية ونبني ميزات متقدمة</string>

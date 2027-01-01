@@ -134,7 +134,7 @@
     <string name="resume_template_ACADEMIC_CV">학술 이력서</string>
     <string name="resume_template_desc_ACADEMIC_CV">연구, 논문, 연구비, 강의.</string>
     <string name="resume_hub_resume_title">전문 이력서 만들기</string>
-    <string name="resume_hub_resume_body">ATS 친화적인 템플릿 15종. PDF 또는 Word로 내보내기.</string>
+    <string name="resume_hub_resume_body">7가지 디자인의 ATS 친화적인 템플릿 15종. PDF, Word 또는 PowerPoint로 내보내기.</string>
     <string name="resume_hub_biodata_title">바이오데이터 만들기</string>
     <string name="resume_hub_biodata_body">결혼용 바이오데이터 또는 크리에이티브 포트폴리오, 사진은 있어도 없어도 됩니다. PDF 또는 Word로 내보내기.</string>
     <string name="resume_tab_resumes">이력서</string>

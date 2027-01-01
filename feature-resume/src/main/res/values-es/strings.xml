@@ -136,7 +136,7 @@
     <string name="resume_template_ACADEMIC_CV">CV académico</string>
     <string name="resume_template_desc_ACADEMIC_CV">Investigación, publicaciones, becas y docencia.</string>
     <string name="resume_hub_resume_title">Crea un currículum profesional</string>
-    <string name="resume_hub_resume_body">15 plantillas compatibles con ATS. Exporta en PDF o Word.</string>
+    <string name="resume_hub_resume_body">15 plantillas compatibles con ATS en 7 diseños. Exporta en PDF, Word o PowerPoint.</string>
     <string name="resume_hub_biodata_title">Crea una biodata</string>
     <string name="resume_hub_biodata_body">Biodata matrimonial o portafolio creativo, con o sin fotos. Exporta en PDF o Word.</string>
     <string name="resume_tab_resumes">Currículums</string>

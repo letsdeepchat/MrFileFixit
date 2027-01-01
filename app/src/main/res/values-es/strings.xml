@@ -16,7 +16,7 @@
     <string name="home_pdf_body">Une, divide, comprime, protege y más</string>
     <string name="home_image_body">Cambia el tamaño, recorta, convierte y comprime imágenes</string>
     <string name="home_scan_body">Escanea documentos a PDF y copia texto</string>
-    <string name="home_resume_body">Currículums ATS con 15 plantillas, además de biodata matrimonial y de portafolio, en PDF o Word</string>
+    <string name="home_resume_body">Currículums ATS con 15 plantillas en PDF, Word o PowerPoint, además de biodata matrimonial y de portafolio</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_theme_system">Predeterminado del sistema</string>
     <string name="settings_theme_light">Claro</string>
@@ -34,6 +34,8 @@
     <string name="privacy_cache_body">Las copias de trabajo se guardan en la caché privada de la app y se eliminan al salir de una herramienta. Lo que quede al cerrar la app se borra la próxima vez que se abre.</string>
     <string name="privacy_metadata_title">Se eliminan los metadatos</string>
     <string name="privacy_metadata_body">La ubicación, los datos de la cámara y otros datos EXIF se quitan de las imágenes al exportarlas.</string>
+    <string name="privacy_policy_title">Política de privacidad</string>
+    <string name="privacy_policy_link_body">Lee la política completa. Se abre sin conexión.</string>
     <string name="settings_version">Versión %1$s</string>
     <string name="home_support_title">Apoyo y pago</string>
     <string name="home_support_body">Apoya al desarrollador para mantener todas las herramientas gratis y crear funciones avanzadas</string>

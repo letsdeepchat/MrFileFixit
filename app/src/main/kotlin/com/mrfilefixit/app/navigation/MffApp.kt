@@ -75,6 +75,7 @@ import com.mrfilefixit.app.recent.LocalRecentServices
 import com.mrfilefixit.app.recent.RecentFileScreen
 import com.mrfilefixit.app.recent.RecentHistoryScreen
 import com.mrfilefixit.app.recent.SavedFileSnackbar
+import com.mrfilefixit.app.settings.PrivacyPolicyScreen
 import com.mrfilefixit.app.settings.SettingsScreen
 import com.mrfilefixit.app.support.SponsorScreen
 import com.mrfilefixit.app.support.SupportScreen
@@ -115,6 +116,10 @@ data object SupportRoute
 
 @Serializable
 data object HelpRoute
+
+/** The full privacy policy, read offline from the app's assets. */
+@Serializable
+data object PrivacyPolicyRoute
 
 /** Resume & Biodata, opened from More (and Home). Used to be a tab; it is the same screen. */
 @Serializable
@@ -336,8 +341,10 @@ private fun AppShell(
                         onOpenHelp = { navController.navigate(HelpRoute) { launchSingleTop = true } },
                         onOpenSupport = { navController.navigate(SupportRoute) { launchSingleTop = true } }
                             .takeIf { SUPPORT_ENABLED },
+                        onOpenPrivacyPolicy = { navController.navigate(PrivacyPolicyRoute) { launchSingleTop = true } },
                     )
                 }
+                composable<PrivacyPolicyRoute> { PrivacyPolicyScreen(onBack = { navController.popBackStack() }) }
                 composable<HelpRoute> {
                     HelpScreen(
                         onBack = { navController.popBackStack() },

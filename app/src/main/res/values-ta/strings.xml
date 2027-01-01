@@ -16,7 +16,7 @@
     <string name="home_pdf_body">இணைத்தல், பிரித்தல், சுருக்குதல், பாதுகாத்தல் மற்றும் பல</string>
     <string name="home_image_body">படங்களின் அளவை மாற்றவும், செதுக்கவும், மாற்றவும், சுருக்கவும்</string>
     <string name="home_scan_body">ஆவணங்களை PDF ஆக ஸ்கேன் செய்து உரையை நகலெடுக்கவும்</string>
-    <string name="home_resume_body">15 டெம்ப்ளேட்களில் ATS ரெஸ்யூமேக்கள், திருமண மற்றும் போர்ட்ஃபோலியோ பயோடேட்டா, PDF அல்லது Word ஆக</string>
+    <string name="home_resume_body">15 டெம்ப்ளேட்களில் ATS ரெஸ்யூமேக்கள் PDF, Word அல்லது PowerPoint ஆக, திருமண மற்றும் போர்ட்ஃபோலியோ பயோடேட்டாவும்</string>
     <string name="settings_theme">தீம்</string>
     <string name="settings_theme_system">சிஸ்டம் இயல்புநிலை</string>
     <string name="settings_theme_light">வெளிர்</string>
@@ -34,6 +34,8 @@
     <string name="privacy_cache_body">வேலை நகல்கள் ஆப்பின் தனிப்பட்ட கேஷில் வைக்கப்பட்டு, கருவியை விட்டு வெளியேறும்போது நீக்கப்படும். ஆப் மூடப்படும்போது மீதமிருப்பவை அடுத்த முறை தொடங்கும்போது நீக்கப்படும்.</string>
     <string name="privacy_metadata_title">மெட்டாடேட்டா நீக்கப்படும்</string>
     <string name="privacy_metadata_body">படங்களை ஏற்றுமதி செய்யும்போது இருப்பிடம், கேமரா விவரங்கள் மற்றும் பிற EXIF தரவு நீக்கப்படும்.</string>
+    <string name="privacy_policy_title">தனியுரிமைக் கொள்கை</string>
+    <string name="privacy_policy_link_body">முழுக் கொள்கையைப் படிக்கவும். இணையம் இல்லாமலும் திறக்கும்.</string>
     <string name="settings_version">பதிப்பு %1$s</string>
     <string name="home_support_title">ஆதரவு &amp; கட்டணம்</string>
     <string name="home_support_body">அனைத்துக் கருவிகளையும் இலவசமாக வைத்திருக்கவும் மேம்பட்ட அம்சங்களை உருவாக்கவும் டெவலப்பரை ஆதரியுங்கள்</string>

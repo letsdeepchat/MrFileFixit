@@ -1,0 +1,5 @@
+# GitHub Pages serves only the public pages in this folder: index.html (the app's website) and
+# privacy-policy.html (the policy linked from Play Console). Engineering notes stay out of the site.
+exclude:
+  - "*.md"
+  - "*.json"

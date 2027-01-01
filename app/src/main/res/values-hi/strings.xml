@@ -15,7 +15,7 @@
     <string name="home_pdf_body">जोड़ें, बाँटें, छोटा करें, पासवर्ड लगाएँ और भी बहुत कुछ</string>
     <string name="home_image_body">इमेज का साइज़ बदलें, क्रॉप करें, फ़ॉर्मैट बदलें</string>
     <string name="home_scan_body">दस्तावेज़ स्कैन करके PDF बनाएँ और टेक्स्ट कॉपी करें</string>
-    <string name="home_resume_body">15 टेम्पलेट से ATS रिज़्यूमे, साथ में शादी और पोर्टफ़ोलियो बायोडेटा, PDF या Word में</string>
+    <string name="home_resume_body">15 टेम्पलेट से ATS रिज़्यूमे PDF, Word या PowerPoint में, साथ में शादी और पोर्टफ़ोलियो बायोडेटा</string>
     <string name="settings_theme">थीम</string>
     <string name="settings_theme_system">सिस्टम के अनुसार</string>
     <string name="settings_theme_light">लाइट</string>
@@ -33,6 +33,8 @@
     <string name="privacy_cache_body">काम की कॉपियाँ ऐप के निजी कैश में रहती हैं और टूल से बाहर निकलते ही हटा दी जाती हैं। ऐप बंद होने पर जो कुछ बचा रहे, वह अगली बार ऐप खुलने पर हटा दिया जाता है।</string>
     <string name="privacy_metadata_title">मेटाडेटा हटा दिया जाता है</string>
     <string name="privacy_metadata_body">एक्सपोर्ट करते समय इमेज से लोकेशन, कैमरा की जानकारी और अन्य EXIF डेटा हटा दिया जाता है।</string>
+    <string name="privacy_policy_title">प्राइवेसी पॉलिसी</string>
+    <string name="privacy_policy_link_body">पूरी पॉलिसी पढ़ें। यह बिना इंटरनेट भी खुलती है।</string>
     <string name="settings_version">वर्शन %1$s</string>
     <!-- Home quick cards -->
     <string name="home_support_title">सपोर्ट और भुगतान</string>
