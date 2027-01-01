@@ -20,7 +20,9 @@ import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.AutoDelete
 import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.PersonOff
 import androidx.compose.material.icons.filled.PhoneAndroid
@@ -33,6 +35,9 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -63,6 +68,8 @@ fun SettingsScreen(
 ) {
     val prefs by viewModel.preferences.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    var showLicences by rememberSaveable { mutableStateOf(false) }
+    if (showLicences) LicencesDialog(onDismiss = { showLicences = false })
     ToolScaffold(title = stringResource(R.string.nav_settings), onBack = onBack) { padding ->
         Column(
             Modifier
@@ -87,6 +94,15 @@ fun SettingsScreen(
                 body = stringResource(R.string.rate_body),
                 onClick = { if (context.openPlayListing()) viewModel.ratingPromptAnswered(openedStore = true) },
                 modifier = Modifier.testTag("settings_rate"),
+            )
+
+            SectionTitle(stringResource(R.string.settings_open_with_section))
+            SettingsLink(
+                icon = Icons.Filled.FolderOpen,
+                title = stringResource(R.string.settings_default_viewer_title),
+                body = stringResource(R.string.settings_default_viewer_body),
+                onClick = { context.openAppDetailsSettings() },
+                modifier = Modifier.testTag("settings_default_viewer"),
             )
 
             SectionTitle(stringResource(R.string.settings_theme))
@@ -147,6 +163,13 @@ fun SettingsScreen(
                 body = stringResource(R.string.privacy_policy_link_body),
                 onClick = onOpenPrivacyPolicy,
                 modifier = Modifier.testTag("settings_privacy_policy"),
+            )
+            SettingsLink(
+                icon = Icons.Filled.Description,
+                title = stringResource(R.string.settings_licences_title),
+                body = stringResource(R.string.settings_licences_body),
+                onClick = { showLicences = true },
+                modifier = Modifier.testTag("settings_licences"),
             )
             Text(
                 stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),

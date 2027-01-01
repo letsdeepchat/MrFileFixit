@@ -268,11 +268,16 @@ private fun SelectedFiles(state: ImageToolUiState, onChange: () -> Unit, modifie
         }
         // The first picked image large right away (tap for full screen with zoom), the rest as thumbnails. On the
         // Rotate tab it turns live with the chosen angle; the file itself is only turned, once, by Process.
-        val degrees = if (state.tool == ImageTool.ROTATE) state.options.degrees else 0
+        val turn = state.options.rotatePlan().takeIf { state.tool == ImageTool.ROTATE }
+        val degrees = turn?.rotation ?: 0
+        val mirrored = turn?.mirror == true
         val imageAspect = (state.firstInfo?.let { it.width.toFloat() / it.height.coerceAtLeast(1) } ?: 1f)
             .coerceIn(MIN_ASPECT, MAX_ASPECT)
         val aspect = turnedAspect(imageAspect, degrees)
-        val turnedState = stringResource(R.string.image_rotate_preview_state, degrees)
+        val turnedState = listOfNotNull(
+            stringResource(R.string.image_rotate_preview_state, degrees).takeIf { degrees != 0 },
+            stringResource(R.string.image_rotate_preview_mirrored).takeIf { mirrored },
+        ).joinToString(", ")
         Box(
             Modifier
                 .fillMaxWidth()
@@ -285,10 +290,10 @@ private fun SelectedFiles(state: ImageToolUiState, onChange: () -> Unit, modifie
                     .clip(RoundedCornerShape(Dimens.ButtonCorner))
                     .background(MaterialTheme.colorScheme.surfaceVariant)
                     .clickable(onClickLabel = stringResource(CoreR.string.preview_open_full)) { zoom = true }
-                    .semantics { if (degrees != 0) stateDescription = turnedState }
+                    .semantics { if (turnedState.isNotEmpty()) stateDescription = turnedState }
                     .testTag("image_picked_preview"),
             ) {
-                TurnedPreview(degrees, Modifier.fillMaxSize().testTag("image_rotate_preview")) {
+                TurnedPreview(degrees, Modifier.fillMaxSize().testTag("image_rotate_preview"), mirror = mirrored) {
                     UriImage(first.uri, stringResource(CoreR.string.preview_original))
                 }
                 ExpandPreviewButton(onClick = { zoom = true }, modifier = Modifier.align(Alignment.TopEnd))
@@ -367,7 +372,7 @@ private fun ToolOptions(state: ImageToolUiState, actions: ImageToolActions, modi
         }
         ImageTool.ROTATE -> SectionCard(modifier) {
             SectionHeader(stringResource(R.string.image_rotate_by))
-            ChipRow(listOf(90, 180, 270), o.degrees, { "$it°" }) { d -> actions.onOptions { it.copy(degrees = d) } }
+            RotateChoices(o, actions.onOptions)
         }
         ImageTool.COMPRESS -> SectionCard(modifier) {
             NumberField(

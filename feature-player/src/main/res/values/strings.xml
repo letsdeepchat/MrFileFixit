@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_label">Mr File Fixit player</string>
+    <string name="player_music_title">Music</string>
+    <string name="player_play">Play</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_back_10">Back 10 seconds</string>
+    <string name="player_forward_10">Forward 10 seconds</string>
+    <string name="player_previous">Previous</string>
+    <string name="player_next">Next</string>
+    <string name="player_back">Back</string>
+    <string name="player_lock">Lock the screen</string>
+    <string name="player_unlock">Unlock the screen</string>
+    <string name="player_audio_track">Audio track</string>
+    <string name="player_subtitles">Subtitles</string>
+    <string name="player_subtitles_off">Off</string>
+    <string name="player_track_unknown">Track</string>
+    <string name="player_no_tracks">This file has no other tracks.</string>
+    <string name="player_speed">Playback speed</string>
+    <string name="player_speed_value">Speed %1$s</string>
+    <string name="player_aspect_fit">Fit to screen</string>
+    <string name="player_aspect_fill">Stretch to fill</string>
+    <string name="player_aspect_crop">Zoom and crop</string>
+    <string name="player_rotate_auto">Rotation: auto</string>
+    <string name="player_rotate_landscape">Rotation: landscape</string>
+    <string name="player_rotate_portrait">Rotation: portrait</string>
+    <string name="player_close">Close</string>
+    <string name="player_error_codec">This phone cannot decode this file\'s video or audio format.</string>
+    <string name="player_error_damaged">This file looks damaged or incomplete.</string>
+    <string name="player_error_access">The file could not be opened. Open it again from the app that shared it.</string>
+    <string name="player_error_generic">Playback stopped because of a problem with this file.</string>
+    <string name="player_add_songs">Add songs</string>
+    <string name="player_unknown_title">Unknown title</string>
+    <string name="player_shuffle_on">Shuffle on</string>
+    <string name="player_shuffle_off">Shuffle off</string>
+    <string name="player_repeat_off">Repeat off</string>
+    <string name="player_repeat_all">Repeat all</string>
+    <string name="player_repeat_one">Repeat this song</string>
+    <string name="player_background_note">Music keeps playing with the screen off. Control it from the notification or the lock screen.</string>
+</resources>

@@ -155,4 +155,7 @@
     <string name="image_size_error_pixels">बहुत बड़ा: %1$d मेगापिक्सल से कम रखें</string>
     <string name="image_resize_result">नया साइज़ %1$d × %2$d px</string>
     <string name="image_rotate_preview_state">प्रीव्यू घड़ी की दिशा में %1$d° घुमाया गया</string>
+    <string name="image_rotate_mirror">मिरर</string>
+    <string name="image_rotate_flip_vertical">उल्टा पलटें</string>
+    <string name="image_rotate_preview_mirrored">प्रीव्यू मिरर किया गया</string>
 </resources>

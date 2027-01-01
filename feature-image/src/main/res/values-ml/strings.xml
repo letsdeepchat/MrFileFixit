@@ -155,4 +155,7 @@
     <string name="image_size_error_pixels">വളരെ വലുത്: %1$d മെഗാപിക്സലിൽ താഴെ വയ്ക്കുക</string>
     <string name="image_resize_result">പുതിയ വലുപ്പം %1$d × %2$d px</string>
     <string name="image_rotate_preview_state">പ്രിവ്യൂ ഘടികാരദിശയിൽ %1$d° തിരിച്ചു</string>
+    <string name="image_rotate_mirror">മിറർ</string>
+    <string name="image_rotate_flip_vertical">തലകീഴായി മറിക്കുക</string>
+    <string name="image_rotate_preview_mirrored">പ്രിവ്യൂ മിറർ ചെയ്തു</string>
 </resources>

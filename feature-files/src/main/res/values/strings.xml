@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zip_title">ZIP tools</string>
+    <string name="zip_body">Make a ZIP from any files, or open one and extract</string>
+    <string name="zip_create">Create ZIP</string>
+    <string name="zip_extract">Extract</string>
+    <string name="zip_pick_files">Pick files to zip</string>
+    <string name="zip_pick_files_body">Photos, PDFs, documents, music, videos or any mix</string>
+    <plurals name="zip_files_count">
+        <item quantity="one">%1$d file · %2$s</item>
+        <item quantity="other">%1$d files · %2$s</item>
+    </plurals>
+    <string name="zip_add_more">Add more</string>
+    <string name="zip_remove_file">Remove %1$s</string>
+    <string name="zip_name">Archive name</string>
+    <string name="zip_compression">Compression</string>
+    <string name="zip_compression_note">Photos, videos and music are already compressed, so Best mostly helps documents and text.</string>
+    <string name="zip_level_store">None</string>
+    <string name="zip_level_fast">Fast</string>
+    <string name="zip_level_normal">Normal</string>
+    <string name="zip_level_max">Best</string>
+    <string name="zip_protect">Protect with a password</string>
+    <string name="zip_protect_body">AES-256. The password is not saved anywhere, so keep it safe.</string>
+    <string name="zip_password">Password</string>
+    <string name="zip_created">%1$s · %2$s is ready</string>
+    <string name="zip_start_over">Start over</string>
+    <string name="zip_create_action">Create ZIP</string>
+    <string name="zip_open">Open a ZIP file</string>
+    <string name="zip_open_another">Open another ZIP</string>
+    <string name="zip_open_body">See what is inside, with sizes, before you extract</string>
+    <string name="zip_encrypted_note">Password-protected. You will be asked for the password when you extract.</string>
+    <string name="zip_empty">This ZIP has no files.</string>
+    <string name="zip_select_all">Select all</string>
+    <plurals name="zip_extracted">
+        <item quantity="one">Extracted %1$d file into a new folder.</item>
+        <item quantity="other">Extracted %1$d files into a new folder.</item>
+    </plurals>
+    <plurals name="zip_renamed">
+        <item quantity="one">%1$d file got a new name because the name was taken.</item>
+        <item quantity="other">%1$d files got new names because the names were taken.</item>
+    </plurals>
+    <plurals name="zip_skipped">
+        <item quantity="one">%1$d entry was skipped because its path was unsafe.</item>
+        <item quantity="other">%1$d entries were skipped because their paths were unsafe.</item>
+    </plurals>
+    <string name="zip_done">Done</string>
+    <string name="zip_extract_all">Extract all</string>
+    <plurals name="zip_extract_selected">
+        <item quantity="one">Extract %1$d file</item>
+        <item quantity="other">Extract %1$d files</item>
+    </plurals>
+    <string name="zip_password_title">Password needed</string>
+    <string name="zip_password_body">This ZIP is protected. Enter its password to extract.</string>
+    <string name="zip_password_wrong">That password is not correct. Try again.</string>
+    <string name="viewer_title">File viewer</string>
+    <string name="viewer_page">Page %1$d of %2$d</string>
+    <string name="viewer_go_to_page">Go to page</string>
+    <string name="viewer_page_number">Page (1 to %1$d)</string>
+    <string name="viewer_go">Go</string>
+    <string name="viewer_night">Night reading</string>
+    <string name="viewer_day">Day reading</string>
+    <string name="viewer_edit_image">Edit, rotate, mirror or compress</string>
+    <string name="viewer_pdf_tools">Open in PDF tools</string>
+    <string name="viewer_preparing">Preparing the document for viewing, on your phone</string>
+    <string name="viewer_converted_note">Shown as pages. Complex layouts may look simpler than in Office.</string>
+    <string name="viewer_text_truncated">Only the first 2 MB is shown.</string>
+</resources>

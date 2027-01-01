@@ -147,6 +147,7 @@ internal object BatchSpecSerialization {
         is ImageOp.Rotate -> OpDto("rotate", degrees)
         is ImageOp.Resize -> OpDto("resize", width, height, mode.name)
         is ImageOp.Scale -> OpDto("scale", percent)
+        ImageOp.Mirror -> OpDto("mirror")
         is ImageOp.Crop -> error("Crop is single-image only and never batched")
     }
 
@@ -154,6 +155,7 @@ internal object BatchSpecSerialization {
         "rotate" -> ImageOp.Rotate(a)
         "resize" -> ImageOp.Resize(a, b, ResizeMode.valueOf(mode ?: ResizeMode.FIT.name))
         "scale" -> ImageOp.Scale(a)
+        "mirror" -> ImageOp.Mirror
         else -> error("Unknown op $type")
     }
 }

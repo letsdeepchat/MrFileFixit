@@ -171,4 +171,7 @@
     <string name="image_size_error_pixels">كبير جدًا: اجعله أقل من %1$d ميغابكسل</string>
     <string name="image_resize_result">سيصبح الحجم %1$d × %2$d بكسل</string>
     <string name="image_rotate_preview_state">المعاينة مُدارة %1$d° باتجاه عقارب الساعة</string>
+    <string name="image_rotate_mirror">عكس</string>
+    <string name="image_rotate_flip_vertical">قلب رأسًا على عقب</string>
+    <string name="image_rotate_preview_mirrored">المعاينة معكوسة</string>
 </resources>

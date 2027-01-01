@@ -1,6 +1,7 @@
 package com.mrfilefixit.app
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -16,13 +17,18 @@ import com.mrfilefixit.app.navigation.MffApp
 import com.mrfilefixit.app.recent.LocalRecentServices
 import com.mrfilefixit.app.support.LaunchSponsorCredit
 import com.mrfilefixit.app.theme.ThemeBoot
+import com.mrfilefixit.app.viewer.OpenRequest
 import com.mrfilefixit.core.ui.theme.MffTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
+
+    /** A file the viewer handed over for Image tools or PDF tools; cleared once the shell has opened it. */
+    private val openRequest = MutableStateFlow<OpenRequest?>(null)
 
     /** Phones before Android 13 have no per-app language: apply the one chosen in the app. */
     override fun attachBaseContext(newBase: Context) {
@@ -33,6 +39,7 @@ class MainActivity : ComponentActivity() {
         // The launch screen shows the app logo (Theme.MrFileFixit.Starting), then hands over to Theme.MrFileFixit.
         installSplashScreen()
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) openRequest.value = OpenRequest.from(intent)
         // The theme shown last time (Light on a fresh install) until the saved settings are read, so the first frame
         // is already in the right theme and nothing flashes.
         val bootTheme = ThemeBoot.read(this)
@@ -46,17 +53,25 @@ class MainActivity : ComponentActivity() {
             MffTheme(themeMode = themeMode, dynamicColor = prefs.dynamicColor) {
                 val showWalkthrough by viewModel.showWalkthrough.collectAsStateWithLifecycle()
                 val ratingPromptDue by viewModel.ratingPromptDue.collectAsStateWithLifecycle()
+                val request by openRequest.collectAsStateWithLifecycle()
                 CompositionLocalProvider(LocalRecentServices provides viewModel) {
                     MffApp(
                         firstRun = showWalkthrough,
                         onWalkthroughDone = viewModel::finishWalkthrough,
                         ratingPromptDue = ratingPromptDue,
                         onRatingAnswered = viewModel::ratingPromptAnswered,
+                        openRequest = request,
+                        onOpenRequestHandled = { openRequest.value = null },
                     )
                     // Sponsor launch credit slot: draws nothing while Sponsorship.launchSponsor is null.
                     LaunchSponsorCredit()
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        OpenRequest.from(intent)?.let { openRequest.value = it }
     }
 }

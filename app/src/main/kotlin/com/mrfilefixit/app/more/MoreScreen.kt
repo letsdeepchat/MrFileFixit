@@ -38,6 +38,7 @@ import com.mrfilefixit.core.ui.components.ToolScaffold
 import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
+import com.mrfilefixit.feature.files.R as FilesR
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -89,6 +90,13 @@ internal fun MoreScreen(
                     body = stringResource(R.string.home_exam_body),
                     onClick = { onOpenTool(MoreTool.EXAM) },
                     modifier = Modifier.testTag("more_exams"),
+                )
+                NavigationRow(
+                    icon = MoreTool.ZIP.icon,
+                    title = stringResource(MoreTool.ZIP.label),
+                    body = stringResource(FilesR.string.zip_body),
+                    onClick = { onOpenTool(MoreTool.ZIP) },
+                    modifier = Modifier.testTag("more_zip"),
                 )
 
                 SectionHeader(stringResource(R.string.more_files), Modifier.padding(top = Dimens.SpaceM))

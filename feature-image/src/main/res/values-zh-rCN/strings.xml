@@ -151,4 +151,7 @@
     <string name="image_size_error_pixels">太大：请小于 %1$d 百万像素</string>
     <string name="image_resize_result">调整后为 %1$d × %2$d 像素</string>
     <string name="image_rotate_preview_state">预览已顺时针旋转 %1$d°</string>
+    <string name="image_rotate_mirror">镜像</string>
+    <string name="image_rotate_flip_vertical">上下翻转</string>
+    <string name="image_rotate_preview_mirrored">预览已镜像</string>
 </resources>

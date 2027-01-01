@@ -212,4 +212,10 @@
     <string name="faq_privacy_a">Tus archivos se procesan en tu teléfono y nunca se suben. La app no tiene permiso de internet, así que el propio Android le impide enviar nada. Cambios recientes guarda copias privadas de tus últimos archivos guardados o compartidos solo dentro de la app, y puedes borrarlas cuando quieras. Ni el patrocinio ni el apoyo dan acceso a tus documentos, escaneos, imágenes, PDF o datos personales, y nunca cambian estas garantías para nadie.</string>
     <string name="privacy_recent_title">Los cambios recientes se quedan en tu teléfono</string>
     <string name="privacy_recent_body">La app guarda una copia privada de tus últimos %1$d archivos guardados o compartidos para que puedas volver a abrirlos. Nunca se suben ni se copian en la nube, y Borrar todo en Cambios recientes los elimina.</string>
+    <string name="viewer_label">Visor Mr File Fixit</string>
+    <string name="settings_open_with_section">Abrir archivos</string>
+    <string name="settings_default_viewer_title">Usar como visor de archivos predeterminado</string>
+    <string name="settings_default_viewer_body">Abre la información de la app. Elige \"Abrir de forma predeterminada\" o toca \"Siempre\" la próxima vez que Android pregunte con qué app abrir un PDF, documento, vídeo o canción.</string>
+    <string name="settings_licences_title">Licencias de código abierto</string>
+    <string name="settings_licences_body">El software con el que está hecha esta app y dónde obtener su código fuente.</string>
 </resources>

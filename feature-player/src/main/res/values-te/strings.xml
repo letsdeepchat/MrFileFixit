@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_label">Mr File Fixit ప్లేయర్</string>
+    <string name="player_music_title">సంగీతం</string>
+    <string name="player_play">ప్లే చేయి</string>
+    <string name="player_pause">పాజ్ చేయి</string>
+    <string name="player_back_10">10 సెకన్లు వెనక్కి</string>
+    <string name="player_forward_10">10 సెకన్లు ముందుకు</string>
+    <string name="player_previous">మునుపటి</string>
+    <string name="player_next">తదుపరి</string>
+    <string name="player_back">వెనక్కి</string>
+    <string name="player_lock">స్క్రీన్‌ను లాక్ చేయి</string>
+    <string name="player_unlock">స్క్రీన్‌ను అన్‌లాక్ చేయి</string>
+    <string name="player_audio_track">ఆడియో ట్రాక్</string>
+    <string name="player_subtitles">ఉపశీర్షికలు</string>
+    <string name="player_subtitles_off">ఆఫ్</string>
+    <string name="player_track_unknown">ట్రాక్</string>
+    <string name="player_no_tracks">ఈ ఫైల్‌లో ఇతర ట్రాక్‌లు లేవు.</string>
+    <string name="player_speed">ప్లేబ్యాక్ వేగం</string>
+    <string name="player_speed_value">వేగం %1$s</string>
+    <string name="player_aspect_fit">స్క్రీన్‌కు సరిపెట్టు</string>
+    <string name="player_aspect_fill">సాగదీసి నింపు</string>
+    <string name="player_aspect_crop">జూమ్ చేసి కత్తిరించు</string>
+    <string name="player_rotate_auto">రొటేషన్: ఆటో</string>
+    <string name="player_rotate_landscape">రొటేషన్: ల్యాండ్‌స్కేప్</string>
+    <string name="player_rotate_portrait">రొటేషన్: పోర్ట్రెయిట్</string>
+    <string name="player_close">మూసివేయి</string>
+    <string name="player_error_codec">ఈ ఫోన్ ఈ ఫైల్ వీడియో లేదా ఆడియో ఫార్మాట్‌ను డీకోడ్ చేయలేదు.</string>
+    <string name="player_error_damaged">ఈ ఫైల్ పాడైనట్లు లేదా అసంపూర్ణంగా ఉన్నట్లు కనిపిస్తోంది.</string>
+    <string name="player_error_access">ఫైల్ తెరవబడలేదు. దాన్ని షేర్ చేసిన యాప్ నుండి మళ్ళీ తెరవండి.</string>
+    <string name="player_error_generic">ఈ ఫైల్‌లో సమస్య వల్ల ప్లేబ్యాక్ ఆగిపోయింది.</string>
+    <string name="player_add_songs">పాటలు జోడించు</string>
+    <string name="player_unknown_title">తెలియని శీర్షిక</string>
+    <string name="player_shuffle_on">షఫుల్ ఆన్</string>
+    <string name="player_shuffle_off">షఫుల్ ఆఫ్</string>
+    <string name="player_repeat_off">రిపీట్ ఆఫ్</string>
+    <string name="player_repeat_all">అన్నీ రిపీట్</string>
+    <string name="player_repeat_one">ఈ పాటను రిపీట్ చేయి</string>
+    <string name="player_background_note">స్క్రీన్ ఆఫ్‌లో ఉన్నా సంగీతం ప్లే అవుతూనే ఉంటుంది. నోటిఫికేషన్ లేదా లాక్ స్క్రీన్ నుండి నియంత్రించండి.</string>
+</resources>

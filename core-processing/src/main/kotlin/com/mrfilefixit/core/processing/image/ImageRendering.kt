@@ -12,7 +12,7 @@ import com.mrfilefixit.core.domain.image.OutputGeometry
 
 /**
  * Draws a decoded region (raw orientation) into the output canvas in one pass:
- * EXIF rotation, mirror, user rotation, FILL crop and scaling are a single [Matrix].
+ * EXIF rotation, EXIF mirror, user rotation, user mirror, FILL crop and scaling are a single [Matrix].
  */
 internal object ImageRendering {
     private val paint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG or Paint.DITHER_FLAG)
@@ -25,6 +25,7 @@ internal object ImageRendering {
         geometry: OutputGeometry,
         format: ImageFormat,
         backgroundArgb: Int,
+        mirror: Boolean = false,
     ): Bitmap {
         val output = createBitmap(geometry.canvasWidth, geometry.canvasHeight)
         val canvas = Canvas(output)
@@ -45,6 +46,7 @@ internal object ImageRendering {
             postRotate(exifRotation.toFloat())
             if (flipped) postScale(-1f, 1f)
             postRotate(userRotation.toFloat())
+            if (mirror) postScale(-1f, 1f)
             // Now centred on the origin in upright space. Shift so the FILL crop is centred, then scale.
             postTranslate(uprightW * (0.5f - fill.centerX()), uprightH * (0.5f - fill.centerY()))
             postScale(geometry.drawWidth / visibleW, geometry.drawHeight / visibleH)
