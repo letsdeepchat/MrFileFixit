@@ -1,16 +1,17 @@
 package com.mrfilefixit.app.settings
 
+import java.io.File
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import java.io.File
 
 class PrivacyPolicyTest {
 
     @Test
     fun `parses headings, notes and paragraphs and skips the title`() {
-        val blocks = parsePolicy("# Title\n\n_Last updated: today_\n\nFirst line\nsame paragraph.\n\n## Contact\n\nEmail us.\n")
+        val markdown = "# Title\n\n_Last updated: today_\n\nFirst line\nsame paragraph.\n\n## Contact\n\nEmail us.\n"
+        val blocks = parsePolicy(markdown)
         assertEquals(
             listOf(
                 PolicyBlock(PolicyBlock.Kind.NOTE, "Last updated: today"),
