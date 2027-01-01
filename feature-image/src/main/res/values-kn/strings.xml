@@ -155,4 +155,7 @@
     <string name="image_size_error_pixels">ತುಂಬಾ ದೊಡ್ಡದು: %1$d ಮೆಗಾಪಿಕ್ಸೆಲ್‌ಗಿಂತ ಕಡಿಮೆ ಇರಿಸಿ</string>
     <string name="image_resize_result">ಹೊಸ ಗಾತ್ರ %1$d × %2$d px</string>
     <string name="image_rotate_preview_state">ಪ್ರಿವ್ಯೂ ಗಡಿಯಾರದ ದಿಕ್ಕಿನಲ್ಲಿ %1$d° ತಿರುಗಿದೆ</string>
+    <string name="image_rotate_mirror">ಮಿರರ್</string>
+    <string name="image_rotate_flip_vertical">ತಲೆಕೆಳಗಾಗಿ ತಿರುಗಿಸಿ</string>
+    <string name="image_rotate_preview_mirrored">ಪೂರ್ವವೀಕ್ಷಣೆ ಮಿರರ್ ಮಾಡಲಾಗಿದೆ</string>
 </resources>

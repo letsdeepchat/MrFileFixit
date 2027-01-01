@@ -194,7 +194,7 @@ internal class AndroidImageProcessor @Inject constructor(
         output: OutputSpec,
         maxPixels: Long? = null,
     ): Bitmap {
-        val rawRect = RectTransforms.displayToRaw(plan.crop, raw.exifRotation, raw.flipped, plan.rotation)
+        val rawRect = RectTransforms.displayToRaw(plan.crop, raw.exifRotation, raw.flipped, plan.rotation, plan.mirror)
         val regionW = pixelSpan(rawRect.width, raw.width)
         val regionH = pixelSpan(rawRect.height, raw.height)
         val quarterTurns = RectTransforms.quarterTurns(raw.exifRotation + plan.rotation)
@@ -215,6 +215,7 @@ internal class AndroidImageProcessor @Inject constructor(
                 exifRotation = raw.exifRotation,
                 flipped = raw.flipped,
                 userRotation = plan.rotation,
+                mirror = plan.mirror,
                 geometry = geometry,
                 format = output.format,
                 backgroundArgb = output.backgroundArgb,

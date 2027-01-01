@@ -15,6 +15,8 @@ data class ImagePlan(
     val crop: NormalizedRect,
     val resize: ImageOp.Resize?,
     val scalePercent: Int?,
+    /** Mirror left to right after [rotation] (Image Rotate's "Mirror"); the crop is drawn on the mirrored picture. */
+    val mirror: Boolean = false,
 ) {
     /**
      * This plan, with a fit-inside resize added when it keeps the full [width] x [height] (upright, after the crop)
@@ -42,6 +44,7 @@ data class ImagePlan(
          */
         fun from(ops: List<ImageOp>): ImagePlan? {
             var rotation = 0
+            var mirror = false
             var crop: NormalizedRect? = null
             var resize: ImageOp.Resize? = null
             var scale: Int? = null
@@ -50,7 +53,12 @@ data class ImagePlan(
                 when (op) {
                     is ImageOp.Rotate -> {
                         if (stage > 0) return null
-                        rotation += op.degrees
+                        // A turn after a mirror turns the other way round: M ∘ R(d) = R(-d) ∘ M.
+                        rotation += if (mirror) -op.degrees else op.degrees
+                    }
+                    is ImageOp.Mirror -> {
+                        if (stage > 0) return null
+                        mirror = !mirror
                     }
                     is ImageOp.Crop -> {
                         if (stage > 0) return null
@@ -74,6 +82,7 @@ data class ImagePlan(
                 crop ?: NormalizedRect.FULL,
                 resize,
                 scale,
+                mirror,
             )
         }
     }
@@ -91,10 +100,17 @@ object RectTransforms {
 
     /**
      * Maps a crop drawn on the displayed image back to raw pixel space.
-     * Display = rotate(userRotation) ∘ mirror(if flipped) ∘ rotate(exifRotation) applied to raw.
+     * Display = mirror(if [mirror]) ∘ rotate(userRotation) ∘ mirror(if flipped) ∘ rotate(exifRotation), applied to
+     * raw.
      */
-    fun displayToRaw(rect: NormalizedRect, exifRotation: Int, flipped: Boolean, userRotation: Int): NormalizedRect {
-        var r = rect
+    fun displayToRaw(
+        rect: NormalizedRect,
+        exifRotation: Int,
+        flipped: Boolean,
+        userRotation: Int,
+        mirror: Boolean = false,
+    ): NormalizedRect {
+        var r = if (mirror) mirrorX(rect) else rect
         repeat(quarterTurns(userRotation)) { r = rotateCcw(r) }
         if (flipped) r = mirrorX(r)
         repeat(quarterTurns(exifRotation)) { r = rotateCcw(r) }
