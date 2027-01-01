@@ -52,4 +52,16 @@
     <string name="zip_password_title">പാസ്‌വേഡ് ആവശ്യമാണ്</string>
     <string name="zip_password_body">ഈ ZIP സംരക്ഷിതമാണ്. എക്‌സ്‌ട്രാക്റ്റ് ചെയ്യാൻ പാസ്‌വേഡ് നൽകുക.</string>
     <string name="zip_password_wrong">ആ പാസ്‌വേഡ് ശരിയല്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="viewer_title">ഫയൽ വ്യൂവർ</string>
+    <string name="viewer_page">പേജ് %1$d / %2$d</string>
+    <string name="viewer_go_to_page">പേജിലേക്ക് പോകുക</string>
+    <string name="viewer_page_number">പേജ് (1 മുതൽ %1$d വരെ)</string>
+    <string name="viewer_go">പോകുക</string>
+    <string name="viewer_night">രാത്രി വായന</string>
+    <string name="viewer_day">പകൽ വായന</string>
+    <string name="viewer_edit_image">എഡിറ്റ്, തിരിക്കുക, മിറർ അല്ലെങ്കിൽ കംപ്രസ് ചെയ്യുക</string>
+    <string name="viewer_pdf_tools">PDF ടൂളുകളിൽ തുറക്കുക</string>
+    <string name="viewer_preparing">ഡോക്യുമെന്റ് നിങ്ങളുടെ ഫോണിൽ തന്നെ കാണാൻ തയ്യാറാക്കുന്നു</string>
+    <string name="viewer_converted_note">പേജുകളായി കാണിക്കുന്നു. സങ്കീർണ്ണ ലേഔട്ടുകൾ Office-നേക്കാൾ ലളിതമായി തോന്നാം.</string>
+    <string name="viewer_text_truncated">ആദ്യത്തെ 2 MB മാത്രമേ കാണിക്കുന്നുള്ളൂ.</string>
 </resources>

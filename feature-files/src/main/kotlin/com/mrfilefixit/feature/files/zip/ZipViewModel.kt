@@ -97,6 +97,7 @@ sealed interface ZipEffect {
  * what it holds with sizes, and extract all or some files into a folder the user picks. Both run as cancellable jobs
  * with progress; temp files live in a job directory that is deleted when the screen no longer needs them.
  */
+@Suppress("TooManyFunctions") // One small function per user intent on two screens (create and extract).
 @HiltViewModel(assistedFactory = ZipViewModel.Factory::class)
 class ZipViewModel @AssistedInject constructor(
     @Assisted initialArchive: String?,

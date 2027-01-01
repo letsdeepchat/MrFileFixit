@@ -51,14 +51,14 @@ data class ImagePlan(
             var stage = 0
             for (op in ops) {
                 when (op) {
-                    is ImageOp.Rotate -> {
+                    is ImageOp.Rotate, is ImageOp.Mirror -> {
                         if (stage > 0) return null
-                        // A turn after a mirror turns the other way round: M ∘ R(d) = R(-d) ∘ M.
-                        rotation += if (mirror) -op.degrees else op.degrees
-                    }
-                    is ImageOp.Mirror -> {
-                        if (stage > 0) return null
-                        mirror = !mirror
+                        if (op is ImageOp.Rotate) {
+                            // A turn after a mirror turns the other way round: M ∘ R(d) = R(-d) ∘ M.
+                            rotation += if (mirror) -op.degrees else op.degrees
+                        } else {
+                            mirror = !mirror
+                        }
                     }
                     is ImageOp.Crop -> {
                         if (stage > 0) return null

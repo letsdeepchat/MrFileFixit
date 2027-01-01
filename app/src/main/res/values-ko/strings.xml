@@ -205,4 +205,10 @@
     <string name="faq_privacy_a">파일은 휴대전화에서 처리되며 업로드되지 않습니다. 앱에는 인터넷 권한이 없으므로 Android 자체가 어떤 것도 보내지 못하게 막습니다. 최근 변경은 최근 저장하거나 공유한 파일의 비공개 사본을 앱 안에만 보관하며 언제든 지울 수 있습니다. 스폰서십이나 후원으로 문서, 스캔, 이미지, PDF, 개인 데이터에 접근할 수 없으며 누구에게도 이 보호 조치가 바뀌지 않습니다.</string>
     <string name="privacy_recent_title">최근 변경은 휴대전화에만 남습니다</string>
     <string name="privacy_recent_body">다시 열 수 있도록 앱이 최근 저장하거나 공유한 파일 %1$d개의 비공개 사본을 보관합니다. 업로드되거나 백업되지 않으며, 최근 변경에서 모두 지우기를 누르면 삭제됩니다.</string>
+    <string name="viewer_label">Mr File Fixit 뷰어</string>
+    <string name="settings_open_with_section">파일 열기</string>
+    <string name="settings_default_viewer_title">기본 파일 뷰어로 설정</string>
+    <string name="settings_default_viewer_body">앱 정보가 열립니다. \"기본으로 열기\"를 선택하거나, 다음에 Android가 PDF, 문서, 동영상 또는 노래를 열 앱을 물을 때 \"항상\"을 누르세요.</string>
+    <string name="settings_licences_title">오픈소스 라이선스</string>
+    <string name="settings_licences_body">이 앱에 사용된 소프트웨어와 소스를 받는 곳.</string>
 </resources>

@@ -80,6 +80,7 @@ import com.mrfilefixit.app.settings.PrivacyPolicyScreen
 import com.mrfilefixit.app.settings.SettingsScreen
 import com.mrfilefixit.app.support.SponsorScreen
 import com.mrfilefixit.app.support.SupportScreen
+import com.mrfilefixit.app.viewer.OpenRequest
 import com.mrfilefixit.app.walkthrough.WalkthroughScreen
 import com.mrfilefixit.core.domain.recent.RecentFeature
 import com.mrfilefixit.core.ui.components.bounceOnChange
@@ -179,8 +180,19 @@ fun MffApp(
     onWalkthroughDone: () -> Unit,
     ratingPromptDue: Boolean,
     onRatingAnswered: (openedStore: Boolean) -> Unit,
+    openRequest: OpenRequest? = null,
+    onOpenRequestHandled: () -> Unit = {},
 ) {
     val navController = rememberNavController()
+    // A file handed over by the viewer opens in its tool on top of the tabs; Back returns to the tabs.
+    LaunchedEffect(openRequest) {
+        val request = openRequest ?: return@LaunchedEffect
+        when (request.tool) {
+            OpenRequest.Tool.IMAGE -> navController.navigate(ImageRoute(uris = listOf(request.uri)))
+            OpenRequest.Tool.PDF -> navController.navigate(PdfRoute(uris = listOf(request.uri)))
+        }
+        onOpenRequestHandled()
+    }
     val pagerState = rememberPagerState { TopLevelDestination.entries.size }
     val scope = rememberCoroutineScope()
     var replay by rememberSaveable { mutableStateOf(false) }

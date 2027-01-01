@@ -11,12 +11,12 @@ import com.mrfilefixit.core.domain.result.success
  * stopped: every entry is checked against its declared size while it is copied, not only before.
  */
 data class ArchiveLimits(
-    val maxArchiveBytes: Long = 4L * GIB,
+    val maxArchiveBytes: Long = MAX_ARCHIVE_GIB * GIB,
     val maxEntries: Int = 20_000,
-    val maxExtractedBytes: Long = 8L * GIB,
+    val maxExtractedBytes: Long = MAX_EXTRACTED_GIB * GIB,
     /** An entry that expands more than this many times its compressed size and past [ratioFloorBytes] is refused. */
     val maxCompressionRatio: Long = 1_000,
-    val ratioFloorBytes: Long = 64L * MIB,
+    val ratioFloorBytes: Long = RATIO_FLOOR_MIB * MIB,
     val maxFilesToAdd: Int = 500,
 ) {
     fun checkArchiveSize(bytes: Long?): AppResult<Unit> = if (bytes != null && bytes > maxArchiveBytes) {
@@ -41,6 +41,9 @@ data class ArchiveLimits(
     }
 
     companion object {
+        private const val MAX_ARCHIVE_GIB = 4L
+        private const val MAX_EXTRACTED_GIB = 8L
+        private const val RATIO_FLOOR_MIB = 64L
         private const val MIB = 1024L * 1024L
         private const val GIB = 1024L * MIB
         val DEFAULT = ArchiveLimits()

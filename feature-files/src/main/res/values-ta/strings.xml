@@ -52,4 +52,16 @@
     <string name="zip_password_title">கடவுச்சொல் தேவை</string>
     <string name="zip_password_body">இந்த ZIP பாதுகாக்கப்பட்டது. பிரித்தெடுக்க அதன் கடவுச்சொல்லை உள்ளிடவும்.</string>
     <string name="zip_password_wrong">அந்தக் கடவுச்சொல் சரியில்லை. மீண்டும் முயலவும்.</string>
+    <string name="viewer_title">கோப்பு காட்டி</string>
+    <string name="viewer_page">பக்கம் %1$d / %2$d</string>
+    <string name="viewer_go_to_page">பக்கத்திற்குச் செல்</string>
+    <string name="viewer_page_number">பக்கம் (1 முதல் %1$d)</string>
+    <string name="viewer_go">செல்</string>
+    <string name="viewer_night">இரவு வாசிப்பு</string>
+    <string name="viewer_day">பகல் வாசிப்பு</string>
+    <string name="viewer_edit_image">திருத்து, சுழற்று, கண்ணாடி அல்லது சுருக்கு</string>
+    <string name="viewer_pdf_tools">PDF கருவிகளில் திற</string>
+    <string name="viewer_preparing">ஆவணம் உங்கள் ஃபோனிலேயே பார்வைக்குத் தயாராகிறது</string>
+    <string name="viewer_converted_note">பக்கங்களாகக் காட்டப்படுகிறது. சிக்கலான அமைப்புகள் Office-ஐ விட எளிமையாகத் தோன்றலாம்.</string>
+    <string name="viewer_text_truncated">முதல் 2 MB மட்டுமே காட்டப்படுகிறது.</string>
 </resources>

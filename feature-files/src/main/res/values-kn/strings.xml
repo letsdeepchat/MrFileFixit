@@ -52,4 +52,16 @@
     <string name="zip_password_title">ಪಾಸ್‌ವರ್ಡ್ ಅಗತ್ಯವಿದೆ</string>
     <string name="zip_password_body">ಈ ZIP ರಕ್ಷಿತವಾಗಿದೆ. ಹೊರತೆಗೆಯಲು ಅದರ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.</string>
     <string name="zip_password_wrong">ಆ ಪಾಸ್‌ವರ್ಡ್ ಸರಿಯಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="viewer_title">ಫೈಲ್ ವೀಕ್ಷಕ</string>
+    <string name="viewer_page">ಪುಟ %1$d / %2$d</string>
+    <string name="viewer_go_to_page">ಪುಟಕ್ಕೆ ಹೋಗಿ</string>
+    <string name="viewer_page_number">ಪುಟ (1 ರಿಂದ %1$d)</string>
+    <string name="viewer_go">ಹೋಗಿ</string>
+    <string name="viewer_night">ರಾತ್ರಿ ಓದು</string>
+    <string name="viewer_day">ಹಗಲು ಓದು</string>
+    <string name="viewer_edit_image">ಸಂಪಾದಿಸಿ, ತಿರುಗಿಸಿ, ಮಿರರ್ ಅಥವಾ ಸಂಕುಚಿಸಿ</string>
+    <string name="viewer_pdf_tools">PDF ಪರಿಕರಗಳಲ್ಲಿ ತೆರೆಯಿರಿ</string>
+    <string name="viewer_preparing">ದಾಖಲೆಯನ್ನು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ವೀಕ್ಷಣೆಗೆ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="viewer_converted_note">ಪುಟಗಳಾಗಿ ತೋರಿಸಲಾಗಿದೆ. ಸಂಕೀರ್ಣ ವಿನ್ಯಾಸಗಳು Office ಗಿಂತ ಸರಳವಾಗಿ ಕಾಣಬಹುದು.</string>
+    <string name="viewer_text_truncated">ಮೊದಲ 2 MB ಮಾತ್ರ ತೋರಿಸಲಾಗಿದೆ.</string>
 </resources>

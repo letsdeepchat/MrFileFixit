@@ -47,4 +47,16 @@
     <string name="zip_password_title">需要密码</string>
     <string name="zip_password_body">此 ZIP 受保护。请输入密码以解压。</string>
     <string name="zip_password_wrong">密码不正确，请重试。</string>
+    <string name="viewer_title">文件查看器</string>
+    <string name="viewer_page">第 %1$d 页，共 %2$d 页</string>
+    <string name="viewer_go_to_page">跳转到页面</string>
+    <string name="viewer_page_number">页码（1 到 %1$d）</string>
+    <string name="viewer_go">跳转</string>
+    <string name="viewer_night">夜间阅读</string>
+    <string name="viewer_day">日间阅读</string>
+    <string name="viewer_edit_image">编辑、旋转、镜像或压缩</string>
+    <string name="viewer_pdf_tools">在 PDF 工具中打开</string>
+    <string name="viewer_preparing">正在手机上准备文档以便查看</string>
+    <string name="viewer_converted_note">以页面形式显示。复杂版式可能比 Office 中简单。</string>
+    <string name="viewer_text_truncated">仅显示前 2 MB。</string>
 </resources>

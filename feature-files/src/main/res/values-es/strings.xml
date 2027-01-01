@@ -57,4 +57,16 @@
     <string name="zip_password_title">Se necesita contraseña</string>
     <string name="zip_password_body">Este ZIP está protegido. Escribe su contraseña para extraerlo.</string>
     <string name="zip_password_wrong">Esa contraseña no es correcta. Inténtalo de nuevo.</string>
+    <string name="viewer_title">Visor de archivos</string>
+    <string name="viewer_page">Página %1$d de %2$d</string>
+    <string name="viewer_go_to_page">Ir a la página</string>
+    <string name="viewer_page_number">Página (1 a %1$d)</string>
+    <string name="viewer_go">Ir</string>
+    <string name="viewer_night">Lectura nocturna</string>
+    <string name="viewer_day">Lectura diurna</string>
+    <string name="viewer_edit_image">Editar, girar, reflejar o comprimir</string>
+    <string name="viewer_pdf_tools">Abrir en herramientas PDF</string>
+    <string name="viewer_preparing">Preparando el documento para verlo, en tu teléfono</string>
+    <string name="viewer_converted_note">Se muestra como páginas. Los diseños complejos pueden verse más simples que en Office.</string>
+    <string name="viewer_text_truncated">Solo se muestran los primeros 2 MB.</string>
 </resources>

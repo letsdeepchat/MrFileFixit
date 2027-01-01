@@ -80,7 +80,7 @@ jobs:
         run: |
           pip install --quiet pyelftools==0.31
           python3 .github/scripts/check_16kb.py app/build/outputs/apk/release/app-release.apk
-      - name: Merged manifests have no network, write/all-files storage, foreground services or ads
+      - name: Merged manifests have no network, write/all-files storage, ads, or foreground services beyond media playback
         run: |
           manifests=$(find app/build/intermediates/merged_manifest -name AndroidManifest.xml)
           test -n "$manifests"
@@ -101,9 +101,18 @@ jobs:
               echo "INTERNET permission found in merged manifest" >&2
               exit 1
             fi
-            # No foreground services: Play asks for a video justifying each foreground service type.
-            if grep -E 'FOREGROUND_SERVICE|foregroundServiceType|POST_NOTIFICATIONS' "$manifest"; then
-              echo "Foreground service or notification permission found in merged manifest" >&2
+            # One foreground service type only: mediaPlayback, for music playing in the background (declared in Play
+            # Console with a video). Any other type, or the notification permission, fails the build.
+            if grep -E 'FOREGROUND_SERVICE_[A-Z_]+' -o "$manifest" | grep -v -x 'FOREGROUND_SERVICE_MEDIA_PLAYBACK'; then
+              echo "Foreground service type other than media playback found in merged manifest" >&2
+              exit 1
+            fi
+            if grep -E 'foregroundServiceType="[^"]*"' -o "$manifest" | grep -v -x 'foregroundServiceType="mediaPlayback"'; then
+              echo "Service with a foreground type other than mediaPlayback found in merged manifest" >&2
+              exit 1
+            fi
+            if grep -E 'POST_NOTIFICATIONS' "$manifest"; then
+              echo "Notification permission found in merged manifest" >&2
               exit 1
             fi
             grep -q 'android:allowBackup="false"' "$manifest"

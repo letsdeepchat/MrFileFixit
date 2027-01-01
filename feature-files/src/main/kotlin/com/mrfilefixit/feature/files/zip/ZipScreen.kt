@@ -67,7 +67,8 @@ import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.MffTheme
 import com.mrfilefixit.feature.files.R
 
-/** Everything the ZIP screen can ask its view model or the route to do. */
+/** Everything the ZIP screen can ask its view model or the route to do: one callback per user intent. */
+@Suppress("LongParameterList")
 class ZipActions(
     val onBack: () -> Unit,
     val onMode: (ZipMode) -> Unit,

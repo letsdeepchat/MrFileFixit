@@ -52,4 +52,16 @@
     <string name="zip_password_title">పాస్‌వర్డ్ అవసరం</string>
     <string name="zip_password_body">ఈ ZIP రక్షించబడింది. వెలికితీయడానికి దాని పాస్‌వర్డ్ నమోదు చేయండి.</string>
     <string name="zip_password_wrong">ఆ పాస్‌వర్డ్ సరైనది కాదు. మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="viewer_title">ఫైల్ వ్యూయర్</string>
+    <string name="viewer_page">పేజీ %1$d / %2$d</string>
+    <string name="viewer_go_to_page">పేజీకి వెళ్ళు</string>
+    <string name="viewer_page_number">పేజీ (1 నుండి %1$d)</string>
+    <string name="viewer_go">వెళ్ళు</string>
+    <string name="viewer_night">రాత్రి పఠనం</string>
+    <string name="viewer_day">పగటి పఠనం</string>
+    <string name="viewer_edit_image">సవరించు, తిప్పు, మిర్రర్ లేదా కంప్రెస్ చేయి</string>
+    <string name="viewer_pdf_tools">PDF టూల్స్‌లో తెరవండి</string>
+    <string name="viewer_preparing">పత్రం మీ ఫోన్‌లోనే చూడటానికి సిద్ధమవుతోంది</string>
+    <string name="viewer_converted_note">పేజీలుగా చూపబడింది. సంక్లిష్ట లేఅవుట్‌లు Office కంటే సరళంగా కనిపించవచ్చు.</string>
+    <string name="viewer_text_truncated">మొదటి 2 MB మాత్రమే చూపబడింది.</string>
 </resources>

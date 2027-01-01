@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_label">مشغّل Mr File Fixit</string>
+    <string name="player_music_title">الموسيقى</string>
+    <string name="player_play">تشغيل</string>
+    <string name="player_pause">إيقاف مؤقت</string>
+    <string name="player_back_10">رجوع 10 ثوانٍ</string>
+    <string name="player_forward_10">تقديم 10 ثوانٍ</string>
+    <string name="player_previous">السابق</string>
+    <string name="player_next">التالي</string>
+    <string name="player_back">رجوع</string>
+    <string name="player_lock">قفل الشاشة</string>
+    <string name="player_unlock">إلغاء قفل الشاشة</string>
+    <string name="player_audio_track">المسار الصوتي</string>
+    <string name="player_subtitles">الترجمة</string>
+    <string name="player_subtitles_off">إيقاف</string>
+    <string name="player_track_unknown">مسار</string>
+    <string name="player_no_tracks">لا يحتوي هذا الملف على مسارات أخرى.</string>
+    <string name="player_speed">سرعة التشغيل</string>
+    <string name="player_speed_value">السرعة %1$s</string>
+    <string name="player_aspect_fit">ملاءمة الشاشة</string>
+    <string name="player_aspect_fill">تمديد للملء</string>
+    <string name="player_aspect_crop">تكبير واقتصاص</string>
+    <string name="player_rotate_auto">التدوير: تلقائي</string>
+    <string name="player_rotate_landscape">التدوير: أفقي</string>
+    <string name="player_rotate_portrait">التدوير: عمودي</string>
+    <string name="player_close">إغلاق</string>
+    <string name="player_error_codec">لا يستطيع هذا الهاتف فك ترميز صيغة الفيديو أو الصوت في هذا الملف.</string>
+    <string name="player_error_damaged">يبدو أن هذا الملف تالف أو غير مكتمل.</string>
+    <string name="player_error_access">تعذّر فتح الملف. افتحه مجددًا من التطبيق الذي شاركه.</string>
+    <string name="player_error_generic">توقف التشغيل بسبب مشكلة في هذا الملف.</string>
+    <string name="player_add_songs">إضافة أغانٍ</string>
+    <string name="player_unknown_title">عنوان غير معروف</string>
+    <string name="player_shuffle_on">التشغيل العشوائي مفعّل</string>
+    <string name="player_shuffle_off">التشغيل العشوائي متوقف</string>
+    <string name="player_repeat_off">التكرار متوقف</string>
+    <string name="player_repeat_all">تكرار الكل</string>
+    <string name="player_repeat_one">تكرار هذه الأغنية</string>
+    <string name="player_background_note">تستمر الموسيقى مع إطفاء الشاشة. تحكّم بها من الإشعار أو شاشة القفل.</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_label">Mr File Fixit प्लेयर</string>
+    <string name="player_music_title">संगीत</string>
+    <string name="player_play">चलाएँ</string>
+    <string name="player_pause">रोकें</string>
+    <string name="player_back_10">10 सेकंड पीछे</string>
+    <string name="player_forward_10">10 सेकंड आगे</string>
+    <string name="player_previous">पिछला</string>
+    <string name="player_next">अगला</string>
+    <string name="player_back">वापस</string>
+    <string name="player_lock">स्क्रीन लॉक करें</string>
+    <string name="player_unlock">स्क्रीन अनलॉक करें</string>
+    <string name="player_audio_track">ऑडियो ट्रैक</string>
+    <string name="player_subtitles">सबटाइटल</string>
+    <string name="player_subtitles_off">बंद</string>
+    <string name="player_track_unknown">ट्रैक</string>
+    <string name="player_no_tracks">इस फ़ाइल में कोई और ट्रैक नहीं है।</string>
+    <string name="player_speed">प्लेबैक स्पीड</string>
+    <string name="player_speed_value">स्पीड %1$s</string>
+    <string name="player_aspect_fit">स्क्रीन में फ़िट</string>
+    <string name="player_aspect_fill">फैलाकर भरें</string>
+    <string name="player_aspect_crop">ज़ूम कर क्रॉप करें</string>
+    <string name="player_rotate_auto">रोटेशन: ऑटो</string>
+    <string name="player_rotate_landscape">रोटेशन: लैंडस्केप</string>
+    <string name="player_rotate_portrait">रोटेशन: पोर्ट्रेट</string>
+    <string name="player_close">बंद करें</string>
+    <string name="player_error_codec">यह फ़ोन इस फ़ाइल के वीडियो या ऑडियो फ़ॉर्मेट को नहीं चला सकता।</string>
+    <string name="player_error_damaged">यह फ़ाइल खराब या अधूरी लगती है।</string>
+    <string name="player_error_access">फ़ाइल नहीं खुल सकी। जिस ऐप ने इसे भेजा, वहाँ से इसे फिर खोलें।</string>
+    <string name="player_error_generic">इस फ़ाइल में समस्या के कारण प्लेबैक रुक गया।</string>
+    <string name="player_add_songs">गाने जोड़ें</string>
+    <string name="player_unknown_title">अज्ञात शीर्षक</string>
+    <string name="player_shuffle_on">शफ़ल चालू</string>
+    <string name="player_shuffle_off">शफ़ल बंद</string>
+    <string name="player_repeat_off">दोहराना बंद</string>
+    <string name="player_repeat_all">सभी दोहराएँ</string>
+    <string name="player_repeat_one">यह गाना दोहराएँ</string>
+    <string name="player_background_note">स्क्रीन बंद होने पर भी संगीत चलता रहता है। नोटिफ़िकेशन या लॉक स्क्रीन से नियंत्रित करें।</string>
+</resources>

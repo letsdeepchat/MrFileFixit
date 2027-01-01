@@ -52,4 +52,16 @@
     <string name="zip_password_title">पासवर्ड चाहिए</string>
     <string name="zip_password_body">यह ZIP सुरक्षित है। निकालने के लिए इसका पासवर्ड डालें।</string>
     <string name="zip_password_wrong">यह पासवर्ड सही नहीं है। फिर से कोशिश करें।</string>
+    <string name="viewer_title">फ़ाइल व्यूअर</string>
+    <string name="viewer_page">पेज %1$d / %2$d</string>
+    <string name="viewer_go_to_page">पेज पर जाएँ</string>
+    <string name="viewer_page_number">पेज (1 से %1$d)</string>
+    <string name="viewer_go">जाएँ</string>
+    <string name="viewer_night">रात में पढ़ना</string>
+    <string name="viewer_day">दिन में पढ़ना</string>
+    <string name="viewer_edit_image">एडिट, घुमाएँ, मिरर या कम्प्रेस करें</string>
+    <string name="viewer_pdf_tools">PDF टूल में खोलें</string>
+    <string name="viewer_preparing">दस्तावेज़ आपके फ़ोन पर देखने के लिए तैयार हो रहा है</string>
+    <string name="viewer_converted_note">पेज के रूप में दिखाया गया। जटिल लेआउट Office से सरल दिख सकते हैं।</string>
+    <string name="viewer_text_truncated">केवल पहले 2 MB दिखाए गए हैं।</string>
 </resources>

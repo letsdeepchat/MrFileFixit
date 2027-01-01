@@ -205,4 +205,10 @@
     <string name="faq_privacy_a">تتم معالجة ملفاتك على هاتفك ولا تُرفع أبدًا. لا يملك التطبيق إذن الإنترنت، لذا يمنعه Android نفسه من إرسال أي شيء. تحتفظ التغييرات الأخيرة بنسخ خاصة من آخر الملفات التي حفظتها أو شاركتها داخل التطبيق فقط، ويمكنك مسحها في أي وقت. لا تمنح الرعاية أو الدعم أبدًا وصولًا إلى مستنداتك أو مسوحاتك أو صورك أو ملفات PDF أو بياناتك الشخصية، ولا تغيّر هذه الضمانات لأي أحد.</string>
     <string name="privacy_recent_title">تبقى التغييرات الأخيرة على هاتفك</string>
     <string name="privacy_recent_body">يحتفظ التطبيق بنسخة خاصة من آخر %1$d ملفًا حفظتها أو شاركتها لتتمكن من فتحها مجددًا. لا تُرفع ولا يُنسخ احتياطيًا أبدًا، ويحذفها زر مسح الكل في التغييرات الأخيرة.</string>
+    <string name="viewer_label">عارض Mr File Fixit</string>
+    <string name="settings_open_with_section">فتح الملفات</string>
+    <string name="settings_default_viewer_title">التعيين كعارض الملفات الافتراضي</string>
+    <string name="settings_default_viewer_body">يفتح معلومات التطبيق. اختر \"الفتح تلقائيًا\"، أو انقر \"دائمًا\" في المرة القادمة التي يسألك فيها Android عن التطبيق الذي يفتح ملف PDF أو مستندًا أو فيديو أو أغنية.</string>
+    <string name="settings_licences_title">تراخيص المصادر المفتوحة</string>
+    <string name="settings_licences_body">البرامج التي بُني بها هذا التطبيق ومكان الحصول على مصدرها.</string>
 </resources>

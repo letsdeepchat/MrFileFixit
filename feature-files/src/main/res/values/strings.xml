@@ -52,4 +52,16 @@
     <string name="zip_password_title">Password needed</string>
     <string name="zip_password_body">This ZIP is protected. Enter its password to extract.</string>
     <string name="zip_password_wrong">That password is not correct. Try again.</string>
+    <string name="viewer_title">File viewer</string>
+    <string name="viewer_page">Page %1$d of %2$d</string>
+    <string name="viewer_go_to_page">Go to page</string>
+    <string name="viewer_page_number">Page (1 to %1$d)</string>
+    <string name="viewer_go">Go</string>
+    <string name="viewer_night">Night reading</string>
+    <string name="viewer_day">Day reading</string>
+    <string name="viewer_edit_image">Edit, rotate, mirror or compress</string>
+    <string name="viewer_pdf_tools">Open in PDF tools</string>
+    <string name="viewer_preparing">Preparing the document for viewing, on your phone</string>
+    <string name="viewer_converted_note">Shown as pages. Complex layouts may look simpler than in Office.</string>
+    <string name="viewer_text_truncated">Only the first 2 MB is shown.</string>
 </resources>
