@@ -5,12 +5,12 @@ out="$1"
 mkdir -p "$out/media" "$out/docs"
 m="$out/media"
 ff() { ffmpeg -hide_banner -loglevel error -y "$@"; }
-V="-f lavfi -i testsrc2=size=1280x720:rate=30 -t 20"
-A="-f lavfi -i sine=frequency=440:sample_rate=48000 -t 20"
-A2="-f lavfi -i sine=frequency=660:sample_rate=48000 -t 20"
+V="-f lavfi -i testsrc2=size=1280x720:rate=30:duration=15"
+A="-f lavfi -i sine=frequency=440:sample_rate=48000:duration=15"
+A2="-f lavfi -i sine=frequency=660:sample_rate=48000:duration=15"
 printf '1\n00:00:01,000 --> 00:00:08,000\nHello subtitle one\n' > /tmp/s.srt
 ff $V $A -c:v libx264 -pix_fmt yuv420p -c:a aac -metadata title="H264 AAC test" "$m/v01_h264_aac.mp4"
-ff $V $A $A2 -i /tmp/s.srt -map 0:v -map 1:a -map 2:a -map 3:s -c:v libx265 -pix_fmt yuv420p -c:a:0 ac3 -c:a:1 eac3 -c:s srt \
+ff $V $A $A2 -i /tmp/s.srt -map 0:v -map 1:a -map 2:a -map 3:s -c:v libx265 -preset ultrafast -x265-params log-level=error -pix_fmt yuv420p -c:a:0 ac3 -c:a:1 eac3 -c:s srt \
   -metadata:s:a:0 language=eng -metadata:s:a:1 language=hin "$m/v02_hevc_ac3_eac3_sub.mkv"
 ff $V $A -c:v libvpx-vp9 -b:v 1M -deadline realtime -cpu-used 8 -c:a libopus "$m/v03_vp9_opus.webm"
 ff $V $A -map 0:v -map 1:a -c:v libx264 -pix_fmt yuv420p -c:a dca -strict -2 "$m/v04_h264_dts.mkv"
