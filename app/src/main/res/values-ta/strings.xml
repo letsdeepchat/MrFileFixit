@@ -148,6 +148,10 @@
     <!-- More tab -->
     <string name="more_title">மேலும்</string>
     <string name="more_tools">கருவிகள்</string>
+    <string name="more_player_title">வீடியோ மற்றும் இசை பிளேயர்</string>
+    <string name="more_player_body">சைகைகள், வேகம், பின்னணி இசையுடன் வீடியோக்களையும் பாடல்களையும் ஆஃப்லைனில் இயக்கவும்</string>
+    <string name="more_viewer_title">கோப்பு பார்வையாளர்</string>
+    <string name="more_viewer_body">PDF, Word, PowerPoint, Excel, உரை, படம் அல்லது ZIP கோப்பைத் திறக்கவும்</string>
     <string name="more_files">உங்கள் கோப்புகள்</string>
     <string name="more_support_help">ஆதரவு மற்றும் உதவி</string>
     <string name="more_recent_body">சமீபத்தில் நீங்கள் சேமித்த அல்லது பகிர்ந்த அனைத்தும்</string>

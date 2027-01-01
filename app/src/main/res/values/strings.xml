@@ -172,6 +172,10 @@
     <!-- More tab -->
     <string name="more_title">More</string>
     <string name="more_tools">Tools</string>
+    <string name="more_player_title">Video &amp; music player</string>
+    <string name="more_player_body">Play videos and songs offline, with gestures, speed and background music</string>
+    <string name="more_viewer_title">File viewer</string>
+    <string name="more_viewer_body">Open a PDF, Word, PowerPoint, Excel, text, image or ZIP file</string>
     <string name="more_files">Your files</string>
     <string name="more_support_help">Support and help</string>
     <string name="more_recent_body">Everything you saved or shared lately</string>
