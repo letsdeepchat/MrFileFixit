@@ -10,7 +10,17 @@ mkdir -p "$out"; : > "$out/results.txt"
 n=0
 
 log() { echo "$*" | tee -a "$out/results.txt"; }
-dump() { adb shell rm -f /sdcard/ui.xml; adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2> /dev/null; }
+raw_dump() { adb shell rm -f /sdcard/ui.xml; adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2> /dev/null; }
+# A slow emulator shows "<app> isn't responding" for the launcher or System UI; press Wait and read the screen again.
+dump() {
+  raw_dump
+  for _ in 1 2 3; do
+    grep -q "isn.t responding" /tmp/ui.xml 2> /dev/null || return 0
+    local xy; xy=$(python3 -I "$here/find.py" /tmp/ui.xml text '^Wait$') && adb shell input tap $xy
+    echo "  (dismissed a system 'isn't responding' dialog)" >> "$out/results.txt"
+    sleep 2; raw_dump
+  done
+}
 shot() {
   n=$((n + 1)); local name; name=$(printf '%03d_%s' "$n" "$1")
   adb exec-out screencap -p > "$out/$name.png" 2> /dev/null; dump; cp /tmp/ui.xml "$out/$name.xml" 2> /dev/null
@@ -75,6 +85,9 @@ X() { echo $(($1 * W / 100)); }
 Y() { echo $(($1 * H / 100)); }
 log "=== Mr File Fixit emulator session  (1.4.1 branch merged: ${MERGED_141:-unknown}, screen ${W}x${H})"
 adb shell getprop ro.build.version.release | sed 's/^/Android /' | tee -a "$out/results.txt"
+adb shell settings put global hide_error_dialogs 1
+for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $a 0; done
+sleep 30; dump
 adb install -r "$apk" > /dev/null && log "PASS install" || log "FAIL install"
 adb shell dumpsys package "$pkg" | grep -m2 -E 'versionName|versionCode' | tee -a "$out/results.txt"
 adb push "$files/media" /sdcard/Download/ > /dev/null
@@ -84,6 +97,7 @@ sleep 5
 adb logcat -c
 
 # 1. Launch screen (1.4.1 splash logo)
+dump
 adb shell am start -n "$main" > /dev/null
 sleep 0.4; adb exec-out screencap -p > "$out/000_splash_a.png"
 sleep 0.6; adb exec-out screencap -p > "$out/000_splash_b.png"
