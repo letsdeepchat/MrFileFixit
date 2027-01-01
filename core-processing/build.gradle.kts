@@ -29,6 +29,9 @@ dependencies {
     implementation(libs.mlkit.text.recognition.japanese)
     implementation(libs.mlkit.text.recognition.korean)
     implementation(libs.litert)
+    // ZIP tools: zip4j for archives (also AES passwords), DocumentFile to extract into the folder the user picked.
+    implementation(libs.zip4j)
+    implementation(libs.androidx.documentfile)
 
     // Instrumented tests for the engines that need real Android graphics (PDF compression).
     androidTestImplementation(libs.androidx.test.ext.junit)

@@ -11,6 +11,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.DocumentScanner
+import androidx.compose.material.icons.filled.FolderZip
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Image
@@ -89,6 +90,9 @@ import com.mrfilefixit.core.ui.navigation.SwipeableTabs
 import com.mrfilefixit.core.ui.share.findActivity
 import com.mrfilefixit.core.ui.theme.LocalBrandColors
 import com.mrfilefixit.feature.exam.ui.ExamListDetail
+import com.mrfilefixit.feature.files.R as FilesR
+import com.mrfilefixit.feature.files.zip.ZipRoute
+import com.mrfilefixit.feature.files.zip.zipScreen
 import com.mrfilefixit.feature.image.ui.ImageRoute
 import com.mrfilefixit.feature.image.ui.ImageTab
 import com.mrfilefixit.feature.image.ui.imageScreen
@@ -162,6 +166,7 @@ enum class TopLevelDestination(
 enum class MoreTool(val icon: ImageVector, @StringRes val label: Int) {
     RESUME(Icons.Filled.Description, R.string.nav_resume),
     EXAM(Icons.Filled.Badge, R.string.nav_exam),
+    ZIP(Icons.Filled.FolderZip, FilesR.string.zip_title),
 }
 
 /**
@@ -335,6 +340,7 @@ private fun AppShell(
                 imageScreen(onOpenOcr = { navController.openOcr() }, onExit = { navController.popBackStack() })
                 pdfScreen(onOpenOcr = { navController.openOcr() }, onExit = { navController.popBackStack() })
                 ocrScreen(onBack = { navController.popBackStack() })
+                zipScreen(onBack = { navController.popBackStack() })
                 composable<SettingsRoute> {
                     SettingsScreen(
                         onBack = { navController.popBackStack() },
@@ -507,6 +513,7 @@ private val moreRoutes = listOf(
     HelpRoute::class,
     RecentHistoryRoute::class,
     RecentFileRoute::class,
+    ZipRoute::class,
 )
 
 /** The tool on screen, so files saved or shared from it are tagged in Recent Changes. Null outside the tools. */
@@ -545,6 +552,7 @@ private fun NavHostController.openMoreTool(tool: MoreTool) {
     when (tool) {
         MoreTool.RESUME -> navigate(ResumeHubRoute) { launchSingleTop = true }
         MoreTool.EXAM -> navigate(ExamsRoute) { launchSingleTop = true }
+        MoreTool.ZIP -> navigate(ZipRoute()) { launchSingleTop = true }
     }
 }
 

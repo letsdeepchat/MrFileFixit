@@ -39,6 +39,13 @@ litert = "1.4.2"
 pdfbox-android = "2.0.27.0"
 # pdfbox-android brings Bouncy Castle 1.72 (CVE-2023-33201, CVE-2024-29857, CVE-2024-30171, CVE-2024-30172); pinned up.
 bouncycastle = "1.87"
+# Media player: AndroidX Media3 (ExoPlayer). core-media's FFmpeg extension is built for this exact version.
+media3 = "1.11.2"
+# Only for the @MonotonicNonNull annotations in Media3's FFmpeg extension sources; compile only, never shipped.
+checker-qual = "3.55.1"
+androidx-annotation = "1.9.1"
+# ZIP tools: create, list and extract archives, including AES and ZipCrypto passwords. Pure Java, about 200 KB.
+zip4j = "2.12.0"
 # Logging
 timber = "5.0.1"
 # Testing
@@ -113,6 +120,17 @@ pdfbox-android = { module = "com.tom-roush:pdfbox-android", version.ref = "pdfbo
 bouncycastle-bcprov = { module = "org.bouncycastle:bcprov-jdk15to18", version.ref = "bouncycastle" }
 bouncycastle-bcpkix = { module = "org.bouncycastle:bcpkix-jdk15to18", version.ref = "bouncycastle" }
 bouncycastle-bcutil = { module = "org.bouncycastle:bcutil-jdk15to18", version.ref = "bouncycastle" }
+
+# Media player
+androidx-media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
+androidx-media3-decoder = { module = "androidx.media3:media3-decoder", version.ref = "media3" }
+androidx-media3-session = { module = "androidx.media3:media3-session", version.ref = "media3" }
+androidx-media3-ui-compose = { module = "androidx.media3:media3-ui-compose", version.ref = "media3" }
+androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "androidx-annotation" }
+checker-qual = { module = "org.checkerframework:checker-qual", version.ref = "checker-qual" }
+
+# ZIP tools
+zip4j = { module = "net.lingala.zip4j:zip4j", version.ref = "zip4j" }
 
 # Logging
 timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }

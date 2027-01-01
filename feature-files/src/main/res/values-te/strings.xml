@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zip_title">ZIP టూల్స్</string>
+    <string name="zip_body">ఏ ఫైల్‌ల నుండైనా ZIP చేయండి, లేదా ఒకటి తెరిచి వెలికితీయండి</string>
+    <string name="zip_create">ZIP సృష్టించు</string>
+    <string name="zip_extract">వెలికితీయి</string>
+    <string name="zip_pick_files">ZIP చేయడానికి ఫైల్‌లను ఎంచుకోండి</string>
+    <string name="zip_pick_files_body">ఫోటోలు, PDFలు, పత్రాలు, సంగీతం, వీడియోలు లేదా ఏ మిశ్రమమైనా</string>
+    <plurals name="zip_files_count">
+        <item quantity="one">%1$d ఫైల్ · %2$s</item>
+        <item quantity="other">%1$d ఫైల్‌లు · %2$s</item>
+    </plurals>
+    <string name="zip_add_more">మరిన్ని జోడించు</string>
+    <string name="zip_remove_file">%1$s తీసివేయి</string>
+    <string name="zip_name">ఆర్కైవ్ పేరు</string>
+    <string name="zip_compression">కంప్రెషన్</string>
+    <string name="zip_compression_note">ఫోటోలు, వీడియోలు, సంగీతం ఇప్పటికే కంప్రెస్ అయి ఉంటాయి, కాబట్టి ఉత్తమం ఎక్కువగా పత్రాలు, టెక్స్ట్‌కు సహాయపడుతుంది.</string>
+    <string name="zip_level_store">ఏదీ లేదు</string>
+    <string name="zip_level_fast">వేగం</string>
+    <string name="zip_level_normal">సాధారణం</string>
+    <string name="zip_level_max">ఉత్తమం</string>
+    <string name="zip_protect">పాస్‌వర్డ్‌తో రక్షించండి</string>
+    <string name="zip_protect_body">AES-256. పాస్‌వర్డ్ ఎక్కడా సేవ్ కాదు, కాబట్టి దాన్ని జాగ్రత్తగా ఉంచుకోండి.</string>
+    <string name="zip_password">పాస్‌వర్డ్</string>
+    <string name="zip_created">%1$s · %2$s సిద్ధంగా ఉంది</string>
+    <string name="zip_start_over">మళ్ళీ ప్రారంభించు</string>
+    <string name="zip_create_action">ZIP సృష్టించు</string>
+    <string name="zip_open">ZIP ఫైల్ తెరవండి</string>
+    <string name="zip_open_another">మరొక ZIP తెరవండి</string>
+    <string name="zip_open_body">వెలికితీసే ముందు లోపల ఏముందో, పరిమాణాలతో చూడండి</string>
+    <string name="zip_encrypted_note">పాస్‌వర్డ్‌తో రక్షించబడింది. వెలికితీసేటప్పుడు పాస్‌వర్డ్ అడుగుతాం.</string>
+    <string name="zip_empty">ఈ ZIPలో ఫైల్‌లు లేవు.</string>
+    <string name="zip_select_all">అన్నీ ఎంచుకో</string>
+    <plurals name="zip_extracted">
+        <item quantity="one">%1$d ఫైల్ కొత్త ఫోల్డర్‌లోకి వెలికితీయబడింది.</item>
+        <item quantity="other">%1$d ఫైల్‌లు కొత్త ఫోల్డర్‌లోకి వెలికితీయబడ్డాయి.</item>
+    </plurals>
+    <plurals name="zip_renamed">
+        <item quantity="one">పేరు ఇప్పటికే ఉన్నందున %1$d ఫైల్‌కు కొత్త పేరు ఇవ్వబడింది.</item>
+        <item quantity="other">పేర్లు ఇప్పటికే ఉన్నందున %1$d ఫైల్‌లకు కొత్త పేర్లు ఇవ్వబడ్డాయి.</item>
+    </plurals>
+    <plurals name="zip_skipped">
+        <item quantity="one">సురక్షితం కాని మార్గం వల్ల %1$d ఎంట్రీ దాటవేయబడింది.</item>
+        <item quantity="other">సురక్షితం కాని మార్గాల వల్ల %1$d ఎంట్రీలు దాటవేయబడ్డాయి.</item>
+    </plurals>
+    <string name="zip_done">పూర్తయింది</string>
+    <string name="zip_extract_all">అన్నీ వెలికితీయి</string>
+    <plurals name="zip_extract_selected">
+        <item quantity="one">%1$d ఫైల్ వెలికితీయి</item>
+        <item quantity="other">%1$d ఫైల్‌లు వెలికితీయి</item>
+    </plurals>
+    <string name="zip_password_title">పాస్‌వర్డ్ అవసరం</string>
+    <string name="zip_password_body">ఈ ZIP రక్షించబడింది. వెలికితీయడానికి దాని పాస్‌వర్డ్ నమోదు చేయండి.</string>
+    <string name="zip_password_wrong">ఆ పాస్‌వర్డ్ సరైనది కాదు. మళ్ళీ ప్రయత్నించండి.</string>
+</resources>

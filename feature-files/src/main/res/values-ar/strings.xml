@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zip_title">أدوات ZIP</string>
+    <string name="zip_body">أنشئ ملف ZIP من أي ملفات، أو افتح ملفًا واستخرجه</string>
+    <string name="zip_create">إنشاء ZIP</string>
+    <string name="zip_extract">استخراج</string>
+    <string name="zip_pick_files">اختر ملفات لضغطها</string>
+    <string name="zip_pick_files_body">صور أو ملفات PDF أو مستندات أو موسيقى أو فيديو أو أي مزيج</string>
+    <plurals name="zip_files_count">
+        <item quantity="zero">%1$d ملفات · %2$s</item>
+        <item quantity="one">ملف واحد (%1$d) · %2$s</item>
+        <item quantity="two">%1$d ملفات · %2$s</item>
+        <item quantity="few">%1$d ملفات · %2$s</item>
+        <item quantity="many">%1$d ملفات · %2$s</item>
+        <item quantity="other">%1$d ملفات · %2$s</item>
+    </plurals>
+    <string name="zip_add_more">إضافة المزيد</string>
+    <string name="zip_remove_file">إزالة %1$s</string>
+    <string name="zip_name">اسم الأرشيف</string>
+    <string name="zip_compression">الضغط</string>
+    <string name="zip_compression_note">الصور والفيديو والموسيقى مضغوطة أصلًا، لذا يفيد خيار الأفضل غالبًا المستندات والنصوص.</string>
+    <string name="zip_level_store">بلا</string>
+    <string name="zip_level_fast">سريع</string>
+    <string name="zip_level_normal">عادي</string>
+    <string name="zip_level_max">الأفضل</string>
+    <string name="zip_protect">الحماية بكلمة مرور</string>
+    <string name="zip_protect_body">AES-256. لا تُحفظ كلمة المرور في أي مكان، فاحتفظ بها جيدًا.</string>
+    <string name="zip_password">كلمة المرور</string>
+    <string name="zip_created">%1$s · %2$s جاهز</string>
+    <string name="zip_start_over">البدء من جديد</string>
+    <string name="zip_create_action">إنشاء ZIP</string>
+    <string name="zip_open">فتح ملف ZIP</string>
+    <string name="zip_open_another">فتح ملف ZIP آخر</string>
+    <string name="zip_open_body">شاهد المحتوى وأحجامه قبل الاستخراج</string>
+    <string name="zip_encrypted_note">محمي بكلمة مرور. سنطلبها عند الاستخراج.</string>
+    <string name="zip_empty">لا يحتوي ملف ZIP هذا على ملفات.</string>
+    <string name="zip_select_all">تحديد الكل</string>
+    <plurals name="zip_extracted">
+        <item quantity="zero">تم استخراج %1$d ملفات في مجلد جديد.</item>
+        <item quantity="one">تم استخراج ملف واحد (%1$d) في مجلد جديد.</item>
+        <item quantity="two">تم استخراج %1$d ملفات في مجلد جديد.</item>
+        <item quantity="few">تم استخراج %1$d ملفات في مجلد جديد.</item>
+        <item quantity="many">تم استخراج %1$d ملفات في مجلد جديد.</item>
+        <item quantity="other">تم استخراج %1$d ملفات في مجلد جديد.</item>
+    </plurals>
+    <plurals name="zip_renamed">
+        <item quantity="zero">أُعيدت تسمية %1$d ملفات لأن الأسماء مستخدمة.</item>
+        <item quantity="one">أُعيدت تسمية ملف واحد (%1$d) لأن الاسم مستخدم.</item>
+        <item quantity="two">أُعيدت تسمية %1$d ملفات لأن الأسماء مستخدمة.</item>
+        <item quantity="few">أُعيدت تسمية %1$d ملفات لأن الأسماء مستخدمة.</item>
+        <item quantity="many">أُعيدت تسمية %1$d ملفات لأن الأسماء مستخدمة.</item>
+        <item quantity="other">أُعيدت تسمية %1$d ملفات لأن الأسماء مستخدمة.</item>
+    </plurals>
+    <plurals name="zip_skipped">
+        <item quantity="zero">تم تخطي %1$d عناصر لأن مساراتها غير آمنة.</item>
+        <item quantity="one">تم تخطي عنصر واحد (%1$d) لأن مساره غير آمن.</item>
+        <item quantity="two">تم تخطي %1$d عناصر لأن مساراتها غير آمنة.</item>
+        <item quantity="few">تم تخطي %1$d عناصر لأن مساراتها غير آمنة.</item>
+        <item quantity="many">تم تخطي %1$d عناصر لأن مساراتها غير آمنة.</item>
+        <item quantity="other">تم تخطي %1$d عناصر لأن مساراتها غير آمنة.</item>
+    </plurals>
+    <string name="zip_done">تم</string>
+    <string name="zip_extract_all">استخراج الكل</string>
+    <plurals name="zip_extract_selected">
+        <item quantity="zero">استخراج %1$d ملفات</item>
+        <item quantity="one">استخراج ملف واحد (%1$d)</item>
+        <item quantity="two">استخراج %1$d ملفات</item>
+        <item quantity="few">استخراج %1$d ملفات</item>
+        <item quantity="many">استخراج %1$d ملفات</item>
+        <item quantity="other">استخراج %1$d ملفات</item>
+    </plurals>
+    <string name="zip_password_title">كلمة المرور مطلوبة</string>
+    <string name="zip_password_body">ملف ZIP هذا محمي. أدخل كلمة المرور للاستخراج.</string>
+    <string name="zip_password_wrong">كلمة المرور غير صحيحة. حاول مرة أخرى.</string>
+</resources>

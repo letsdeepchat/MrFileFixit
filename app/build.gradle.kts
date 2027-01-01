@@ -86,6 +86,7 @@ dependencies {
     implementation(projects.featureScan)
     implementation(projects.featureOcr)
     implementation(projects.featureResume)
+    implementation(projects.featureFiles)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

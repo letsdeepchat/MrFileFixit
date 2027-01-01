@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zip_title">ZIP ಪರಿಕರಗಳು</string>
+    <string name="zip_body">ಯಾವುದೇ ಫೈಲ್‌ಗಳಿಂದ ZIP ಮಾಡಿ, ಅಥವಾ ತೆರೆದು ಹೊರತೆಗೆಯಿರಿ</string>
+    <string name="zip_create">ZIP ರಚಿಸಿ</string>
+    <string name="zip_extract">ಹೊರತೆಗೆಯಿರಿ</string>
+    <string name="zip_pick_files">ZIP ಮಾಡಲು ಫೈಲ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="zip_pick_files_body">ಫೋಟೋಗಳು, PDF, ದಾಖಲೆಗಳು, ಸಂಗೀತ, ವೀಡಿಯೊಗಳು ಅಥವಾ ಯಾವುದೇ ಮಿಶ್ರಣ</string>
+    <plurals name="zip_files_count">
+        <item quantity="one">%1$d ಫೈಲ್ · %2$s</item>
+        <item quantity="other">%1$d ಫೈಲ್‌ಗಳು · %2$s</item>
+    </plurals>
+    <string name="zip_add_more">ಇನ್ನಷ್ಟು ಸೇರಿಸಿ</string>
+    <string name="zip_remove_file">%1$s ತೆಗೆದುಹಾಕಿ</string>
+    <string name="zip_name">ಆರ್ಕೈವ್ ಹೆಸರು</string>
+    <string name="zip_compression">ಸಂಕುಚನ</string>
+    <string name="zip_compression_note">ಫೋಟೋ, ವೀಡಿಯೊ ಮತ್ತು ಸಂಗೀತ ಈಗಾಗಲೇ ಸಂಕುಚಿತವಾಗಿವೆ; ಅತ್ಯುತ್ತಮ ಹೆಚ್ಚಾಗಿ ದಾಖಲೆಗಳು ಮತ್ತು ಪಠ್ಯಕ್ಕೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.</string>
+    <string name="zip_level_store">ಇಲ್ಲ</string>
+    <string name="zip_level_fast">ವೇಗ</string>
+    <string name="zip_level_normal">ಸಾಮಾನ್ಯ</string>
+    <string name="zip_level_max">ಅತ್ಯುತ್ತಮ</string>
+    <string name="zip_protect">ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದ ರಕ್ಷಿಸಿ</string>
+    <string name="zip_protect_body">AES-256. ಪಾಸ್‌ವರ್ಡ್ ಎಲ್ಲಿಯೂ ಉಳಿಸಲಾಗುವುದಿಲ್ಲ, ಅದನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಿ.</string>
+    <string name="zip_password">ಪಾಸ್‌ವರ್ಡ್</string>
+    <string name="zip_created">%1$s · %2$s ಸಿದ್ಧವಾಗಿದೆ</string>
+    <string name="zip_start_over">ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="zip_create_action">ZIP ರಚಿಸಿ</string>
+    <string name="zip_open">ZIP ಫೈಲ್ ತೆರೆಯಿರಿ</string>
+    <string name="zip_open_another">ಇನ್ನೊಂದು ZIP ತೆರೆಯಿರಿ</string>
+    <string name="zip_open_body">ಹೊರತೆಗೆಯುವ ಮೊದಲು ಒಳಗೆ ಏನಿದೆ, ಗಾತ್ರದೊಂದಿಗೆ ನೋಡಿ</string>
+    <string name="zip_encrypted_note">ಪಾಸ್‌ವರ್ಡ್ ರಕ್ಷಿತ. ಹೊರತೆಗೆಯುವಾಗ ಪಾಸ್‌ವರ್ಡ್ ಕೇಳಲಾಗುತ್ತದೆ.</string>
+    <string name="zip_empty">ಈ ZIP ನಲ್ಲಿ ಫೈಲ್‌ಗಳಿಲ್ಲ.</string>
+    <string name="zip_select_all">ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ</string>
+    <plurals name="zip_extracted">
+        <item quantity="one">%1$d ಫೈಲ್ ಹೊಸ ಫೋಲ್ಡರ್‌ಗೆ ಹೊರತೆಗೆಯಲಾಗಿದೆ.</item>
+        <item quantity="other">%1$d ಫೈಲ್‌ಗಳನ್ನು ಹೊಸ ಫೋಲ್ಡರ್‌ಗೆ ಹೊರತೆಗೆಯಲಾಗಿದೆ.</item>
+    </plurals>
+    <plurals name="zip_renamed">
+        <item quantity="one">ಹೆಸರು ಈಗಾಗಲೇ ಇದ್ದುದರಿಂದ %1$d ಫೈಲ್‌ಗೆ ಹೊಸ ಹೆಸರು ನೀಡಲಾಗಿದೆ.</item>
+        <item quantity="other">ಹೆಸರುಗಳು ಈಗಾಗಲೇ ಇದ್ದುದರಿಂದ %1$d ಫೈಲ್‌ಗಳಿಗೆ ಹೊಸ ಹೆಸರುಗಳನ್ನು ನೀಡಲಾಗಿದೆ.</item>
+    </plurals>
+    <plurals name="zip_skipped">
+        <item quantity="one">ಅಸುರಕ್ಷಿತ ಮಾರ್ಗದ ಕಾರಣ %1$d ನಮೂದನ್ನು ಬಿಡಲಾಗಿದೆ.</item>
+        <item quantity="other">ಅಸುರಕ್ಷಿತ ಮಾರ್ಗಗಳ ಕಾರಣ %1$d ನಮೂದುಗಳನ್ನು ಬಿಡಲಾಗಿದೆ.</item>
+    </plurals>
+    <string name="zip_done">ಮುಗಿದಿದೆ</string>
+    <string name="zip_extract_all">ಎಲ್ಲವನ್ನೂ ಹೊರತೆಗೆಯಿರಿ</string>
+    <plurals name="zip_extract_selected">
+        <item quantity="one">%1$d ಫೈಲ್ ಹೊರತೆಗೆಯಿರಿ</item>
+        <item quantity="other">%1$d ಫೈಲ್‌ಗಳನ್ನು ಹೊರತೆಗೆಯಿರಿ</item>
+    </plurals>
+    <string name="zip_password_title">ಪಾಸ್‌ವರ್ಡ್ ಅಗತ್ಯವಿದೆ</string>
+    <string name="zip_password_body">ಈ ZIP ರಕ್ಷಿತವಾಗಿದೆ. ಹೊರತೆಗೆಯಲು ಅದರ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.</string>
+    <string name="zip_password_wrong">ಆ ಪಾಸ್‌ವರ್ಡ್ ಸರಿಯಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zip_title">Herramientas ZIP</string>
+    <string name="zip_body">Crea un ZIP con cualquier archivo, o abre uno y extráelo</string>
+    <string name="zip_create">Crear ZIP</string>
+    <string name="zip_extract">Extraer</string>
+    <string name="zip_pick_files">Elige archivos para comprimir</string>
+    <string name="zip_pick_files_body">Fotos, PDF, documentos, música, vídeos o cualquier mezcla</string>
+    <plurals name="zip_files_count">
+        <item quantity="one">%1$d archivo · %2$s</item>
+        <item quantity="many">%1$d archivos · %2$s</item>
+        <item quantity="other">%1$d archivos · %2$s</item>
+    </plurals>
+    <string name="zip_add_more">Añadir más</string>
+    <string name="zip_remove_file">Quitar %1$s</string>
+    <string name="zip_name">Nombre del archivo</string>
+    <string name="zip_compression">Compresión</string>
+    <string name="zip_compression_note">Las fotos, vídeos y música ya están comprimidos, así que Máxima ayuda sobre todo con documentos y texto.</string>
+    <string name="zip_level_store">Ninguna</string>
+    <string name="zip_level_fast">Rápida</string>
+    <string name="zip_level_normal">Normal</string>
+    <string name="zip_level_max">Máxima</string>
+    <string name="zip_protect">Proteger con contraseña</string>
+    <string name="zip_protect_body">AES-256. La contraseña no se guarda en ningún sitio, así que guárdala bien.</string>
+    <string name="zip_password">Contraseña</string>
+    <string name="zip_created">%1$s · %2$s está listo</string>
+    <string name="zip_start_over">Empezar de nuevo</string>
+    <string name="zip_create_action">Crear ZIP</string>
+    <string name="zip_open">Abrir un archivo ZIP</string>
+    <string name="zip_open_another">Abrir otro ZIP</string>
+    <string name="zip_open_body">Mira qué contiene y cuánto ocupa antes de extraer</string>
+    <string name="zip_encrypted_note">Protegido con contraseña. Te la pediremos al extraer.</string>
+    <string name="zip_empty">Este ZIP no tiene archivos.</string>
+    <string name="zip_select_all">Seleccionar todo</string>
+    <plurals name="zip_extracted">
+        <item quantity="one">Se extrajo %1$d archivo en una carpeta nueva.</item>
+        <item quantity="many">Se extrajeron %1$d archivos en una carpeta nueva.</item>
+        <item quantity="other">Se extrajeron %1$d archivos en una carpeta nueva.</item>
+    </plurals>
+    <plurals name="zip_renamed">
+        <item quantity="one">%1$d archivo recibió otro nombre porque ya existía.</item>
+        <item quantity="many">%1$d archivos recibieron otro nombre porque ya existían.</item>
+        <item quantity="other">%1$d archivos recibieron otro nombre porque ya existían.</item>
+    </plurals>
+    <plurals name="zip_skipped">
+        <item quantity="one">Se omitió %1$d entrada porque su ruta no era segura.</item>
+        <item quantity="many">Se omitieron %1$d entradas porque sus rutas no eran seguras.</item>
+        <item quantity="other">Se omitieron %1$d entradas porque sus rutas no eran seguras.</item>
+    </plurals>
+    <string name="zip_done">Listo</string>
+    <string name="zip_extract_all">Extraer todo</string>
+    <plurals name="zip_extract_selected">
+        <item quantity="one">Extraer %1$d archivo</item>
+        <item quantity="many">Extraer %1$d archivos</item>
+        <item quantity="other">Extraer %1$d archivos</item>
+    </plurals>
+    <string name="zip_password_title">Se necesita contraseña</string>
+    <string name="zip_password_body">Este ZIP está protegido. Escribe su contraseña para extraerlo.</string>
+    <string name="zip_password_wrong">Esa contraseña no es correcta. Inténtalo de nuevo.</string>
+</resources>
