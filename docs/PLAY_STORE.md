@@ -104,71 +104,33 @@ The "In-app purchases" label on the store listing is set by Play Console, not on
 the `BILLING` permission. Roll out 1.0.8 or later to every track, then wait for the listing to refresh (can take a
 day or more).
 
-Since 1.1.0 the screen is copy-only: a UPI card (payee name, UPI ID `deepakchaudhari705@okicici`, **Copy UPI ID**)
-and a PayPal card (payee name, PayPal ID `@MrFileFixit`, **Copy PayPal ID**). There is no QR code, no clickable
-link, no browser, `upi://` or payment intent, and no Save or Share QR. The user pastes the ID into their own app.
-
-**Policy risk, accepted by the owner:** Google Play's Payments policy asks apps to use Google Play billing for
-in-app payments to the developer and exempts only tax-exempt charitable donations. Links to the developer's own
-UPI ID or PayPal can be flagged in review. If that happens, build with `-Pmff.donations=false` to drop the screen.
+Since 1.1.0 the screen is copy-only: a UPI card and a PayPal card, each with the payee name, the ID as plain
+text and a Copy button. There is no QR code, no clickable link, no browser, `upi://` or payment intent, and no Save
+or Share QR. The user pastes the ID into their own app. If Play review ever asks for the screen to go, build with
+`-Pmff.donations=false` to drop it.
 
 * **Data safety:** unchanged.
 * **Financial features:** No. The app does not process payments.
 
-## Privacy policy
+## Privacy policy and website
 
-The repository is private, so a GitHub link to this file returns 404 for Play reviewers. Host
-[`docs/privacy-policy.html`](privacy-policy.html) (a standalone page with the text below) at a public address and
-use that URL in the console, for example:
+The policy text lives in three places that must say the same thing:
 
-* **GitHub Pages** from a small public repository that holds only that file, or
-* **Vercel**: drag the file into a new static project, or
-* any website you own.
+* **In the app:** Settings > Privacy policy, a full-screen page that works offline.
+* **For Play Console:** [`docs/privacy-policy.html`](privacy-policy.html), served by GitHub Pages at
+  https://letsdeepchat.github.io/MrFileFixit/privacy-policy.html. Use that URL in App content > Privacy policy.
+* **In the repository:** [`PRIVACY.md`](../PRIVACY.md).
 
-Replace `PRIVACY_CONTACT_EMAIL` in the page with an address you read before publishing. The policy must stay
-reachable for as long as the app is listed.
+[`docs/index.html`](index.html) is the app's website (https://letsdeepchat.github.io/MrFileFixit/), the Website
+field in Store settings. `docs/_config.yml` keeps this folder's engineering notes out of the site.
 
-### Privacy policy text
-
-_Last updated: 29 October 2026_
-
-Mr File Fixit ("the app") is a free offline file tool. This policy explains what happens to your data.
-
-**What the app accesses.** Only the files, photos and scans you pick. The app has no storage permission;
-Android hands it the files you choose. Before the first file is opened, the app asks you to allow this, and you
-can withdraw that in Settings.
-
-**Where it is processed.** On your device only. The app does not upload, store on a server or share your
-files, and it has no accounts, ads, analytics or tracking of its own.
-
-**Temporary files.** Working copies live in the app's private cache and are deleted when you leave a tool;
-anything left behind is removed the next time the app starts. When you tap Save, results go to the Download/Mr File Fixit folder on your phone (on Android 9 and older, to the folder you choose). So you can reopen your latest results from Home, the app keeps a private copy of the last 30 files you saved or shared in its private storage. They are never uploaded or backed up, and Clear all in Recent changes or uninstalling the app deletes them.
-
-**Resume and biodata drafts.** What you type into a resume or biodata, and the photos you add to it, are saved
-only in the app's private storage on your phone so you can come back to them. They are not backed up, and they
-are removed when you delete the draft or uninstall the app.
-
-**Metadata.** Image exports strip location, camera details and other EXIF data, and PDF compression
-removes document metadata, so outputs do not reveal where a photo was taken.
-
-**No internet access.** The app does not have Android's internet permission, so it cannot send anything, and
-neither can any component inside it.
-
-**Third-party components.** Text recognition uses Google ML Kit models and Remove background uses a MediaPipe
-model; both are built into the app and run on the device. The document scanner is shown by Google Play services, which processes the scan on
-your device and hands the pages back to the app ([Google privacy policy](https://policies.google.com/privacy)).
-
-**Children.** The app is not directed at children under 13 and collects no personal data from anyone.
-
-**Changes.** Updates to this policy are published at this address with a new date.
-
-**Contact.** Email PRIVACY_CONTACT_EMAIL.
+GitHub Pages is turned on once by the repository owner: Settings > Pages > Deploy from a branch > `main` > `/docs`.
 
 ## Store listing assets
 
 * Icon 512 x 512 PNG, feature graphic 1024 x 500, at least 2 phone screenshots (Home, Exam, PDF, Image,
   Scan screens in light and dark).
-* Short description (80 chars): "Fix photos, signatures and PDFs for exam forms. Free, offline, no ads."
+* Short description (80 chars): "Resize exam photo & signature to KB, compress PDF, scan docs. Works offline."
 * Category: Productivity.
 * Full description: open with the disclaimer that the app is independent, is not a government app and is not
   affiliated with any exam body, then an "Official sources" list with one homepage per exam body named in the app
