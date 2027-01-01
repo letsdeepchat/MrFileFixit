@@ -39,7 +39,7 @@ jobs:
           pkill -f KotlinCompileDaemon || true
       - name: Make test files
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick > /dev/null
           pip install -q reportlab python-docx python-pptx openpyxl pillow
           bash .github/emu/make_files.sh files
           ls -la files/*
@@ -58,11 +58,19 @@ jobs:
           arch: x86_64
           target: google_apis
           disk-size: 4096M
+          profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim
           script: bash .github/emu/session.sh app/build/outputs/apk/debug/app-debug.apk files out || true
       - name: Results
         if: always()
-        run: cat out/results.txt || true
+        run: |
+          cat out/results.txt || true
+          echo "----- player log"; cat out/player_log.txt || true
+          # Small JPEG copies of every screenshot in the log, for readers who cannot fetch artifacts.
+          mkdir -p small
+          for f in out/*.png; do convert "$f" -resize 360x -quality 55 "small/$(basename "${f%.png}").jpg" 2> /dev/null || true; done
+          cp out/*.xml small/ 2> /dev/null || true
+          echo "-----BEGIN SHOTS-----"; tar -C small -cJf - . | base64 -w 0; echo; echo "-----END SHOTS-----"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

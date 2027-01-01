@@ -33,13 +33,19 @@ tap() { # tap KIND VALUE [TRIES]
 tap_scroll() {
   for _ in 1 2 3 4 5 6; do
     if xy=$(find_node "$1" "$2" 2); then adb shell input tap $xy; sleep 2; return 0; fi
-    adb shell input swipe 540 1700 540 700 400; sleep 1
+    adb shell input swipe $(X 50) $(Y 75) $(X 50) $(Y 30) 400; sleep 1
   done
   log "  miss: $1 '$2' not found after scrolling"; return 1
 }
 top() { adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | sed -E 's/.*\{[^ ]+ [^ ]+ ([^ ]+).*/\1/'; }
 alive() { adb shell pidof "$pkg" > /dev/null; }
-playing() { adb shell dumpsys media_session | grep -m1 -oE 'state=PlaybackState \{state=[A-Z_]+\([0-9]+\), position=[0-9]+'; }
+# The app's media session states; prints the PLAYING one if any, else the first.
+playing() {
+  local all; all=$(adb shell dumpsys media_session | awk -v p="$pkg" '/package=/{ours=index($0,p)>0} ours' |
+    grep -oE 'state=PlaybackState \{state=[A-Z_]+\([0-9]+\), position=[0-9]+')
+  echo "$all" | grep -m1 PLAYING || echo "$all" | head -n1
+}
+sessions() { adb shell dumpsys media_session | grep -c "package=$pkg" || true; }
 crashes() { adb logcat -d -b crash | grep -c "$pkg" || true; }
 
 back_to_more() {
@@ -64,7 +70,10 @@ pick() {
   tap_scroll text "^${file}$"
 }
 
-log "=== Mr File Fixit emulator session  (1.4.1 branch merged: ${MERGED_141:-unknown})"
+read -r W H <<< "$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -n1 | tr x ' ')"
+X() { echo $(($1 * W / 100)); }
+Y() { echo $(($1 * H / 100)); }
+log "=== Mr File Fixit emulator session  (1.4.1 branch merged: ${MERGED_141:-unknown}, screen ${W}x${H})"
 adb shell getprop ro.build.version.release | sed 's/^/Android /' | tee -a "$out/results.txt"
 adb install -r "$apk" > /dev/null && log "PASS install" || log "FAIL install"
 adb shell dumpsys package "$pkg" | grep -m2 -E 'versionName|versionCode' | tee -a "$out/results.txt"
@@ -86,7 +95,7 @@ alive && log "PASS app running on Home" || log "FAIL app not running after launc
 # 2. More tab shows the new rows
 tap id nav_more
 shot more_top
-if find_node id more_player 3 > /dev/null || { adb shell input swipe 540 1500 540 900 300; find_node id more_player 3 > /dev/null; }; then
+if find_node id more_player 3 > /dev/null || { adb shell input swipe $(X 50) $(Y 70) $(X 50) $(Y 40) 300; find_node id more_player 3 > /dev/null; }; then
   log "PASS More shows 'Video & music player' row"
 else log "FAIL More has no player row"; fi
 find_node id more_viewer 3 > /dev/null && log "PASS More shows 'File viewer' row" || log "FAIL More has no viewer row"
@@ -96,6 +105,7 @@ shot more_rows
 first_video=1
 for f in $(ls "$files/media"); do
   log "--- player: $f"
+  adb shell input keyevent KEYCODE_MEDIA_STOP
   back_to_more
   tap id more_player || { log "FAIL $f: player row not tappable"; continue; }
   shot "picker_$f"
@@ -103,7 +113,7 @@ for f in $(ls "$files/media"); do
   sleep 6
   shot "play_$f"
   t=$(top); s1=$(playing); sleep 3; s2=$(playing)
-  log "  top=$t"; log "  media1=$s1"; log "  media2=$s2"
+  log "  top=$t"; log "  media1=$s1"; log "  media2=$s2"; log "  app media sessions: $(sessions)"
   err=$(grep -oE 'text="[^"]*(cannot|can.t|not supported|error|damaged)[^"]*"' /tmp/ui.xml | head -2)
   [ -n "$err" ] && log "  screen says: $err"
   p1=${s1##*position=}; p2=${s2##*position=}
@@ -113,10 +123,10 @@ for f in $(ls "$files/media"); do
   else log "FAIL $f: player did not open"; fi
   if [ $first_video = 1 ] && [[ "$f" == v* ]]; then
     first_video=0
-    adb shell input tap 540 1000; sleep 1; shot controls_shown
-    adb shell input tap 900 1000; sleep 0.15; adb shell input tap 900 1000; sleep 1; shot double_tap_forward
-    adb shell input swipe 900 1400 900 800 500; sleep 1; shot swipe_volume
-    adb shell input swipe 200 1400 200 800 500; sleep 1; shot swipe_brightness
+    adb shell input tap $(X 50) $(Y 45); sleep 1; shot controls_shown
+    adb shell input tap $(X 85) $(Y 45); sleep 0.15; adb shell input tap $(X 85) $(Y 45); sleep 1; shot double_tap_forward
+    adb shell input swipe $(X 85) $(Y 60) $(X 85) $(Y 35) 500; sleep 1; shot swipe_volume
+    adb shell input swipe $(X 15) $(Y 60) $(X 15) $(Y 35) 500; sleep 1; shot swipe_brightness
     adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 3
     shot landscape; alive && log "PASS survives rotation" || log "FAIL died on rotation"
     adb shell settings put system user_rotation 0; sleep 2
@@ -129,7 +139,7 @@ for f in $(ls "$files/media"); do
     adb shell cmd statusbar expand-notifications; sleep 2; shot notification_controls
     adb shell cmd statusbar collapse; sleep 1
     adb shell input keyevent KEYCODE_SLEEP; sleep 5; s4=$(playing); adb shell input keyevent KEYCODE_WAKEUP; sleep 2
-    adb shell wm dismiss-keyguard 2> /dev/null; adb shell input swipe 540 1800 540 600 300; sleep 1
+    adb shell wm dismiss-keyguard 2> /dev/null; adb shell input swipe $(X 50) $(Y 85) $(X 50) $(Y 30) 300; sleep 1
     log "  screen off: $s4"; [[ "$s4" == *PLAYING* ]] && log "PASS plays with screen off" || log "FAIL stopped with screen off"
     adb shell am start -n "$main" > /dev/null; sleep 3
   fi
@@ -151,7 +161,7 @@ for f in $(ls "$files/docs"); do
   if [[ "$t" == *Viewer* ]] && [ -z "$err" ]; then log "PASS $f opens in the viewer"
   elif [[ "$f" == *.zip ]] && grep -q 'resource-id="zip' /tmp/ui.xml; then log "PASS $f opens in ZIP tools"
   else log "FAIL $f did not open cleanly"; fi
-  if [[ "$f" == d01* ]]; then adb shell input swipe 540 1500 540 400 300; sleep 1; shot pdf_scrolled
+  if [[ "$f" == d01* ]]; then adb shell input swipe $(X 50) $(Y 70) $(X 50) $(Y 20) 300; sleep 1; shot pdf_scrolled
     tap id viewer_night 2 && shot pdf_night; fi
   alive || log "FAIL app died after $f"
 done
@@ -208,4 +218,5 @@ tap_scroll text '^Rotate$' && shot rotate_tool
 log "--- crash buffer lines for the app: $(crashes)"
 adb logcat -d -b crash > "$out/crash.txt"
 adb logcat -d > "$out/logcat.txt"
+adb logcat -d | grep -iE "exoplayer|media3|PlaybackService|PlayerActivity|ffmpeg|MediaCodec.*error|AudioTrack.*error" | tail -n 150 > "$out/player_log.txt"
 log "=== done"
