@@ -90,6 +90,12 @@ sealed interface ImageOp {
         }
     }
 
+    /**
+     * Mirror left to right, applied to the picture as it looks after every [Rotate] before it. A vertical flip is
+     * [Rotate] 180 followed by [Mirror]. Lossless apart from the one re-encode every edit already has.
+     */
+    data object Mirror : ImageOp
+
     data class Resize(val width: Int, val height: Int, val mode: ResizeMode = ResizeMode.FIT) : ImageOp {
         init {
             require(width > 0 && height > 0) { "Size must be positive" }

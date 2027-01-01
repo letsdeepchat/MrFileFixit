@@ -19,10 +19,11 @@
     <uses-permission android:name="com.android.vending.BILLING" tools:node="remove" />
 
     <!--
-      No foreground services and no notifications: every job runs while the app is open, or as plain WorkManager
-      background work. Removed in case a library brings them back; CI fails if one appears in the merged manifest.
+      One foreground service only: the music player's media playback service (declared by feature-player), so songs
+      keep playing with the screen off and show lock-screen controls. Every file job still runs while the app is open,
+      or as plain WorkManager background work, so the other foreground service types stay removed. No notification
+      permission: Android shows the media playback notification without it. CI fails if any other type appears.
     -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" tools:node="remove" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" tools:node="remove" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" tools:node="remove" />
@@ -60,7 +61,10 @@
         android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage"
         tools:node="remove" />
-    <!-- Photos only: the app never reads videos or audio. -->
+    <!--
+      No video or audio permission: the player only opens files the user hands over through "Open with" or the
+      system file picker, which grant access to that one file.
+    -->
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" tools:node="remove" />
 
@@ -96,6 +100,37 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          "Open with" viewer for PDF, Word, PowerPoint, Excel, text, images and ZIP files from other apps. It only
+          reads the one file it is handed; videos and audio go on to the player. Nothing needs the internet.
+        -->
+        <activity
+            android:name=".viewer.ViewerActivity"
+            android:exported="true"
+            android:label="@string/viewer_label"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|keyboardHidden|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="application/msword" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                <data android:mimeType="application/vnd.ms-powerpoint" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation" />
+                <data android:mimeType="application/vnd.ms-excel" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="text/csv" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/x-zip-compressed" />
             </intent-filter>
         </activity>
 

@@ -155,4 +155,7 @@
     <string name="image_size_error_pixels">மிகப் பெரியது: %1$d மெகாபிக்சலுக்குக் கீழ் வைக்கவும்</string>
     <string name="image_resize_result">புதிய அளவு %1$d × %2$d px</string>
     <string name="image_rotate_preview_state">முன்னோட்டம் கடிகாரத் திசையில் %1$d° சுழற்றப்பட்டது</string>
+    <string name="image_rotate_mirror">கண்ணாடி</string>
+    <string name="image_rotate_flip_vertical">தலைகீழாகப் புரட்டு</string>
+    <string name="image_rotate_preview_mirrored">முன்னோட்டம் கண்ணாடிப் படமாக்கப்பட்டது</string>
 </resources>

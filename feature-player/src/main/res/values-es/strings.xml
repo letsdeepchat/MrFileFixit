@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_label">Reproductor Mr File Fixit</string>
+    <string name="player_music_title">Música</string>
+    <string name="player_play">Reproducir</string>
+    <string name="player_pause">Pausar</string>
+    <string name="player_back_10">Retroceder 10 segundos</string>
+    <string name="player_forward_10">Avanzar 10 segundos</string>
+    <string name="player_previous">Anterior</string>
+    <string name="player_next">Siguiente</string>
+    <string name="player_back">Atrás</string>
+    <string name="player_lock">Bloquear la pantalla</string>
+    <string name="player_unlock">Desbloquear la pantalla</string>
+    <string name="player_audio_track">Pista de audio</string>
+    <string name="player_subtitles">Subtítulos</string>
+    <string name="player_subtitles_off">Desactivados</string>
+    <string name="player_track_unknown">Pista</string>
+    <string name="player_no_tracks">Este archivo no tiene otras pistas.</string>
+    <string name="player_speed">Velocidad de reproducción</string>
+    <string name="player_speed_value">Velocidad %1$s</string>
+    <string name="player_aspect_fit">Ajustar a la pantalla</string>
+    <string name="player_aspect_fill">Estirar para llenar</string>
+    <string name="player_aspect_crop">Ampliar y recortar</string>
+    <string name="player_rotate_auto">Rotación: automática</string>
+    <string name="player_rotate_landscape">Rotación: horizontal</string>
+    <string name="player_rotate_portrait">Rotación: vertical</string>
+    <string name="player_close">Cerrar</string>
+    <string name="player_error_codec">Este teléfono no puede decodificar el formato de vídeo o audio de este archivo.</string>
+    <string name="player_error_damaged">Este archivo parece dañado o incompleto.</string>
+    <string name="player_error_access">No se pudo abrir el archivo. Ábrelo de nuevo desde la app que lo compartió.</string>
+    <string name="player_error_generic">La reproducción se detuvo por un problema con este archivo.</string>
+    <string name="player_add_songs">Añadir canciones</string>
+    <string name="player_unknown_title">Título desconocido</string>
+    <string name="player_shuffle_on">Aleatorio activado</string>
+    <string name="player_shuffle_off">Aleatorio desactivado</string>
+    <string name="player_repeat_off">Repetir desactivado</string>
+    <string name="player_repeat_all">Repetir todo</string>
+    <string name="player_repeat_one">Repetir esta canción</string>
+    <string name="player_background_note">La música sigue sonando con la pantalla apagada. Contrólala desde la notificación o la pantalla de bloqueo.</string>
+</resources>

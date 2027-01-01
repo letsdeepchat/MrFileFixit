@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_label">Mr File Fixit 播放器</string>
+    <string name="player_music_title">音乐</string>
+    <string name="player_play">播放</string>
+    <string name="player_pause">暂停</string>
+    <string name="player_back_10">后退 10 秒</string>
+    <string name="player_forward_10">前进 10 秒</string>
+    <string name="player_previous">上一首</string>
+    <string name="player_next">下一首</string>
+    <string name="player_back">返回</string>
+    <string name="player_lock">锁定屏幕</string>
+    <string name="player_unlock">解锁屏幕</string>
+    <string name="player_audio_track">音轨</string>
+    <string name="player_subtitles">字幕</string>
+    <string name="player_subtitles_off">关闭</string>
+    <string name="player_track_unknown">轨道</string>
+    <string name="player_no_tracks">此文件没有其他轨道。</string>
+    <string name="player_speed">播放速度</string>
+    <string name="player_speed_value">速度 %1$s</string>
+    <string name="player_aspect_fit">适应屏幕</string>
+    <string name="player_aspect_fill">拉伸填充</string>
+    <string name="player_aspect_crop">缩放裁剪</string>
+    <string name="player_rotate_auto">旋转：自动</string>
+    <string name="player_rotate_landscape">旋转：横屏</string>
+    <string name="player_rotate_portrait">旋转：竖屏</string>
+    <string name="player_close">关闭</string>
+    <string name="player_error_codec">此手机无法解码该文件的视频或音频格式。</string>
+    <string name="player_error_damaged">此文件似乎已损坏或不完整。</string>
+    <string name="player_error_access">无法打开文件。请从分享它的应用中重新打开。</string>
+    <string name="player_error_generic">由于此文件有问题，播放已停止。</string>
+    <string name="player_add_songs">添加歌曲</string>
+    <string name="player_unknown_title">未知标题</string>
+    <string name="player_shuffle_on">随机播放：开</string>
+    <string name="player_shuffle_off">随机播放：关</string>
+    <string name="player_repeat_off">循环：关</string>
+    <string name="player_repeat_all">列表循环</string>
+    <string name="player_repeat_one">单曲循环</string>
+    <string name="player_background_note">熄屏后音乐仍会继续播放，可在通知栏或锁屏界面控制。</string>
+</resources>

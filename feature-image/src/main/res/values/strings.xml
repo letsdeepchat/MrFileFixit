@@ -155,4 +155,7 @@
     <string name="image_size_error_pixels">Too large: width × height must stay under %1$d MP</string>
     <string name="image_resize_result">Resized to %1$d × %2$d px</string>
     <string name="image_rotate_preview_state">Preview turned %1$d° clockwise</string>
+    <string name="image_rotate_mirror">Mirror</string>
+    <string name="image_rotate_flip_vertical">Flip upside down</string>
+    <string name="image_rotate_preview_mirrored">Preview mirrored</string>
 </resources>

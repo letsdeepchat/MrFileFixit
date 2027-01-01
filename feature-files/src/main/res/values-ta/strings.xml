@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zip_title">ZIP கருவிகள்</string>
+    <string name="zip_body">எந்தக் கோப்புகளிலிருந்தும் ZIP உருவாக்கவும், அல்லது திறந்து பிரித்தெடுக்கவும்</string>
+    <string name="zip_create">ZIP உருவாக்கு</string>
+    <string name="zip_extract">பிரித்தெடு</string>
+    <string name="zip_pick_files">ZIP செய்ய கோப்புகளைத் தேர்வுசெய்யவும்</string>
+    <string name="zip_pick_files_body">புகைப்படங்கள், PDFகள், ஆவணங்கள், இசை, வீடியோக்கள் அல்லது எந்தக் கலவையும்</string>
+    <plurals name="zip_files_count">
+        <item quantity="one">%1$d கோப்பு · %2$s</item>
+        <item quantity="other">%1$d கோப்புகள் · %2$s</item>
+    </plurals>
+    <string name="zip_add_more">மேலும் சேர்</string>
+    <string name="zip_remove_file">%1$s ஐ நீக்கு</string>
+    <string name="zip_name">காப்பகப் பெயர்</string>
+    <string name="zip_compression">சுருக்கம்</string>
+    <string name="zip_compression_note">புகைப்படங்கள், வீடியோக்கள், இசை ஏற்கனவே சுருக்கப்பட்டவை; சிறந்தது பெரும்பாலும் ஆவணங்களுக்கும் உரைக்கும் உதவும்.</string>
+    <string name="zip_level_store">இல்லை</string>
+    <string name="zip_level_fast">வேகம்</string>
+    <string name="zip_level_normal">இயல்பு</string>
+    <string name="zip_level_max">சிறந்தது</string>
+    <string name="zip_protect">கடவுச்சொல்லால் பாதுகாக்கவும்</string>
+    <string name="zip_protect_body">AES-256. கடவுச்சொல் எங்கும் சேமிக்கப்படாது, எனவே அதைப் பத்திரமாக வைத்திருங்கள்.</string>
+    <string name="zip_password">கடவுச்சொல்</string>
+    <string name="zip_created">%1$s · %2$s தயார்</string>
+    <string name="zip_start_over">மீண்டும் தொடங்கு</string>
+    <string name="zip_create_action">ZIP உருவாக்கு</string>
+    <string name="zip_open">ZIP கோப்பைத் திற</string>
+    <string name="zip_open_another">வேறு ZIP திற</string>
+    <string name="zip_open_body">பிரித்தெடுக்கும் முன் உள்ளே என்ன உள்ளது, அளவுகளுடன் பாருங்கள்</string>
+    <string name="zip_encrypted_note">கடவுச்சொல் பாதுகாப்பு உள்ளது. பிரித்தெடுக்கும்போது கடவுச்சொல் கேட்கப்படும்.</string>
+    <string name="zip_empty">இந்த ZIP இல் கோப்புகள் இல்லை.</string>
+    <string name="zip_select_all">அனைத்தையும் தேர்வுசெய்</string>
+    <plurals name="zip_extracted">
+        <item quantity="one">%1$d கோப்பு புதிய கோப்புறையில் பிரித்தெடுக்கப்பட்டது.</item>
+        <item quantity="other">%1$d கோப்புகள் புதிய கோப்புறையில் பிரித்தெடுக்கப்பட்டன.</item>
+    </plurals>
+    <plurals name="zip_renamed">
+        <item quantity="one">பெயர் ஏற்கனவே இருந்ததால் %1$d கோப்புக்கு புதிய பெயர் வழங்கப்பட்டது.</item>
+        <item quantity="other">பெயர்கள் ஏற்கனவே இருந்ததால் %1$d கோப்புகளுக்கு புதிய பெயர்கள் வழங்கப்பட்டன.</item>
+    </plurals>
+    <plurals name="zip_skipped">
+        <item quantity="one">பாதுகாப்பற்ற பாதை காரணமாக %1$d உருப்படி தவிர்க்கப்பட்டது.</item>
+        <item quantity="other">பாதுகாப்பற்ற பாதைகள் காரணமாக %1$d உருப்படிகள் தவிர்க்கப்பட்டன.</item>
+    </plurals>
+    <string name="zip_done">முடிந்தது</string>
+    <string name="zip_extract_all">அனைத்தையும் பிரித்தெடு</string>
+    <plurals name="zip_extract_selected">
+        <item quantity="one">%1$d கோப்பைப் பிரித்தெடு</item>
+        <item quantity="other">%1$d கோப்புகளைப் பிரித்தெடு</item>
+    </plurals>
+    <string name="zip_password_title">கடவுச்சொல் தேவை</string>
+    <string name="zip_password_body">இந்த ZIP பாதுகாக்கப்பட்டது. பிரித்தெடுக்க அதன் கடவுச்சொல்லை உள்ளிடவும்.</string>
+    <string name="zip_password_wrong">அந்தக் கடவுச்சொல் சரியில்லை. மீண்டும் முயலவும்.</string>
+    <string name="viewer_title">கோப்பு காட்டி</string>
+    <string name="viewer_page">பக்கம் %1$d / %2$d</string>
+    <string name="viewer_go_to_page">பக்கத்திற்குச் செல்</string>
+    <string name="viewer_page_number">பக்கம் (1 முதல் %1$d)</string>
+    <string name="viewer_go">செல்</string>
+    <string name="viewer_night">இரவு வாசிப்பு</string>
+    <string name="viewer_day">பகல் வாசிப்பு</string>
+    <string name="viewer_edit_image">திருத்து, சுழற்று, கண்ணாடி அல்லது சுருக்கு</string>
+    <string name="viewer_pdf_tools">PDF கருவிகளில் திற</string>
+    <string name="viewer_preparing">ஆவணம் உங்கள் ஃபோனிலேயே பார்வைக்குத் தயாராகிறது</string>
+    <string name="viewer_converted_note">பக்கங்களாகக் காட்டப்படுகிறது. சிக்கலான அமைப்புகள் Office-ஐ விட எளிமையாகத் தோன்றலாம்.</string>
+    <string name="viewer_text_truncated">முதல் 2 MB மட்டுமே காட்டப்படுகிறது.</string>
+</resources>

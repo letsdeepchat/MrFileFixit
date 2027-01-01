@@ -151,4 +151,7 @@
     <string name="image_size_error_pixels">너무 큽니다: %1$d메가픽셀 미만으로 하세요</string>
     <string name="image_resize_result">결과 크기 %1$d × %2$d px</string>
     <string name="image_rotate_preview_state">미리보기를 시계 방향으로 %1$d° 회전함</string>
+    <string name="image_rotate_mirror">좌우 반전</string>
+    <string name="image_rotate_flip_vertical">상하 반전</string>
+    <string name="image_rotate_preview_mirrored">미리보기 좌우 반전됨</string>
 </resources>

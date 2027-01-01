@@ -25,6 +25,7 @@ import com.mrfilefixit.core.domain.image.ImageEffects
 import com.mrfilefixit.core.domain.image.ImageFormat
 import com.mrfilefixit.core.domain.image.ImageInfo
 import com.mrfilefixit.core.domain.image.ImageOp
+import com.mrfilefixit.core.domain.image.ImagePlan
 import com.mrfilefixit.core.domain.image.ImageProcessor
 import com.mrfilefixit.core.domain.image.ImageRequest
 import com.mrfilefixit.core.domain.image.NormalizedRect
@@ -78,6 +79,10 @@ data class ImageOptions(
      * chosen yet: the preview shows the picture as it is and Process waits for a choice.
      */
     val degrees: Int = 0,
+    /** Rotate: mirror left to right after the turn ("Mirror", the fourth Rotate option). */
+    val mirror: Boolean = false,
+    /** Rotate: flip upside down after the turn (Mirror's secondary action). */
+    val flipVertical: Boolean = false,
     val quality: Int = 80,
     val targetKb: String = "",
     val format: ImageFormat = ImageFormat.JPEG,
@@ -146,7 +151,7 @@ data class ImageToolUiState(
             (tool != ImageTool.BACKGROUND || options.background.isReady) &&
             (tool != ImageTool.ERASE || (files.size == 1 && options.erase.isReady)) &&
             (tool != ImageTool.RESIZE || resizeErrors.let { it.first == null && it.second == null }) &&
-            (tool != ImageTool.ROTATE || options.degrees % FULL_TURN != 0)
+            (tool != ImageTool.ROTATE || options.rotatePlan().let { it.rotation != 0 || it.mirror })
 
     /** Problems with the typed Resize width and height, shown under each field; (null, null) when both are usable. */
     val resizeErrors: Pair<ResizeSizeError?, ResizeSizeError?>
@@ -182,7 +187,23 @@ data class ImageToolUiState(
 }
 
 private const val FRAME_SHAPE_TOLERANCE = 0.02f
-private const val FULL_TURN = 360
+private const val HALF_TURN = 180
+
+/**
+ * The Rotate tab's choices as image operations: the turn, then an upside-down flip (a half turn and a mirror), then the
+ * left-to-right mirror. The engine folds them into one turn and at most one mirror, so the file is drawn once.
+ */
+internal fun ImageOptions.rotateOps(): List<ImageOp> = buildList {
+    add(ImageOp.Rotate(degrees))
+    if (flipVertical) {
+        add(ImageOp.Rotate(HALF_TURN))
+        add(ImageOp.Mirror)
+    }
+    if (mirror) add(ImageOp.Mirror)
+}
+
+/** What [rotateOps] comes to: one clockwise turn and whether the result is mirrored. Drives the live preview. */
+internal fun ImageOptions.rotatePlan(): ImagePlan = requireNotNull(ImagePlan.from(rotateOps()))
 
 /**
  * [beforeUri] is the first image scaled to preview size; [afterUri] the same with the tab's effects applied, or
@@ -348,8 +369,14 @@ class ImageToolViewModel @Inject constructor(
                             livePreview = null,
                             ranTool = null,
                             delivered = false,
-                            // A new picture also starts upright: the Rotate angle and its preview go back to 0.
-                            options = it.options.copy(crop = NormalizedRect.FULL, erase = EraseOptions(), degrees = 0),
+                            // A new picture starts upright: the Rotate angle, Mirror and their preview reset.
+                            options = it.options.copy(
+                                crop = NormalizedRect.FULL,
+                                erase = EraseOptions(),
+                                degrees = 0,
+                                mirror = false,
+                                flipVertical = false,
+                            ),
                         )
                     }
                     // Say "too large" right away instead of after Process; a batch still runs and skips that file.
@@ -587,9 +614,9 @@ class ImageToolViewModel @Inject constructor(
                 formatPolicy = FormatPolicy.SOURCE,
             )
             ImageTool.ROTATE -> ImageBatchSpec(
-                listOf(ImageOp.Rotate(o.degrees)),
+                o.rotateOps(),
                 OutputSpec(ImageFormat.JPEG, quality),
-                "-rotated",
+                if (o.degrees == 0) "-flipped" else "-rotated",
                 formatPolicy = FormatPolicy.SOURCE,
             )
             ImageTool.COMPRESS -> {
@@ -687,7 +714,11 @@ class ImageToolViewModel @Inject constructor(
         discardPreview()
         // Start over keeps the other tools' settings, but the Rotate angle (and so its live preview) goes back to 0.
         mutableState.update {
-            ImageToolUiState(tool = it.tool, presets = it.presets, options = it.options.copy(degrees = 0))
+            ImageToolUiState(
+                tool = it.tool,
+                presets = it.presets,
+                options = it.options.copy(degrees = 0, mirror = false, flipVertical = false),
+            )
         }
     }
 

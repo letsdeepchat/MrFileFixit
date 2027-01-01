@@ -229,4 +229,12 @@
     <string name="faq_privacy_a">Your files are processed on your phone and never uploaded. The app has no internet permission, so Android itself stops it from sending anything. Recent changes keeps private copies of your latest saved or shared files inside the app only, and you can clear them at any time. Sponsorship or support never buys access to your documents, scans, images, PDFs or personal data, and never changes these safeguards for anyone.</string>
     <string name="privacy_recent_title">Recent changes stay on your phone</string>
     <string name="privacy_recent_body">The app keeps private copies of your latest saved or shared files (up to %1$d) so you can reopen them. They are never uploaded or backed up, and Clear all in Recent changes removes them.</string>
+    <string name="viewer_label">Mr File Fixit viewer</string>
+    <!-- Licence notices stay in English, as published by their authors. -->
+    <string name="licences_text" translatable="false">This app includes open-source software.\n\nFFmpeg audio decoders (libavcodec, libavutil, libswresample), release 6.0, commit 573f2b81ebd97da81def2ba762e81b0328547004, built as an unmodified shared library (libffmpegJNI.so) with only audio decoders enabled. FFmpeg is licensed under the GNU Lesser General Public License version 2.1 or later (LGPL). You may replace this library with your own build. The full licence text is at https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html and the source is at https://git.ffmpeg.org/ffmpeg.git. For three years from this release the developer will also send the complete corresponding source and build script on request through the contact details on the app\'s Google Play page.\n\nAndroidX Media3 (ExoPlayer and the FFmpeg extension), Jetpack libraries and Kotlin: Apache License 2.0.\n\nzip4j: Apache License 2.0.\n\nApache License 2.0: https://www.apache.org/licenses/LICENSE-2.0</string>
+    <string name="settings_open_with_section">Open files</string>
+    <string name="settings_default_viewer_title">Set as default file viewer</string>
+    <string name="settings_default_viewer_body">Opens App info. Choose \"Open by default\", or tap \"Always\" the next time Android asks which app to use for a PDF, document, video or song.</string>
+    <string name="settings_licences_title">Open-source licences</string>
+    <string name="settings_licences_body">Software this app is built with, and where to get its source.</string>
 </resources>

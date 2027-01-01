@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_label">Mr File Fixit പ്ലെയർ</string>
+    <string name="player_music_title">സംഗീതം</string>
+    <string name="player_play">പ്ലേ ചെയ്യുക</string>
+    <string name="player_pause">താൽക്കാലികമായി നിർത്തുക</string>
+    <string name="player_back_10">10 സെക്കൻഡ് പിന്നോട്ട്</string>
+    <string name="player_forward_10">10 സെക്കൻഡ് മുന്നോട്ട്</string>
+    <string name="player_previous">മുമ്പത്തേത്</string>
+    <string name="player_next">അടുത്തത്</string>
+    <string name="player_back">തിരികെ</string>
+    <string name="player_lock">സ്ക്രീൻ ലോക്ക് ചെയ്യുക</string>
+    <string name="player_unlock">സ്ക്രീൻ അൺലോക്ക് ചെയ്യുക</string>
+    <string name="player_audio_track">ഓഡിയോ ട്രാക്ക്</string>
+    <string name="player_subtitles">സബ്ടൈറ്റിലുകൾ</string>
+    <string name="player_subtitles_off">ഓഫ്</string>
+    <string name="player_track_unknown">ട്രാക്ക്</string>
+    <string name="player_no_tracks">ഈ ഫയലിൽ മറ്റ് ട്രാക്കുകളില്ല.</string>
+    <string name="player_speed">പ്ലേബാക്ക് വേഗം</string>
+    <string name="player_speed_value">വേഗം %1$s</string>
+    <string name="player_aspect_fit">സ്ക്രീനിൽ ഒതുക്കുക</string>
+    <string name="player_aspect_fill">വലിച്ചുനീട്ടി നിറയ്ക്കുക</string>
+    <string name="player_aspect_crop">സൂം ചെയ്ത് ക്രോപ്പ് ചെയ്യുക</string>
+    <string name="player_rotate_auto">റൊട്ടേഷൻ: ഓട്ടോ</string>
+    <string name="player_rotate_landscape">റൊട്ടേഷൻ: ലാൻഡ്‌സ്കേപ്പ്</string>
+    <string name="player_rotate_portrait">റൊട്ടേഷൻ: പോർട്രെയ്റ്റ്</string>
+    <string name="player_close">അടയ്ക്കുക</string>
+    <string name="player_error_codec">ഈ ഫോണിന് ഈ ഫയലിന്റെ വീഡിയോ അല്ലെങ്കിൽ ഓഡിയോ ഫോർമാറ്റ് ഡീകോഡ് ചെയ്യാൻ കഴിയില്ല.</string>
+    <string name="player_error_damaged">ഈ ഫയൽ കേടായതോ അപൂർണ്ണമോ ആണെന്ന് തോന്നുന്നു.</string>
+    <string name="player_error_access">ഫയൽ തുറക്കാനായില്ല. പങ്കിട്ട ആപ്പിൽ നിന്ന് വീണ്ടും തുറക്കുക.</string>
+    <string name="player_error_generic">ഈ ഫയലിലെ പ്രശ്നം കാരണം പ്ലേബാക്ക് നിന്നു.</string>
+    <string name="player_add_songs">പാട്ടുകൾ ചേർക്കുക</string>
+    <string name="player_unknown_title">അജ്ഞാത ശീർഷകം</string>
+    <string name="player_shuffle_on">ഷഫിൾ ഓൺ</string>
+    <string name="player_shuffle_off">ഷഫിൾ ഓഫ്</string>
+    <string name="player_repeat_off">ആവർത്തനം ഓഫ്</string>
+    <string name="player_repeat_all">എല്ലാം ആവർത്തിക്കുക</string>
+    <string name="player_repeat_one">ഈ പാട്ട് ആവർത്തിക്കുക</string>
+    <string name="player_background_note">സ്ക്രീൻ ഓഫായാലും സംഗീതം തുടരും. അറിയിപ്പിൽ നിന്നോ ലോക്ക് സ്ക്രീനിൽ നിന്നോ നിയന്ത്രിക്കുക.</string>
+</resources>

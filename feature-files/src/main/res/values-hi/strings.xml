@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zip_title">ZIP टूल</string>
+    <string name="zip_body">किसी भी फ़ाइल से ZIP बनाएँ, या ZIP खोलकर निकालें</string>
+    <string name="zip_create">ZIP बनाएँ</string>
+    <string name="zip_extract">निकालें</string>
+    <string name="zip_pick_files">ZIP के लिए फ़ाइलें चुनें</string>
+    <string name="zip_pick_files_body">फ़ोटो, PDF, दस्तावेज़, संगीत, वीडियो या कोई भी मिश्रण</string>
+    <plurals name="zip_files_count">
+        <item quantity="one">%1$d फ़ाइल · %2$s</item>
+        <item quantity="other">%1$d फ़ाइलें · %2$s</item>
+    </plurals>
+    <string name="zip_add_more">और जोड़ें</string>
+    <string name="zip_remove_file">%1$s हटाएँ</string>
+    <string name="zip_name">आर्काइव का नाम</string>
+    <string name="zip_compression">कम्प्रेशन</string>
+    <string name="zip_compression_note">फ़ोटो, वीडियो और संगीत पहले से कम्प्रेस्ड होते हैं, इसलिए सर्वश्रेष्ठ ज़्यादातर दस्तावेज़ों और टेक्स्ट में मदद करता है।</string>
+    <string name="zip_level_store">कोई नहीं</string>
+    <string name="zip_level_fast">तेज़</string>
+    <string name="zip_level_normal">सामान्य</string>
+    <string name="zip_level_max">सर्वश्रेष्ठ</string>
+    <string name="zip_protect">पासवर्ड से सुरक्षित करें</string>
+    <string name="zip_protect_body">AES-256। पासवर्ड कहीं सेव नहीं होता, इसलिए इसे संभालकर रखें।</string>
+    <string name="zip_password">पासवर्ड</string>
+    <string name="zip_created">%1$s · %2$s तैयार है</string>
+    <string name="zip_start_over">फिर से शुरू करें</string>
+    <string name="zip_create_action">ZIP बनाएँ</string>
+    <string name="zip_open">ZIP फ़ाइल खोलें</string>
+    <string name="zip_open_another">दूसरी ZIP खोलें</string>
+    <string name="zip_open_body">निकालने से पहले देखें अंदर क्या है और कितना बड़ा है</string>
+    <string name="zip_encrypted_note">पासवर्ड से सुरक्षित। निकालते समय पासवर्ड पूछा जाएगा।</string>
+    <string name="zip_empty">इस ZIP में कोई फ़ाइल नहीं है।</string>
+    <string name="zip_select_all">सभी चुनें</string>
+    <plurals name="zip_extracted">
+        <item quantity="one">%1$d फ़ाइल नए फ़ोल्डर में निकाली गई।</item>
+        <item quantity="other">%1$d फ़ाइलें नए फ़ोल्डर में निकाली गईं।</item>
+    </plurals>
+    <plurals name="zip_renamed">
+        <item quantity="one">नाम पहले से होने के कारण %1$d फ़ाइल का नाम बदला गया।</item>
+        <item quantity="other">नाम पहले से होने के कारण %1$d फ़ाइलों के नाम बदले गए।</item>
+    </plurals>
+    <plurals name="zip_skipped">
+        <item quantity="one">असुरक्षित पथ के कारण %1$d एंट्री छोड़ दी गई।</item>
+        <item quantity="other">असुरक्षित पथ के कारण %1$d एंट्रियाँ छोड़ दी गईं।</item>
+    </plurals>
+    <string name="zip_done">हो गया</string>
+    <string name="zip_extract_all">सभी निकालें</string>
+    <plurals name="zip_extract_selected">
+        <item quantity="one">%1$d फ़ाइल निकालें</item>
+        <item quantity="other">%1$d फ़ाइलें निकालें</item>
+    </plurals>
+    <string name="zip_password_title">पासवर्ड चाहिए</string>
+    <string name="zip_password_body">यह ZIP सुरक्षित है। निकालने के लिए इसका पासवर्ड डालें।</string>
+    <string name="zip_password_wrong">यह पासवर्ड सही नहीं है। फिर से कोशिश करें।</string>
+    <string name="viewer_title">फ़ाइल व्यूअर</string>
+    <string name="viewer_page">पेज %1$d / %2$d</string>
+    <string name="viewer_go_to_page">पेज पर जाएँ</string>
+    <string name="viewer_page_number">पेज (1 से %1$d)</string>
+    <string name="viewer_go">जाएँ</string>
+    <string name="viewer_night">रात में पढ़ना</string>
+    <string name="viewer_day">दिन में पढ़ना</string>
+    <string name="viewer_edit_image">एडिट, घुमाएँ, मिरर या कम्प्रेस करें</string>
+    <string name="viewer_pdf_tools">PDF टूल में खोलें</string>
+    <string name="viewer_preparing">दस्तावेज़ आपके फ़ोन पर देखने के लिए तैयार हो रहा है</string>
+    <string name="viewer_converted_note">पेज के रूप में दिखाया गया। जटिल लेआउट Office से सरल दिख सकते हैं।</string>
+    <string name="viewer_text_truncated">केवल पहले 2 MB दिखाए गए हैं।</string>
+</resources>

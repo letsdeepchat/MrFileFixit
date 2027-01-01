@@ -205,4 +205,10 @@
     <string name="faq_privacy_a">你的文件在手机上处理，从不上传。应用没有联网权限，因此 Android 本身会阻止它发送任何内容。最近更改只在应用内保存你最近保存或分享文件的私有副本，你可以随时清除。赞助或支持永远不会获得你的文档、扫描件、图片、PDF 或个人数据的访问权，也不会为任何人改变这些保护措施。</string>
     <string name="privacy_recent_title">最近更改保留在你的手机上</string>
     <string name="privacy_recent_body">应用会为你最近保存或分享的 %1$d 个文件保留私有副本，方便你再次打开。它们从不上传或备份，在最近更改中点按“全部清除”即可删除。</string>
+    <string name="viewer_label">Mr File Fixit 查看器</string>
+    <string name="settings_open_with_section">打开文件</string>
+    <string name="settings_default_viewer_title">设为默认文件查看器</string>
+    <string name="settings_default_viewer_body">将打开应用信息。选择“默认打开”，或在下次 Android 询问用什么应用打开 PDF、文档、视频或歌曲时点按“始终”。</string>
+    <string name="settings_licences_title">开源许可</string>
+    <string name="settings_licences_body">本应用使用的软件及其源代码获取方式。</string>
 </resources>

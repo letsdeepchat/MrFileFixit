@@ -155,4 +155,7 @@
     <string name="image_size_error_pixels">చాలా పెద్దది: %1$d మెగాపిక్సెల్‌ల కంటే తక్కువ ఉంచండి</string>
     <string name="image_resize_result">కొత్త పరిమాణం %1$d × %2$d px</string>
     <string name="image_rotate_preview_state">ప్రివ్యూ సవ్యదిశలో %1$d° తిప్పబడింది</string>
+    <string name="image_rotate_mirror">మిర్రర్</string>
+    <string name="image_rotate_flip_vertical">తలకిందులుగా తిప్పు</string>
+    <string name="image_rotate_preview_mirrored">ప్రివ్యూ మిర్రర్ చేయబడింది</string>
 </resources>

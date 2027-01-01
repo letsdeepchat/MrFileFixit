@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zip_title">ZIP 도구</string>
+    <string name="zip_body">아무 파일로나 ZIP을 만들거나, ZIP을 열어 압축 해제</string>
+    <string name="zip_create">ZIP 만들기</string>
+    <string name="zip_extract">압축 해제</string>
+    <string name="zip_pick_files">압축할 파일 선택</string>
+    <string name="zip_pick_files_body">사진, PDF, 문서, 음악, 동영상 등 무엇이든</string>
+    <plurals name="zip_files_count">
+        <item quantity="other">파일 %1$d개 · %2$s</item>
+    </plurals>
+    <string name="zip_add_more">더 추가</string>
+    <string name="zip_remove_file">%1$s 제거</string>
+    <string name="zip_name">압축 파일 이름</string>
+    <string name="zip_compression">압축 수준</string>
+    <string name="zip_compression_note">사진, 동영상, 음악은 이미 압축되어 있어 \'최대\'는 주로 문서와 텍스트에 효과가 있습니다.</string>
+    <string name="zip_level_store">없음</string>
+    <string name="zip_level_fast">빠름</string>
+    <string name="zip_level_normal">보통</string>
+    <string name="zip_level_max">최대</string>
+    <string name="zip_protect">비밀번호로 보호</string>
+    <string name="zip_protect_body">AES-256. 비밀번호는 어디에도 저장되지 않으니 잘 보관하세요.</string>
+    <string name="zip_password">비밀번호</string>
+    <string name="zip_created">%1$s · %2$s 준비됨</string>
+    <string name="zip_start_over">다시 시작</string>
+    <string name="zip_create_action">ZIP 만들기</string>
+    <string name="zip_open">ZIP 파일 열기</string>
+    <string name="zip_open_another">다른 ZIP 열기</string>
+    <string name="zip_open_body">압축 해제 전에 안의 파일과 크기를 확인하세요</string>
+    <string name="zip_encrypted_note">비밀번호로 보호됨. 압축 해제할 때 비밀번호를 묻습니다.</string>
+    <string name="zip_empty">이 ZIP에는 파일이 없습니다.</string>
+    <string name="zip_select_all">모두 선택</string>
+    <plurals name="zip_extracted">
+        <item quantity="other">파일 %1$d개를 새 폴더에 압축 해제했습니다.</item>
+    </plurals>
+    <plurals name="zip_renamed">
+        <item quantity="other">이름이 겹쳐 파일 %1$d개의 이름을 바꿨습니다.</item>
+    </plurals>
+    <plurals name="zip_skipped">
+        <item quantity="other">경로가 안전하지 않아 항목 %1$d개를 건너뛰었습니다.</item>
+    </plurals>
+    <string name="zip_done">완료</string>
+    <string name="zip_extract_all">모두 압축 해제</string>
+    <plurals name="zip_extract_selected">
+        <item quantity="other">파일 %1$d개 압축 해제</item>
+    </plurals>
+    <string name="zip_password_title">비밀번호 필요</string>
+    <string name="zip_password_body">보호된 ZIP입니다. 압축을 풀려면 비밀번호를 입력하세요.</string>
+    <string name="zip_password_wrong">비밀번호가 올바르지 않습니다. 다시 시도하세요.</string>
+    <string name="viewer_title">파일 뷰어</string>
+    <string name="viewer_page">%2$d페이지 중 %1$d페이지</string>
+    <string name="viewer_go_to_page">페이지로 이동</string>
+    <string name="viewer_page_number">페이지 (1~%1$d)</string>
+    <string name="viewer_go">이동</string>
+    <string name="viewer_night">야간 읽기</string>
+    <string name="viewer_day">주간 읽기</string>
+    <string name="viewer_edit_image">편집, 회전, 반전 또는 압축</string>
+    <string name="viewer_pdf_tools">PDF 도구에서 열기</string>
+    <string name="viewer_preparing">휴대전화에서 문서를 보기 위해 준비하는 중</string>
+    <string name="viewer_converted_note">페이지로 표시됩니다. 복잡한 레이아웃은 Office보다 단순하게 보일 수 있습니다.</string>
+    <string name="viewer_text_truncated">처음 2MB만 표시됩니다.</string>
+</resources>

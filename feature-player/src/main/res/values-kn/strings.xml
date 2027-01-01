@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_label">Mr File Fixit ಪ್ಲೇಯರ್</string>
+    <string name="player_music_title">ಸಂಗೀತ</string>
+    <string name="player_play">ಪ್ಲೇ ಮಾಡಿ</string>
+    <string name="player_pause">ವಿರಾಮ</string>
+    <string name="player_back_10">10 ಸೆಕೆಂಡು ಹಿಂದೆ</string>
+    <string name="player_forward_10">10 ಸೆಕೆಂಡು ಮುಂದೆ</string>
+    <string name="player_previous">ಹಿಂದಿನದು</string>
+    <string name="player_next">ಮುಂದಿನದು</string>
+    <string name="player_back">ಹಿಂದೆ</string>
+    <string name="player_lock">ಪರದೆ ಲಾಕ್ ಮಾಡಿ</string>
+    <string name="player_unlock">ಪರದೆ ಅನ್‌ಲಾಕ್ ಮಾಡಿ</string>
+    <string name="player_audio_track">ಆಡಿಯೋ ಟ್ರ್ಯಾಕ್</string>
+    <string name="player_subtitles">ಉಪಶೀರ್ಷಿಕೆಗಳು</string>
+    <string name="player_subtitles_off">ಆಫ್</string>
+    <string name="player_track_unknown">ಟ್ರ್ಯಾಕ್</string>
+    <string name="player_no_tracks">ಈ ಫೈಲ್‌ನಲ್ಲಿ ಬೇರೆ ಟ್ರ್ಯಾಕ್‌ಗಳಿಲ್ಲ.</string>
+    <string name="player_speed">ಪ್ಲೇಬ್ಯಾಕ್ ವೇಗ</string>
+    <string name="player_speed_value">ವೇಗ %1$s</string>
+    <string name="player_aspect_fit">ಪರದೆಗೆ ಹೊಂದಿಸಿ</string>
+    <string name="player_aspect_fill">ಹಿಗ್ಗಿಸಿ ತುಂಬಿಸಿ</string>
+    <string name="player_aspect_crop">ಜೂಮ್ ಮಾಡಿ ಕತ್ತರಿಸಿ</string>
+    <string name="player_rotate_auto">ತಿರುಗುವಿಕೆ: ಸ್ವಯಂ</string>
+    <string name="player_rotate_landscape">ತಿರುಗುವಿಕೆ: ಅಡ್ಡ</string>
+    <string name="player_rotate_portrait">ತಿರುಗುವಿಕೆ: ಲಂಬ</string>
+    <string name="player_close">ಮುಚ್ಚಿ</string>
+    <string name="player_error_codec">ಈ ಫೋನ್ ಈ ಫೈಲ್‌ನ ವೀಡಿಯೊ ಅಥವಾ ಆಡಿಯೋ ಫಾರ್ಮ್ಯಾಟ್ ಡಿಕೋಡ್ ಮಾಡಲಾಗದು.</string>
+    <string name="player_error_damaged">ಈ ಫೈಲ್ ಹಾಳಾಗಿರುವಂತೆ ಅಥವಾ ಅಪೂರ್ಣವಾಗಿರುವಂತೆ ಕಾಣುತ್ತದೆ.</string>
+    <string name="player_error_access">ಫೈಲ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಹಂಚಿಕೊಂಡ ಆ್ಯಪ್‌ನಿಂದ ಮತ್ತೆ ತೆರೆಯಿರಿ.</string>
+    <string name="player_error_generic">ಈ ಫೈಲ್‌ನ ಸಮಸ್ಯೆಯಿಂದ ಪ್ಲೇಬ್ಯಾಕ್ ನಿಂತಿತು.</string>
+    <string name="player_add_songs">ಹಾಡುಗಳನ್ನು ಸೇರಿಸಿ</string>
+    <string name="player_unknown_title">ಅಜ್ಞಾತ ಶೀರ್ಷಿಕೆ</string>
+    <string name="player_shuffle_on">ಷಫಲ್ ಆನ್</string>
+    <string name="player_shuffle_off">ಷಫಲ್ ಆಫ್</string>
+    <string name="player_repeat_off">ಪುನರಾವರ್ತನೆ ಆಫ್</string>
+    <string name="player_repeat_all">ಎಲ್ಲವನ್ನೂ ಪುನರಾವರ್ತಿಸಿ</string>
+    <string name="player_repeat_one">ಈ ಹಾಡನ್ನು ಪುನರಾವರ್ತಿಸಿ</string>
+    <string name="player_background_note">ಪರದೆ ಆಫ್ ಆಗಿದ್ದರೂ ಸಂಗೀತ ಮುಂದುವರಿಯುತ್ತದೆ. ಅಧಿಸೂಚನೆ ಅಥವಾ ಲಾಕ್ ಪರದೆಯಿಂದ ನಿಯಂತ್ರಿಸಿ.</string>
+</resources>
