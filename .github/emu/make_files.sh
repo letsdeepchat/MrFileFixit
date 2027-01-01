@@ -22,7 +22,7 @@ ff $A -c:a ac3 "$m/a04_ac3.ac3"
 ff $A -c:a aac "$m/a05_aac.m4a"
 ff $A -c:a libvorbis "$m/a06_vorbis.ogg"
 ff $A "$m/a07_wav.wav"
-python3 -I - "$out/docs" <<'PY'
+python3 - "$out/docs" <<'PY'
 import sys, zipfile
 from reportlab.pdfgen import canvas
 from docx import Document
