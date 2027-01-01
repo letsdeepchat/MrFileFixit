@@ -192,6 +192,13 @@
     <string name="sponsor_copy_email">复制邮箱</string>
     <string name="sponsor_email_copied">邮箱地址已复制</string>
     <string name="sponsor_no_email_app">未找到邮件应用，已为你复制地址。</string>
+    <string name="sponsor_preview_title">看看您的品牌如何展示</string>
+    <string name="sponsor_preview_body">预览一个带赞助方署名的示例启动画面，即用户打开应用时会看到的样子。%1$s 是仅用于此演示的示例名称。</string>
+    <string name="sponsor_preview_button">预览赞助体验</string>
+    <string name="sponsor_preview_badge">演示预览</string>
+    <string name="sponsor_preview_close">关闭预览</string>
+    <string name="sponsor_preview_returning">将自动返回“成为赞助方”</string>
+    <string name="sponsor_preview_tagline">离线可用的免费文件工具</string>
     <!-- Help: sponsorship and privacy -->
     <string name="help_sponsor_section">赞助与隐私</string>
     <string name="faq_sponsor_q">如何成为赞助者？</string>

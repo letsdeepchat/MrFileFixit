@@ -192,6 +192,13 @@
     <string name="sponsor_copy_email">نسخ البريد الإلكتروني</string>
     <string name="sponsor_email_copied">تم نسخ عنوان البريد الإلكتروني</string>
     <string name="sponsor_no_email_app">لم يُعثر على تطبيق بريد إلكتروني، لذا تم نسخ العنوان.</string>
+    <string name="sponsor_preview_title">شاهد كيف ستظهر علامتك التجارية</string>
+    <string name="sponsor_preview_body">اعرض شاشة بدء نموذجية مع إشارة إلى الراعي، كما سيراها المستخدمون عند فتح التطبيق. %1$s اسم نموذجي مستخدم في هذا العرض التوضيحي فقط.</string>
+    <string name="sponsor_preview_button">معاينة تجربة الرعاية</string>
+    <string name="sponsor_preview_badge">معاينة تجريبية</string>
+    <string name="sponsor_preview_close">إغلاق المعاينة</string>
+    <string name="sponsor_preview_returning">يعود تلقائيًا إلى صفحة كن راعيًا</string>
+    <string name="sponsor_preview_tagline">أدوات ملفات مجانية تعمل دون اتصال</string>
     <!-- Help: sponsorship and privacy -->
     <string name="help_sponsor_section">الرعاية والخصوصية</string>
     <string name="faq_sponsor_q">كيف يمكنني أن أصبح راعيًا؟</string>

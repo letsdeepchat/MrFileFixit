@@ -57,6 +57,20 @@ object Sponsorship {
      */
     val currentSponsors: List<Sponsor> = emptyList()
 
+    /**
+     * The sponsor credited on the app's launch screen, or null. Null for now: the app opens with its own logo only.
+     * To credit a real sponsor, set it here (with a bundled logo under [Sponsor.logoKey] if the tier includes one);
+     * the app then shows the same "Sponsored by" launch credit as the Become a Sponsor preview, once per start.
+     * Never set it to the demo sponsor or any other made-up name.
+     */
+    val launchSponsor: Sponsor? = null
+
+    /**
+     * The sample brand in the "Preview sponsor experience" demo on Become a Sponsor. It is a placeholder that is
+     * only ever shown inside that demo, labelled as a demo; it is never a sponsor of the app.
+     */
+    const val DEMO_SPONSOR_NAME = "Lokira Labs"
+
     /** "₹5,000": rupee sign and Indian-style grouping (also right for lakhs: ₹1,00,000). */
     fun formatInr(amount: Int): String {
         val digits = amount.toString()

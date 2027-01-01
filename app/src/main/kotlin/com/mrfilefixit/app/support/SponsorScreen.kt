@@ -30,7 +30,9 @@ import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.Handshake
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
@@ -41,8 +43,12 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -84,6 +90,8 @@ import kotlinx.coroutines.launch
 internal fun SponsorScreen(onBack: () -> Unit) {
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    var previewing by rememberSaveable { mutableStateOf(false) }
+    if (previewing) SponsorPreviewOverlay(onDismiss = { previewing = false })
     ToolScaffold(
         title = stringResource(R.string.sponsor_title),
         onBack = onBack,
@@ -107,11 +115,67 @@ internal fun SponsorScreen(onBack: () -> Unit) {
                     Icon(Icons.Filled.Favorite, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Text(stringResource(R.string.sponsor_mission), style = MaterialTheme.typography.bodyLarge)
                 }
+                PreviewCard(onPreview = { previewing = true })
                 Sponsorship.tiers.forEach { TierCard(it) }
                 IndependenceNotice()
                 ContactCard(snackbar, scope)
                 SponsorsCard(Modifier.fillMaxWidth())
             }
+        }
+    }
+}
+
+/**
+ * "Preview sponsor experience": opens [SponsorPreviewOverlay], a full-screen demo of the launch credit with the
+ * sample brand. Styled like the first-sponsor card (brand gradient border and tint) so it stands out on the screen.
+ */
+@Composable
+private fun PreviewCard(onPreview: () -> Unit) {
+    val brand = LocalBrandColors.current
+    val shape = RoundedCornerShape(Dimens.CardCorner)
+    ElevatedCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("sponsor_preview_card")
+            .border(BorderStroke(FIRST_BORDER.dp, brand.buttonBrush), shape),
+        shape = shape,
+        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = FIRST_ELEVATION.dp),
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .background(brand.badgeBrush, alpha = FIRST_TINT)
+                .padding(Dimens.SectionPadding),
+            verticalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.semantics(mergeDescendants = true) {},
+            ) {
+                IconBadge(Icons.Filled.Visibility, size = Dimens.IconBadgeSmall)
+                Text(
+                    stringResource(R.string.sponsor_preview_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics { heading() },
+                )
+            }
+            Text(
+                stringResource(R.string.sponsor_preview_body, Sponsorship.DEMO_SPONSOR_NAME),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            PrimaryActionButton(
+                text = stringResource(R.string.sponsor_preview_button),
+                onClick = onPreview,
+                icon = Icons.Filled.PlayArrow,
+                modifier = Modifier.testTag("sponsor_preview_button"),
+            )
         }
     }
 }

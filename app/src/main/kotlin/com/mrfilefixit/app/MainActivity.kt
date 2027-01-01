@@ -9,10 +9,12 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mrfilefixit.app.locale.AppLocale
 import com.mrfilefixit.app.navigation.MffApp
 import com.mrfilefixit.app.recent.LocalRecentServices
+import com.mrfilefixit.app.support.LaunchSponsorCredit
 import com.mrfilefixit.app.theme.ThemeBoot
 import com.mrfilefixit.core.ui.theme.MffTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -28,6 +30,8 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // The launch screen shows the app logo (Theme.MrFileFixit.Starting), then hands over to Theme.MrFileFixit.
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         // The theme shown last time (Light on a fresh install) until the saved settings are read, so the first frame
         // is already in the right theme and nothing flashes.
@@ -49,6 +53,8 @@ class MainActivity : ComponentActivity() {
                         ratingPromptDue = ratingPromptDue,
                         onRatingAnswered = viewModel::ratingPromptAnswered,
                     )
+                    // Sponsor launch credit slot: draws nothing while Sponsorship.launchSponsor is null.
+                    LaunchSponsorCredit()
                 }
             }
         }
