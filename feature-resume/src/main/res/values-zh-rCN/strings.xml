@@ -134,7 +134,7 @@
     <string name="resume_template_ACADEMIC_CV">学术简历</string>
     <string name="resume_template_desc_ACADEMIC_CV">研究、发表、基金和教学。</string>
     <string name="resume_hub_resume_title">制作专业简历</string>
-    <string name="resume_hub_resume_body">15 个适配 ATS 的模板。可导出 PDF 或 Word。</string>
+    <string name="resume_hub_resume_body">7 种设计、15 个适配 ATS 的模板。可导出 PDF、Word 或 PowerPoint。</string>
     <string name="resume_hub_biodata_title">制作个人资料</string>
     <string name="resume_hub_biodata_body">婚恋资料或创意作品集，可带照片也可不带。可导出 PDF 或 Word。</string>
     <string name="resume_tab_resumes">简历</string>

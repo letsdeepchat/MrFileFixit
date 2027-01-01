@@ -145,7 +145,7 @@
     <string name="resume_template_desc_ACADEMIC_CV">Research, publications, grants and teaching.</string>
     <!-- Resume & Biodata hub -->
     <string name="resume_hub_resume_title">Create a Professional Resume</string>
-    <string name="resume_hub_resume_body">15 ATS-friendly templates. Export as PDF or Word.</string>
+    <string name="resume_hub_resume_body">15 ATS-friendly templates in 7 designs. Export as PDF, Word or PowerPoint.</string>
     <string name="resume_hub_biodata_title">Create a Biodata</string>
     <string name="resume_hub_biodata_body">Marriage biodata or a creative portfolio, with or without photos. Export as PDF or Word.</string>
     <string name="resume_tab_resumes">Resumes</string>

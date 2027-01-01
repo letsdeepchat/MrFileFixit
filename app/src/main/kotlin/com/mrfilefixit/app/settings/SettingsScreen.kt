@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.PersonOff
 import androidx.compose.material.icons.filled.PhoneAndroid
+import androidx.compose.material.icons.filled.Policy
 import androidx.compose.material.icons.filled.StarRate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -57,6 +58,7 @@ fun SettingsScreen(
     onBack: () -> Unit,
     onOpenHelp: () -> Unit,
     onOpenSupport: (() -> Unit)?,
+    onOpenPrivacyPolicy: () -> Unit,
     viewModel: MainViewModel = hiltViewModel(),
 ) {
     val prefs by viewModel.preferences.collectAsStateWithLifecycle()
@@ -139,6 +141,13 @@ fun SettingsScreen(
             SectionTitle(stringResource(R.string.settings_privacy_title))
             Text(stringResource(R.string.settings_privacy_body), style = MaterialTheme.typography.bodyMedium)
             privacyPoints.forEach { PrivacyPoint(it) }
+            SettingsLink(
+                icon = Icons.Filled.Policy,
+                title = stringResource(R.string.privacy_policy_title),
+                body = stringResource(R.string.privacy_policy_link_body),
+                onClick = onOpenPrivacyPolicy,
+                modifier = Modifier.testTag("settings_privacy_policy"),
+            )
             Text(
                 stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),
                 style = MaterialTheme.typography.bodySmall,

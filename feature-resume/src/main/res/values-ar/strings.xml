@@ -139,7 +139,7 @@
     <string name="resume_template_ACADEMIC_CV">سيرة ذاتية أكاديمية</string>
     <string name="resume_template_desc_ACADEMIC_CV">البحث والمنشورات والمنح والتدريس.</string>
     <string name="resume_hub_resume_title">أنشئ سيرة ذاتية احترافية</string>
-    <string name="resume_hub_resume_body">١٥ قالبًا متوافقًا مع ATS. صدّرها بصيغة PDF أو Word.</string>
+    <string name="resume_hub_resume_body">١٥ قالبًا متوافقًا مع ATS في ٧ تصاميم. صدّرها بصيغة PDF أو Word أو PowerPoint.</string>
     <string name="resume_hub_biodata_title">أنشئ بيانات شخصية</string>
     <string name="resume_hub_biodata_body">بيانات للزواج أو ملف أعمال إبداعي، مع صور أو بدونها. صدّرها بصيغة PDF أو Word.</string>
     <string name="resume_tab_resumes">السير الذاتية</string>

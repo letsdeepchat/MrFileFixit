@@ -46,7 +46,7 @@ The app is not directed at children under 13 and collects no personal data from 
 
 ## Changes
 
-Updates to this policy are published at this address with a new date.
+Updates to this policy are published at this address, and in the app, with a new date.
 
 ## Contact
 

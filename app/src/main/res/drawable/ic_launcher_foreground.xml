@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A document with a check mark: "file fixed". -->
+<!-- The brand wand with sparkles (Material "auto_fix_high"), the same mark as the home screen header. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M38,30h22l12,12v34a2,2 0,0 1,-2 2H38a2,2 0,0 1,-2 -2V32a2,2 0,0 1,2 -2z" />
-    <path
-        android:fillColor="#FFB3E5DD"
-        android:pathData="M60,30v10a2,2 0,0 0,2 2h10z" />
-    <path
-        android:fillColor="#FF006A60"
-        android:pathData="M45.5,61.5l5,5l12,-12l-2.8,-2.8l-9.2,9.2l-2.2,-2.2z" />
+    <group
+        android:scaleX="2"
+        android:scaleY="2"
+        android:translateX="30"
+        android:translateY="30">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M7.5,5.6L10,7 8.6,4.5 10,2 7.5,3.4 5,2l1.4,2.5L5,7zM19.5,15.4L17,14l1.4,2.5L17,19l2.5,-1.4L22,19l-1.4,-2.5L22,14zM22,2l-2.5,1.4L17,2l1.4,2.5L17,7l2.5,-1.4L22,7l-1.4,-2.5zM14.37,7.29a0.996,0.996 0,0 0,-1.41 0L1.29,18.96a0.996,0.996 0,0 0,0 1.41l2.34,2.34c0.39,0.39 1.02,0.39 1.41,0L16.7,11.05a0.996,0.996 0,0 0,0 -1.41l-2.33,-2.35zM13.34,12.78l-2.12,-2.12 2.44,-2.44 2.12,2.12 -2.44,2.44z" />
+    </group>
 </vector>

@@ -16,7 +16,7 @@
     <string name="home_pdf_body">ವಿಲೀನ, ವಿಭಜನೆ, ಸಂಕುಚನ, ರಕ್ಷಣೆ ಮತ್ತು ಇನ್ನಷ್ಟು</string>
     <string name="home_image_body">ಚಿತ್ರಗಳ ಗಾತ್ರ ಬದಲಿಸಿ, ಕ್ರಾಪ್ ಮಾಡಿ, ಪರಿವರ್ತಿಸಿ ಮತ್ತು ಸಂಕುಚಿಸಿ</string>
     <string name="home_scan_body">ದಾಖಲೆಗಳನ್ನು PDF ಆಗಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಪಠ್ಯವನ್ನು ನಕಲಿಸಿ</string>
-    <string name="home_resume_body">15 ಟೆಂಪ್ಲೇಟ್‌ಗಳ ATS ರೆಸ್ಯೂಮ್‌ಗಳು, ಜೊತೆಗೆ ಮದುವೆ ಮತ್ತು ಪೋರ್ಟ್‌ಫೋಲಿಯೋ ಬಯೋಡೇಟಾ, PDF ಅಥವಾ Word ಆಗಿ</string>
+    <string name="home_resume_body">15 ಟೆಂಪ್ಲೇಟ್‌ಗಳ ATS ರೆಸ್ಯೂಮ್‌ಗಳು PDF, Word ಅಥವಾ PowerPoint ಆಗಿ, ಜೊತೆಗೆ ಮದುವೆ ಮತ್ತು ಪೋರ್ಟ್‌ಫೋಲಿಯೋ ಬಯೋಡೇಟಾ</string>
     <string name="settings_theme">ಥೀಮ್</string>
     <string name="settings_theme_system">ಸಿಸ್ಟಮ್ ಡೀಫಾಲ್ಟ್</string>
     <string name="settings_theme_light">ಲೈಟ್</string>
@@ -34,6 +34,8 @@
     <string name="privacy_cache_body">ಕೆಲಸದ ಪ್ರತಿಗಳನ್ನು ಆ್ಯಪ್‌ನ ಖಾಸಗಿ ಕ್ಯಾಶ್‌ನಲ್ಲಿ ಇರಿಸಿ, ನೀವು ಉಪಕರಣದಿಂದ ಹೊರಬಂದಾಗ ಅಳಿಸಲಾಗುತ್ತದೆ. ಆ್ಯಪ್ ಮುಚ್ಚಿದಾಗ ಉಳಿದದ್ದು ಮುಂದಿನ ಬಾರಿ ಆರಂಭವಾದಾಗ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.</string>
     <string name="privacy_metadata_title">ಮೆಟಾಡೇಟಾವನ್ನು ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ</string>
     <string name="privacy_metadata_body">ಚಿತ್ರಗಳನ್ನು ರಫ್ತು ಮಾಡುವಾಗ ಸ್ಥಳ, ಕ್ಯಾಮೆರಾ ವಿವರಗಳು ಮತ್ತು ಇತರ EXIF ಡೇಟಾವನ್ನು ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.</string>
+    <string name="privacy_policy_title">ಗೌಪ್ಯತಾ ನೀತಿ</string>
+    <string name="privacy_policy_link_body">ಪೂರ್ಣ ನೀತಿಯನ್ನು ಓದಿ. ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ತೆರೆಯುತ್ತದೆ.</string>
     <string name="settings_version">ಆವೃತ್ತಿ %1$s</string>
     <string name="home_support_title">ಬೆಂಬಲ &amp; ಪಾವತಿ</string>
     <string name="home_support_body">ಎಲ್ಲಾ ಉಪಕರಣಗಳನ್ನು ಉಚಿತವಾಗಿಡಲು ಮತ್ತು ಸುಧಾರಿತ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ನಿರ್ಮಿಸಲು ಡೆವಲಪರ್‌ಗೆ ಬೆಂಬಲ ನೀಡಿ</string>

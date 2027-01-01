@@ -16,7 +16,7 @@
     <string name="home_pdf_body">ലയിപ്പിക്കുക, വിഭജിക്കുക, കംപ്രസ് ചെയ്യുക, സംരക്ഷിക്കുക എന്നിവയും മറ്റും</string>
     <string name="home_image_body">ചിത്രങ്ങളുടെ വലുപ്പം മാറ്റുക, ക്രോപ്പ് ചെയ്യുക, മാറ്റുക, കംപ്രസ് ചെയ്യുക</string>
     <string name="home_scan_body">രേഖകൾ PDF ആയി സ്കാൻ ചെയ്ത് ടെക്സ്റ്റ് പകർത്തുക</string>
-    <string name="home_resume_body">15 ടെംപ്ലേറ്റുകളിൽ ATS റെസ്യൂമെകളും വിവാഹ, പോർട്ട്ഫോളിയോ ബയോഡാറ്റയും, PDF അല്ലെങ്കിൽ Word ആയി</string>
+    <string name="home_resume_body">15 ടെംപ്ലേറ്റുകളിൽ ATS റെസ്യൂമെകൾ PDF, Word അല്ലെങ്കിൽ PowerPoint ആയി, ഒപ്പം വിവാഹ, പോർട്ട്ഫോളിയോ ബയോഡാറ്റയും</string>
     <string name="settings_theme">തീം</string>
     <string name="settings_theme_system">സിസ്റ്റം ഡിഫോൾട്ട്</string>
     <string name="settings_theme_light">ലൈറ്റ്</string>
@@ -34,6 +34,8 @@
     <string name="privacy_cache_body">വർക്കിംഗ് കോപ്പികൾ ആപ്പിന്റെ സ്വകാര്യ കാഷെയിൽ സൂക്ഷിക്കുകയും ടൂളിൽ നിന്ന് പുറത്തുപോകുമ്പോൾ ഇല്ലാതാക്കുകയും ചെയ്യുന്നു. ആപ്പ് അടയ്ക്കുമ്പോൾ ബാക്കിയാകുന്നവ അടുത്ത തവണ തുടങ്ങുമ്പോൾ നീക്കം ചെയ്യും.</string>
     <string name="privacy_metadata_title">മെറ്റാഡാറ്റ നീക്കം ചെയ്യുന്നു</string>
     <string name="privacy_metadata_body">ചിത്രങ്ങൾ എക്സ്പോർട്ട് ചെയ്യുമ്പോൾ ലൊക്കേഷൻ, ക്യാമറ വിവരങ്ങൾ, മറ്റ് EXIF ഡാറ്റ എന്നിവ നീക്കം ചെയ്യുന്നു.</string>
+    <string name="privacy_policy_title">സ്വകാര്യതാ നയം</string>
+    <string name="privacy_policy_link_body">പൂർണ്ണ നയം വായിക്കുക. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.</string>
     <string name="settings_version">പതിപ്പ് %1$s</string>
     <string name="home_support_title">പിന്തുണയും പേയ്‌മെന്റും</string>
     <string name="home_support_body">എല്ലാ ടൂളുകളും സൗജന്യമായി നിലനിർത്താനും നൂതന ഫീച്ചറുകൾ നിർമ്മിക്കാനും ഡെവലപ്പറെ പിന്തുണയ്ക്കുക</string>
