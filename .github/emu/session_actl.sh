@@ -13,11 +13,11 @@ adb shell input keyevent KEYCODE_BACK; sleep 1
 before=$(adb shell dumpsys media_session | grep -m1 -oE 'description=[^,]*, [^,]*'); tap id mini_next; sleep 1
 log "INFO next: $before -> $(adb shell dumpsys media_session | grep -m1 -oE 'description=[^,]*, [^,]*')"
 adb shell input keyevent KEYCODE_HOME; sleep 1; adb shell cmd statusbar expand-notifications; sleep 2; shot shade
-tap desc '^Pause$' 4; check "notification pauses" paused; tap desc '^Play$' 4; check "notification plays" playing; shot shade_again
+adb shell input tap $(X 83) $(Y 31); sleep 2; check "notification pauses" paused; tap desc '^Play$' 4; check "notification plays" playing; shot shade_again
 adb shell dumpsys notification --noredact | grep -A25 "pkg=$pkg" | grep -oE 'actions=[0-9]+|category=[a-z]+|FOREGROUND_SERVICE|android.title=[^)]*\)|android.text=[^)]*\)' | sort -u | while read -r l; do log "INFO notification $l"; done
-adb shell cmd statusbar collapse; adb shell input keyevent KEYCODE_SLEEP; sleep 2; adb shell input keyevent KEYCODE_WAKEUP; sleep 2; shot lockscreen
+adb shell cmd statusbar collapse; adb shell locksettings set-disabled false; adb shell input keyevent KEYCODE_SLEEP; sleep 2; adb shell input keyevent KEYCODE_WAKEUP; sleep 2; shot lockscreen
 check "plays with the screen locked" playing
-tap desc '^Pause$' 3 && check "lock screen pauses" paused
+key pause; sleep 1; dump; tap desc '^Play$' 3; check "lock screen plays" playing
 adb shell wm dismiss-keyguard; sleep 1; adb shell cmd statusbar expand-notifications; sleep 2
 tap desc '^Stop and close$' 4; sleep 2; adb shell dumpsys media_session | grep -q "package=$pkg" && log "FAIL stop leaves the session" || log "PASS stop ends the session"
 adb shell cmd statusbar collapse; home; where id mini_player > /dev/null && log "FAIL mini-player after stop" || log "PASS no mini-player after stop"

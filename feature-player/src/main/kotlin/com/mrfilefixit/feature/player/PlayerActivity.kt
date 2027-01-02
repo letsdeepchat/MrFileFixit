@@ -11,11 +11,15 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -98,35 +102,38 @@ class PlayerActivity : ComponentActivity() {
                 }
             }
             MffTheme(themeMode = if (video && !trimming) ThemeMode.DARK else theme) {
-                if (trimming) {
-                    TrimScreen(state, player, video, onClose = ::closeTrim)
-                } else if (video) {
-                    VideoPlayerScreen(
-                        state,
-                        VideoHost(
-                            holder = holder,
-                            onBack = ::finish,
-                            orientation = orientation,
-                            onOrientation = ::setOrientationMode,
-                            brightness = ::currentBrightness,
-                            onBrightness = ::setBrightness,
-                            onScreenshot = ::screenshot,
-                            onPlayAsAudio = { switchAudioOnly(true) },
-                            onLoadSubtitle = { subtitleFile.launch(SUBTITLE_TYPES) },
-                            onTrim = ::openTrim,
-                        ),
-                    )
-                } else {
-                    AudioPlayerScreen(
-                        state,
-                        AudioHost(
-                            holder = holder,
-                            onBack = ::finish,
-                            onAddSongs = { addSongs.launch(arrayOf("audio/*")) },
-                            onTrim = if (audioOnly) null else ::openTrim,
-                            onReturnToVideo = if (audioOnly) ({ switchAudioOnly(false) }) else null,
-                        ),
-                    )
+                // Test tags as view ids, for UiAutomator: the same as in the main app.
+                Box(Modifier.semantics { testTagsAsResourceId = true }, propagateMinConstraints = true) {
+                    if (trimming) {
+                        TrimScreen(state, player, video, onClose = ::closeTrim)
+                    } else if (video) {
+                        VideoPlayerScreen(
+                            state,
+                            VideoHost(
+                                holder = holder,
+                                onBack = ::finish,
+                                orientation = orientation,
+                                onOrientation = ::setOrientationMode,
+                                brightness = ::currentBrightness,
+                                onBrightness = ::setBrightness,
+                                onScreenshot = ::screenshot,
+                                onPlayAsAudio = { switchAudioOnly(true) },
+                                onLoadSubtitle = { subtitleFile.launch(SUBTITLE_TYPES) },
+                                onTrim = ::openTrim,
+                            ),
+                        )
+                    } else {
+                        AudioPlayerScreen(
+                            state,
+                            AudioHost(
+                                holder = holder,
+                                onBack = ::finish,
+                                onAddSongs = { addSongs.launch(arrayOf("audio/*")) },
+                                onTrim = if (audioOnly) null else ::openTrim,
+                                onReturnToVideo = if (audioOnly) ({ switchAudioOnly(false) }) else null,
+                            ),
+                        )
+                    }
                 }
             }
         }

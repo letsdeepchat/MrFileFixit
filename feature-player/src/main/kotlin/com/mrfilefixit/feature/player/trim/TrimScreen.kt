@@ -56,6 +56,8 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -394,11 +396,15 @@ private fun Timeline(
     }
 }
 
+/** A dialog is its own window, so its test tags are exposed to UiAutomator here as well. */
+private val tagged = Modifier.semantics { testTagsAsResourceId = true }
+
 @Composable
 private fun TimeDialog(title: String, value: Long, onDismiss: () -> Unit, onSet: (Long) -> Unit) {
     var text by remember { mutableStateOf(formatExact(value)) }
     val ms = parseExact(text)
     AlertDialog(
+        modifier = tagged,
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
@@ -431,6 +437,7 @@ private fun SavingDialog(saving: Saving?, video: Boolean, onCancel: () -> Unit, 
         is Saving.Running -> {
             KeepScreenOn()
             AlertDialog(
+                modifier = tagged,
                 // Only the button cancels, so a stray tap does not throw the work away.
                 onDismissRequest = {},
                 title = { Text(stringResource(R.string.trim_saving)) },
@@ -450,6 +457,7 @@ private fun SavingDialog(saving: Saving?, video: Boolean, onCancel: () -> Unit, 
             )
         }
         is Saving.Done -> AlertDialog(
+            modifier = tagged,
             onDismissRequest = onDismiss,
             title = { Text(stringResource(R.string.trim_saved)) },
             text = {
@@ -471,6 +479,7 @@ private fun SavingDialog(saving: Saving?, video: Boolean, onCancel: () -> Unit, 
             dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.player_close)) } },
         )
         Saving.Failed -> AlertDialog(
+            modifier = tagged,
             onDismissRequest = onDismiss,
             title = { Text(stringResource(R.string.trim_failed_title)) },
             text = { Text(stringResource(R.string.trim_failed)) },

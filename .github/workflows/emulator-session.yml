@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [actl, diag]
+        part: [actl, diag, atrim, vtrim]
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -35,7 +35,8 @@ jobs:
           pkill -f KotlinCompileDaemon || true
       - name: Make test files
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick zip > /dev/null
+          for _ in 1 2 3; do sudo timeout 150 apt-get update -qq && sudo timeout 200 apt-get install -y -qq ffmpeg imagemagick zip > /dev/null && break; done
+          ffmpeg -version | head -1
           bash .github/emu/make_files.sh files
       - name: Free disk space
         run: |
