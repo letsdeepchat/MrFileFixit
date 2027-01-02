@@ -1,6 +1,5 @@
 package com.mrfilefixit.app
 
-import androidx.activity.ComponentActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -24,7 +23,7 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class AppShellTest {
     @get:Rule
-    val rule = createAndroidComposeRule<ComponentActivity>()
+    val rule = createAndroidComposeRule<HiltTestActivity>()
 
     private var firstRun by mutableStateOf(false)
     private var ratingDue by mutableStateOf(false)
