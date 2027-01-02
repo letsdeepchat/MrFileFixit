@@ -181,7 +181,7 @@ fun VideoPlayerScreen(state: PlayerUiState, host: VideoHost) {
             surfaceType = SURFACE_TYPE_SURFACE_VIEW,
             contentScale = aspect.scale,
         )
-        Subtitles(player, subtitleScale)
+        Subtitles(player, subtitleScale, raised = controlsVisible && !locked)
         if (!locked) {
             GestureLayer(
                 state = state,
@@ -679,7 +679,7 @@ internal fun ControlButton(
 /** Subtitles drawn by Media3's SubtitleView, which keeps SSA/ASS styling and bitmap subtitles (PGS, VobSub). */
 @OptIn(UnstableApi::class)
 @Composable
-private fun Subtitles(player: Player, scale: Float) {
+private fun Subtitles(player: Player, scale: Float, raised: Boolean) {
     AndroidView(
         factory = { context ->
             SubtitleView(context).apply {
@@ -691,6 +691,11 @@ private fun Subtitles(player: Player, scale: Float) {
         update = { view ->
             // The user's caption size from Android settings, times the size picked in the player.
             view.setFractionalTextSize(SubtitleView.DEFAULT_TEXT_SIZE_FRACTION * scale)
+            // Above the seek bar and its buttons while they show, so the text stays readable.
+            val metrics = view.resources.displayMetrics
+            val height = view.height.takeIf { it > 0 } ?: metrics.heightPixels
+            val controls = CONTROLS_HEIGHT_DP * metrics.density / height
+            view.setBottomPaddingFraction(if (raised) controls else SubtitleView.DEFAULT_BOTTOM_PADDING_FRACTION)
             view.setCues(player.currentCues.cues)
             val listener = object : Player.Listener {
                 override fun onCues(cueGroup: CueGroup) = view.setCues(cueGroup.cues)
@@ -748,6 +753,7 @@ private fun SubtitleSizeDialog(current: Float, onPick: (Float) -> Unit, onDismis
 }
 
 private val SUBTITLE_SCALES = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
+private const val CONTROLS_HEIGHT_DP = 136
 private const val LOOP_POLL_MS = 100L
 private const val CONTROLS_TIMEOUT_MS = 3_000L
 private const val HUD_TIMEOUT_MS = 900L

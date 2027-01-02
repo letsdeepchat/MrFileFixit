@@ -61,4 +61,12 @@ class PlaybackControlsTest {
         assertTrue(name.endsWith(".jpg"))
         assertTrue(FrameCapture.fileName("   ", Date(0)).startsWith("video_"))
     }
+
+    @Test
+    fun `subtitle tracks are named by their file type, never by the player internal format`() {
+        assertEquals("SRT", subtitleTypeName(MimeTypes.APPLICATION_SUBRIP))
+        assertEquals("ASS", subtitleTypeName(MimeTypes.TEXT_SSA))
+        assertNull(subtitleTypeName(MimeTypes.APPLICATION_MEDIA3_CUES))
+        assertNull(subtitleTypeName(null))
+    }
 }

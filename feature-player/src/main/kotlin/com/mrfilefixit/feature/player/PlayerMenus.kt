@@ -24,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.media3.common.C
 import androidx.media3.common.Format
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.util.UnstableApi
@@ -154,7 +155,10 @@ private fun describe(format: Format, unknown: String, type: Int): String {
         }
         listOfNotNull(name, channels, codec).joinToString(" · ")
     } else {
-        listOfNotNull(name, codec?.let { "($it)" }).joinToString(" ")
+        // Media3 turns subtitles into its own cue format while reading them and keeps the original type in codecs.
+        val cues = format.sampleMimeType == MimeTypes.APPLICATION_MEDIA3_CUES
+        val original = if (cues) format.codecs else format.sampleMimeType
+        listOfNotNull(name, subtitleTypeName(original)?.let { "($it)" }).joinToString(" ")
     }
 }
 

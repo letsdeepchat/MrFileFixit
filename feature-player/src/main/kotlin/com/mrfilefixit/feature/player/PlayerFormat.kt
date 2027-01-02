@@ -76,3 +76,16 @@ internal fun subtitleMime(fileName: String): String? = when (fileName.substringA
     "ttml", "dfxp", "xml" -> androidx.media3.common.MimeTypes.APPLICATION_TTML
     else -> null
 }
+
+/** The name people know a subtitle type by ("SRT", "VTT", "ASS"), or null when it is not known. */
+internal fun subtitleTypeName(mimeType: String?): String? = when (mimeType) {
+    null -> null
+    androidx.media3.common.MimeTypes.APPLICATION_SUBRIP -> "SRT"
+    androidx.media3.common.MimeTypes.TEXT_VTT, androidx.media3.common.MimeTypes.APPLICATION_MP4VTT -> "VTT"
+    androidx.media3.common.MimeTypes.TEXT_SSA -> "ASS"
+    androidx.media3.common.MimeTypes.APPLICATION_TTML -> "TTML"
+    androidx.media3.common.MimeTypes.APPLICATION_PGS -> "PGS"
+    androidx.media3.common.MimeTypes.APPLICATION_VOBSUB -> "VobSub"
+    androidx.media3.common.MimeTypes.APPLICATION_TX3G -> "TX3G"
+    else -> null
+}
