@@ -15,6 +15,9 @@ ff $V $A $A2 -map 0:v -map 1:a -map 2:a -c:v libx264 -pix_fmt yuv420p -c:a aac \
 printf '1\n00:00:00,500 --> 00:03:00,000\nExternal subtitle works\n' > "$m/v01_two_audio.srt"
 # External "Open with" checks: MKV, ZIP and PDF as well.
 ff -i "$m/v01_two_audio.mp4" -map 0 -c copy "$m/v02_matroska.mkv"
+cp "$m/v01_two_audio.srt" "$m/s01_external.srt"
+printf '1\n00:00:00,500 --> 00:02:59,000\nEmbedded subtitle works\n' > /tmp/emb.srt
+ff -i "$m/v01_two_audio.mp4" -i /tmp/emb.srt -map 0:v -map 0:a:0 -map 1 -c copy -c:s srt -metadata:s:s:0 language=eng "$m/v03_embedded.mkv"
 (cd "$m" && zip -q e01_bundle.zip a03_tone.mp3 v01_two_audio.srt)
 python3 - "$m/d01_sample.pdf" <<'PY'
 import sys
