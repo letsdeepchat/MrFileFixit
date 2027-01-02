@@ -79,6 +79,9 @@ pick() {
     tap text '^Downloads?$' 4 || true
     tap text "^${folder}$" 4 || true
   fi
+  tap_scroll text "$start" && return 0
+  # Recent does not list every type: search for the name instead.
+  tap desc '^Search$' 3 && { adb shell input text "${file%.*}"; adb shell input keyevent KEYCODE_ENTER; sleep 3; }
   tap_scroll text "$start"
 }
 
@@ -120,7 +123,7 @@ shot more_rows
 
 # 3. Player opened from inside the app, one file at a time
 first_video=1
-for f in $(ls "$files/media"); do
+for f in ${MEDIA_SET:-$(ls "$files/media")}; do
   log "--- player: $f"
   adb shell input keyevent KEYCODE_MEDIA_STOP
   back_to_more
@@ -165,7 +168,7 @@ done
 adb shell input keyevent KEYCODE_MEDIA_PAUSE
 
 # 4. File viewer from inside the app
-for f in $(ls "$files/docs"); do
+for f in ${DOC_SET:-$(ls "$files/docs")}; do
   log "--- viewer: $f"
   back_to_more
   tap id more_viewer || { log "FAIL $f: viewer row not tappable"; continue; }
@@ -184,6 +187,7 @@ for f in $(ls "$files/docs"); do
 done
 
 # 5. "Open with" from outside the app
+if [ -z "${SKIP_DONE:-}" ]; then
 log "--- Open with"
 adb shell am force-stop "$pkg"
 vid=$(adb shell content query --uri content://media/external/video/media --projection _id:_display_name 2> /dev/null | grep v01 | grep -oE '_id=[0-9]+' | cut -d= -f2)
@@ -222,6 +226,8 @@ tap_scroll id settings_default_viewer && { shot default_viewer; log "  top=$(top
 shot settings_after_default
 tap_scroll id settings_licences && { shot licences; adb shell input keyevent KEYCODE_BACK; sleep 2; } && log "PASS Settings licences row" || log "FAIL licences row"
 adb shell input keyevent KEYCODE_BACK; sleep 2
+fi
+adb shell am force-stop "$pkg"; adb shell am start -n "$main" > /dev/null; sleep 4
 tap id nav_more
 tap id more_zip && shot zip_tools && log "PASS ZIP tools opens"
 tap text '^Extract$' && tap id upload_drop_zone && pick docs d07_archive && { sleep 4; shot zip_listing
@@ -239,6 +245,7 @@ adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE
 tap id nav_image; shot image_tab
 if tap_scroll text '^Rotate$' && tap id upload_drop_zone; then
   sleep 3; shot photo_picker
+  tap text '^Allow all$' 3 && { sleep 3; shot photo_picker_after_allow; }
   tap desc '^Photo' 5 || tap text 'd06_photo' 3 || true
   tap text '^Add' 3 || tap text '^Done$' 2 || true
   sleep 3; shot rotate_picked

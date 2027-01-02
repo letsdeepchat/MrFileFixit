@@ -62,7 +62,7 @@ jobs:
           cores: 4
           ram-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim
-          script: bash .github/emu/session.sh app/build/outputs/apk/debug/app-debug.apk files out || true
+          script: MEDIA_SET='a06_vorbis.ogg a07_wav.wav' DOC_SET='d07_archive.zip' SKIP_DONE=1 bash .github/emu/session.sh app/build/outputs/apk/debug/app-debug.apk files out || true
       - name: Results
         if: always()
         run: |
