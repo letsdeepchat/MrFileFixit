@@ -6,6 +6,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.Modifier
 import androidx.core.net.toUri
 import com.mrfilefixit.app.MainActivity
 import com.mrfilefixit.app.locale.AppLocale
@@ -15,6 +18,7 @@ import com.mrfilefixit.core.ui.theme.MffTheme
 import com.mrfilefixit.feature.files.viewer.ViewerRouteContent
 import com.mrfilefixit.feature.files.viewer.ViewerTool
 import com.mrfilefixit.feature.files.zip.ZipRouteContent
+import com.mrfilefixit.feature.player.MiniPlayerBar
 import com.mrfilefixit.feature.player.PlayerActivity
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -53,10 +57,15 @@ class ViewerActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MffTheme(themeMode = theme) {
-                if (kind == ViewableKind.ZIP) {
-                    ZipRouteContent(archive = uri, onBack = ::finish)
-                } else {
-                    ViewerRouteContent(uri, mime, onBack = ::finish, onOpenTool = ::openInApp)
+                Column {
+                    Box(Modifier.weight(1f)) {
+                        if (kind == ViewableKind.ZIP) {
+                            ZipRouteContent(archive = uri, onBack = ::finish)
+                        } else {
+                            ViewerRouteContent(uri, mime, onBack = ::finish, onOpenTool = ::openInApp)
+                        }
+                    }
+                    MiniPlayerBar()
                 }
             }
         }

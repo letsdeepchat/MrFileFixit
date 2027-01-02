@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.Forward10
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Info
@@ -68,6 +69,8 @@ class AudioHost(
     val holder: PlayerHolder,
     val onBack: () -> Unit,
     val onAddSongs: () -> Unit,
+    /** Opens the trim editor; null for a video playing as audio, which is trimmed from its own screen. */
+    val onTrim: (() -> Unit)?,
     /** Set when this is a video playing as audio: brings the picture back. */
     val onReturnToVideo: (() -> Unit)? = null,
 )
@@ -98,6 +101,15 @@ fun AudioPlayerScreen(state: PlayerUiState, host: AudioHost) {
                     Icons.Filled.OndemandVideo,
                     stringResource(R.string.player_return_to_video),
                     Modifier.testTag("player_return_video"),
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    onClick = it,
+                )
+            }
+            host.onTrim?.let {
+                ControlButton(
+                    Icons.Filled.ContentCut,
+                    stringResource(R.string.player_trim),
+                    Modifier.testTag("player_trim"),
                     tint = MaterialTheme.colorScheme.onSurface,
                     onClick = it,
                 )
@@ -145,7 +157,7 @@ fun AudioPlayerScreen(state: PlayerUiState, host: AudioHost) {
                         modifier = Modifier.weight(1f),
                     )
                 }
-                Transport(player, state, seek)
+                Transport(player, state, seek, host.holder::togglePlay)
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
                     verticalAlignment = Alignment.CenterVertically,
@@ -231,7 +243,7 @@ fun AudioPlayerScreen(state: PlayerUiState, host: AudioHost) {
 private enum class AudioDialog { SPEED, EQUALIZER, SLEEP, QUEUE, INFO }
 
 @Composable
-private fun Transport(player: Player, state: PlayerUiState, seek: (Long) -> Unit) {
+private fun Transport(player: Player, state: PlayerUiState, seek: (Long) -> Unit, onPlayPause: () -> Unit) {
     val tint = MaterialTheme.colorScheme.onSurface
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
         ControlButton(Icons.Filled.SkipPrevious, stringResource(R.string.player_previous), tint = tint) {
@@ -250,8 +262,7 @@ private fun Transport(player: Player, state: PlayerUiState, seek: (Long) -> Unit
             big = true,
             tint = MaterialTheme.colorScheme.primary,
         ) {
-            if (state.playbackState == Player.STATE_ENDED) player.seekTo(0)
-            if (state.isPlaying) player.pause() else player.play()
+            onPlayPause()
         }
         ControlButton(
             Icons.Filled.Forward10,

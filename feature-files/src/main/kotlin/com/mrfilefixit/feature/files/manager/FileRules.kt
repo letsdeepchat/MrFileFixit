@@ -37,7 +37,7 @@ object FileRules {
         "mts",
     )
     private val AUDIO = setOf(
-        "mp3", "m4a", "aac", "flac", "wav", "ogg", "oga", "opus", "amr", "wma", "mka", "ac3", "eac3", "ec3", "dts",
+        "mp3", "m4a", "aac", "flac", "wav", "ogg", "oga", "opus", "amr", "wma", "mka", "ac3", "eac3", "ec3",
         "mid", "midi",
     )
     private val DOCUMENTS =
@@ -91,7 +91,6 @@ object FileRules {
         "amr" -> "audio/amr"
         "ac3" -> "audio/ac3"
         "eac3", "ec3" -> "audio/eac3"
-        "dts" -> "audio/vnd.dts"
         "mka" -> "audio/x-matroska"
         "wma" -> "audio/x-ms-wma"
         "mid", "midi" -> "audio/midi"

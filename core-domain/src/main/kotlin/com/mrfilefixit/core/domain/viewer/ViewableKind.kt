@@ -49,7 +49,7 @@ enum class ViewableKind(val conversion: ConversionKind? = null) {
             "avi" to VIDEO, "m4v" to VIDEO, "flv" to VIDEO, "m2ts" to VIDEO, "mts" to VIDEO, "mpg" to VIDEO,
             "mpeg" to VIDEO,
             "mp3" to AUDIO, "m4a" to AUDIO, "aac" to AUDIO, "flac" to AUDIO, "wav" to AUDIO, "ogg" to AUDIO,
-            "oga" to AUDIO, "opus" to AUDIO, "ac3" to AUDIO, "eac3" to AUDIO, "ec3" to AUDIO, "dts" to AUDIO, "mka" to AUDIO,
+            "oga" to AUDIO, "opus" to AUDIO, "ac3" to AUDIO, "eac3" to AUDIO, "ec3" to AUDIO, "mka" to AUDIO,
             "amr" to AUDIO,
         )
 

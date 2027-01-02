@@ -81,7 +81,7 @@ class MediaIndex @Inject constructor(
         } else {
             MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO
         }
-        // Android does not recognise every format this player can play (.eac3, .dts, .flv on some phones) and indexes
+        // Android does not recognise every format this player can play (.eac3, .flv on some phones) and indexes
         // those as plain files, so they are also matched by extension.
         val extra = if (audio) EXTRA_AUDIO else EXTRA_VIDEO
         val name = MediaStore.MediaColumns.DATA
@@ -117,7 +117,7 @@ class MediaIndex @Inject constructor(
     private companion object {
         const val LIMIT = 10_000
         const val MS_PER_SECOND = 1000L
-        val EXTRA_AUDIO = listOf("ac3", "eac3", "ec3", "dts", "opus", "aac", "flac", "mka", "alac")
+        val EXTRA_AUDIO = listOf("ac3", "eac3", "ec3", "opus", "aac", "flac", "mka", "alac")
         val EXTRA_VIDEO = listOf("mkv", "flv", "avi", "webm", "m2ts", "mts")
         val PROJECTION = arrayOf(
             MediaStore.MediaColumns._ID,

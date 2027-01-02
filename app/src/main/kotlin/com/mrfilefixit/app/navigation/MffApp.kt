@@ -3,6 +3,7 @@ package com.mrfilefixit.app.navigation
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.pager.PagerState
@@ -107,6 +108,7 @@ import com.mrfilefixit.feature.ocr.ui.ocrScreen
 import com.mrfilefixit.feature.pdf.ui.PdfListDetail
 import com.mrfilefixit.feature.pdf.ui.PdfRoute
 import com.mrfilefixit.feature.pdf.ui.pdfScreen
+import com.mrfilefixit.feature.player.MiniPlayerBar
 import com.mrfilefixit.feature.resume.ui.ResumeTab
 import com.mrfilefixit.feature.scan.ui.ScanTab
 import kotlin.math.abs
@@ -338,82 +340,88 @@ private fun AppShell(
         // opens, which pushed fields up and left an empty band above the keyboard (resume location field).
         val density = LocalDensity.current
         var belowContent by remember { mutableStateOf(0.dp) }
-        Box {
-            NavHost(
-                navController = navController,
-                startDestination = MainTabsRoute,
-                modifier = Modifier
-                    .onGloballyPositioned { coordinates ->
-                        val rootHeight = coordinates.findRootCoordinates().size.height
-                        val gap = (rootHeight - coordinates.boundsInWindow().bottom).coerceAtLeast(0f)
-                        belowContent = with(density) { gap.toDp() }
+        Column {
+            Box(Modifier.weight(1f)) {
+                NavHost(
+                    navController = navController,
+                    startDestination = MainTabsRoute,
+                    modifier = Modifier
+                        .onGloballyPositioned { coordinates ->
+                            val rootHeight = coordinates.findRootCoordinates().size.height
+                            val gap = (rootHeight - coordinates.boundsInWindow().bottom).coerceAtLeast(0f)
+                            belowContent = with(density) { gap.toDp() }
+                        }
+                        .consumeWindowInsets(PaddingValues(bottom = belowContent)),
+                ) {
+                    composable<MainTabsRoute> {
+                        MainTabs(navController, pagerState, scope, covered, ratingPromptDue, onRatingAnswered)
                     }
-                    .consumeWindowInsets(PaddingValues(bottom = belowContent)),
-            ) {
-                composable<MainTabsRoute> {
-                    MainTabs(navController, pagerState, scope, covered, ratingPromptDue, onRatingAnswered)
-                }
-                // Exam shortcuts open the tool on its own screen with the exam's limits; Back returns to the exam.
-                imageScreen(onOpenOcr = { navController.openOcr() }, onExit = { navController.popBackStack() })
-                pdfScreen(onOpenOcr = { navController.openOcr() }, onExit = { navController.popBackStack() })
-                ocrScreen(onBack = { navController.popBackStack() })
-                zipScreen(onBack = { navController.popBackStack() })
-                fileManagerScreens(
-                    onBack = { navController.popBackStack() },
-                    onOpenFileManager = { navController.navigate(FileManagerRoute()) { launchSingleTop = true } },
-                )
-                composable<SettingsRoute> {
-                    SettingsScreen(
+                    // Exam shortcuts open the tool on its own screen with the exam's limits; Back returns to the exam.
+                    imageScreen(onOpenOcr = { navController.openOcr() }, onExit = { navController.popBackStack() })
+                    pdfScreen(onOpenOcr = { navController.openOcr() }, onExit = { navController.popBackStack() })
+                    ocrScreen(onBack = { navController.popBackStack() })
+                    zipScreen(onBack = { navController.popBackStack() })
+                    fileManagerScreens(
                         onBack = { navController.popBackStack() },
-                        onOpenHelp = { navController.navigate(HelpRoute) { launchSingleTop = true } },
-                        onOpenSupport = { navController.navigate(SupportRoute) { launchSingleTop = true } }
-                            .takeIf { SUPPORT_ENABLED },
-                        onOpenPrivacyPolicy = { navController.navigate(PrivacyPolicyRoute) { launchSingleTop = true } },
+                        onOpenFileManager = { navController.navigate(FileManagerRoute()) { launchSingleTop = true } },
                     )
-                }
-                composable<PrivacyPolicyRoute> { PrivacyPolicyScreen(onBack = { navController.popBackStack() }) }
-                composable<HelpRoute> {
-                    HelpScreen(
-                        onBack = { navController.popBackStack() },
-                        onShowWalkthrough = onShowWalkthrough,
-                        onOpenSponsor = { navController.navigate(SponsorRoute) { launchSingleTop = true } }
-                            .takeIf { SUPPORT_ENABLED },
-                    )
-                }
-                if (SUPPORT_ENABLED) {
-                    composable<SupportRoute> {
-                        SupportScreen(
+                    composable<SettingsRoute> {
+                        SettingsScreen(
                             onBack = { navController.popBackStack() },
-                            onBecomeSponsor = { navController.navigate(SponsorRoute) { launchSingleTop = true } },
+                            onOpenHelp = { navController.navigate(HelpRoute) { launchSingleTop = true } },
+                            onOpenSupport = { navController.navigate(SupportRoute) { launchSingleTop = true } }
+                                .takeIf { SUPPORT_ENABLED },
+                            onOpenPrivacyPolicy = {
+                                navController.navigate(PrivacyPolicyRoute) { launchSingleTop = true }
+                            },
                         )
                     }
-                    composable<SponsorRoute> { SponsorScreen(onBack = { navController.popBackStack() }) }
+                    composable<PrivacyPolicyRoute> { PrivacyPolicyScreen(onBack = { navController.popBackStack() }) }
+                    composable<HelpRoute> {
+                        HelpScreen(
+                            onBack = { navController.popBackStack() },
+                            onShowWalkthrough = onShowWalkthrough,
+                            onOpenSponsor = { navController.navigate(SponsorRoute) { launchSingleTop = true } }
+                                .takeIf { SUPPORT_ENABLED },
+                        )
+                    }
+                    if (SUPPORT_ENABLED) {
+                        composable<SupportRoute> {
+                            SupportScreen(
+                                onBack = { navController.popBackStack() },
+                                onBecomeSponsor = { navController.navigate(SponsorRoute) { launchSingleTop = true } },
+                            )
+                        }
+                        composable<SponsorRoute> { SponsorScreen(onBack = { navController.popBackStack() }) }
+                    }
+                    composable<ResumeHubRoute> { ResumeTab(onBack = { navController.popBackStack() }) }
+                    composable<ExamsRoute> {
+                        ExamListDetail(
+                            onPrepareInImageTools = { examId, kind -> navController.openExamImages(examId, kind.name) },
+                            onCompressPdf = { minKb, maxKb -> navController.openExamCompress(minKb, maxKb) },
+                            onBack = { navController.popBackStack() },
+                        )
+                    }
+                    composable<RecentHistoryRoute> {
+                        RecentHistoryScreen(
+                            onBack = { navController.popBackStack() },
+                            onOpen = { id -> navController.navigate(RecentFileRoute(id)) { launchSingleTop = true } },
+                        )
+                    }
+                    composable<RecentFileRoute> { entry ->
+                        RecentFileScreen(
+                            id = entry.toRoute<RecentFileRoute>().id,
+                            onBack = { navController.popBackStack() },
+                            onEditImage = { uri -> navController.navigate(ImageRoute(uris = listOf(uri))) },
+                            onEditPdf = { uri -> navController.navigate(PdfRoute(uris = listOf(uri))) },
+                            onExtractText = { uri -> navController.openOcr(listOf(uri)) },
+                        )
+                    }
                 }
-                composable<ResumeHubRoute> { ResumeTab(onBack = { navController.popBackStack() }) }
-                composable<ExamsRoute> {
-                    ExamListDetail(
-                        onPrepareInImageTools = { examId, kind -> navController.openExamImages(examId, kind.name) },
-                        onCompressPdf = { minKb, maxKb -> navController.openExamCompress(minKb, maxKb) },
-                        onBack = { navController.popBackStack() },
-                    )
-                }
-                composable<RecentHistoryRoute> {
-                    RecentHistoryScreen(
-                        onBack = { navController.popBackStack() },
-                        onOpen = { id -> navController.navigate(RecentFileRoute(id)) { launchSingleTop = true } },
-                    )
-                }
-                composable<RecentFileRoute> { entry ->
-                    RecentFileScreen(
-                        id = entry.toRoute<RecentFileRoute>().id,
-                        onBack = { navController.popBackStack() },
-                        onEditImage = { uri -> navController.navigate(ImageRoute(uris = listOf(uri))) },
-                        onEditPdf = { uri -> navController.navigate(PdfRoute(uris = listOf(uri))) },
-                        onExtractText = { uri -> navController.openOcr(listOf(uri)) },
-                    )
-                }
+                SavedFileSnackbar(Modifier.align(Alignment.BottomCenter))
             }
-            SavedFileSnackbar(Modifier.align(Alignment.BottomCenter))
+            // What plays or is paused, on every screen, right above the bottom bar.
+            MiniPlayerBar()
         }
     }
 }

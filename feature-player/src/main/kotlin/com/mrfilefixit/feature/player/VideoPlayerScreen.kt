@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.Audiotrack
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.BrightnessMedium
+import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.FormatSize
 import androidx.compose.material.icons.filled.Forward10
 import androidx.compose.material.icons.filled.GraphicEq
@@ -124,6 +125,8 @@ class VideoHost(
     val onPlayAsAudio: () -> Unit,
     /** Opens the file picker for an .srt, .vtt, .ass or .ssa file. */
     val onLoadSubtitle: () -> Unit,
+    /** Opens the trim editor on this video. */
+    val onTrim: () -> Unit,
 )
 
 /**
@@ -220,7 +223,12 @@ fun VideoPlayerScreen(state: PlayerUiState, host: VideoHost) {
                         },
                         onTouch = { interaction++ },
                     )
-                    CenterControls(player, state, seek, Modifier.align(Alignment.Center)) { interaction++ }
+                    CenterControls(
+                        host.holder::togglePlay,
+                        state,
+                        seek,
+                        Modifier.align(Alignment.Center),
+                    ) { interaction++ }
                     BottomBar(
                         state = state,
                         host = host,
@@ -302,7 +310,7 @@ private fun GestureLayer(
                                 seek(PlayerHolder.SEEK_MS)
                                 onHud(Hud(Icons.Filled.Forward10, forward10))
                             }
-                            else -> if (player.isPlaying) player.pause() else player.play()
+                            else -> host.holder.togglePlay()
                         }
                     },
                 )
@@ -471,6 +479,10 @@ private fun OverflowMenu(
             onDismiss()
             onDialog(VideoDialog.INFO)
         }
+        MenuRow(Icons.Filled.ContentCut, stringResource(R.string.player_trim), Modifier.testTag("player_trim")) {
+            onDismiss()
+            host.onTrim()
+        }
         MenuRow(Icons.Filled.Bedtime, stringResource(R.string.player_sleep_timer)) {
             onDismiss()
             onDialog(VideoDialog.SLEEP)
@@ -503,7 +515,7 @@ private fun OverflowMenu(
             stringResource(if (software) R.string.player_decoder_use_hw else R.string.player_decoder_use_sw),
         ) {
             onDismiss()
-            host.holder.setDecoderMode(if (software) DecoderMode.HARDWARE else DecoderMode.SOFTWARE)
+            host.holder.chooseDecoders(if (software) DecoderMode.HARDWARE else DecoderMode.SOFTWARE)
         }
     }
 }
@@ -520,7 +532,7 @@ private fun MenuRow(icon: ImageVector, text: String, modifier: Modifier = Modifi
 
 @Composable
 private fun CenterControls(
-    player: Player,
+    onPlayPause: () -> Unit,
     state: PlayerUiState,
     seek: (Long) -> Unit,
     modifier: Modifier,
@@ -543,8 +555,7 @@ private fun CenterControls(
             big = true,
         ) {
             onTouch()
-            if (state.playbackState == Player.STATE_ENDED) player.seekTo(0)
-            if (state.isPlaying) player.pause() else player.play()
+            onPlayPause()
         }
         ControlButton(
             Icons.Filled.Forward10,
@@ -622,7 +633,7 @@ private fun BottomBar(
                 TextButton(
                     onClick = {
                         onTouch()
-                        host.holder.setDecoderMode(if (software) DecoderMode.HARDWARE else DecoderMode.SOFTWARE)
+                        host.holder.chooseDecoders(if (software) DecoderMode.HARDWARE else DecoderMode.SOFTWARE)
                     },
                     modifier = Modifier.heightIn(min = Dimens.MinTouchTarget).testTag("player_decoder"),
                 ) {

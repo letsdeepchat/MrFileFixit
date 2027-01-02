@@ -51,6 +51,10 @@ class PlayerUiState(val player: Player) {
     var hasPrevious by mutableStateOf(player.hasPreviousMediaItem())
         private set
 
+    /** True while something is loaded, playing or paused. */
+    var hasItems by mutableStateOf(player.mediaItemCount > 0)
+        private set
+
     val hasVideo: Boolean get() = videoSize != VideoSize.UNKNOWN && videoSize.width > 0
     val isBuffering: Boolean get() = playbackState == Player.STATE_BUFFERING
 
@@ -69,6 +73,7 @@ class PlayerUiState(val player: Player) {
             repeatMode = player.repeatMode
             hasNext = player.hasNextMediaItem()
             hasPrevious = player.hasPreviousMediaItem()
+            hasItems = player.mediaItemCount > 0
         }
     }
 
