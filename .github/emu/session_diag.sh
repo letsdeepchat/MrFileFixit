@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+source "$(dirname "$0")/lib.sh"
+start_app
+trace() { echo "##### $1" >> "$out/crash.txt"; adb logcat -d -v brief | grep -vE 'uiautomator|AndroidRuntime.*(START|VM exit)' | grep -iE 'exo|ffmpeg|PlaybackException|^.\/[^(]*\(.*\): *(Caused by|at androidx|at android.media)|MediaCodec|AudioTrack|AudioSink|hevc|Ccodec|ReflectedParam' | head -n "$2" | cut -c1-260 >> "$out/crash.txt"; }
+: > "$out/crash.txt"
+plays a05_tone.wav audio/wav; trace wav24 90
+plays v03_hevc10.mp4 video/mp4; trace hevc10 140
+plays v09_truehd.mkv video/x-matroska; trace truehd 110
+for i in 1 2 3; do sleep 2; log "INFO truehd $(state)"; done
+adb shell dumpsys media.player | grep -A60 'hevc' | head -n 70 >> "$out/crash.txt"

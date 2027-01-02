@@ -2,7 +2,7 @@
 source "$(dirname "$0")/lib.sh"
 start_app
 # 5. An .aac from the File Manager, then Home, mini-player, shade, lock screen
-home; tap id home_music; sleep 2; shot library; tap_scroll text 'a01_tone'; sleep 2; raw player
+home; tap id home_music; sleep 2; shot library; tap text '^All$' 4; tap_scroll text 'a01_tone'; sleep 2; raw player
 check "aac plays from the library" playing
 adb shell input keyevent KEYCODE_BACK; sleep 2; dump; where id mini_player > /dev/null && log "PASS mini-player in the library" || log "FAIL mini-player in the library"; shot mini_library
 adb shell input keyevent KEYCODE_BACK; sleep 2; shot mini_home; where id mini_player > /dev/null && log "PASS mini-player on Home" || log "FAIL mini-player on Home"
