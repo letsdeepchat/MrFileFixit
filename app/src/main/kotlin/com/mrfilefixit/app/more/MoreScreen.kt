@@ -1,6 +1,9 @@
 package com.mrfilefixit.app.more
 
+import android.content.ActivityNotFoundException
 import android.content.ClipData
+import android.content.Context
+import android.content.Intent
 import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,17 +17,25 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.FileOpen
 import androidx.compose.material.icons.filled.FolderOpen
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Policy
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarRate
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ClipEntry
@@ -32,35 +43,45 @@ import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mrfilefixit.app.BuildConfig
+import com.mrfilefixit.app.MainViewModel
 import com.mrfilefixit.app.R
-import com.mrfilefixit.app.navigation.MoreTool
+import com.mrfilefixit.app.rating.PLAY_PAGE
+import com.mrfilefixit.app.rating.openPlayListing
 import com.mrfilefixit.app.recent.NavigationRow
+import com.mrfilefixit.app.settings.LicencesDialog
+import com.mrfilefixit.app.settings.openAppDetailsSettings
+import com.mrfilefixit.app.support.SponsorPreviewOverlay
+import com.mrfilefixit.core.domain.prefs.ThemeMode
+import com.mrfilefixit.core.ui.components.ChoiceGrid
 import com.mrfilefixit.core.ui.components.SectionHeader
 import com.mrfilefixit.core.ui.components.ToolScaffold
-import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.theme.Dimens
-import com.mrfilefixit.core.ui.theme.MffTheme
-import com.mrfilefixit.feature.files.R as FilesR
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * The More tab: the tools that left the navigation bar (Resume & Biodata, Exam forms), ZIP tools, the video and music
- * player and the file viewer, your files (Recent Changes and where saved files go), and support and help. Every row
- * keeps a 56 dp target and its icon plays the press animation.
+ * The More tab: settings and app information only. Every tool is on Home (and the three core ones on their own tabs),
+ * so nothing here repeats them. Sections: app settings and appearance, set as default app, support, app info.
  * Tapping "Saved files folder" opens Download/Mr File Fixit in a file manager ([SavedFolderOpener]); if the phone has
  * no app that takes it, a snackbar shows the path with a Copy action.
  */
+@Suppress("LongParameterList")
 @Composable
 internal fun MoreScreen(
-    onOpenTool: (MoreTool) -> Unit,
     onOpenSupport: (() -> Unit)?,
+    onOpenSponsor: (() -> Unit)?,
     onOpenHelp: () -> Unit,
-    onOpenRecentHistory: () -> Unit,
+    onOpenPrivacyPolicy: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
     val openSavedFolder = rememberSavedFolderAction()
+    val context = LocalContext.current
+    var previewing by rememberSaveable { mutableStateOf(false) }
+    if (previewing) SponsorPreviewOverlay(onDismiss = { previewing = false })
     ToolScaffold(
         title = stringResource(R.string.more_title),
         modifier = Modifier.testTag("more"),
@@ -79,50 +100,14 @@ internal fun MoreScreen(
                     .padding(Dimens.ScreenPadding),
                 verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
             ) {
-                SectionHeader(stringResource(R.string.more_tools))
+                SectionHeader(stringResource(R.string.more_appearance))
+                ThemeChoice()
                 NavigationRow(
-                    icon = MoreTool.RESUME.icon,
-                    title = stringResource(MoreTool.RESUME.label),
-                    body = stringResource(R.string.home_resume_body),
-                    onClick = { onOpenTool(MoreTool.RESUME) },
-                    modifier = Modifier.testTag("more_resume"),
-                )
-                NavigationRow(
-                    icon = MoreTool.EXAM.icon,
-                    title = stringResource(MoreTool.EXAM.label),
-                    body = stringResource(R.string.home_exam_body),
-                    onClick = { onOpenTool(MoreTool.EXAM) },
-                    modifier = Modifier.testTag("more_exams"),
-                )
-                NavigationRow(
-                    icon = MoreTool.ZIP.icon,
-                    title = stringResource(MoreTool.ZIP.label),
-                    body = stringResource(FilesR.string.zip_body),
-                    onClick = { onOpenTool(MoreTool.ZIP) },
-                    modifier = Modifier.testTag("more_zip"),
-                )
-                NavigationRow(
-                    icon = Icons.Filled.PlayCircle,
-                    title = stringResource(R.string.more_player_title),
-                    body = stringResource(R.string.more_player_body),
-                    onClick = rememberOpenFileAction(OpenFileTypes.MEDIA),
-                    modifier = Modifier.testTag("more_player"),
-                )
-                NavigationRow(
-                    icon = Icons.Filled.FileOpen,
-                    title = stringResource(R.string.more_viewer_title),
-                    body = stringResource(R.string.more_viewer_body),
-                    onClick = rememberOpenFileAction(OpenFileTypes.DOCUMENTS),
-                    modifier = Modifier.testTag("more_viewer"),
-                )
-
-                SectionHeader(stringResource(R.string.more_files), Modifier.padding(top = Dimens.SpaceM))
-                NavigationRow(
-                    icon = Icons.Filled.History,
-                    title = stringResource(R.string.recent_title),
-                    body = stringResource(R.string.more_recent_body),
-                    onClick = onOpenRecentHistory,
-                    modifier = Modifier.testTag("more_recent"),
+                    icon = Icons.Filled.Settings,
+                    title = stringResource(R.string.nav_settings),
+                    body = stringResource(R.string.more_settings_body),
+                    onClick = onOpenSettings,
+                    modifier = Modifier.testTag("more_settings"),
                 )
                 val hasAppFolder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
                 NavigationRow(
@@ -138,32 +123,123 @@ internal fun MoreScreen(
                     modifier = Modifier.testTag("more_folder"),
                 )
 
-                SectionHeader(stringResource(R.string.more_support_help), Modifier.padding(top = Dimens.SpaceM))
-                if (onOpenSupport != null) {
+                SectionHeader(stringResource(R.string.more_default_app), Modifier.padding(top = Dimens.SpaceM))
+                NavigationRow(
+                    icon = Icons.Filled.FileOpen,
+                    title = stringResource(R.string.settings_default_viewer_title),
+                    body = stringResource(R.string.settings_default_viewer_body),
+                    onClick = { context.openAppDetailsSettings() },
+                    modifier = Modifier.testTag("more_default_app"),
+                )
+
+                if (onOpenSupport != null && onOpenSponsor != null) {
+                    SectionHeader(stringResource(R.string.support_title), Modifier.padding(top = Dimens.SpaceM))
                     NavigationRow(
                         icon = Icons.Filled.VolunteerActivism,
-                        title = stringResource(R.string.support_title),
-                        body = stringResource(R.string.more_support_body),
+                        title = stringResource(R.string.settings_support_title),
+                        body = stringResource(R.string.settings_support_body),
                         onClick = onOpenSupport,
                         modifier = Modifier.testTag("more_support"),
                     )
+                    NavigationRow(
+                        icon = Icons.Filled.Star,
+                        title = stringResource(R.string.sponsor_title),
+                        body = stringResource(R.string.more_sponsor_body),
+                        onClick = onOpenSponsor,
+                        modifier = Modifier.testTag("more_sponsor"),
+                    )
+                    NavigationRow(
+                        icon = Icons.Filled.Visibility,
+                        title = stringResource(R.string.sponsor_preview_button),
+                        body = stringResource(R.string.sponsor_preview_title),
+                        onClick = { previewing = true },
+                        modifier = Modifier.testTag("more_sponsor_preview"),
+                    )
                 }
-                NavigationRow(
-                    icon = Icons.AutoMirrored.Filled.HelpOutline,
-                    title = stringResource(R.string.help_title),
-                    body = stringResource(R.string.more_help_body),
-                    onClick = onOpenHelp,
-                    modifier = Modifier.testTag("more_help"),
-                )
-                NavigationRow(
-                    icon = Icons.Filled.Settings,
-                    title = stringResource(R.string.nav_settings),
-                    body = stringResource(R.string.more_settings_body),
-                    onClick = onOpenSettings,
-                    modifier = Modifier.testTag("more_settings"),
-                )
+
+                AppInfoSection(onOpenHelp, onOpenPrivacyPolicy)
             }
         }
+    }
+}
+
+/** Help, privacy, sharing and rating the app, licences and the version. */
+@Composable
+private fun AppInfoSection(onOpenHelp: () -> Unit, onOpenPrivacyPolicy: () -> Unit) {
+    val context = LocalContext.current
+    val viewModel: MainViewModel = hiltViewModel()
+    var showLicences by rememberSaveable { mutableStateOf(false) }
+    if (showLicences) LicencesDialog(onDismiss = { showLicences = false })
+    SectionHeader(stringResource(R.string.more_app_info), Modifier.padding(top = Dimens.SpaceM))
+    NavigationRow(
+        icon = Icons.AutoMirrored.Filled.HelpOutline,
+        title = stringResource(R.string.help_title),
+        body = stringResource(R.string.more_help_body),
+        onClick = onOpenHelp,
+        modifier = Modifier.testTag("more_help"),
+    )
+    NavigationRow(
+        icon = Icons.Filled.Policy,
+        title = stringResource(R.string.privacy_policy_title),
+        body = stringResource(R.string.privacy_policy_link_body),
+        onClick = onOpenPrivacyPolicy,
+        modifier = Modifier.testTag("more_privacy"),
+    )
+    val shareText = stringResource(R.string.more_share_text, PLAY_PAGE)
+    NavigationRow(
+        icon = Icons.Filled.Share,
+        title = stringResource(R.string.more_share_title),
+        body = stringResource(R.string.more_share_body),
+        onClick = { context.shareApp(shareText) },
+        modifier = Modifier.testTag("more_share"),
+    )
+    NavigationRow(
+        icon = Icons.Filled.StarRate,
+        title = stringResource(R.string.more_rate_title),
+        body = stringResource(R.string.rate_body),
+        onClick = { if (context.openPlayListing()) viewModel.ratingPromptAnswered(openedStore = true) },
+        modifier = Modifier.testTag("more_rate"),
+    )
+    NavigationRow(
+        icon = Icons.Filled.Info,
+        title = stringResource(R.string.more_about_title),
+        body = stringResource(R.string.settings_version, BuildConfig.VERSION_NAME) + " · " +
+            stringResource(R.string.settings_licences_title),
+        onClick = { showLicences = true },
+        modifier = Modifier.testTag("more_about"),
+    )
+}
+
+/** System, Light or Dark, right on the tab. */
+@Composable
+private fun ThemeChoice() {
+    val viewModel: MainViewModel = hiltViewModel()
+    val prefs by viewModel.preferences.collectAsStateWithLifecycle()
+    ChoiceGrid(
+        options = ThemeMode.entries,
+        selected = prefs.themeMode,
+        label = { mode ->
+            stringResource(
+                when (mode) {
+                    ThemeMode.SYSTEM -> R.string.settings_theme_system
+                    ThemeMode.LIGHT -> R.string.settings_theme_light
+                    ThemeMode.DARK -> R.string.settings_theme_dark
+                },
+            )
+        },
+        onSelect = viewModel::setThemeMode,
+        columns = ThemeMode.entries.size,
+        modifier = Modifier.testTag("more_theme"),
+    )
+}
+
+/** Android's share sheet with a short line and the Play link; the app itself sends nothing. */
+private fun Context.shareApp(text: String) {
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+    try {
+        startActivity(Intent.createChooser(send, null))
+    } catch (_: ActivityNotFoundException) {
+        // Nothing on this phone can share text.
     }
 }
 
@@ -198,13 +274,5 @@ private fun rememberSavedFolderAction(): SavedFolderAction {
                 }
             }
         }
-    }
-}
-
-@AllPreviews
-@Composable
-private fun MorePreview() {
-    MffTheme(dynamicColor = false) {
-        MoreScreen(onOpenTool = {}, onOpenSupport = {}, onOpenHelp = {}, onOpenRecentHistory = {}, onOpenSettings = {})
     }
 }

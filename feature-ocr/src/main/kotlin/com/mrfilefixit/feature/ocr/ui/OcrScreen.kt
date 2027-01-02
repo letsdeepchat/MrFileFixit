@@ -19,7 +19,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DocumentScanner
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -38,6 +37,7 @@ import com.mrfilefixit.core.domain.ocr.OcrResult
 import com.mrfilefixit.core.domain.ocr.OcrScript
 import com.mrfilefixit.core.ui.R as CoreR
 import com.mrfilefixit.core.ui.components.BrandButton
+import com.mrfilefixit.core.ui.components.BrandChip
 import com.mrfilefixit.core.ui.components.ChoiceGrid
 import com.mrfilefixit.core.ui.components.ErrorCard
 import com.mrfilefixit.core.ui.components.JobProgressCard
@@ -246,7 +246,7 @@ private fun ExportCard(state: OcrUiState, actions: OcrActions, modifier: Modifie
             verticalArrangement = Arrangement.spacedBy(Dimens.SpaceXs),
         ) {
             OcrExportFormat.entries.forEach { format ->
-                FilterChip(
+                BrandChip(
                     selected = format == state.exportFormat,
                     onClick = { actions.onExport(format) },
                     enabled = state.export !is JobState.Running,

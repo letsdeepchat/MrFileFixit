@@ -44,7 +44,6 @@ import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
@@ -86,6 +85,7 @@ import com.mrfilefixit.core.domain.scan.ScanCapture
 import com.mrfilefixit.core.domain.scan.ScanFilter
 import com.mrfilefixit.core.ui.R as CoreR
 import com.mrfilefixit.core.ui.components.BeforeAfterCard
+import com.mrfilefixit.core.ui.components.BrandChip
 import com.mrfilefixit.core.ui.components.ChoiceGrid
 import com.mrfilefixit.core.ui.components.ErrorCard
 import com.mrfilefixit.core.ui.components.IconBadge
@@ -433,7 +433,7 @@ private fun FilterPicker(selected: ScanFilter, onSelect: (ScanFilter) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
     ) {
         ScanFilter.entries.forEach { filter ->
-            FilterChip(
+            BrandChip(
                 selected = filter == selected,
                 onClick = { onSelect(filter) },
                 label = { Text(filterLabel(filter)) },

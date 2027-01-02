@@ -10,12 +10,8 @@
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">Imágenes</string>
     <string name="nav_settings">Ajustes</string>
-    <string name="home_title">¿Qué quieres arreglar?</string>
     <string name="home_offline_note">Todo funciona en tu teléfono. Tus archivos nunca se suben.</string>
     <string name="home_exam_body">Cambia el tamaño y comprime la foto y la firma según las reglas del examen</string>
-    <string name="home_pdf_body">Une, divide, comprime, protege y más</string>
-    <string name="home_image_body">Cambia el tamaño, recorta, convierte y comprime imágenes</string>
-    <string name="home_scan_body">Escanea documentos a PDF y copia texto</string>
     <string name="home_resume_body">Currículums ATS con 15 plantillas en PDF, Word o PowerPoint, además de biodata matrimonial y de portafolio</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_theme_system">Predeterminado del sistema</string>
@@ -147,21 +143,14 @@
     <string name="saved_share">Compartir</string>
     <!-- More tab -->
     <string name="more_title">Más</string>
-    <string name="more_tools">Herramientas</string>
-    <string name="more_player_title">Reproductor de vídeo y música</string>
-    <string name="more_player_body">Reproduce vídeos y canciones sin conexión, con gestos, velocidad y música en segundo plano</string>
     <string name="more_viewer_title">Visor de archivos</string>
     <string name="more_viewer_body">Abre un archivo PDF, Word, PowerPoint, Excel, de texto, imagen o ZIP</string>
-    <string name="more_files">Tus archivos</string>
-    <string name="more_support_help">Apoyo y ayuda</string>
-    <string name="more_recent_body">Todo lo que guardaste o compartiste últimamente</string>
     <string name="more_folder_title">Carpeta de archivos guardados</string>
     <string name="more_folder_body">Los archivos que guardas van a %1$s. Ábrela en tu app de archivos.</string>
     <string name="more_folder_body_legacy">En esta versión de Android eliges la carpeta cada vez que guardas.</string>
     <string name="more_folder_not_opened">No se pudo abrir la carpeta desde aquí. En tu app Archivos, ve a %1$s.</string>
     <string name="more_folder_copy_path">Copiar ruta</string>
     <string name="more_folder_path_copied">Ruta copiada</string>
-    <string name="more_support_body">Apoyo opcional y patrocinio</string>
     <string name="more_help_body">Respuestas a preguntas frecuentes y el recorrido</string>
     <string name="more_settings_body">Tema, idioma y privacidad</string>
     <!-- Become a Sponsor -->
@@ -222,4 +211,21 @@
     <string name="settings_default_viewer_body">Abre la información de la app. Elige \"Abrir de forma predeterminada\" o toca \"Siempre\" la próxima vez que Android pregunte con qué app abrir un PDF, documento, vídeo o canción.</string>
     <string name="settings_licences_title">Licencias de código abierto</string>
     <string name="settings_licences_body">El software con el que está hecha esta app y dónde obtener su código fuente.</string>
+    <string name="home_tools_title">Herramientas</string>
+    <string name="home_video_title">Reproductor de video</string>
+    <string name="home_video_body">Todos los videos por carpeta, con velocidad, subtítulos y pistas de audio</string>
+    <string name="home_music_title">Reproductor de música</string>
+    <string name="home_music_body">Canciones por carpeta, con ecualizador, temporizador y reproducción en segundo plano</string>
+    <string name="home_scan_body">Escanea documentos a PDF y copia texto</string>
+    <string name="home_image_body">Cambia el tamaño, recorta, convierte y comprime imágenes</string>
+    <string name="home_pdf_body">Une, divide, comprime, protege y más</string>
+    <string name="more_appearance">Ajustes y apariencia</string>
+    <string name="more_default_app">Aplicación predeterminada</string>
+    <string name="more_app_info">Información de la aplicación</string>
+    <string name="more_sponsor_body">Niveles de patrocinio y cómo contactar</string>
+    <string name="more_share_title">Compartir la aplicación</string>
+    <string name="more_share_body">Envía a un amigo el enlace de Google Play</string>
+    <string name="more_share_text">Mr File Fixit: herramientas gratis y sin conexión para fotos, PDF, escaneos, vídeos y música. %1$s</string>
+    <string name="more_rate_title">Valorar y enviar comentarios</string>
+    <string name="more_about_title">Acerca de Mr File Fixit</string>
 </resources>

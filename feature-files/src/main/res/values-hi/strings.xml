@@ -64,4 +64,139 @@
     <string name="viewer_preparing">दस्तावेज़ आपके फ़ोन पर देखने के लिए तैयार हो रहा है</string>
     <string name="viewer_converted_note">पेज के रूप में दिखाया गया। जटिल लेआउट Office से सरल दिख सकते हैं।</string>
     <string name="viewer_text_truncated">केवल पहले 2 MB दिखाए गए हैं।</string>
+    <string name="files_title">फ़ाइल मैनेजर</string>
+    <string name="files_internal">आंतरिक स्टोरेज</string>
+    <string name="files_access_title">अपनी फ़ाइलों तक पहुँच दें</string>
+    <string name="files_access_body">पूरे फ़ाइल मैनेजर की तरह फ़ोल्डर देखने, कॉपी, मूव और डिलीट करने के लिए Android चाहता है कि आप Mr File Fixit के लिए सभी फ़ाइलों की पहुँच चालू करें।</string>
+    <string name="files_access_privacy">आपकी फ़ाइलें इसी डिवाइस पर रहती हैं। कुछ भी अपलोड नहीं होता।</string>
+    <string name="files_access_button">सेटिंग्स खोलें</string>
+    <string name="files_search">खोजें</string>
+    <string name="files_search_hint">नाम से फ़ाइलें खोजें</string>
+    <string name="files_no_results">आपकी खोज से कोई फ़ाइल मेल नहीं खाती</string>
+    <string name="files_categories">श्रेणियाँ</string>
+    <string name="files_collections">संग्रह</string>
+    <string name="files_starred">तारांकित</string>
+    <string name="files_starred_empty">फ़ाइलों को तारांकित करें ताकि वे यहाँ जल्दी मिलें</string>
+    <string name="files_safe">सुरक्षित फ़ोल्डर</string>
+    <string name="files_safe_empty">निजी फ़ाइलों को अपने PIN से लॉक करने के लिए यहाँ ले आएँ</string>
+    <string name="files_safe_note">यहाँ की फ़ाइलें अन्य ऐप्स और गैलरी से छिपी रहती हैं।</string>
+    <string name="files_safe_about">सुरक्षित फ़ोल्डर फ़ाइलों को ऐप के अंदर 4 से 8 अंकों के PIN से लॉक रखता है।</string>
+    <string name="files_safe_setup">PIN बनाएँ</string>
+    <string name="files_safe_unlock">अपना PIN डालें</string>
+    <string name="files_safe_create">सुरक्षित फ़ोल्डर बनाएँ</string>
+    <string name="files_safe_open">अनलॉक करें</string>
+    <string name="files_safe_biometric">फ़िंगरप्रिंट या चेहरे से भी अनलॉक करें</string>
+    <string name="files_safe_use_biometric">फ़िंगरप्रिंट या चेहरा उपयोग करें</string>
+    <string name="files_safe_use_pin">PIN उपयोग करें</string>
+    <string name="files_pin">PIN</string>
+    <string name="files_pin_confirm">PIN की पुष्टि करें</string>
+    <string name="files_pin_rule">4 से 8 अंक</string>
+    <string name="files_wrong_pin">गलत PIN</string>
+    <string name="files_recent">हाल के</string>
+    <string name="files_recent_files">हाल की फ़ाइलें</string>
+    <string name="files_empty">यह फ़ोल्डर खाली है</string>
+    <string name="files_sort">क्रमबद्ध करें</string>
+    <string name="files_sort_name">नाम</string>
+    <string name="files_sort_date">तारीख</string>
+    <string name="files_sort_size">आकार</string>
+    <string name="files_sort_type">प्रकार</string>
+    <string name="files_sort_ascending">आरोही</string>
+    <string name="files_sort_descending">अवरोही</string>
+    <string name="files_more">और विकल्प</string>
+    <string name="files_new_folder">नया फ़ोल्डर</string>
+    <string name="files_select_all">सभी चुनें</string>
+    <string name="files_show_hidden">छिपी फ़ाइलें दिखाएँ</string>
+    <string name="files_share">शेयर करें</string>
+    <string name="files_copy">कॉपी करें</string>
+    <string name="files_move">मूव करें</string>
+    <string name="files_delete">हटाएँ</string>
+    <string name="files_delete_body">हटाई गई फ़ाइलें वापस नहीं मिल सकतीं।</string>
+    <string name="files_star">तारा लगाएँ</string>
+    <string name="files_unstar">तारा हटाएँ</string>
+    <string name="files_rename">नाम बदलें</string>
+    <string name="files_rename_failed">नाम नहीं बदल सका। उस नाम की फ़ाइल पहले से हो सकती है।</string>
+    <string name="files_folder_failed">फ़ोल्डर नहीं बना सका</string>
+    <string name="files_details">विवरण</string>
+    <string name="files_extract_here">यहाँ निकालें</string>
+    <string name="files_compress">ZIP में कंप्रेस करें</string>
+    <string name="files_done_zip">ZIP बन गया</string>
+    <string name="files_to_safe">सुरक्षित फ़ोल्डर में ले जाएँ</string>
+    <string name="files_out_of_safe">सुरक्षित फ़ोल्डर से बाहर ले जाएँ</string>
+    <string name="files_cancel">रद्द करें</string>
+    <string name="files_paste_here">यहाँ पेस्ट करें</string>
+    <string name="files_name">नाम</string>
+    <string name="files_ok">ठीक है</string>
+    <string name="files_location">स्थान</string>
+    <string name="files_size">आकार</string>
+    <string name="files_type">प्रकार</string>
+    <string name="files_modified">बदला गया</string>
+    <string name="files_cannot_open">कोई ऐप यह फ़ाइल नहीं खोल सकता</string>
+    <string name="files_open_with">इससे खोलें</string>
+    <string name="files_cat_images">इमेज</string>
+    <string name="files_cat_videos">वीडियो</string>
+    <string name="files_cat_audio">ऑडियो</string>
+    <string name="files_cat_documents">दस्तावेज़</string>
+    <string name="files_cat_downloads">डाउनलोड</string>
+    <string name="files_cat_apks">APK</string>
+    <string name="files_cat_archives">आर्काइव</string>
+    <string name="files_storage_used">%2$s में से %1$s उपयोग में</string>
+    <string name="files_storage_free">%1$s खाली</string>
+    <string name="library_title">मीडिया लाइब्रेरी</string>
+    <string name="library_videos">वीडियो</string>
+    <string name="library_music">संगीत</string>
+    <string name="library_no_videos">इस डिवाइस पर अभी कोई वीडियो नहीं है</string>
+    <string name="library_no_music">इस डिवाइस पर अभी कोई संगीत नहीं है</string>
+    <string name="library_needs_access">इस डिवाइस के वीडियो और संगीत दिखाने के लिए पहुँच दें।</string>
+    <string name="library_all">सभी</string>
+    <string name="library_folders">फ़ोल्डर</string>
+    <string name="library_recent">हाल के</string>
+    <plurals name="files_items">
+        <item quantity="one">%1$d आइटम</item>
+        <item quantity="other">%1$d आइटम</item>
+    </plurals>
+    <plurals name="files_selected">
+        <item quantity="one">%1$d चुने गए</item>
+        <item quantity="other">%1$d चुने गए</item>
+    </plurals>
+    <plurals name="files_moving">
+        <item quantity="one">%1$d आइटम मूव हो रहे हैं</item>
+        <item quantity="other">%1$d आइटम मूव हो रहे हैं</item>
+    </plurals>
+    <plurals name="files_copying">
+        <item quantity="one">%1$d आइटम कॉपी हो रहे हैं</item>
+        <item quantity="other">%1$d आइटम कॉपी हो रहे हैं</item>
+    </plurals>
+    <plurals name="files_delete_title">
+        <item quantity="one">%1$d आइटम हटाएँ?</item>
+        <item quantity="other">%1$d आइटम हटाएँ?</item>
+    </plurals>
+    <plurals name="files_done_copy">
+        <item quantity="one">%1$d आइटम कॉपी हुए</item>
+        <item quantity="other">%1$d आइटम कॉपी हुए</item>
+    </plurals>
+    <plurals name="files_done_move">
+        <item quantity="one">%1$d आइटम मूव हुए</item>
+        <item quantity="other">%1$d आइटम मूव हुए</item>
+    </plurals>
+    <plurals name="files_done_delete">
+        <item quantity="one">%1$d आइटम हटाए गए</item>
+        <item quantity="other">%1$d आइटम हटाए गए</item>
+    </plurals>
+    <plurals name="files_done_safe_in">
+        <item quantity="one">%1$d आइटम सुरक्षित फ़ोल्डर में गए</item>
+        <item quantity="other">%1$d आइटम सुरक्षित फ़ोल्डर में गए</item>
+    </plurals>
+    <plurals name="files_done_safe_out">
+        <item quantity="one">%1$d आइटम सुरक्षित फ़ोल्डर से बाहर गए</item>
+        <item quantity="other">%1$d आइटम सुरक्षित फ़ोल्डर से बाहर गए</item>
+    </plurals>
+    <plurals name="files_done_unzip">
+        <item quantity="one">%1$d फ़ाइलें निकाली गईं</item>
+        <item quantity="other">%1$d फ़ाइलें निकाली गईं</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="one">%1$d विफल</item>
+        <item quantity="other">%1$d विफल</item>
+    </plurals>
+    <string name="files_trim">काटें (ट्रिम)</string>
 </resources>

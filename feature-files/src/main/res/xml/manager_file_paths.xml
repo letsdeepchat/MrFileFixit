@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    File Manager only: lets a file the user taps in the File Manager (internal storage, an SD card or USB drive, or the
+    Safe Folder) be handed to the app's own viewer and player, or shared, one URI and one read grant at a time.
+    root-path is needed for SD cards and USB drives, whose paths are outside the primary external storage.
+-->
+<paths>
+    <external-path name="storage" path="." />
+    <files-path name="safe" path="safe/" />
+    <root-path name="volumes" path="storage/" />
+    <root-path name="mnt" path="mnt/" />
+</paths>

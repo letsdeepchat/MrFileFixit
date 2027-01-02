@@ -29,6 +29,8 @@ cd "$WORK"
 MODULE="$WORK/module"
 mkdir -p "$MODULE/jni"
 cp media/libraries/decoder_ffmpeg/src/main/jni/* "$MODULE/jni/"
+# Our one change to Media3's glue: mono and stereo TrueHD need their channel layout set, or FFmpeg rejects every frame.
+patch -d "$MODULE/jni" -p6 < "$REPO/tools/ffmpeg/truehd_stereo.patch"
 ln -sfn "$WORK/ffmpeg" "$MODULE/jni/ffmpeg"
 
 # Builds the static FFmpeg libraries for all four ABIs (Media3's own script, unchanged).
@@ -46,6 +48,6 @@ for abi in "${ABIS[@]}"; do
     "$NDK/toolchains/llvm/prebuilt/$HOST/bin/llvm-strip" --strip-unneeded -o "$dest/libffmpegJNI.so" \
         "$out/libffmpegJNI.so"
 done
-( cd "$WORK/ffmpeg" && echo "FFmpeg $(git rev-parse HEAD) ($FFMPEG_BRANCH), Media3 $MEDIA3_TAG" ) \
+( cd "$WORK/ffmpeg" && echo "FFmpeg $(git rev-parse HEAD) ($FFMPEG_BRANCH), Media3 $MEDIA3_TAG with tools/ffmpeg/truehd_stereo.patch" ) \
     > "$REPO/core-media/FFMPEG_SOURCE.txt"
 ls -l "$REPO"/core-media/src/main/jniLibs/*/libffmpegJNI.so

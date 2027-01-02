@@ -64,4 +64,139 @@
     <string name="viewer_preparing">ஆவணம் உங்கள் ஃபோனிலேயே பார்வைக்குத் தயாராகிறது</string>
     <string name="viewer_converted_note">பக்கங்களாகக் காட்டப்படுகிறது. சிக்கலான அமைப்புகள் Office-ஐ விட எளிமையாகத் தோன்றலாம்.</string>
     <string name="viewer_text_truncated">முதல் 2 MB மட்டுமே காட்டப்படுகிறது.</string>
+    <string name="files_title">கோப்பு மேலாளர்</string>
+    <string name="files_internal">உள் சேமிப்பகம்</string>
+    <string name="files_access_title">உங்கள் கோப்புகளை அணுக அனுமதிக்கவும்</string>
+    <string name="files_access_body">முழு கோப்பு மேலாளர் போல கோப்புறைகளை உலாவ, நகலெடுக்க, நகர்த்த, நீக்க Mr File Fixit க்கு அனைத்து கோப்பு அணுகலையும் இயக்க Android கேட்கிறது.</string>
+    <string name="files_access_privacy">உங்கள் கோப்புகள் இந்தச் சாதனத்திலேயே இருக்கும். எதுவும் பதிவேற்றப்படாது.</string>
+    <string name="files_access_button">அமைப்புகளைத் திற</string>
+    <string name="files_search">தேடு</string>
+    <string name="files_search_hint">பெயரால் கோப்புகளைத் தேடு</string>
+    <string name="files_no_results">உங்கள் தேடலுக்குப் பொருந்தும் கோப்புகள் இல்லை</string>
+    <string name="files_categories">வகைகள்</string>
+    <string name="files_collections">தொகுப்புகள்</string>
+    <string name="files_starred">நட்சத்திரமிட்டவை</string>
+    <string name="files_starred_empty">இங்கே விரைவாகக் கண்டறிய கோப்புகளுக்கு நட்சத்திரமிடுங்கள்</string>
+    <string name="files_safe">பாதுகாப்பான கோப்புறை</string>
+    <string name="files_safe_empty">தனிப்பட்ட கோப்புகளை உங்கள் PIN மூலம் பூட்ட இங்கே நகர்த்துங்கள்</string>
+    <string name="files_safe_note">இங்குள்ள கோப்புகள் பிற ஆப்ஸ் மற்றும் கேலரியிலிருந்து மறைக்கப்படும்.</string>
+    <string name="files_safe_about">பாதுகாப்பான கோப்புறை 4 முதல் 8 இலக்க PIN மூலம் கோப்புகளை ஆப்பிற்குள் பூட்டி வைக்கிறது.</string>
+    <string name="files_safe_setup">PIN ஐ உருவாக்கவும்</string>
+    <string name="files_safe_unlock">உங்கள் PIN ஐ உள்ளிடவும்</string>
+    <string name="files_safe_create">பாதுகாப்பான கோப்புறையை உருவாக்கு</string>
+    <string name="files_safe_open">திற</string>
+    <string name="files_safe_biometric">கைரேகை அல்லது முகம் மூலமும் திற</string>
+    <string name="files_safe_use_biometric">கைரேகை அல்லது முகத்தைப் பயன்படுத்து</string>
+    <string name="files_safe_use_pin">PIN ஐப் பயன்படுத்து</string>
+    <string name="files_pin">PIN</string>
+    <string name="files_pin_confirm">PIN ஐ உறுதிப்படுத்து</string>
+    <string name="files_pin_rule">4 முதல் 8 இலக்கங்கள்</string>
+    <string name="files_wrong_pin">தவறான PIN</string>
+    <string name="files_recent">சமீபத்தியவை</string>
+    <string name="files_recent_files">சமீபத்திய கோப்புகள்</string>
+    <string name="files_empty">இந்தக் கோப்புறை காலியாக உள்ளது</string>
+    <string name="files_sort">வரிசைப்படுத்து</string>
+    <string name="files_sort_name">பெயர்</string>
+    <string name="files_sort_date">தேதி</string>
+    <string name="files_sort_size">அளவு</string>
+    <string name="files_sort_type">வகை</string>
+    <string name="files_sort_ascending">ஏறுவரிசை</string>
+    <string name="files_sort_descending">இறங்குவரிசை</string>
+    <string name="files_more">மேலும் விருப்பங்கள்</string>
+    <string name="files_new_folder">புதிய கோப்புறை</string>
+    <string name="files_select_all">அனைத்தையும் தேர்ந்தெடு</string>
+    <string name="files_show_hidden">மறைக்கப்பட்ட கோப்புகளைக் காட்டு</string>
+    <string name="files_share">பகிர்</string>
+    <string name="files_copy">நகலெடு</string>
+    <string name="files_move">நகர்த்து</string>
+    <string name="files_delete">நீக்கு</string>
+    <string name="files_delete_body">நீக்கப்பட்ட கோப்புகளை மீட்டெடுக்க முடியாது.</string>
+    <string name="files_star">நட்சத்திரம் சேர்</string>
+    <string name="files_unstar">நட்சத்திரத்தை அகற்று</string>
+    <string name="files_rename">பெயர் மாற்று</string>
+    <string name="files_rename_failed">பெயர் மாற்ற முடியவில்லை. அதே பெயரில் கோப்பு ஏற்கனவே இருக்கலாம்.</string>
+    <string name="files_folder_failed">கோப்புறையை உருவாக்க முடியவில்லை</string>
+    <string name="files_details">விவரங்கள்</string>
+    <string name="files_extract_here">இங்கே பிரித்தெடு</string>
+    <string name="files_compress">ZIP ஆக சுருக்கு</string>
+    <string name="files_done_zip">ZIP உருவாக்கப்பட்டது</string>
+    <string name="files_to_safe">பாதுகாப்பான கோப்புறைக்கு நகர்த்து</string>
+    <string name="files_out_of_safe">பாதுகாப்பான கோப்புறையிலிருந்து வெளியே நகர்த்து</string>
+    <string name="files_cancel">ரத்துசெய்</string>
+    <string name="files_paste_here">இங்கே ஒட்டு</string>
+    <string name="files_name">பெயர்</string>
+    <string name="files_ok">சரி</string>
+    <string name="files_location">இருப்பிடம்</string>
+    <string name="files_size">அளவு</string>
+    <string name="files_type">வகை</string>
+    <string name="files_modified">மாற்றப்பட்டது</string>
+    <string name="files_cannot_open">இந்தக் கோப்பைத் திறக்க எந்த ஆப்பும் இல்லை</string>
+    <string name="files_open_with">இதைக் கொண்டு திற</string>
+    <string name="files_cat_images">படங்கள்</string>
+    <string name="files_cat_videos">வீடியோக்கள்</string>
+    <string name="files_cat_audio">ஆடியோ</string>
+    <string name="files_cat_documents">ஆவணங்கள்</string>
+    <string name="files_cat_downloads">பதிவிறக்கங்கள்</string>
+    <string name="files_cat_apks">APK கள்</string>
+    <string name="files_cat_archives">காப்பகங்கள்</string>
+    <string name="files_storage_used">%2$s இல் %1$s பயன்படுத்தப்பட்டது</string>
+    <string name="files_storage_free">%1$s காலி</string>
+    <string name="library_title">மீடியா நூலகம்</string>
+    <string name="library_videos">வீடியோக்கள்</string>
+    <string name="library_music">இசை</string>
+    <string name="library_no_videos">இந்தச் சாதனத்தில் இன்னும் வீடியோக்கள் இல்லை</string>
+    <string name="library_no_music">இந்தச் சாதனத்தில் இன்னும் இசை இல்லை</string>
+    <string name="library_needs_access">இந்தச் சாதனத்தின் வீடியோக்களையும் இசையையும் காட்ட அணுகலை அனுமதிக்கவும்.</string>
+    <string name="library_all">அனைத்தும்</string>
+    <string name="library_folders">கோப்புறைகள்</string>
+    <string name="library_recent">சமீபத்தியவை</string>
+    <plurals name="files_items">
+        <item quantity="one">%1$d உருப்படிகள்</item>
+        <item quantity="other">%1$d உருப்படிகள்</item>
+    </plurals>
+    <plurals name="files_selected">
+        <item quantity="one">%1$d தேர்ந்தெடுக்கப்பட்டது</item>
+        <item quantity="other">%1$d தேர்ந்தெடுக்கப்பட்டது</item>
+    </plurals>
+    <plurals name="files_moving">
+        <item quantity="one">%1$d உருப்படிகள் நகர்த்தப்படுகின்றன</item>
+        <item quantity="other">%1$d உருப்படிகள் நகர்த்தப்படுகின்றன</item>
+    </plurals>
+    <plurals name="files_copying">
+        <item quantity="one">%1$d உருப்படிகள் நகலெடுக்கப்படுகின்றன</item>
+        <item quantity="other">%1$d உருப்படிகள் நகலெடுக்கப்படுகின்றன</item>
+    </plurals>
+    <plurals name="files_delete_title">
+        <item quantity="one">%1$d உருப்படிகளை நீக்கவா?</item>
+        <item quantity="other">%1$d உருப்படிகளை நீக்கவா?</item>
+    </plurals>
+    <plurals name="files_done_copy">
+        <item quantity="one">%1$d உருப்படிகள் நகலெடுக்கப்பட்டன</item>
+        <item quantity="other">%1$d உருப்படிகள் நகலெடுக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="files_done_move">
+        <item quantity="one">%1$d உருப்படிகள் நகர்த்தப்பட்டன</item>
+        <item quantity="other">%1$d உருப்படிகள் நகர்த்தப்பட்டன</item>
+    </plurals>
+    <plurals name="files_done_delete">
+        <item quantity="one">%1$d உருப்படிகள் நீக்கப்பட்டன</item>
+        <item quantity="other">%1$d உருப்படிகள் நீக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="files_done_safe_in">
+        <item quantity="one">%1$d உருப்படிகள் பாதுகாப்பான கோப்புறைக்கு நகர்த்தப்பட்டன</item>
+        <item quantity="other">%1$d உருப்படிகள் பாதுகாப்பான கோப்புறைக்கு நகர்த்தப்பட்டன</item>
+    </plurals>
+    <plurals name="files_done_safe_out">
+        <item quantity="one">%1$d உருப்படிகள் பாதுகாப்பான கோப்புறையிலிருந்து வெளியே நகர்த்தப்பட்டன</item>
+        <item quantity="other">%1$d உருப்படிகள் பாதுகாப்பான கோப்புறையிலிருந்து வெளியே நகர்த்தப்பட்டன</item>
+    </plurals>
+    <plurals name="files_done_unzip">
+        <item quantity="one">%1$d கோப்புகள் பிரித்தெடுக்கப்பட்டன</item>
+        <item quantity="other">%1$d கோப்புகள் பிரித்தெடுக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="one">%1$d தோல்வியடைந்தது</item>
+        <item quantity="other">%1$d தோல்வியடைந்தது</item>
+    </plurals>
+    <string name="files_trim">டிரிம் செய்</string>
 </resources>

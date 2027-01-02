@@ -10,12 +10,8 @@
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">ಚಿತ್ರಗಳು</string>
     <string name="nav_settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
-    <string name="home_title">ನೀವು ಏನನ್ನು ಸರಿಪಡಿಸಬೇಕು?</string>
     <string name="home_offline_note">ಎಲ್ಲವೂ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ. ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಎಂದಿಗೂ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.</string>
     <string name="home_exam_body">ಪರೀಕ್ಷಾ ನಿಯಮಗಳಿಗೆ ತಕ್ಕಂತೆ ಫೋಟೋ ಮತ್ತು ಸಹಿಯ ಗಾತ್ರ ಬದಲಿಸಿ ಸಂಕುಚಿಸಿ</string>
-    <string name="home_pdf_body">ವಿಲೀನ, ವಿಭಜನೆ, ಸಂಕುಚನ, ರಕ್ಷಣೆ ಮತ್ತು ಇನ್ನಷ್ಟು</string>
-    <string name="home_image_body">ಚಿತ್ರಗಳ ಗಾತ್ರ ಬದಲಿಸಿ, ಕ್ರಾಪ್ ಮಾಡಿ, ಪರಿವರ್ತಿಸಿ ಮತ್ತು ಸಂಕುಚಿಸಿ</string>
-    <string name="home_scan_body">ದಾಖಲೆಗಳನ್ನು PDF ಆಗಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಪಠ್ಯವನ್ನು ನಕಲಿಸಿ</string>
     <string name="home_resume_body">15 ಟೆಂಪ್ಲೇಟ್‌ಗಳ ATS ರೆಸ್ಯೂಮ್‌ಗಳು PDF, Word ಅಥವಾ PowerPoint ಆಗಿ, ಜೊತೆಗೆ ಮದುವೆ ಮತ್ತು ಪೋರ್ಟ್‌ಫೋಲಿಯೋ ಬಯೋಡೇಟಾ</string>
     <string name="settings_theme">ಥೀಮ್</string>
     <string name="settings_theme_system">ಸಿಸ್ಟಮ್ ಡೀಫಾಲ್ಟ್</string>
@@ -147,21 +143,14 @@
     <string name="saved_share">ಹಂಚಿಕೊಳ್ಳಿ</string>
     <!-- More tab -->
     <string name="more_title">ಇನ್ನಷ್ಟು</string>
-    <string name="more_tools">ಟೂಲ್‌ಗಳು</string>
-    <string name="more_player_title">ವೀಡಿಯೊ ಮತ್ತು ಸಂಗೀತ ಪ್ಲೇಯರ್</string>
-    <string name="more_player_body">ವೀಡಿಯೊ ಮತ್ತು ಹಾಡುಗಳನ್ನು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಪ್ಲೇ ಮಾಡಿ, ಸನ್ನೆಗಳು, ವೇಗ ಮತ್ತು ಹಿನ್ನೆಲೆ ಸಂಗೀತದೊಂದಿಗೆ</string>
     <string name="more_viewer_title">ಫೈಲ್ ವೀಕ್ಷಕ</string>
     <string name="more_viewer_body">PDF, Word, PowerPoint, Excel, ಪಠ್ಯ, ಚಿತ್ರ ಅಥವಾ ZIP ಫೈಲ್ ತೆರೆಯಿರಿ</string>
-    <string name="more_files">ನಿಮ್ಮ ಫೈಲ್‌ಗಳು</string>
-    <string name="more_support_help">ಬೆಂಬಲ ಮತ್ತು ಸಹಾಯ</string>
-    <string name="more_recent_body">ನೀವು ಇತ್ತೀಚೆಗೆ ಉಳಿಸಿದ ಅಥವಾ ಹಂಚಿಕೊಂಡ ಎಲ್ಲವೂ</string>
     <string name="more_folder_title">ಉಳಿಸಿದ ಫೈಲ್‌ಗಳ ಫೋಲ್ಡರ್</string>
     <string name="more_folder_body">ನೀವು ಉಳಿಸುವ ಫೈಲ್‌ಗಳು %1$s ಗೆ ಹೋಗುತ್ತವೆ. ಅದನ್ನು ನಿಮ್ಮ Files ಆ್ಯಪ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ.</string>
     <string name="more_folder_body_legacy">ಈ Android ಆವೃತ್ತಿಯಲ್ಲಿ ಪ್ರತಿ ಬಾರಿ ಉಳಿಸುವಾಗ ಫೋಲ್ಡರ್ ಅನ್ನು ನೀವೇ ಆಯ್ಕೆ ಮಾಡುತ್ತೀರಿ.</string>
     <string name="more_folder_not_opened">ಇಲ್ಲಿಂದ ಫೋಲ್ಡರ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ನಿಮ್ಮ Files ಆ್ಯಪ್‌ನಲ್ಲಿ %1$s ಗೆ ಹೋಗಿ.</string>
     <string name="more_folder_copy_path">ಪಾತ್ ನಕಲಿಸಿ</string>
     <string name="more_folder_path_copied">ಪಾತ್ ನಕಲಿಸಲಾಗಿದೆ</string>
-    <string name="more_support_body">ಐಚ್ಛಿಕ ಬೆಂಬಲ ಮತ್ತು ಪ್ರಾಯೋಜಕತ್ವ</string>
     <string name="more_help_body">ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಗಳು ಮತ್ತು ಮಾರ್ಗದರ್ಶನ</string>
     <string name="more_settings_body">ಥೀಮ್, ಭಾಷೆ ಮತ್ತು ಗೌಪ್ಯತೆ</string>
     <!-- Become a Sponsor -->
@@ -222,4 +211,21 @@
     <string name="settings_default_viewer_body">ಆ್ಯಪ್ ಮಾಹಿತಿ ತೆರೆಯುತ್ತದೆ. \"ಡೀಫಾಲ್ಟ್ ಆಗಿ ತೆರೆಯಿರಿ\" ಆಯ್ಕೆಮಾಡಿ, ಅಥವಾ ಮುಂದಿನ ಬಾರಿ PDF, ದಾಖಲೆ, ವೀಡಿಯೊ ಅಥವಾ ಹಾಡಿಗೆ ಯಾವ ಆ್ಯಪ್ ಎಂದು Android ಕೇಳಿದಾಗ \"ಯಾವಾಗಲೂ\" ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
     <string name="settings_licences_title">ಮುಕ್ತ ಮೂಲ ಪರವಾನಗಿಗಳು</string>
     <string name="settings_licences_body">ಈ ಆ್ಯಪ್ ಬಳಸಿರುವ ಸಾಫ್ಟ್‌ವೇರ್ ಮತ್ತು ಅದರ ಮೂಲ ಎಲ್ಲಿ ಸಿಗುತ್ತದೆ.</string>
+    <string name="home_tools_title">ಪರಿಕರಗಳು</string>
+    <string name="home_video_title">ವೀಡಿಯೊ ಪ್ಲೇಯರ್</string>
+    <string name="home_video_body">ಫೋಲ್ಡರ್ ಪ್ರಕಾರ ಎಲ್ಲಾ ವೀಡಿಯೊಗಳು, ವೇಗ, ಉಪಶೀರ್ಷಿಕೆ ಮತ್ತು ಆಡಿಯೊ ಟ್ರ್ಯಾಕ್‌ಗಳೊಂದಿಗೆ</string>
+    <string name="home_music_title">ಸಂಗೀತ ಪ್ಲೇಯರ್</string>
+    <string name="home_music_body">ಫೋಲ್ಡರ್ ಪ್ರಕಾರ ಹಾಡುಗಳು, ಈಕ್ವಲೈಸರ್, ಸ್ಲೀಪ್ ಟೈಮರ್ ಮತ್ತು ಹಿನ್ನೆಲೆ ಪ್ಲೇಯೊಂದಿಗೆ</string>
+    <string name="home_scan_body">ದಾಖಲೆಗಳನ್ನು PDF ಆಗಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಪಠ್ಯವನ್ನು ನಕಲಿಸಿ</string>
+    <string name="home_image_body">ಚಿತ್ರಗಳ ಗಾತ್ರ ಬದಲಿಸಿ, ಕ್ರಾಪ್ ಮಾಡಿ, ಪರಿವರ್ತಿಸಿ ಮತ್ತು ಸಂಕುಚಿಸಿ</string>
+    <string name="home_pdf_body">ವಿಲೀನ, ವಿಭಜನೆ, ಸಂಕುಚನ, ರಕ್ಷಣೆ ಮತ್ತು ಇನ್ನಷ್ಟು</string>
+    <string name="more_appearance">ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮತ್ತು ನೋಟ</string>
+    <string name="more_default_app">ಡೀಫಾಲ್ಟ್ ಆ್ಯಪ್</string>
+    <string name="more_app_info">ಆ್ಯಪ್ ಮಾಹಿತಿ</string>
+    <string name="more_sponsor_body">ಪ್ರಾಯೋಜಕ ಹಂತಗಳು ಮತ್ತು ಸಂಪರ್ಕಿಸುವ ವಿಧಾನ</string>
+    <string name="more_share_title">ಆ್ಯಪ್ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="more_share_body">ಸ್ನೇಹಿತರಿಗೆ Google Play ಲಿಂಕ್ ಕಳುಹಿಸಿ</string>
+    <string name="more_share_text">Mr File Fixit: ಫೋಟೋ, PDF, ಸ್ಕ್ಯಾನ್, ವೀಡಿಯೊ ಮತ್ತು ಸಂಗೀತಕ್ಕೆ ಉಚಿತ ಆಫ್‌ಲೈನ್ ಪರಿಕರಗಳು. %1$s</string>
+    <string name="more_rate_title">ರೇಟ್ ಮಾಡಿ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಿ</string>
+    <string name="more_about_title">Mr File Fixit ಬಗ್ಗೆ</string>
 </resources>

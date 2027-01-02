@@ -9,12 +9,8 @@
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">इमेज</string>
     <string name="nav_settings">सेटिंग</string>
-    <string name="home_title">आप क्या ठीक करना चाहते हैं?</string>
     <string name="home_offline_note">सब कुछ आपके फ़ोन पर ही होता है। आपकी फ़ाइलें कभी अपलोड नहीं होतीं।</string>
     <string name="home_exam_body">फ़ोटो और हस्ताक्षर को परीक्षा के नियमों के अनुसार बदलें</string>
-    <string name="home_pdf_body">जोड़ें, बाँटें, छोटा करें, पासवर्ड लगाएँ और भी बहुत कुछ</string>
-    <string name="home_image_body">इमेज का साइज़ बदलें, क्रॉप करें, फ़ॉर्मैट बदलें</string>
-    <string name="home_scan_body">दस्तावेज़ स्कैन करके PDF बनाएँ और टेक्स्ट कॉपी करें</string>
     <string name="home_resume_body">15 टेम्पलेट से ATS रिज़्यूमे PDF, Word या PowerPoint में, साथ में शादी और पोर्टफ़ोलियो बायोडेटा</string>
     <string name="settings_theme">थीम</string>
     <string name="settings_theme_system">सिस्टम के अनुसार</string>
@@ -148,21 +144,14 @@
     <string name="saved_share">शेयर करें</string>
     <!-- More tab -->
     <string name="more_title">और</string>
-    <string name="more_tools">टूल</string>
-    <string name="more_player_title">वीडियो और म्यूज़िक प्लेयर</string>
-    <string name="more_player_body">वीडियो और गाने ऑफ़लाइन चलाएँ, जेस्चर, स्पीड और बैकग्राउंड म्यूज़िक के साथ</string>
     <string name="more_viewer_title">फ़ाइल व्यूअर</string>
     <string name="more_viewer_body">PDF, Word, PowerPoint, Excel, टेक्स्ट, इमेज या ZIP फ़ाइल खोलें</string>
-    <string name="more_files">आपकी फ़ाइलें</string>
-    <string name="more_support_help">सहयोग और मदद</string>
-    <string name="more_recent_body">हाल में सेव या शेयर की गई सभी फ़ाइलें</string>
     <string name="more_folder_title">सेव की गई फ़ाइलों का फ़ोल्डर</string>
     <string name="more_folder_body">सेव की गई फ़ाइलें %1$s में जाती हैं। इसे Files ऐप में खोलें।</string>
     <string name="more_folder_body_legacy">इस Android वर्शन पर हर बार सेव करते समय फ़ोल्डर आप चुनते हैं।</string>
     <string name="more_folder_not_opened">फ़ोल्डर यहाँ से नहीं खुल सका। अपने Files ऐप में %1$s पर जाएँ।</string>
     <string name="more_folder_copy_path">पाथ कॉपी करें</string>
     <string name="more_folder_path_copied">पाथ कॉपी हो गया</string>
-    <string name="more_support_body">वैकल्पिक सहयोग और स्पॉन्सर बनना</string>
     <string name="more_help_body">आम सवालों के जवाब और वॉकथ्रू</string>
     <string name="more_settings_body">थीम, भाषा और प्राइवेसी</string>
     <!-- Become a Sponsor -->
@@ -223,4 +212,21 @@
     <string name="settings_default_viewer_body">ऐप जानकारी खुलेगी। \"डिफ़ॉल्ट रूप से खोलें\" चुनें, या अगली बार Android पूछे कि PDF, दस्तावेज़, वीडियो या गाना किस ऐप से खोलें, तो \"हमेशा\" पर टैप करें।</string>
     <string name="settings_licences_title">ओपन-सोर्स लाइसेंस</string>
     <string name="settings_licences_body">इस ऐप में इस्तेमाल सॉफ़्टवेयर, और उसका सोर्स कहाँ मिलेगा।</string>
+    <string name="home_tools_title">टूल्स</string>
+    <string name="home_video_title">वीडियो प्लेयर</string>
+    <string name="home_video_body">फ़ोल्डर के अनुसार हर वीडियो, स्पीड, सबटाइटल और ऑडियो ट्रैक के साथ</string>
+    <string name="home_music_title">म्यूज़िक प्लेयर</string>
+    <string name="home_music_body">फ़ोल्डर के अनुसार गाने, इक्वलाइज़र, स्लीप टाइमर और बैकग्राउंड प्ले के साथ</string>
+    <string name="home_scan_body">दस्तावेज़ स्कैन करके PDF बनाएँ और टेक्स्ट कॉपी करें</string>
+    <string name="home_image_body">इमेज का साइज़ बदलें, क्रॉप करें, फ़ॉर्मैट बदलें</string>
+    <string name="home_pdf_body">जोड़ें, बाँटें, छोटा करें, पासवर्ड लगाएँ और भी बहुत कुछ</string>
+    <string name="more_appearance">सेटिंग और दिखावट</string>
+    <string name="more_default_app">डिफ़ॉल्ट ऐप</string>
+    <string name="more_app_info">ऐप की जानकारी</string>
+    <string name="more_sponsor_body">स्पॉन्सर स्तर और संपर्क का तरीका</string>
+    <string name="more_share_title">ऐप शेयर करें</string>
+    <string name="more_share_body">किसी दोस्त को Google Play लिंक भेजें</string>
+    <string name="more_share_text">Mr File Fixit: फ़ोटो, PDF, स्कैन, वीडियो और संगीत के मुफ़्त ऑफ़लाइन टूल। %1$s</string>
+    <string name="more_rate_title">रेटिंग और सुझाव दें</string>
+    <string name="more_about_title">Mr File Fixit के बारे में</string>
 </resources>

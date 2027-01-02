@@ -44,6 +44,16 @@ tap() {
   sleep 3
 }
 
+# Scrolls the list up, half a screen at a time, until the item is on screen; tap reports it when it never shows.
+scroll_to() {
+  read -r w h <<< "$(adb shell wm size | tail -n 1 | sed -E 's/.* ([0-9]+)x([0-9]+).*/\1 \2/')"
+  for _ in 1 2 3 4; do
+    if [ -n "$(bounds_of "$1")" ]; then return; fi
+    adb shell input swipe $((w / 2)) $((h * 7 / 10)) $((w / 2)) $((h * 3 / 10)) 600
+    sleep 1
+  done
+}
+
 alive() {
   if ! adb shell pidof "$pkg" > /dev/null; then
     echo "::error::Release build is no longer running after: $1"
@@ -63,15 +73,17 @@ for tab in nav_scan nav_image nav_pdf nav_more; do
   tap "$tab"
   alive "$tab"
 done
-# Resume and Exams live under More since the five-tab bar.
-for tool in more_resume more_exams; do
+tap nav_home
+alive "nav_home"
+# Resume and Exam forms are the last cards of the Home grid, below the fold on a phone.
+for tool in home_resume home_exam; do
+  scroll_to "$tool"
   tap "$tool"
   alive "$tool"
+  # One Back must be enough: Exam forms once opened with the keyboard up, which used up the first one.
   adb shell input keyevent KEYCODE_BACK
   sleep 2
 done
-tap nav_home
-alive "nav_home"
 tap home_settings
 alive "settings"
 tap settings_help

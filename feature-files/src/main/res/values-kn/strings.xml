@@ -64,4 +64,139 @@
     <string name="viewer_preparing">ದಾಖಲೆಯನ್ನು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ವೀಕ್ಷಣೆಗೆ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ</string>
     <string name="viewer_converted_note">ಪುಟಗಳಾಗಿ ತೋರಿಸಲಾಗಿದೆ. ಸಂಕೀರ್ಣ ವಿನ್ಯಾಸಗಳು Office ಗಿಂತ ಸರಳವಾಗಿ ಕಾಣಬಹುದು.</string>
     <string name="viewer_text_truncated">ಮೊದಲ 2 MB ಮಾತ್ರ ತೋರಿಸಲಾಗಿದೆ.</string>
+    <string name="files_title">ಫೈಲ್ ಮ್ಯಾನೇಜರ್</string>
+    <string name="files_internal">ಆಂತರಿಕ ಸಂಗ್ರಹಣೆ</string>
+    <string name="files_access_title">ನಿಮ್ಮ ಫೈಲ್‌ಗಳಿಗೆ ಪ್ರವೇಶ ನೀಡಿ</string>
+    <string name="files_access_body">ಪೂರ್ಣ ಫೈಲ್ ಮ್ಯಾನೇಜರ್‌ನಂತೆ ಫೋಲ್ಡರ್‌ಗಳನ್ನು ನೋಡಲು, ನಕಲಿಸಲು, ಸರಿಸಲು ಮತ್ತು ಅಳಿಸಲು Mr File Fixit ಗೆ ಎಲ್ಲಾ ಫೈಲ್‌ಗಳ ಪ್ರವೇಶವನ್ನು ಆನ್ ಮಾಡಲು Android ಕೇಳುತ್ತದೆ.</string>
+    <string name="files_access_privacy">ನಿಮ್ಮ ಫೈಲ್‌ಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ. ಏನನ್ನೂ ಅಪ್‌ಲೋಡ್ ಮಾಡುವುದಿಲ್ಲ.</string>
+    <string name="files_access_button">ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
+    <string name="files_search">ಹುಡುಕಿ</string>
+    <string name="files_search_hint">ಹೆಸರಿನಿಂದ ಫೈಲ್‌ಗಳನ್ನು ಹುಡುಕಿ</string>
+    <string name="files_no_results">ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ಫೈಲ್ ಹೊಂದಿಕೆಯಾಗಿಲ್ಲ</string>
+    <string name="files_categories">ವರ್ಗಗಳು</string>
+    <string name="files_collections">ಸಂಗ್ರಹಗಳು</string>
+    <string name="files_starred">ನಕ್ಷತ್ರ ಹಾಕಿದವು</string>
+    <string name="files_starred_empty">ಇಲ್ಲಿ ಬೇಗ ಹುಡುಕಲು ಫೈಲ್‌ಗಳಿಗೆ ನಕ್ಷತ್ರ ಹಾಕಿ</string>
+    <string name="files_safe">ಸುರಕ್ಷಿತ ಫೋಲ್ಡರ್</string>
+    <string name="files_safe_empty">ನಿಮ್ಮ PIN ಹಿಂದೆ ಲಾಕ್ ಮಾಡಲು ಖಾಸಗಿ ಫೈಲ್‌ಗಳನ್ನು ಇಲ್ಲಿಗೆ ಸರಿಸಿ</string>
+    <string name="files_safe_note">ಇಲ್ಲಿನ ಫೈಲ್‌ಗಳು ಇತರ ಆ್ಯಪ್‌ಗಳು ಮತ್ತು ಗ್ಯಾಲರಿಯಿಂದ ಮರೆಯಾಗಿರುತ್ತವೆ.</string>
+    <string name="files_safe_about">ಸುರಕ್ಷಿತ ಫೋಲ್ಡರ್ ಫೈಲ್‌ಗಳನ್ನು ಆ್ಯಪ್ ಒಳಗೆ 4 ರಿಂದ 8 ಅಂಕಿಯ PIN ನಿಂದ ಲಾಕ್ ಮಾಡಿ ಇಡುತ್ತದೆ.</string>
+    <string name="files_safe_setup">PIN ರಚಿಸಿ</string>
+    <string name="files_safe_unlock">ನಿಮ್ಮ PIN ನಮೂದಿಸಿ</string>
+    <string name="files_safe_create">ಸುರಕ್ಷಿತ ಫೋಲ್ಡರ್ ರಚಿಸಿ</string>
+    <string name="files_safe_open">ಅನ್‌ಲಾಕ್ ಮಾಡಿ</string>
+    <string name="files_safe_biometric">ಬೆರಳಚ್ಚು ಅಥವಾ ಮುಖದಿಂದಲೂ ಅನ್‌ಲಾಕ್ ಮಾಡಿ</string>
+    <string name="files_safe_use_biometric">ಬೆರಳಚ್ಚು ಅಥವಾ ಮುಖ ಬಳಸಿ</string>
+    <string name="files_safe_use_pin">PIN ಬಳಸಿ</string>
+    <string name="files_pin">PIN</string>
+    <string name="files_pin_confirm">PIN ದೃಢೀಕರಿಸಿ</string>
+    <string name="files_pin_rule">4 ರಿಂದ 8 ಅಂಕಿಗಳು</string>
+    <string name="files_wrong_pin">ತಪ್ಪಾದ PIN</string>
+    <string name="files_recent">ಇತ್ತೀಚಿನವು</string>
+    <string name="files_recent_files">ಇತ್ತೀಚಿನ ಫೈಲ್‌ಗಳು</string>
+    <string name="files_empty">ಈ ಫೋಲ್ಡರ್ ಖಾಲಿಯಾಗಿದೆ</string>
+    <string name="files_sort">ವಿಂಗಡಿಸಿ</string>
+    <string name="files_sort_name">ಹೆಸರು</string>
+    <string name="files_sort_date">ದಿನಾಂಕ</string>
+    <string name="files_sort_size">ಗಾತ್ರ</string>
+    <string name="files_sort_type">ಪ್ರಕಾರ</string>
+    <string name="files_sort_ascending">ಆರೋಹಣ</string>
+    <string name="files_sort_descending">ಅವರೋಹಣ</string>
+    <string name="files_more">ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು</string>
+    <string name="files_new_folder">ಹೊಸ ಫೋಲ್ಡರ್</string>
+    <string name="files_select_all">ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="files_show_hidden">ಮರೆಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ತೋರಿಸಿ</string>
+    <string name="files_share">ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="files_copy">ನಕಲಿಸಿ</string>
+    <string name="files_move">ಸರಿಸಿ</string>
+    <string name="files_delete">ಅಳಿಸಿ</string>
+    <string name="files_delete_body">ಅಳಿಸಿದ ಫೈಲ್‌ಗಳನ್ನು ಮರುಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="files_star">ನಕ್ಷತ್ರ ಸೇರಿಸಿ</string>
+    <string name="files_unstar">ನಕ್ಷತ್ರ ತೆಗೆದುಹಾಕಿ</string>
+    <string name="files_rename">ಮರುಹೆಸರಿಸಿ</string>
+    <string name="files_rename_failed">ಮರುಹೆಸರಿಸಲು ಆಗಲಿಲ್ಲ. ಆ ಹೆಸರಿನ ಫೈಲ್ ಈಗಾಗಲೇ ಇರಬಹುದು.</string>
+    <string name="files_folder_failed">ಫೋಲ್ಡರ್ ರಚಿಸಲು ಆಗಲಿಲ್ಲ</string>
+    <string name="files_details">ವಿವರಗಳು</string>
+    <string name="files_extract_here">ಇಲ್ಲಿ ಹೊರತೆಗೆಯಿರಿ</string>
+    <string name="files_compress">ZIP ಗೆ ಸಂಕುಚಿಸಿ</string>
+    <string name="files_done_zip">ZIP ರಚಿಸಲಾಗಿದೆ</string>
+    <string name="files_to_safe">ಸುರಕ್ಷಿತ ಫೋಲ್ಡರ್‌ಗೆ ಸರಿಸಿ</string>
+    <string name="files_out_of_safe">ಸುರಕ್ಷಿತ ಫೋಲ್ಡರ್‌ನಿಂದ ಹೊರಗೆ ಸರಿಸಿ</string>
+    <string name="files_cancel">ರದ್ದುಮಾಡಿ</string>
+    <string name="files_paste_here">ಇಲ್ಲಿ ಅಂಟಿಸಿ</string>
+    <string name="files_name">ಹೆಸರು</string>
+    <string name="files_ok">ಸರಿ</string>
+    <string name="files_location">ಸ್ಥಳ</string>
+    <string name="files_size">ಗಾತ್ರ</string>
+    <string name="files_type">ಪ್ರಕಾರ</string>
+    <string name="files_modified">ಮಾರ್ಪಡಿಸಲಾಗಿದೆ</string>
+    <string name="files_cannot_open">ಈ ಫೈಲ್ ತೆರೆಯಲು ಯಾವುದೇ ಆ್ಯಪ್ ಇಲ್ಲ</string>
+    <string name="files_open_with">ಇದರೊಂದಿಗೆ ತೆರೆಯಿರಿ</string>
+    <string name="files_cat_images">ಚಿತ್ರಗಳು</string>
+    <string name="files_cat_videos">ವೀಡಿಯೊಗಳು</string>
+    <string name="files_cat_audio">ಆಡಿಯೊ</string>
+    <string name="files_cat_documents">ದಾಖಲೆಗಳು</string>
+    <string name="files_cat_downloads">ಡೌನ್‌ಲೋಡ್‌ಗಳು</string>
+    <string name="files_cat_apks">APK ಗಳು</string>
+    <string name="files_cat_archives">ಆರ್ಕೈವ್‌ಗಳು</string>
+    <string name="files_storage_used">%2$s ರಲ್ಲಿ %1$s ಬಳಸಲಾಗಿದೆ</string>
+    <string name="files_storage_free">%1$s ಖಾಲಿ</string>
+    <string name="library_title">ಮೀಡಿಯಾ ಲೈಬ್ರರಿ</string>
+    <string name="library_videos">ವೀಡಿಯೊಗಳು</string>
+    <string name="library_music">ಸಂಗೀತ</string>
+    <string name="library_no_videos">ಈ ಸಾಧನದಲ್ಲಿ ಇನ್ನೂ ವೀಡಿಯೊಗಳಿಲ್ಲ</string>
+    <string name="library_no_music">ಈ ಸಾಧನದಲ್ಲಿ ಇನ್ನೂ ಸಂಗೀತವಿಲ್ಲ</string>
+    <string name="library_needs_access">ಈ ಸಾಧನದ ವೀಡಿಯೊಗಳು ಮತ್ತು ಸಂಗೀತ ತೋರಿಸಲು ಪ್ರವೇಶ ನೀಡಿ.</string>
+    <string name="library_all">ಎಲ್ಲಾ</string>
+    <string name="library_folders">ಫೋಲ್ಡರ್‌ಗಳು</string>
+    <string name="library_recent">ಇತ್ತೀಚಿನವು</string>
+    <plurals name="files_items">
+        <item quantity="one">%1$d ಐಟಂಗಳು</item>
+        <item quantity="other">%1$d ಐಟಂಗಳು</item>
+    </plurals>
+    <plurals name="files_selected">
+        <item quantity="one">%1$d ಆಯ್ಕೆಯಾಗಿದೆ</item>
+        <item quantity="other">%1$d ಆಯ್ಕೆಯಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="files_moving">
+        <item quantity="one">%1$d ಐಟಂಗಳನ್ನು ಸರಿಸಲಾಗುತ್ತಿದೆ</item>
+        <item quantity="other">%1$d ಐಟಂಗಳನ್ನು ಸರಿಸಲಾಗುತ್ತಿದೆ</item>
+    </plurals>
+    <plurals name="files_copying">
+        <item quantity="one">%1$d ಐಟಂಗಳನ್ನು ನಕಲಿಸಲಾಗುತ್ತಿದೆ</item>
+        <item quantity="other">%1$d ಐಟಂಗಳನ್ನು ನಕಲಿಸಲಾಗುತ್ತಿದೆ</item>
+    </plurals>
+    <plurals name="files_delete_title">
+        <item quantity="one">%1$d ಐಟಂಗಳನ್ನು ಅಳಿಸುವುದೇ?</item>
+        <item quantity="other">%1$d ಐಟಂಗಳನ್ನು ಅಳಿಸುವುದೇ?</item>
+    </plurals>
+    <plurals name="files_done_copy">
+        <item quantity="one">%1$d ಐಟಂಗಳನ್ನು ನಕಲಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%1$d ಐಟಂಗಳನ್ನು ನಕಲಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="files_done_move">
+        <item quantity="one">%1$d ಐಟಂಗಳನ್ನು ಸರಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%1$d ಐಟಂಗಳನ್ನು ಸರಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="files_done_delete">
+        <item quantity="one">%1$d ಐಟಂಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%1$d ಐಟಂಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="files_done_safe_in">
+        <item quantity="one">%1$d ಐಟಂಗಳನ್ನು ಸುರಕ್ಷಿತ ಫೋಲ್ಡರ್‌ಗೆ ಸರಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%1$d ಐಟಂಗಳನ್ನು ಸುರಕ್ಷಿತ ಫೋಲ್ಡರ್‌ಗೆ ಸರಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="files_done_safe_out">
+        <item quantity="one">%1$d ಐಟಂಗಳನ್ನು ಸುರಕ್ಷಿತ ಫೋಲ್ಡರ್‌ನಿಂದ ಹೊರಗೆ ಸರಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%1$d ಐಟಂಗಳನ್ನು ಸುರಕ್ಷಿತ ಫೋಲ್ಡರ್‌ನಿಂದ ಹೊರಗೆ ಸರಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="files_done_unzip">
+        <item quantity="one">%1$d ಫೈಲ್‌ಗಳನ್ನು ಹೊರತೆಗೆಯಲಾಗಿದೆ</item>
+        <item quantity="other">%1$d ಫೈಲ್‌ಗಳನ್ನು ಹೊರತೆಗೆಯಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="one">%1$d ವಿಫಲವಾಗಿದೆ</item>
+        <item quantity="other">%1$d ವಿಫಲವಾಗಿದೆ</item>
+    </plurals>
+    <string name="files_trim">ಟ್ರಿಮ್ ಮಾಡಿ</string>
 </resources>

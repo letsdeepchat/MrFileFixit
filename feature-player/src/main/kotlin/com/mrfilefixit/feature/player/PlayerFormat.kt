@@ -15,8 +15,39 @@ internal fun formatTime(ms: Long): String {
     }
 }
 
-/** Playback speeds offered, 0.5x to 2x. */
-internal val SPEEDS = listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
+/** Quick speed choices for music, 0.5x to 3x. */
+internal val AUDIO_SPEEDS = listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 2.5f, 3f)
+
+/** Quick speed choices for video, 0.25x to 4x. */
+internal val VIDEO_SPEEDS = listOf(0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 2f, 3f, 4f)
+
+internal const val MIN_SPEED = 0.25f
+internal const val MAX_SPEED = 4f
+internal const val MAX_AUDIO_SPEED = 3f
+internal const val MIN_AUDIO_SPEED = 0.5f
+
+/** Speeds outside 0.25x to 4x are clamped; the rest are rounded to 0.05x so labels stay short. */
+internal fun clampSpeed(speed: Float): Float =
+    (kotlin.math.round(speed.coerceIn(MIN_SPEED, MAX_SPEED) * SPEED_STEPS) / SPEED_STEPS)
+
+/**
+ * Where a relative seek of [deltaMs] from [positionMs] should land: never before 0, and never past the end when the
+ * duration is known ([durationMs] <= 0 means unknown). Returns null when the file cannot seek at all, so the caller
+ * does nothing instead of letting the player restart from 0 (what raw AAC did before constant-bitrate seeking).
+ */
+internal fun seekTarget(positionMs: Long, deltaMs: Long, durationMs: Long, seekable: Boolean): Long? {
+    if (!seekable) return null
+    val target = (positionMs.coerceAtLeast(0) + deltaMs).coerceAtLeast(0)
+    return if (durationMs > 0) target.coerceAtMost(durationMs) else target
+}
+
+/** Seeks [deltaMs] from the current position with [seekTarget]; returns false when the file cannot seek. */
+internal fun androidx.media3.common.Player.seekBy(deltaMs: Long): Boolean {
+    val duration = duration.takeIf { it != androidx.media3.common.C.TIME_UNSET } ?: 0L
+    val target = seekTarget(currentPosition, deltaMs, duration, isCurrentMediaItemSeekable) ?: return false
+    seekTo(target)
+    return true
+}
 
 internal fun formatSpeed(speed: Float): String =
     if (speed % 1f == 0f) "${speed.toInt()}x" else "${String.format(Locale.ROOT, "%.2f", speed).trimEnd('0')}x"
@@ -31,7 +62,30 @@ internal fun scrubTarget(startMs: Long, dragFraction: Float, durationMs: Long): 
     return if (durationMs > 0) target.coerceIn(0, durationMs) else target.coerceAtLeast(0)
 }
 
+private const val SPEED_STEPS = 20f
 private const val MS_PER_SECOND = 1000L
 private const val SECONDS_PER_MINUTE = 60L
 private const val SECONDS_PER_HOUR = 3600L
 internal const val SCRUB_RANGE_MS = 90_000L
+
+/** The Media3 MIME type for a subtitle file by its extension, or null when the player cannot read it. */
+internal fun subtitleMime(fileName: String): String? = when (fileName.substringAfterLast('.', "").lowercase()) {
+    "srt" -> androidx.media3.common.MimeTypes.APPLICATION_SUBRIP
+    "vtt", "webvtt" -> androidx.media3.common.MimeTypes.TEXT_VTT
+    "ass", "ssa" -> androidx.media3.common.MimeTypes.TEXT_SSA
+    "ttml", "dfxp", "xml" -> androidx.media3.common.MimeTypes.APPLICATION_TTML
+    else -> null
+}
+
+/** The name people know a subtitle type by ("SRT", "VTT", "ASS"), or null when it is not known. */
+internal fun subtitleTypeName(mimeType: String?): String? = when (mimeType) {
+    null -> null
+    androidx.media3.common.MimeTypes.APPLICATION_SUBRIP -> "SRT"
+    androidx.media3.common.MimeTypes.TEXT_VTT, androidx.media3.common.MimeTypes.APPLICATION_MP4VTT -> "VTT"
+    androidx.media3.common.MimeTypes.TEXT_SSA -> "ASS"
+    androidx.media3.common.MimeTypes.APPLICATION_TTML -> "TTML"
+    androidx.media3.common.MimeTypes.APPLICATION_PGS -> "PGS"
+    androidx.media3.common.MimeTypes.APPLICATION_VOBSUB -> "VobSub"
+    androidx.media3.common.MimeTypes.APPLICATION_TX3G -> "TX3G"
+    else -> null
+}

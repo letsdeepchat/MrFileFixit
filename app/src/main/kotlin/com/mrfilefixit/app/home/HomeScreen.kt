@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -21,7 +22,10 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoFixHigh
+import androidx.compose.material.icons.filled.FileOpen
+import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -35,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -61,20 +66,30 @@ import com.mrfilefixit.core.ui.preview.AllPreviews
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.core.ui.theme.LocalBrandColors
 import com.mrfilefixit.core.ui.theme.MffTheme
+import com.mrfilefixit.feature.files.R as FilesR
+import com.mrfilefixit.feature.files.manager.FileManagerHero
+import com.mrfilefixit.feature.files.manager.FileManagerRoute
 import kotlinx.coroutines.Dispatchers
 
-/** The cards under "What do you want to fix?", most-used first: Scan, Images, PDF, Resume, then Exam forms. */
+/**
+ * The tools grid under the File Manager card, in the owner's order: Scan, Images and PDF (the same screens as the
+ * bottom tabs), the two players, then the rest.
+ */
 enum class HomeTool(val icon: ImageVector, @StringRes val label: Int, @StringRes val body: Int) {
     SCAN(TopLevelDestination.SCAN.icon, R.string.nav_scan, R.string.home_scan_body),
-    IMAGE(TopLevelDestination.IMAGE.icon, R.string.nav_image, R.string.home_image_body),
-    PDF(TopLevelDestination.PDF.icon, R.string.nav_pdf, R.string.home_pdf_body),
+    IMAGE(TopLevelDestination.IMAGE.icon, R.string.nav_image_short, R.string.home_image_body),
+    PDF(TopLevelDestination.PDF.icon, R.string.nav_pdf_short, R.string.home_pdf_body),
+    VIDEO(Icons.Filled.VideoLibrary, R.string.home_video_title, R.string.home_video_body),
+    MUSIC(Icons.Filled.LibraryMusic, R.string.home_music_title, R.string.home_music_body),
+    VIEWER(Icons.Filled.FileOpen, R.string.more_viewer_title, R.string.more_viewer_body),
+    ZIP(MoreTool.ZIP.icon, FilesR.string.zip_title, FilesR.string.zip_body),
     RESUME(MoreTool.RESUME.icon, R.string.nav_resume, R.string.home_resume_body),
     EXAM(MoreTool.EXAM.icon, R.string.nav_exam, R.string.home_exam_body),
 }
 
 /**
- * Home: Recent Changes first (the latest saved or shared files and "More"), then, unchanged, "What do you want to
- * fix?" with a card per tool, and Support.
+ * Home: the File Manager card (live storage bar and category shortcuts) first, then the tools grid, Recent Changes
+ * and Support. Scan, Images and PDF are in the grid too and open their own bottom tabs.
  */
 @Suppress("LongParameterList")
 @Composable
@@ -84,6 +99,7 @@ fun HomeScreen(
     onOpenSupport: (() -> Unit)?,
     onOpenRecent: (String) -> Unit = {},
     onOpenRecentHistory: () -> Unit = {},
+    onOpenFiles: (FileManagerRoute) -> Unit = {},
 ) {
     val recent by LocalRecentServices.current.recent.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
     ToolScaffold(
@@ -100,18 +116,19 @@ fun HomeScreen(
             )
         },
     ) { padding ->
-        // Adaptive grid: one column on phones, two or more on tablets and in landscape.
+        // Adaptive grid: two tool tiles a row on phones, more on tablets and in landscape.
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(minSize = 280.dp),
+            columns = GridCells.Adaptive(minSize = TILE_MIN.dp),
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding),
+                .padding(padding)
+                .testTag("home_grid"),
             contentPadding = PaddingValues(Dimens.ScreenPadding),
             horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
             verticalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
         ) {
-            item(key = "recent", span = { GridItemSpan(maxLineSpan) }) {
-                RecentSection(recent, onOpen = onOpenRecent, onMore = onOpenRecentHistory)
+            item(key = "files", span = { GridItemSpan(maxLineSpan) }) {
+                FileManagerHero(onOpen = onOpenFiles)
             }
             item(key = "title", span = { GridItemSpan(maxLineSpan) }) {
                 Column(
@@ -119,8 +136,8 @@ fun HomeScreen(
                     verticalArrangement = Arrangement.spacedBy(Dimens.SpaceXs),
                 ) {
                     Text(
-                        stringResource(R.string.home_title),
-                        style = MaterialTheme.typography.headlineSmall,
+                        stringResource(R.string.home_tools_title),
+                        style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.semantics { heading() },
                     )
                     Text(
@@ -131,13 +148,16 @@ fun HomeScreen(
                 }
             }
             items(HomeTool.entries, key = { it.name }) { tool ->
-                ToolCard(
+                ToolTile(
                     icon = tool.icon,
                     title = stringResource(tool.label),
                     body = stringResource(tool.body),
                     onClick = { onOpen(tool) },
                     modifier = Modifier.testTag("home_${tool.name.lowercase()}"),
                 )
+            }
+            item(key = "recent", span = { GridItemSpan(maxLineSpan) }) {
+                RecentSection(recent, onOpen = onOpenRecent, onMore = onOpenRecentHistory)
             }
             if (onOpenSupport != null) {
                 item(key = "support", span = { GridItemSpan(maxLineSpan) }) {
@@ -228,6 +248,57 @@ private fun ToolCard(
         }
     }
 }
+
+/**
+ * A compact tool tile: badge, title and a two-line description. Every tile has exactly the same height, whatever its
+ * text: room for the badge, one title line and two description lines, growing with the font size. A title that needs
+ * two lines takes its second line from the description, which then ends with an ellipsis.
+ */
+@Composable
+private fun ToolTile(
+    icon: ImageVector,
+    title: String,
+    body: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    val interaction = remember { MutableInteractionSource() }
+    val textHeight = with(LocalDensity.current) { TILE_TEXT_SP.sp.toDp() }
+    OutlinedCard(
+        onClick = onClick,
+        interactionSource = interaction,
+        shape = RoundedCornerShape(Dimens.CardCorner),
+        border = BorderStroke(1.dp, colors.outlineVariant),
+        colors = CardDefaults.outlinedCardColors(containerColor = colors.surfaceContainer),
+        modifier = modifier
+            .fillMaxWidth()
+            .height(TILE_FIXED.dp + textHeight),
+    ) {
+        Column(Modifier.padding(Dimens.SpaceM), verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
+            IconBadge(icon, pressSource = interaction, size = TILE_BADGE.dp)
+            Text(title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(
+                body,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+        }
+    }
+}
+
+private const val TILE_MIN = 150
+
+private const val TILE_BADGE = 48
+
+/** Padding, badge and gaps of a tile; the text below it scales with the font size. */
+private const val TILE_FIXED = 98
+
+/** One 20 sp title line and two 16 sp description lines, with a little air. */
+private const val TILE_TEXT_SP = 54
 
 @AllPreviews
 @Composable

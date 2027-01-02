@@ -18,7 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
@@ -48,6 +47,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.mrfilefixit.core.domain.image.OverlayFont
 import com.mrfilefixit.core.domain.image.TextOverlay
+import com.mrfilefixit.core.ui.components.BrandChip
 import com.mrfilefixit.core.ui.components.SectionHeader
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.feature.image.R
@@ -63,7 +63,7 @@ internal fun FontChips(selected: OverlayFont, onSelect: (OverlayFont) -> Unit) {
     ) {
         OverlayFont.entries.forEach { font ->
             val family = remember(font) { fontFamily(assets, font) }
-            FilterChip(
+            BrandChip(
                 selected = font == selected,
                 onClick = { onSelect(font) },
                 label = { Text(fontLabel(font), fontFamily = family) },

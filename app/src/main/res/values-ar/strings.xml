@@ -10,12 +10,8 @@
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">الصور</string>
     <string name="nav_settings">الإعدادات</string>
-    <string name="home_title">ماذا تريد أن تصلح؟</string>
     <string name="home_offline_note">كل شيء يعمل على هاتفك. لا يتم رفع ملفاتك أبدًا.</string>
     <string name="home_exam_body">تغيير حجم الصورة والتوقيع وضغطهما حسب قواعد الامتحان</string>
-    <string name="home_pdf_body">دمج وتقسيم وضغط وحماية والمزيد</string>
-    <string name="home_image_body">تغيير حجم الصور وقصها وتحويلها وضغطها</string>
-    <string name="home_scan_body">مسح المستندات إلى PDF ونسخ النص</string>
     <string name="home_resume_body">سير ذاتية متوافقة مع ATS من ١٥ قالبًا بصيغة PDF أو Word أو PowerPoint، بالإضافة إلى بيانات الزواج والملف الشخصي</string>
     <string name="settings_theme">المظهر</string>
     <string name="settings_theme_system">الإعداد الافتراضي للنظام</string>
@@ -147,21 +143,14 @@
     <string name="saved_share">مشاركة</string>
     <!-- More tab -->
     <string name="more_title">المزيد</string>
-    <string name="more_tools">الأدوات</string>
-    <string name="more_player_title">مشغّل الفيديو والموسيقى</string>
-    <string name="more_player_body">شغّل الفيديو والأغاني دون إنترنت، مع الإيماءات والسرعة والتشغيل في الخلفية</string>
     <string name="more_viewer_title">عارض الملفات</string>
     <string name="more_viewer_body">افتح ملف PDF أو Word أو PowerPoint أو Excel أو نص أو صورة أو ZIP</string>
-    <string name="more_files">ملفاتك</string>
-    <string name="more_support_help">الدعم والمساعدة</string>
-    <string name="more_recent_body">كل ما حفظته أو شاركته مؤخرًا</string>
     <string name="more_folder_title">مجلد الملفات المحفوظة</string>
     <string name="more_folder_body">تُحفظ ملفاتك في %1$s. افتحه في تطبيق الملفات.</string>
     <string name="more_folder_body_legacy">في إصدار Android هذا تختار المجلد في كل مرة تحفظ فيها.</string>
     <string name="more_folder_not_opened">تعذّر فتح المجلد من هنا. في تطبيق الملفات، انتقل إلى %1$s.</string>
     <string name="more_folder_copy_path">نسخ المسار</string>
     <string name="more_folder_path_copied">تم نسخ المسار</string>
-    <string name="more_support_body">دعم اختياري ورعاية</string>
     <string name="more_help_body">إجابات الأسئلة الشائعة والجولة التعريفية</string>
     <string name="more_settings_body">المظهر واللغة والخصوصية</string>
     <!-- Become a Sponsor -->
@@ -222,4 +211,21 @@
     <string name="settings_default_viewer_body">يفتح معلومات التطبيق. اختر \"الفتح تلقائيًا\"، أو انقر \"دائمًا\" في المرة القادمة التي يسألك فيها Android عن التطبيق الذي يفتح ملف PDF أو مستندًا أو فيديو أو أغنية.</string>
     <string name="settings_licences_title">تراخيص المصادر المفتوحة</string>
     <string name="settings_licences_body">البرامج التي بُني بها هذا التطبيق ومكان الحصول على مصدرها.</string>
+    <string name="home_tools_title">الأدوات</string>
+    <string name="home_video_title">مشغل الفيديو</string>
+    <string name="home_video_body">كل الفيديوهات حسب المجلد مع السرعة والترجمة والمسارات الصوتية</string>
+    <string name="home_music_title">مشغل الموسيقى</string>
+    <string name="home_music_body">الأغاني حسب المجلد مع المعادل ومؤقت النوم والتشغيل في الخلفية</string>
+    <string name="home_scan_body">مسح المستندات إلى PDF ونسخ النص</string>
+    <string name="home_image_body">تغيير حجم الصور وقصها وتحويلها وضغطها</string>
+    <string name="home_pdf_body">دمج وتقسيم وضغط وحماية والمزيد</string>
+    <string name="more_appearance">الإعدادات والمظهر</string>
+    <string name="more_default_app">التطبيق الافتراضي</string>
+    <string name="more_app_info">معلومات التطبيق</string>
+    <string name="more_sponsor_body">مستويات الرعاية وطريقة التواصل</string>
+    <string name="more_share_title">مشاركة التطبيق</string>
+    <string name="more_share_body">أرسل رابط Google Play إلى صديق</string>
+    <string name="more_share_text">Mr File Fixit: أدوات مجانية تعمل دون إنترنت للصور وملفات PDF والمسح والفيديو والموسيقى. %1$s</string>
+    <string name="more_rate_title">قيّم وأرسل ملاحظاتك</string>
+    <string name="more_about_title">حول Mr File Fixit</string>
 </resources>

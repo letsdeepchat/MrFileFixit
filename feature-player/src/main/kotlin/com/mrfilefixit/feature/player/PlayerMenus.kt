@@ -19,30 +19,35 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.media3.common.C
 import androidx.media3.common.Format
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.util.UnstableApi
 import com.mrfilefixit.core.ui.theme.Dimens
 import java.util.Locale
 
-enum class PlayerMenu { AUDIO, SUBTITLES, SPEED }
+/** Track menus; speed has its own dialog ([SpeedDialog]). */
+enum class PlayerMenu { AUDIO, SUBTITLES }
 
 /** One choice in a track or speed menu. */
 private class MenuChoice(val label: String, val selected: Boolean, val onPick: () -> Unit)
 
 @Composable
-internal fun PlayerMenuDialog(menu: PlayerMenu, state: PlayerUiState, onDismiss: () -> Unit) {
+internal fun PlayerMenuDialog(
+    menu: PlayerMenu,
+    state: PlayerUiState,
+    onDismiss: () -> Unit,
+    onLoadSubtitle: (() -> Unit)? = null,
+) {
     val player = state.player
     val off = stringResource(R.string.player_subtitles_off)
     val unknown = stringResource(R.string.player_track_unknown)
     val choices: List<MenuChoice> = when (menu) {
-        PlayerMenu.SPEED -> SPEEDS.map { speed ->
-            MenuChoice(formatSpeed(speed), state.speed == speed) { player.setPlaybackSpeed(speed) }
-        }
         PlayerMenu.AUDIO -> trackChoices(state, C.TRACK_TYPE_AUDIO, unknown)
         PlayerMenu.SUBTITLES -> {
             val disabled = C.TRACK_TYPE_TEXT in player.trackSelectionParameters.disabledTrackTypes
@@ -64,7 +69,6 @@ internal fun PlayerMenuDialog(menu: PlayerMenu, state: PlayerUiState, onDismiss:
     val title = when (menu) {
         PlayerMenu.AUDIO -> R.string.player_audio_track
         PlayerMenu.SUBTITLES -> R.string.player_subtitles
-        PlayerMenu.SPEED -> R.string.player_speed
     }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -72,7 +76,16 @@ internal fun PlayerMenuDialog(menu: PlayerMenu, state: PlayerUiState, onDismiss:
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 if (choices.isEmpty()) {
-                    Text(stringResource(R.string.player_no_tracks), style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        stringResource(
+                            if (menu == PlayerMenu.SUBTITLES) {
+                                R.string.player_no_subtitles
+                            } else {
+                                R.string.player_no_tracks
+                            },
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
                 }
                 choices.forEach {
                     Row(
@@ -92,6 +105,19 @@ internal fun PlayerMenuDialog(menu: PlayerMenu, state: PlayerUiState, onDismiss:
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.player_close)) } },
+        dismissButton = if (menu == PlayerMenu.SUBTITLES && onLoadSubtitle != null) {
+            {
+                TextButton(
+                    onClick = {
+                        onDismiss()
+                        onLoadSubtitle()
+                    },
+                    modifier = Modifier.testTag("player_subtitles_load"),
+                ) { Text(stringResource(R.string.player_subtitles_load)) }
+            }
+        } else {
+            null
+        },
     )
 }
 
@@ -129,7 +155,10 @@ private fun describe(format: Format, unknown: String, type: Int): String {
         }
         listOfNotNull(name, channels, codec).joinToString(" · ")
     } else {
-        listOfNotNull(name, codec?.let { "($it)" }).joinToString(" ")
+        // Media3 turns subtitles into its own cue format while reading them and keeps the original type in codecs.
+        val cues = format.sampleMimeType == MimeTypes.APPLICATION_MEDIA3_CUES
+        val original = if (cues) format.codecs else format.sampleMimeType
+        listOfNotNull(name, subtitleTypeName(original)?.let { "($it)" }).joinToString(" ")
     }
 }
 

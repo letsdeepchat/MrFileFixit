@@ -3,6 +3,7 @@ package com.mrfilefixit.app.navigation
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.pager.PagerState
@@ -70,6 +71,8 @@ import com.mrfilefixit.app.help.HelpScreen
 import com.mrfilefixit.app.home.HomeScreen
 import com.mrfilefixit.app.home.HomeTool
 import com.mrfilefixit.app.more.MoreScreen
+import com.mrfilefixit.app.more.OpenFileTypes
+import com.mrfilefixit.app.more.rememberOpenFileAction
 import com.mrfilefixit.app.rating.RatingDialog
 import com.mrfilefixit.app.rating.openPlayListing
 import com.mrfilefixit.app.recent.LocalRecentServices
@@ -92,6 +95,9 @@ import com.mrfilefixit.core.ui.share.findActivity
 import com.mrfilefixit.core.ui.theme.LocalBrandColors
 import com.mrfilefixit.feature.exam.ui.ExamListDetail
 import com.mrfilefixit.feature.files.R as FilesR
+import com.mrfilefixit.feature.files.manager.FileManagerRoute
+import com.mrfilefixit.feature.files.manager.MediaLibraryRoute
+import com.mrfilefixit.feature.files.manager.fileManagerScreens
 import com.mrfilefixit.feature.files.zip.ZipRoute
 import com.mrfilefixit.feature.files.zip.zipScreen
 import com.mrfilefixit.feature.image.ui.ImageRoute
@@ -102,6 +108,7 @@ import com.mrfilefixit.feature.ocr.ui.ocrScreen
 import com.mrfilefixit.feature.pdf.ui.PdfListDetail
 import com.mrfilefixit.feature.pdf.ui.PdfRoute
 import com.mrfilefixit.feature.pdf.ui.pdfScreen
+import com.mrfilefixit.feature.player.MiniPlayerBar
 import com.mrfilefixit.feature.resume.ui.ResumeTab
 import com.mrfilefixit.feature.scan.ui.ScanTab
 import kotlin.math.abs
@@ -126,11 +133,11 @@ data object HelpRoute
 @Serializable
 data object PrivacyPolicyRoute
 
-/** Resume & Biodata, opened from More (and Home). Used to be a tab; it is the same screen. */
+/** Resume & Biodata, opened from Home. Used to be a tab; it is the same screen. */
 @Serializable
 data object ResumeHubRoute
 
-/** Exam forms (picker and exam flow), opened from More (and Home). Used to be a tab; it is the same screen. */
+/** Exam forms (picker and exam flow), opened from Home. Used to be a tab; it is the same screen. */
 @Serializable
 data object ExamsRoute
 
@@ -155,7 +162,7 @@ enum class TopLevelDestination(
     @StringRes val label: Int,
     @StringRes val shortLabel: Int,
 ) {
-    // Priority order, also used for the swipe order: the three core tools, then More (Resume, Exams, Support, Help).
+    // Priority order, also used for the swipe order: the three core tools, then More.
     HOME(Icons.Filled.Home, R.string.nav_home, R.string.nav_home),
     SCAN(Icons.Filled.DocumentScanner, R.string.nav_scan, R.string.nav_scan),
     IMAGE(Icons.Filled.Image, R.string.nav_image, R.string.nav_image_short),
@@ -163,7 +170,7 @@ enum class TopLevelDestination(
     MORE(Icons.Filled.GridView, R.string.nav_more, R.string.nav_more),
 }
 
-/** Tools that are screens of their own rather than tabs (they live under More). */
+/** Tools that are screens of their own rather than tabs (opened from Home). */
 enum class MoreTool(val icon: ImageVector, @StringRes val label: Int) {
     RESUME(Icons.Filled.Description, R.string.nav_resume),
     EXAM(Icons.Filled.Badge, R.string.nav_exam),
@@ -333,78 +340,88 @@ private fun AppShell(
         // opens, which pushed fields up and left an empty band above the keyboard (resume location field).
         val density = LocalDensity.current
         var belowContent by remember { mutableStateOf(0.dp) }
-        Box {
-            NavHost(
-                navController = navController,
-                startDestination = MainTabsRoute,
-                modifier = Modifier
-                    .onGloballyPositioned { coordinates ->
-                        val rootHeight = coordinates.findRootCoordinates().size.height
-                        val gap = (rootHeight - coordinates.boundsInWindow().bottom).coerceAtLeast(0f)
-                        belowContent = with(density) { gap.toDp() }
+        Column {
+            Box(Modifier.weight(1f)) {
+                NavHost(
+                    navController = navController,
+                    startDestination = MainTabsRoute,
+                    modifier = Modifier
+                        .onGloballyPositioned { coordinates ->
+                            val rootHeight = coordinates.findRootCoordinates().size.height
+                            val gap = (rootHeight - coordinates.boundsInWindow().bottom).coerceAtLeast(0f)
+                            belowContent = with(density) { gap.toDp() }
+                        }
+                        .consumeWindowInsets(PaddingValues(bottom = belowContent)),
+                ) {
+                    composable<MainTabsRoute> {
+                        MainTabs(navController, pagerState, scope, covered, ratingPromptDue, onRatingAnswered)
                     }
-                    .consumeWindowInsets(PaddingValues(bottom = belowContent)),
-            ) {
-                composable<MainTabsRoute> {
-                    MainTabs(navController, pagerState, scope, covered, ratingPromptDue, onRatingAnswered)
-                }
-                // Exam shortcuts open the tool on its own screen with the exam's limits; Back returns to the exam.
-                imageScreen(onOpenOcr = { navController.openOcr() }, onExit = { navController.popBackStack() })
-                pdfScreen(onOpenOcr = { navController.openOcr() }, onExit = { navController.popBackStack() })
-                ocrScreen(onBack = { navController.popBackStack() })
-                zipScreen(onBack = { navController.popBackStack() })
-                composable<SettingsRoute> {
-                    SettingsScreen(
+                    // Exam shortcuts open the tool on its own screen with the exam's limits; Back returns to the exam.
+                    imageScreen(onOpenOcr = { navController.openOcr() }, onExit = { navController.popBackStack() })
+                    pdfScreen(onOpenOcr = { navController.openOcr() }, onExit = { navController.popBackStack() })
+                    ocrScreen(onBack = { navController.popBackStack() })
+                    zipScreen(onBack = { navController.popBackStack() })
+                    fileManagerScreens(
                         onBack = { navController.popBackStack() },
-                        onOpenHelp = { navController.navigate(HelpRoute) { launchSingleTop = true } },
-                        onOpenSupport = { navController.navigate(SupportRoute) { launchSingleTop = true } }
-                            .takeIf { SUPPORT_ENABLED },
-                        onOpenPrivacyPolicy = { navController.navigate(PrivacyPolicyRoute) { launchSingleTop = true } },
+                        onOpenFileManager = { navController.navigate(FileManagerRoute()) { launchSingleTop = true } },
                     )
-                }
-                composable<PrivacyPolicyRoute> { PrivacyPolicyScreen(onBack = { navController.popBackStack() }) }
-                composable<HelpRoute> {
-                    HelpScreen(
-                        onBack = { navController.popBackStack() },
-                        onShowWalkthrough = onShowWalkthrough,
-                        onOpenSponsor = { navController.navigate(SponsorRoute) { launchSingleTop = true } }
-                            .takeIf { SUPPORT_ENABLED },
-                    )
-                }
-                if (SUPPORT_ENABLED) {
-                    composable<SupportRoute> {
-                        SupportScreen(
+                    composable<SettingsRoute> {
+                        SettingsScreen(
                             onBack = { navController.popBackStack() },
-                            onBecomeSponsor = { navController.navigate(SponsorRoute) { launchSingleTop = true } },
+                            onOpenHelp = { navController.navigate(HelpRoute) { launchSingleTop = true } },
+                            onOpenSupport = { navController.navigate(SupportRoute) { launchSingleTop = true } }
+                                .takeIf { SUPPORT_ENABLED },
+                            onOpenPrivacyPolicy = {
+                                navController.navigate(PrivacyPolicyRoute) { launchSingleTop = true }
+                            },
                         )
                     }
-                    composable<SponsorRoute> { SponsorScreen(onBack = { navController.popBackStack() }) }
+                    composable<PrivacyPolicyRoute> { PrivacyPolicyScreen(onBack = { navController.popBackStack() }) }
+                    composable<HelpRoute> {
+                        HelpScreen(
+                            onBack = { navController.popBackStack() },
+                            onShowWalkthrough = onShowWalkthrough,
+                            onOpenSponsor = { navController.navigate(SponsorRoute) { launchSingleTop = true } }
+                                .takeIf { SUPPORT_ENABLED },
+                        )
+                    }
+                    if (SUPPORT_ENABLED) {
+                        composable<SupportRoute> {
+                            SupportScreen(
+                                onBack = { navController.popBackStack() },
+                                onBecomeSponsor = { navController.navigate(SponsorRoute) { launchSingleTop = true } },
+                            )
+                        }
+                        composable<SponsorRoute> { SponsorScreen(onBack = { navController.popBackStack() }) }
+                    }
+                    composable<ResumeHubRoute> { ResumeTab(onBack = { navController.popBackStack() }) }
+                    composable<ExamsRoute> {
+                        ExamListDetail(
+                            onPrepareInImageTools = { examId, kind -> navController.openExamImages(examId, kind.name) },
+                            onCompressPdf = { minKb, maxKb -> navController.openExamCompress(minKb, maxKb) },
+                            onBack = { navController.popBackStack() },
+                        )
+                    }
+                    composable<RecentHistoryRoute> {
+                        RecentHistoryScreen(
+                            onBack = { navController.popBackStack() },
+                            onOpen = { id -> navController.navigate(RecentFileRoute(id)) { launchSingleTop = true } },
+                        )
+                    }
+                    composable<RecentFileRoute> { entry ->
+                        RecentFileScreen(
+                            id = entry.toRoute<RecentFileRoute>().id,
+                            onBack = { navController.popBackStack() },
+                            onEditImage = { uri -> navController.navigate(ImageRoute(uris = listOf(uri))) },
+                            onEditPdf = { uri -> navController.navigate(PdfRoute(uris = listOf(uri))) },
+                            onExtractText = { uri -> navController.openOcr(listOf(uri)) },
+                        )
+                    }
                 }
-                composable<ResumeHubRoute> { ResumeTab(onBack = { navController.popBackStack() }) }
-                composable<ExamsRoute> {
-                    ExamListDetail(
-                        onPrepareInImageTools = { examId, kind -> navController.openExamImages(examId, kind.name) },
-                        onCompressPdf = { minKb, maxKb -> navController.openExamCompress(minKb, maxKb) },
-                        onBack = { navController.popBackStack() },
-                    )
-                }
-                composable<RecentHistoryRoute> {
-                    RecentHistoryScreen(
-                        onBack = { navController.popBackStack() },
-                        onOpen = { id -> navController.navigate(RecentFileRoute(id)) { launchSingleTop = true } },
-                    )
-                }
-                composable<RecentFileRoute> { entry ->
-                    RecentFileScreen(
-                        id = entry.toRoute<RecentFileRoute>().id,
-                        onBack = { navController.popBackStack() },
-                        onEditImage = { uri -> navController.navigate(ImageRoute(uris = listOf(uri))) },
-                        onEditPdf = { uri -> navController.navigate(PdfRoute(uris = listOf(uri))) },
-                        onExtractText = { uri -> navController.openOcr(listOf(uri)) },
-                    )
-                }
+                SavedFileSnackbar(Modifier.align(Alignment.BottomCenter))
             }
-            SavedFileSnackbar(Modifier.align(Alignment.BottomCenter))
+            // What plays or is paused, on every screen, right above the bottom bar.
+            MiniPlayerBar()
         }
     }
 }
@@ -443,18 +460,29 @@ private fun MainTabs(
         ratingPromptDue = ratingPromptDue && pagerState.settledPage == TopLevelDestination.HOME.ordinal,
         onRatingAnswered = onRatingAnswered,
     )
+    val openViewer = rememberOpenFileAction(OpenFileTypes.DOCUMENTS)
     SwipeableTabs(pagerState, trackers) { page ->
         when (TopLevelDestination.entries[page]) {
             TopLevelDestination.HOME -> HomeScreen(
                 onOpen = { tool ->
                     when (tool) {
+                        // The same tab as in the bottom bar, so Back returns to Home as it does from there.
                         HomeTool.SCAN -> scope.showTab(pagerState, TopLevelDestination.SCAN.ordinal)
                         HomeTool.IMAGE -> scope.showTab(pagerState, TopLevelDestination.IMAGE.ordinal)
                         HomeTool.PDF -> scope.showTab(pagerState, TopLevelDestination.PDF.ordinal)
+                        HomeTool.VIDEO -> navController.navigate(
+                            MediaLibraryRoute(audio = false),
+                        ) { launchSingleTop = true }
+                        HomeTool.MUSIC -> navController.navigate(
+                            MediaLibraryRoute(audio = true),
+                        ) { launchSingleTop = true }
+                        HomeTool.VIEWER -> openViewer()
+                        HomeTool.ZIP -> navController.openMoreTool(MoreTool.ZIP)
                         HomeTool.RESUME -> navController.openMoreTool(MoreTool.RESUME)
                         HomeTool.EXAM -> navController.openMoreTool(MoreTool.EXAM)
                     }
                 },
+                onOpenFiles = { route -> navController.navigate(route) { launchSingleTop = true } },
                 onOpenSettings = { navController.navigate(SettingsRoute) { launchSingleTop = true } },
                 onOpenSupport = { navController.navigate(SupportRoute) { launchSingleTop = true } }
                     .takeIf { SUPPORT_ENABLED },
@@ -465,11 +493,12 @@ private fun MainTabs(
             TopLevelDestination.IMAGE -> ImageTab(onOpenOcr = { navController.openOcr() })
             TopLevelDestination.SCAN -> ScanTab(onOpenOcr = { navController.openOcr(it) })
             TopLevelDestination.MORE -> MoreScreen(
-                onOpenTool = { navController.openMoreTool(it) },
                 onOpenSupport = { navController.navigate(SupportRoute) { launchSingleTop = true } }
                     .takeIf { SUPPORT_ENABLED },
+                onOpenSponsor = { navController.navigate(SponsorRoute) { launchSingleTop = true } }
+                    .takeIf { SUPPORT_ENABLED },
                 onOpenHelp = { navController.navigate(HelpRoute) { launchSingleTop = true } },
-                onOpenRecentHistory = { navController.navigate(RecentHistoryRoute) { launchSingleTop = true } },
+                onOpenPrivacyPolicy = { navController.navigate(PrivacyPolicyRoute) { launchSingleTop = true } },
                 onOpenSettings = { navController.navigate(SettingsRoute) { launchSingleTop = true } },
             )
         }
@@ -503,8 +532,8 @@ private fun HomeDialogs(active: Boolean, ratingPromptDue: Boolean, onRatingAnswe
 }
 
 /**
- * The bar item to highlight: the pager's tab, or the tab a pushed screen belongs to. Everything that lives under More
- * (Resume, Exams, Support and Sponsor, Help, Recent Changes) keeps More highlighted, also when opened from Home.
+ * The bar item to highlight: the pager's tab, or the tab a pushed screen belongs to. Settings, Support, Sponsor, Help
+ * and the privacy policy belong to More; the tools on Home (Resume, Exams, ZIP, players, File Manager) to Home.
  */
 private fun selectedTab(destination: NavDestination?, pagerState: PagerState): TopLevelDestination? = when {
     destination == null || destination.hasRoute(MainTabsRoute::class) ->
@@ -512,20 +541,28 @@ private fun selectedTab(destination: NavDestination?, pagerState: PagerState): T
     destination.hasRoute(ImageRoute::class) -> TopLevelDestination.IMAGE
     destination.hasRoute(PdfRoute::class) -> TopLevelDestination.PDF
     moreRoutes.any { destination.hasRoute(it) } -> TopLevelDestination.MORE
-    destination.hasRoute(SettingsRoute::class) -> TopLevelDestination.HOME
+    homeRoutes.any { destination.hasRoute(it) } -> TopLevelDestination.HOME
     else -> TopLevelDestination.entries[pagerState.currentPage]
 }
 
 /** Screens that belong to the More tab. */
 private val moreRoutes = listOf(
-    ResumeHubRoute::class,
-    ExamsRoute::class,
+    SettingsRoute::class,
     SupportRoute::class,
     SponsorRoute::class,
     HelpRoute::class,
+    PrivacyPolicyRoute::class,
+)
+
+/** Screens opened from the Home grid and its Recent changes. */
+private val homeRoutes = listOf(
+    ResumeHubRoute::class,
+    ExamsRoute::class,
+    ZipRoute::class,
+    FileManagerRoute::class,
+    MediaLibraryRoute::class,
     RecentHistoryRoute::class,
     RecentFileRoute::class,
-    ZipRoute::class,
 )
 
 /** The tool on screen, so files saved or shared from it are tagged in Recent Changes. Null outside the tools. */

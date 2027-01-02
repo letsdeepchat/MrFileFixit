@@ -41,7 +41,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
@@ -94,6 +93,7 @@ import com.mrfilefixit.core.domain.file.OutputFile
 import com.mrfilefixit.core.domain.job.JobState
 import com.mrfilefixit.core.ui.R as CoreR
 import com.mrfilefixit.core.ui.components.BrandButton
+import com.mrfilefixit.core.ui.components.BrandChip
 import com.mrfilefixit.core.ui.components.CropBox
 import com.mrfilefixit.core.ui.components.ErrorCard
 import com.mrfilefixit.core.ui.components.JobProgressCard
@@ -688,7 +688,7 @@ private fun PhotoCropper(crop: BiodataPhotoCrop, busy: Boolean, actions: Biodata
     )
     FlowRow(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
         PhotoAspect.entries.forEach { aspect ->
-            FilterChip(
+            BrandChip(
                 selected = crop.aspect == aspect,
                 onClick = { actions.onPhoto(BiodataPhotoEvent.Aspect(aspect)) },
                 label = { Text(aspectLabel(aspect)) },

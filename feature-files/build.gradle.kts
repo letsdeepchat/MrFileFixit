@@ -9,4 +9,7 @@ android {
 
 dependencies {
     implementation(libs.androidx.core.ktx)
+    // File manager: starred files, sort and Safe Folder settings; ZIP create and extract of local files.
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.zip4j)
 }

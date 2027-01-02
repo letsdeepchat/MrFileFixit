@@ -23,6 +23,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -34,6 +35,7 @@ import com.mrfilefixit.core.domain.result.AppError
 import com.mrfilefixit.core.ui.R as CoreR
 import com.mrfilefixit.core.ui.components.ToolScaffold
 import com.mrfilefixit.core.ui.error.ErrorSnackbarEffect
+import com.mrfilefixit.core.ui.navigation.FollowWindowSize
 import com.mrfilefixit.core.ui.navigation.ReportInnerScreen
 import com.mrfilefixit.core.ui.share.shareFile
 import com.mrfilefixit.core.ui.theme.Dimens
@@ -58,6 +60,7 @@ fun ExamListDetail(
     onBack: (() -> Unit)? = null,
 ) {
     val navigator = rememberListDetailPaneScaffoldNavigator<String>()
+    FollowWindowSize(navigator)
     val scope = rememberCoroutineScope()
     val pickerViewModel: ExamPickerViewModel = hiltViewModel()
     val pickerState by pickerViewModel.state.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
@@ -82,12 +85,16 @@ fun ExamListDetail(
         modifier = modifier,
         listPane = {
             AnimatedPane {
-                ExamCatalogScreen(
-                    state = pickerState,
-                    selectedId = selectedId,
-                    actions = catalogActions,
-                    onBack = onBack,
-                )
+                // The library moves focus into the pane whenever it opens. This box takes it; otherwise the search
+                // field would, and the keyboard would open by itself and use up the first Back.
+                Box(Modifier.focusTarget()) {
+                    ExamCatalogScreen(
+                        state = pickerState,
+                        selectedId = selectedId,
+                        actions = catalogActions,
+                        onBack = onBack,
+                    )
+                }
             }
         },
         detailPane = {

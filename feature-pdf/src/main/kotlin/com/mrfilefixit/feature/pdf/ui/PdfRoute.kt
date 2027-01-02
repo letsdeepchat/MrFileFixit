@@ -33,6 +33,7 @@ import androidx.navigation.toRoute
 import com.mrfilefixit.core.domain.result.AppError
 import com.mrfilefixit.core.ui.R as CoreR
 import com.mrfilefixit.core.ui.error.ErrorSnackbarEffect
+import com.mrfilefixit.core.ui.navigation.FollowWindowSize
 import com.mrfilefixit.core.ui.navigation.ReportInnerScreen
 import com.mrfilefixit.core.ui.share.shareFiles
 import com.mrfilefixit.core.ui.theme.Dimens
@@ -72,6 +73,7 @@ fun PdfListDetail(
     onExit: (() -> Unit)? = null,
 ) {
     val navigator = rememberListDetailPaneScaffoldNavigator<String>()
+    FollowWindowSize(navigator)
     val scope = rememberCoroutineScope()
     val selected = navigator.currentDestination?.contentKey?.let { key ->
         PdfTool.entries.firstOrNull { it.name == key }

@@ -13,7 +13,7 @@ import com.mrfilefixit.app.R
  */
 internal fun Context.openPlayListing(): Boolean {
     val inPlayApp = Intent(Intent.ACTION_VIEW, "market://details?id=$PLAY_ID".toUri()).setPackage(PLAY_STORE)
-    val inBrowser = Intent(Intent.ACTION_VIEW, "https://play.google.com/store/apps/details?id=$PLAY_ID".toUri())
+    val inBrowser = Intent(Intent.ACTION_VIEW, PLAY_PAGE.toUri())
     val opened = tryStart(inPlayApp) || tryStart(inBrowser)
     if (!opened) Toast.makeText(this, R.string.play_unavailable, Toast.LENGTH_LONG).show()
     return opened
@@ -28,4 +28,7 @@ private fun Context.tryStart(intent: Intent): Boolean = try {
 
 /** Not BuildConfig.APPLICATION_ID: debug builds have a suffix that Play does not know. */
 private const val PLAY_ID = "com.mrfilefixit.app"
+
+/** The public page, for the browser and for "Share the app". */
+internal const val PLAY_PAGE = "https://play.google.com/store/apps/details?id=$PLAY_ID"
 private const val PLAY_STORE = "com.android.vending"
