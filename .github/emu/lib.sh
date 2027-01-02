@@ -9,7 +9,7 @@ main="$pkg/com.mrfilefixit.app.MainActivity"
 mkdir -p "$out"; : > "$out/results.txt"
 n=0
 log() { echo "$*" | tee -a "$out/results.txt"; }
-raw_dump() { adb shell rm -f /sdcard/ui.xml; adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2> /dev/null; }
+raw_dump() { adb shell rm -f /sdcard/ui.xml; timeout 15 adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2> /dev/null; }
 dump() {
   raw_dump
   for _ in 1 2 3; do
@@ -94,10 +94,10 @@ plays() {
   adb logcat -d | grep -oE '(c2\.[a-z]+|OMX)\.[A-Za-z0-9.]*decoder|Switched to software|PlaybackException[^)]*' | sort -u | head -n 5 | while read -r l; do log "INFO $file uses $l"; done
 }
 seeks() {
-  local a b; controls_any; a=$(pos); tap desc '^Forward 10 seconds$' 3; b=$(pos)
+  local a b; key pause; controls_any; a=$(pos); tap desc '^Forward 10 seconds$' 3; b=$(pos)
   [ "${b:-0}" -gt $((${a:-0} + 8000)) ] && log "PASS seeks $1 ($a -> $b)" || log "FAIL seeks $1 ($a -> $b)"
 }
-controls_any() { dump; where desc '^Forward 10 seconds$' > /dev/null || { adb shell input tap $(X 50) $(Y 30); sleep 1; }; }
+controls_any() { key pause; sleep 1; dump; where desc '^Forward 10 seconds$' > /dev/null || { adb shell input tap $(X 50) $(Y 30); sleep 1; }; }
 # The newest trimmed copies, pulled for ffprobe on the runner.
 pull_trims() { mkdir -p "$out/trims"; for d in Music Movies; do adb pull "/sdcard/$d/Mr File Fixit" "$out/trims/$d" > /dev/null 2>&1; done; }
 probe_trims() {

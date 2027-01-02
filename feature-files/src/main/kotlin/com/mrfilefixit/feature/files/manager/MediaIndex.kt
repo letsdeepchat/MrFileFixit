@@ -70,7 +70,7 @@ class MediaIndex @Inject constructor(
     // Lint misses the close: every cursor here is closed by use {}.
     @SuppressLint("Recycle")
     private fun query(audio: Boolean): List<MediaEntry> {
-        val files = MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL)
+        val files = MediaStore.Files.getContentUri("external")
         val own = if (audio) {
             MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
         } else {

@@ -3,7 +3,9 @@
 
 package com.mrfilefixit.feature.player.trim
 
+import androidx.annotation.OptIn
 import androidx.media3.common.util.ParsableBitArray
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.extractor.Ac3Util
 import java.io.RandomAccessFile
 
@@ -11,6 +13,7 @@ import java.io.RandomAccessFile
 internal class AudioFrame(val size: Int, val samples: Int, val sampleRate: Int)
 
 /** Stream formats that are nothing but frames in a row, each with its own header. */
+@OptIn(UnstableApi::class)
 internal enum class FrameParser {
     MP3 {
         override fun parse(h: ByteArray): AudioFrame? {

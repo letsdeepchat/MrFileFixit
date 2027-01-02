@@ -15,6 +15,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
@@ -66,7 +67,12 @@ fun SwipeableTabs(
             // Outside the pager's own scrolling, so it is asked first and can take the whole edge drag.
             .nestedScroll(edgeDrag),
     ) { index ->
-        CompositionLocalProvider(LocalInnerScreenTracker provides trackers[index]) { page(index) }
+        CompositionLocalProvider(
+            LocalInnerScreenTracker provides trackers[index],
+            // Each page gets its own copy. The pager keeps the page it left for reuse, and the list-detail panes in it
+            // (PDF tools) crash when the shared one changes while they are off screen: rotating the phone did that.
+            LocalConfiguration provides LocalConfiguration.current,
+        ) { page(index) }
     }
 }
 

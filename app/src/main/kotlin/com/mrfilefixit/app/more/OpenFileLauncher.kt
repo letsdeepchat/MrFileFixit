@@ -17,8 +17,6 @@ import com.mrfilefixit.app.viewer.ViewerActivity
  * player, ZIPs to ZIP tools, everything else to the viewer. No storage permission is needed.
  */
 internal object OpenFileTypes {
-    val MEDIA = arrayOf("video/*", "audio/*")
-
     val DOCUMENTS = arrayOf(
         "application/pdf",
         "application/msword",

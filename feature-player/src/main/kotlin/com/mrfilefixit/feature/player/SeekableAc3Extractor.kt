@@ -4,6 +4,7 @@ import android.net.Uri
 import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.MimeTypes
+import androidx.media3.common.util.ExperimentalApi
 import androidx.media3.common.util.ParsableBitArray
 import androidx.media3.common.util.ParsableByteArray
 import androidx.media3.common.util.UnstableApi
@@ -129,7 +130,7 @@ internal class SeekableAc3Extractor : Extractor {
 }
 
 /** [inner] with Media3's AC3 extractor swapped for the seekable one; every setting is passed through. */
-@OptIn(UnstableApi::class)
+@OptIn(UnstableApi::class, ExperimentalApi::class)
 internal class Ac3SeekingExtractors(private var inner: ExtractorsFactory) : ExtractorsFactory {
     override fun createExtractors(): Array<Extractor> = swap(inner.createExtractors())
 

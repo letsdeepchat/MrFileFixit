@@ -51,6 +51,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -106,7 +107,8 @@ private fun MiniPlayer(state: PlayerUiState, holder: PlayerHolder) {
             trackColor = brand.onButton.copy(alpha = TRACK_ALPHA),
             gapSize = 0.dp,
             drawStopIndicator = {},
-            modifier = Modifier.fillMaxWidth(),
+            // Decoration for the eye: read out, it would interrupt a screen reader several times a second.
+            modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
         )
         Row(
             Modifier.padding(start = Dimens.SpaceS, top = Dimens.SpaceXs, bottom = Dimens.SpaceXs),

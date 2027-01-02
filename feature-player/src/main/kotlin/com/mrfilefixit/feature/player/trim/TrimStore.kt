@@ -55,8 +55,8 @@ internal object TrimStore {
         }
         val item = runCatching { resolver.insert(collection, values) }.getOrNull() ?: return null
         try {
-            val output = resolver.openOutputStream(item) ?: throw IOException("No output for $item")
-            output.use { to -> file.inputStream().use { it.copyTo(to) } }
+            resolver.openOutputStream(item)?.use { to -> file.inputStream().use { it.copyTo(to) } }
+                ?: throw IOException("No output for $item")
         } catch (_: IOException) {
             runCatching { resolver.delete(item, null, null) }
             return null

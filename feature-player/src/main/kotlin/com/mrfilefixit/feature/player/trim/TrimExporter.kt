@@ -18,6 +18,7 @@ import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.audio.ChannelMixingAudioProcessor
 import androidx.media3.common.audio.ChannelMixingMatrix
 import androidx.media3.common.util.Clock
+import androidx.media3.common.util.ExperimentalApi
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
@@ -74,7 +75,7 @@ internal class Trimmed(val uri: Uri, val name: String, val mime: String)
  * The original is only ever read. The work happens in a private temporary file, which is then added to the phone's
  * media library, so a cancelled or failed trim leaves nothing behind.
  */
-@OptIn(UnstableApi::class)
+@OptIn(UnstableApi::class, ExperimentalApi::class)
 internal class TrimExporter(private val context: Context) {
     /** Returns the new file, or null when it could not be made. [onProgress] gets 0..1, or null while unknown. */
     suspend fun export(job: TrimJob, onProgress: (Float?) -> Unit): Trimmed? {
