@@ -180,7 +180,7 @@ class PlayerHolder @Inject constructor(@ApplicationContext private val context: 
     }
 
     private fun build(): ExoPlayer {
-        val renderers = DefaultRenderersFactory(context)
+        val renderers = PlayerRenderers(context)
             // ON (not PREFER): the FFmpeg renderer is tried only after the phone's own decoders.
             .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
             // A hardware decoder that fails to start falls back to the next decoder instead of stopping playback.

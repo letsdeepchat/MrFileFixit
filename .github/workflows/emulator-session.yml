@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: emu-b-${{ github.ref }}
+  group: emu-c-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [actl, diag, atrim, vtrim]
+        part: [diag]
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

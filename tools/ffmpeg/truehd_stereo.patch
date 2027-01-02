@@ -1,0 +1,32 @@
+diff --git a/libraries/decoder_ffmpeg/src/main/jni/ffmpeg_jni.cc b/libraries/decoder_ffmpeg/src/main/jni/ffmpeg_jni.cc
+index 4dd42aa..fb120c5 100644
+--- a/libraries/decoder_ffmpeg/src/main/jni/ffmpeg_jni.cc
++++ b/libraries/decoder_ffmpeg/src/main/jni/ffmpeg_jni.cc
+@@ -196,6 +196,7 @@ jlong ffmpegReset(JNIEnv* env, jobject thiz, jlong jContext,
+   if (codecId == AV_CODEC_ID_TRUEHD) {
+     jboolean outputFloat =
+         (jboolean)(context->request_sample_fmt == OUTPUT_FORMAT_PCM_FLOAT);
++    jint channelCount = (jint)context->ch_layout.nb_channels;
+     // Release and recreate the context if the codec is TrueHD.
+     // TODO: Figure out why flushing doesn't work for this codec.
+     releaseContext(context);
+@@ -206,7 +207,7 @@ jlong ffmpegReset(JNIEnv* env, jobject thiz, jlong jContext,
+     }
+     return (jlong)createContext(env, codec, extraData, outputFloat,
+                                 /* rawSampleRate= */ -1,
+-                                /* rawChannelCount= */ -1);
++                                /* rawChannelCount= */ channelCount);
+   }
+ 
+   avcodec_flush_buffers(context);
+@@ -255,6 +256,10 @@ AVCodecContext* createContext(JNIEnv* env, const AVCodec* codec,
+       context->codec_id == AV_CODEC_ID_PCM_ALAW) {
+     context->sample_rate = rawSampleRate;
+     av_channel_layout_default(&context->ch_layout, rawChannelCount);
++  } else if (context->codec_id == AV_CODEC_ID_TRUEHD &&
++             (rawChannelCount == 1 || rawChannelCount == 2)) {
++    // FFmpeg only accepts mono and stereo TrueHD when it is told the layout.
++    av_channel_layout_default(&context->ch_layout, rawChannelCount);
+   }
+   context->err_recognition = AV_EF_IGNORE_ERR;
+   int result = avcodec_open2(context, codec, NULL);
