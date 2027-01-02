@@ -219,6 +219,21 @@ if tap text '^a01_song.mp3$' 5; then sleep 3; shot files_app_chooser
 fi
 adb shell input keyevent KEYCODE_MEDIA_PAUSE
 
+# 5b. ZIP through "Open with" (the picker's Recent view does not list ZIPs)
+if [ -n "${ZIP_OPENWITH:-}" ]; then
+  log "--- ZIP via Open with"
+  zid=$(adb shell content query --uri content://media/external/file --projection _id:_display_name 2> /dev/null | grep d07_archive | grep -oE '_id=[0-9]+' | cut -d= -f2)
+  adb shell am start -a android.intent.action.VIEW -t application/zip -d "content://media/external/file/$zid" --grant-read-uri-permission > /dev/null 2>&1
+  sleep 4; tap text 'Mr File Fixit' 3 && { tap text '^Just once$' 2 || true; }
+  sleep 5; shot zip_openwith
+  grep -q 'readme.txt' /tmp/ui.xml && log "PASS ZIP opens and lists its files" || log "FAIL ZIP listing"
+  if tap_scroll id zip_extract; then sleep 3; shot zip_folder_picker
+    tap text '^Use this folder$' 5 && tap text '^Allow$' 5; sleep 6; shot zip_extracted
+    adb shell ls -R /sdcard/Download | grep -E 'readme.txt|sample.pdf|photo.jpg' | tee -a "$out/results.txt"
+  fi
+  alive && log "PASS app alive after ZIP" || log "FAIL app died in ZIP"
+fi
+
 # 6. Settings rows, ZIP, Support preview, Image tab
 adb shell am force-stop "$pkg"; adb shell am start -n "$main" > /dev/null; sleep 4
 tap id nav_home; tap id home_settings
