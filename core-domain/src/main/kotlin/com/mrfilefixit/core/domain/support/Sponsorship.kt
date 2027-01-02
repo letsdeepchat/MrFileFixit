@@ -27,8 +27,18 @@ data class SponsorTier(
     val recognition: SponsorRecognition,
 )
 
-/** A real sponsor, added by the developer after payment. [logoKey] names a bundled logo, if the tier includes one. */
-data class Sponsor(val name: String, val tierId: String, val logoKey: String? = null)
+/**
+ * A sponsor as the app credits it: added by the developer after payment, or the sample brand of the preview demo.
+ * [logoKey] names a bundled logo (the app maps keys to drawables), [tagline] is an optional short line under the
+ * name, and [active] lets a credit be switched off without deleting it.
+ */
+data class Sponsor(
+    val name: String,
+    val tierId: String,
+    val logoKey: String? = null,
+    val tagline: String? = null,
+    val active: Boolean = true,
+)
 
 object Sponsorship {
     /** Where sponsors write. Also used in Help & FAQ. */
@@ -65,11 +75,20 @@ object Sponsorship {
      */
     val launchSponsor: Sponsor? = null
 
+    /** The launch credit to show, or null: [launchSponsor] only while it is switched on. */
+    val activeLaunchSponsor: Sponsor? get() = launchSponsor?.takeIf { it.active }
+
     /**
      * The sample brand in the "Preview sponsor experience" demo on Become a Sponsor. It is a placeholder that is
      * only ever shown inside that demo, labelled as a demo; it is never a sponsor of the app.
      */
     const val DEMO_SPONSOR_NAME = "Lokira Labs"
+
+    /**
+     * The whole sample brand of the demo, the one place to change it: name, bundled logo key and tier. Swapping in a
+     * real sponsor later means setting [launchSponsor] the same way, with that sponsor's own logo key.
+     */
+    val demoSponsor: Sponsor = Sponsor(name = DEMO_SPONSOR_NAME, tierId = "featured", logoKey = "lokira_labs")
 
     /** "₹5,000": rupee sign and Indian-style grouping (also right for lakhs: ₹1,00,000). */
     fun formatInr(amount: Int): String {

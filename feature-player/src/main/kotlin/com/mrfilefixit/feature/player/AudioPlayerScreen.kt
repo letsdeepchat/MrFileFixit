@@ -1,6 +1,7 @@
 package com.mrfilefixit.feature.player
 
 import android.graphics.BitmapFactory
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -18,8 +19,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
+import androidx.compose.material.icons.automirrored.filled.QueueMusic
+import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Forward10
+import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.OndemandVideo
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Repeat
@@ -34,6 +40,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -45,6 +52,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -55,25 +63,50 @@ import com.mrfilefixit.core.ui.theme.Dimens
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/** What the music screen needs besides the player state. */
+class AudioHost(
+    val holder: PlayerHolder,
+    val onBack: () -> Unit,
+    val onAddSongs: () -> Unit,
+    /** Set when this is a video playing as audio: brings the picture back. */
+    val onReturnToVideo: (() -> Unit)? = null,
+)
+
 /**
  * The music player: album art when the file has it, title and artist, seek bar, previous / next song, -10 s / +10 s,
- * play / pause, shuffle, repeat (off, all, one) and speed. Music keeps playing with the screen off or in another app,
- * controlled from the notification and the lock screen. [onAddSongs] queues more songs from the file picker.
+ * play / pause, shuffle, repeat (off, all, one), speed 0.5x to 3x, equalizer, sleep timer, the queue and file
+ * details. Music keeps playing with the screen off or in another app, controlled from the notification and the lock
+ * screen. A video switched to "Play as audio" shows here too, with a button back to the picture.
  */
 @Composable
-fun AudioPlayerScreen(state: PlayerUiState, onBack: () -> Unit, onAddSongs: () -> Unit) {
+fun AudioPlayerScreen(state: PlayerUiState, host: AudioHost) {
     val player = state.player
-    var speedMenu by remember { mutableStateOf(false) }
+    var dialog by remember { mutableStateOf<AudioDialog?>(null) }
+    val sleep by host.holder.sleepTimer.state.collectAsState()
+    val context = LocalContext.current
+    val cannotSeek = stringResource(R.string.player_cannot_seek)
+    val seek: (Long) -> Unit = { delta ->
+        if (!player.seekBy(delta)) Toast.makeText(context, cannotSeek, Toast.LENGTH_SHORT).show()
+    }
     ToolScaffold(
         title = stringResource(R.string.player_music_title),
-        onBack = onBack,
+        onBack = host.onBack,
         modifier = Modifier.testTag("audio_player"),
         actions = {
+            host.onReturnToVideo?.let {
+                ControlButton(
+                    Icons.Filled.OndemandVideo,
+                    stringResource(R.string.player_return_to_video),
+                    Modifier.testTag("player_return_video"),
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    onClick = it,
+                )
+            }
             ControlButton(
                 Icons.AutoMirrored.Filled.PlaylistAdd,
                 stringResource(R.string.player_add_songs),
                 tint = MaterialTheme.colorScheme.onSurface,
-                onClick = onAddSongs,
+                onClick = host.onAddSongs,
             )
         },
     ) { padding ->
@@ -112,9 +145,9 @@ fun AudioPlayerScreen(state: PlayerUiState, onBack: () -> Unit, onAddSongs: () -
                         modifier = Modifier.weight(1f),
                     )
                 }
-                Transport(player, state)
+                Transport(player, state, seek)
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
+                    horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     val onSurface = MaterialTheme.colorScheme.onSurface
@@ -135,13 +168,44 @@ fun AudioPlayerScreen(state: PlayerUiState, onBack: () -> Unit, onAddSongs: () -
                             else -> Player.REPEAT_MODE_OFF
                         }
                     }
-                    TextButton(onClick = { speedMenu = true }) {
+                    TextButton(onClick = { dialog = AudioDialog.SPEED }, modifier = Modifier.testTag("player_speed")) {
                         Icon(Icons.Filled.Speed, contentDescription = null)
                         Text(
                             stringResource(R.string.player_speed_value, formatSpeed(state.speed)),
                             modifier = Modifier.padding(start = Dimens.SpaceXs),
                         )
                     }
+                }
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    val onSurface = MaterialTheme.colorScheme.onSurface
+                    val active = MaterialTheme.colorScheme.primary
+                    ControlButton(
+                        Icons.Filled.GraphicEq,
+                        stringResource(R.string.player_equalizer),
+                        Modifier.testTag("player_eq_button"),
+                        tint = if (host.holder.effects.enabled) active else onSurface,
+                    ) { dialog = AudioDialog.EQUALIZER }
+                    ControlButton(
+                        Icons.Filled.Bedtime,
+                        stringResource(R.string.player_sleep_timer),
+                        Modifier.testTag("player_sleep_button"),
+                        tint = if (sleep == SleepState.Off) onSurface else active,
+                    ) { dialog = AudioDialog.SLEEP }
+                    ControlButton(
+                        Icons.AutoMirrored.Filled.QueueMusic,
+                        stringResource(R.string.player_queue_title),
+                        Modifier.testTag("player_queue_button"),
+                        tint = onSurface,
+                    ) { dialog = AudioDialog.QUEUE }
+                    ControlButton(
+                        Icons.Filled.Info,
+                        stringResource(R.string.player_media_info),
+                        Modifier.testTag("player_info_button"),
+                        tint = onSurface,
+                    ) { dialog = AudioDialog.INFO }
                 }
                 Text(
                     stringResource(R.string.player_background_note),
@@ -153,17 +217,32 @@ fun AudioPlayerScreen(state: PlayerUiState, onBack: () -> Unit, onAddSongs: () -
             }
         }
     }
-    if (speedMenu) PlayerMenuDialog(PlayerMenu.SPEED, state, onDismiss = { speedMenu = false })
+    val close = { dialog = null }
+    when (dialog) {
+        AudioDialog.SPEED -> SpeedDialog(host.holder, state, video = false, onDismiss = close)
+        AudioDialog.EQUALIZER -> EqualizerDialog(host.holder.effects, onDismiss = close)
+        AudioDialog.SLEEP -> SleepTimerDialog(host.holder.sleepTimer, onDismiss = close)
+        AudioDialog.QUEUE -> QueueDialog(state, onDismiss = close)
+        AudioDialog.INFO -> MediaInfoDialog(state, onDismiss = close)
+        null -> Unit
+    }
 }
 
+private enum class AudioDialog { SPEED, EQUALIZER, SLEEP, QUEUE, INFO }
+
 @Composable
-private fun Transport(player: Player, state: PlayerUiState) {
+private fun Transport(player: Player, state: PlayerUiState, seek: (Long) -> Unit) {
     val tint = MaterialTheme.colorScheme.onSurface
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
         ControlButton(Icons.Filled.SkipPrevious, stringResource(R.string.player_previous), tint = tint) {
             player.seekToPrevious()
         }
-        ControlButton(Icons.Filled.Replay10, stringResource(R.string.player_back_10), tint = tint) { player.seekBack() }
+        ControlButton(
+            Icons.Filled.Replay10,
+            stringResource(R.string.player_back_10),
+            Modifier.testTag("player_back_10"),
+            tint = tint,
+        ) { seek(-PlayerHolder.SEEK_MS) }
         ControlButton(
             if (state.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
             stringResource(if (state.isPlaying) R.string.player_pause else R.string.player_play),
@@ -174,9 +253,12 @@ private fun Transport(player: Player, state: PlayerUiState) {
             if (state.playbackState == Player.STATE_ENDED) player.seekTo(0)
             if (state.isPlaying) player.pause() else player.play()
         }
-        ControlButton(Icons.Filled.Forward10, stringResource(R.string.player_forward_10), tint = tint) {
-            player.seekForward()
-        }
+        ControlButton(
+            Icons.Filled.Forward10,
+            stringResource(R.string.player_forward_10),
+            Modifier.testTag("player_forward_10"),
+            tint = tint,
+        ) { seek(PlayerHolder.SEEK_MS) }
         ControlButton(Icons.Filled.SkipNext, stringResource(R.string.player_next), tint = tint) {
             if (state.hasNext) player.seekToNext()
         }

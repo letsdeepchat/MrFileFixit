@@ -426,9 +426,12 @@ internal fun Context.emailSponsorship(): Boolean {
     }
 }
 
-/** Bundled logos of featured sponsors, by [com.mrfilefixit.core.domain.support.Sponsor.logoKey]. Empty for now. */
+/**
+ * Bundled sponsor logos, by [com.mrfilefixit.core.domain.support.Sponsor.logoKey]. "lokira_labs" is the sample brand
+ * of the preview demo only; a real sponsor's logo is added here under its own key.
+ */
 internal object SponsorLogos {
-    val logos: Map<String?, Int> = emptyMap()
+    val logos: Map<String?, Int> = mapOf("lokira_labs" to R.drawable.sponsor_lokira_labs)
 }
 
 private const val YEAR = 12

@@ -2,6 +2,7 @@ package com.mrfilefixit.feature.player
 
 import android.content.Context
 import android.media.AudioManager
+import android.widget.Toast
 import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -10,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,33 +19,48 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.Audiotrack
+import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.BrightnessMedium
+import androidx.compose.material.icons.filled.FormatSize
 import androidx.compose.material.icons.filled.Forward10
+import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material.icons.filled.Headphones
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.Replay10
 import androidx.compose.material.icons.filled.ScreenRotation
-import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Subtitles
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -63,6 +80,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -80,28 +101,37 @@ import kotlinx.coroutines.delay
 /** Screen orientation choice on the player. */
 enum class OrientationMode { AUTO, LANDSCAPE, PORTRAIT }
 
-/** How the video fills the screen. */
+/** How the video fills the screen: Fit, Stretch, Crop, or 100% (the video's own pixel size, centred). */
 enum class AspectMode(val scale: ContentScale) {
     FIT(ContentScale.Fit),
     FILL(ContentScale.FillBounds),
     CROP(ContentScale.Crop),
+    ORIGINAL(ContentScale.None),
 }
 
-/** What the video screen needs from its activity: window brightness and orientation live there. */
+/** What the video screen needs from its activity: window brightness, orientation, files and capture live there. */
 class VideoHost(
+    val holder: PlayerHolder,
     val onBack: () -> Unit,
     val orientation: OrientationMode,
     val onOrientation: (OrientationMode) -> Unit,
     /** Current window brightness 0..1, or null when it follows the system. */
     val brightness: () -> Float,
     val onBrightness: (Float) -> Unit,
+    /** Saves the current frame to Pictures and reports the result. */
+    val onScreenshot: () -> Unit,
+    /** Keeps the sound going without the picture (background audio with notification controls). */
+    val onPlayAsAudio: () -> Unit,
+    /** Opens the file picker for an .srt, .vtt, .ass or .ssa file. */
+    val onLoadSubtitle: () -> Unit,
 )
 
 /**
- * The video player, MX Player style. Gestures: double-tap the left or right third to go back or forward 10 s; drag
- * sideways anywhere to scrub with a time preview; drag up and down on the right half for volume and on the left half
- * for brightness. Controls: play/pause, +-10 s, seek bar, speed 0.5x to 2x, audio track and subtitle choice,
- * Fit / Fill / Crop, Auto / Landscape / Portrait, and a lock that ignores every touch except its own button.
+ * The video player. Gestures: double-tap the left or right third to go back or forward 10 s; drag sideways anywhere
+ * to scrub with a time preview; drag up and down on the right half for volume and on the left half for brightness.
+ * Top: speed (0.25x to 4x), audio track, subtitles (embedded or from a file), equalizer and the ⋮ menu (media info,
+ * sleep timer, A-B repeat, subtitle size, decoder). Bottom: seek bar, lock, rotation, Fit / Stretch / Crop / 100%,
+ * screenshot, play as audio and HW / SW decoder. The lock ignores every touch except its own button.
  */
 @OptIn(UnstableApi::class)
 @Composable
@@ -112,10 +142,28 @@ fun VideoPlayerScreen(state: PlayerUiState, host: VideoHost) {
     var aspect by rememberSaveable { mutableStateOf(AspectMode.FIT) }
     var hud by remember { mutableStateOf<Hud?>(null) }
     var menu by remember { mutableStateOf<PlayerMenu?>(null) }
+    var dialog by remember { mutableStateOf<VideoDialog?>(null) }
+    var subtitleScale by rememberSaveable { mutableFloatStateOf(1f) }
+    var loopA by rememberSaveable { mutableStateOf<Long?>(null) }
+    var loopB by rememberSaveable { mutableStateOf<Long?>(null) }
     var interaction by remember { mutableIntStateOf(0) }
+    val context = LocalContext.current
+    val cannotSeek = stringResource(R.string.player_cannot_seek)
+    val seek: (Long) -> Unit = { delta ->
+        if (!player.seekBy(delta)) Toast.makeText(context, cannotSeek, Toast.LENGTH_SHORT).show()
+    }
+    // A-B repeat: back to A whenever playback passes B.
+    LaunchedEffect(loopA, loopB, state.isPlaying) {
+        val a = loopA ?: return@LaunchedEffect
+        val b = loopB ?: return@LaunchedEffect
+        while (state.isPlaying) {
+            if (player.currentPosition >= b) player.seekTo(a)
+            delay(LOOP_POLL_MS)
+        }
+    }
     // Controls hide 3 s after the last touch while playing.
-    LaunchedEffect(controlsVisible, state.isPlaying, interaction, menu) {
-        if (controlsVisible && state.isPlaying && menu == null) {
+    LaunchedEffect(controlsVisible, state.isPlaying, interaction, menu, dialog) {
+        if (controlsVisible && state.isPlaying && menu == null && dialog == null) {
             delay(CONTROLS_TIMEOUT_MS)
             controlsVisible = false
         }
@@ -133,11 +181,12 @@ fun VideoPlayerScreen(state: PlayerUiState, host: VideoHost) {
             surfaceType = SURFACE_TYPE_SURFACE_VIEW,
             contentScale = aspect.scale,
         )
-        Subtitles(player)
+        Subtitles(player, subtitleScale)
         if (!locked) {
             GestureLayer(
                 state = state,
                 host = host,
+                seek = seek,
                 onTap = {
                     controlsVisible = !controlsVisible
                     interaction++
@@ -158,29 +207,72 @@ fun VideoPlayerScreen(state: PlayerUiState, host: VideoHost) {
                         Modifier.align(Alignment.CenterStart).testTag("player_unlock"),
                     ) { locked = false }
                 } else {
-                    TopBar(state, host, aspect, onAspect = { aspect = it }, onMenu = { menu = it }, onTouch = {
-                        interaction++
-                    })
-                    CenterControls(player, state, Modifier.align(Alignment.Center)) { interaction++ }
-                    BottomBar(state, Modifier.align(Alignment.BottomCenter), onLock = {
-                        locked = true
-                        interaction++
-                    }) { interaction++ }
+                    val aspectLabels = AspectMode.entries.associateWith { stringResource(it.label) }
+                    TopBar(
+                        state = state,
+                        host = host,
+                        loop = loopA to loopB,
+                        onMenu = { menu = it },
+                        onDialog = { dialog = it },
+                        onLoop = { a, b ->
+                            loopA = a
+                            loopB = b
+                        },
+                        onTouch = { interaction++ },
+                    )
+                    CenterControls(player, state, seek, Modifier.align(Alignment.Center)) { interaction++ }
+                    BottomBar(
+                        state = state,
+                        host = host,
+                        aspect = aspect,
+                        modifier = Modifier.align(Alignment.BottomCenter),
+                        onAspect = {
+                            aspect = it
+                            hud = Hud(Icons.Filled.AspectRatio, aspectLabels.getValue(it))
+                        },
+                        onLock = {
+                            locked = true
+                            interaction++
+                        },
+                        onTouch = { interaction++ },
+                    )
                 }
             }
         }
         state.error?.let { PlayerErrorCard(it, Modifier.align(Alignment.Center)) }
     }
     menu?.let { shown ->
-        PlayerMenuDialog(shown, state, onDismiss = { menu = null })
+        PlayerMenuDialog(shown, state, onDismiss = { menu = null }, onLoadSubtitle = host.onLoadSubtitle)
+    }
+    val close = { dialog = null }
+    when (dialog) {
+        VideoDialog.SPEED -> SpeedDialog(host.holder, state, video = true, onDismiss = close)
+        VideoDialog.EQUALIZER -> EqualizerDialog(host.holder.effects, onDismiss = close)
+        VideoDialog.SLEEP -> SleepTimerDialog(host.holder.sleepTimer, onDismiss = close)
+        VideoDialog.INFO -> MediaInfoDialog(state, onDismiss = close)
+        VideoDialog.SUBTITLE_SIZE -> SubtitleSizeDialog(
+            subtitleScale,
+            onPick = { subtitleScale = it },
+            onDismiss = close,
+        )
+        null -> Unit
     }
 }
+
+/** Dialogs opened from the video controls. */
+internal enum class VideoDialog { SPEED, EQUALIZER, SLEEP, INFO, SUBTITLE_SIZE }
 
 /** On-screen readout for a gesture. */
 private data class Hud(val icon: ImageVector, val text: String)
 
 @Composable
-private fun GestureLayer(state: PlayerUiState, host: VideoHost, onTap: () -> Unit, onHud: (Hud) -> Unit) {
+private fun GestureLayer(
+    state: PlayerUiState,
+    host: VideoHost,
+    seek: (Long) -> Unit,
+    onTap: () -> Unit,
+    onHud: (Hud) -> Unit,
+) {
     val player = state.player
     val context = LocalContext.current
     val audio = remember { context.getSystemService(Context.AUDIO_SERVICE) as AudioManager }
@@ -203,11 +295,11 @@ private fun GestureLayer(state: PlayerUiState, host: VideoHost, onTap: () -> Uni
                         val third = size.width / THIRDS
                         when {
                             offset.x < third -> {
-                                player.seekBack()
+                                seek(-PlayerHolder.SEEK_MS)
                                 onHud(Hud(Icons.Filled.Replay10, back10))
                             }
                             offset.x > size.width - third -> {
-                                player.seekForward()
+                                seek(PlayerHolder.SEEK_MS)
                                 onHud(Hud(Icons.Filled.Forward10, forward10))
                             }
                             else -> if (player.isPlaying) player.pause() else player.play()
@@ -221,7 +313,11 @@ private fun GestureLayer(state: PlayerUiState, host: VideoHost, onTap: () -> Uni
                         scrubStart = player.currentPosition
                         scrubFraction = 0f
                     },
-                    onDragEnd = { player.seekTo(scrubTarget(scrubStart, scrubFraction, state.durationMs)) },
+                    onDragEnd = {
+                        if (player.isCurrentMediaItemSeekable) {
+                            player.seekTo(scrubTarget(scrubStart, scrubFraction, state.durationMs))
+                        }
+                    },
                     onHorizontalDrag = { change, amount ->
                         change.consume()
                         scrubFraction += amount / size.width
@@ -280,11 +376,14 @@ private fun HudBadge(hud: Hud, modifier: Modifier) {
 private fun TopBar(
     state: PlayerUiState,
     host: VideoHost,
-    aspect: AspectMode,
-    onAspect: (AspectMode) -> Unit,
+    loop: Pair<Long?, Long?>,
     onMenu: (PlayerMenu) -> Unit,
+    onDialog: (VideoDialog) -> Unit,
+    onLoop: (Long?, Long?) -> Unit,
     onTouch: () -> Unit,
 ) {
+    var overflow by remember { mutableStateOf(false) }
+    val speedLabel = stringResource(R.string.player_speed_value, formatSpeed(state.speed))
     Row(
         Modifier.fillMaxWidth().background(Color.Black.copy(alpha = SCRIM)).padding(Dimens.SpaceXs),
         verticalAlignment = Alignment.CenterVertically,
@@ -298,37 +397,144 @@ private fun TopBar(
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.weight(1f),
         )
+        // The "1x" speed button, MX Player style.
+        TextButton(
+            onClick = {
+                onTouch()
+                onDialog(VideoDialog.SPEED)
+            },
+            modifier = Modifier
+                .heightIn(min = Dimens.MinTouchTarget)
+                .semantics { contentDescription = speedLabel }
+                .testTag("player_speed"),
+        ) {
+            Text(formatSpeed(state.speed), color = Color.White, fontWeight = FontWeight.Bold)
+        }
         if (state.groups(C.TRACK_TYPE_AUDIO).size > 1) {
             ControlButton(Icons.Filled.Audiotrack, stringResource(R.string.player_audio_track)) {
                 onTouch()
                 onMenu(PlayerMenu.AUDIO)
             }
         }
-        ControlButton(Icons.Filled.Subtitles, stringResource(R.string.player_subtitles)) {
+        ControlButton(
+            Icons.Filled.Subtitles,
+            stringResource(R.string.player_subtitles),
+            Modifier.testTag("player_subtitles"),
+        ) {
             onTouch()
             onMenu(PlayerMenu.SUBTITLES)
         }
-        ControlButton(Icons.Filled.Speed, stringResource(R.string.player_speed_value, formatSpeed(state.speed))) {
+        ControlButton(
+            Icons.Filled.GraphicEq,
+            stringResource(R.string.player_equalizer),
+            Modifier.testTag("player_eq_button"),
+        ) {
             onTouch()
-            onMenu(PlayerMenu.SPEED)
+            onDialog(VideoDialog.EQUALIZER)
         }
-        ControlButton(Icons.Filled.AspectRatio, stringResource(aspect.label), Modifier.testTag("player_aspect")) {
-            onTouch()
-            onAspect(AspectMode.entries[(aspect.ordinal + 1) % AspectMode.entries.size])
+        Box {
+            ControlButton(
+                Icons.Filled.MoreVert,
+                stringResource(R.string.player_more),
+                Modifier.testTag("player_overflow"),
+            ) {
+                onTouch()
+                overflow = true
+            }
+            OverflowMenu(
+                expanded = overflow,
+                state = state,
+                host = host,
+                loop = loop,
+                onDialog = onDialog,
+                onLoop = onLoop,
+                onDismiss = { overflow = false },
+            )
         }
-        ControlButton(Icons.Filled.ScreenRotation, stringResource(host.orientation.label)) {
-            onTouch()
-            host.onOrientation(OrientationMode.entries[(host.orientation.ordinal + 1) % OrientationMode.entries.size])
+    }
+}
+
+/** The ⋮ menu: everything that is used less often, so the screen stays clear. */
+@Composable
+private fun OverflowMenu(
+    expanded: Boolean,
+    state: PlayerUiState,
+    host: VideoHost,
+    loop: Pair<Long?, Long?>,
+    onDialog: (VideoDialog) -> Unit,
+    onLoop: (Long?, Long?) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val (a, b) = loop
+    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, modifier = Modifier.testTag("player_menu")) {
+        MenuRow(Icons.Filled.Info, stringResource(R.string.player_media_info)) {
+            onDismiss()
+            onDialog(VideoDialog.INFO)
+        }
+        MenuRow(Icons.Filled.Bedtime, stringResource(R.string.player_sleep_timer)) {
+            onDismiss()
+            onDialog(VideoDialog.SLEEP)
+        }
+        val loopLabel = when {
+            a == null -> stringResource(R.string.player_loop_set_a)
+            b == null -> stringResource(R.string.player_loop_set_b, formatTime(a))
+            else -> stringResource(R.string.player_loop_clear, formatTime(a), formatTime(b))
+        }
+        MenuRow(Icons.Filled.Repeat, loopLabel, Modifier.testTag("player_loop")) {
+            val position = state.player.currentPosition
+            when {
+                a == null -> onLoop(position, null)
+                b == null -> if (position > a) onLoop(a, position) else onLoop(position, null)
+                else -> onLoop(null, null)
+            }
+            onDismiss()
+        }
+        MenuRow(Icons.Filled.Subtitles, stringResource(R.string.player_subtitles_load)) {
+            onDismiss()
+            host.onLoadSubtitle()
+        }
+        MenuRow(Icons.Filled.FormatSize, stringResource(R.string.player_subtitles_size)) {
+            onDismiss()
+            onDialog(VideoDialog.SUBTITLE_SIZE)
+        }
+        val software = host.holder.decoderMode == DecoderMode.SOFTWARE
+        MenuRow(
+            Icons.Filled.Memory,
+            stringResource(if (software) R.string.player_decoder_use_hw else R.string.player_decoder_use_sw),
+        ) {
+            onDismiss()
+            host.holder.setDecoderMode(if (software) DecoderMode.HARDWARE else DecoderMode.SOFTWARE)
         }
     }
 }
 
 @Composable
-private fun CenterControls(player: Player, state: PlayerUiState, modifier: Modifier, onTouch: () -> Unit) {
+private fun MenuRow(icon: ImageVector, text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    DropdownMenuItem(
+        text = { Text(text) },
+        leadingIcon = { Icon(icon, contentDescription = null) },
+        onClick = onClick,
+        modifier = modifier.heightIn(min = Dimens.MinTouchTarget),
+    )
+}
+
+@Composable
+private fun CenterControls(
+    player: Player,
+    state: PlayerUiState,
+    seek: (Long) -> Unit,
+    modifier: Modifier,
+    onTouch: () -> Unit,
+) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceXl)) {
-        ControlButton(Icons.Filled.Replay10, stringResource(R.string.player_back_10), big = true) {
+        ControlButton(
+            Icons.Filled.Replay10,
+            stringResource(R.string.player_back_10),
+            Modifier.testTag("player_back_10"),
+            big = true,
+        ) {
             onTouch()
-            player.seekBack()
+            seek(-PlayerHolder.SEEK_MS)
         }
         ControlButton(
             if (state.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
@@ -340,15 +546,28 @@ private fun CenterControls(player: Player, state: PlayerUiState, modifier: Modif
             if (state.playbackState == Player.STATE_ENDED) player.seekTo(0)
             if (state.isPlaying) player.pause() else player.play()
         }
-        ControlButton(Icons.Filled.Forward10, stringResource(R.string.player_forward_10), big = true) {
+        ControlButton(
+            Icons.Filled.Forward10,
+            stringResource(R.string.player_forward_10),
+            Modifier.testTag("player_forward_10"),
+            big = true,
+        ) {
             onTouch()
-            player.seekForward()
+            seek(PlayerHolder.SEEK_MS)
         }
     }
 }
 
 @Composable
-private fun BottomBar(state: PlayerUiState, modifier: Modifier, onLock: () -> Unit, onTouch: () -> Unit) {
+private fun BottomBar(
+    state: PlayerUiState,
+    host: VideoHost,
+    aspect: AspectMode,
+    modifier: Modifier,
+    onAspect: (AspectMode) -> Unit,
+    onLock: () -> Unit,
+    onTouch: () -> Unit,
+) {
     Column(modifier.fillMaxWidth().background(Color.Black.copy(alpha = SCRIM)).padding(horizontal = Dimens.SpaceS)) {
         SeekBar(state, onTouch, light = true)
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -356,14 +575,63 @@ private fun BottomBar(state: PlayerUiState, modifier: Modifier, onLock: () -> Un
                 "${formatTime(state.positionMs)} / ${formatTime(state.durationMs)}",
                 color = Color.White,
                 style = MaterialTheme.typography.labelMedium,
+                maxLines = 1,
                 modifier = Modifier.weight(1f),
             )
-            ControlButton(
-                Icons.Filled.LockOpen,
-                stringResource(R.string.player_lock),
-                Modifier.testTag("player_lock"),
+            Row(
+                Modifier.horizontalScroll(rememberScrollState()),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                onLock()
+                ControlButton(
+                    Icons.Filled.LockOpen,
+                    stringResource(R.string.player_lock),
+                    Modifier.testTag("player_lock"),
+                ) { onLock() }
+                ControlButton(
+                    Icons.Filled.ScreenRotation,
+                    stringResource(host.orientation.label),
+                    Modifier.testTag("player_rotate"),
+                ) {
+                    onTouch()
+                    host.onOrientation(
+                        OrientationMode.entries[(host.orientation.ordinal + 1) % OrientationMode.entries.size],
+                    )
+                }
+                ControlButton(
+                    Icons.Filled.AspectRatio,
+                    stringResource(aspect.label),
+                    Modifier.testTag("player_aspect"),
+                ) {
+                    onTouch()
+                    onAspect(AspectMode.entries[(aspect.ordinal + 1) % AspectMode.entries.size])
+                }
+                ControlButton(
+                    Icons.Filled.PhotoCamera,
+                    stringResource(R.string.player_screenshot),
+                    Modifier.testTag("player_screenshot"),
+                ) {
+                    onTouch()
+                    host.onScreenshot()
+                }
+                ControlButton(
+                    Icons.Filled.Headphones,
+                    stringResource(R.string.player_play_as_audio),
+                    Modifier.testTag("player_play_as_audio"),
+                ) { host.onPlayAsAudio() }
+                val software = host.holder.decoderMode == DecoderMode.SOFTWARE
+                TextButton(
+                    onClick = {
+                        onTouch()
+                        host.holder.setDecoderMode(if (software) DecoderMode.HARDWARE else DecoderMode.SOFTWARE)
+                    },
+                    modifier = Modifier.heightIn(min = Dimens.MinTouchTarget).testTag("player_decoder"),
+                ) {
+                    Text(
+                        stringResource(if (software) R.string.player_decoder_sw else R.string.player_decoder_hw),
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
             }
         }
     }
@@ -411,7 +679,7 @@ internal fun ControlButton(
 /** Subtitles drawn by Media3's SubtitleView, which keeps SSA/ASS styling and bitmap subtitles (PGS, VobSub). */
 @OptIn(UnstableApi::class)
 @Composable
-private fun Subtitles(player: Player) {
+private fun Subtitles(player: Player, scale: Float) {
     AndroidView(
         factory = { context ->
             SubtitleView(context).apply {
@@ -421,6 +689,8 @@ private fun Subtitles(player: Player) {
         },
         modifier = Modifier.fillMaxSize(),
         update = { view ->
+            // The user's caption size from Android settings, times the size picked in the player.
+            view.setFractionalTextSize(SubtitleView.DEFAULT_TEXT_SIZE_FRACTION * scale)
             view.setCues(player.currentCues.cues)
             val listener = object : Player.Listener {
                 override fun onCues(cueGroup: CueGroup) = view.setCues(cueGroup.cues)
@@ -438,6 +708,7 @@ private val AspectMode.label: Int
         AspectMode.FIT -> R.string.player_aspect_fit
         AspectMode.FILL -> R.string.player_aspect_fill
         AspectMode.CROP -> R.string.player_aspect_crop
+        AspectMode.ORIGINAL -> R.string.player_aspect_original
     }
 
 private val OrientationMode.label: Int
@@ -447,6 +718,37 @@ private val OrientationMode.label: Int
         OrientationMode.PORTRAIT -> R.string.player_rotate_portrait
     }
 
+/** Subtitle size choices, as a multiple of the normal size. */
+@Composable
+private fun SubtitleSizeDialog(current: Float, onPick: (Float) -> Unit, onDismiss: () -> Unit) {
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.player_subtitles_size)) },
+        text = {
+            Column {
+                SUBTITLE_SCALES.forEach { scale ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = Dimens.MinTouchTarget)
+                            .selectable(selected = current == scale, role = Role.RadioButton) {
+                                onPick(scale)
+                                onDismiss()
+                            },
+                    ) {
+                        RadioButton(selected = current == scale, onClick = null)
+                        Text("${(scale * PERCENT).roundToInt()}%", modifier = Modifier.padding(start = Dimens.SpaceS))
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.player_close)) } },
+    )
+}
+
+private val SUBTITLE_SCALES = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
+private const val LOOP_POLL_MS = 100L
 private const val CONTROLS_TIMEOUT_MS = 3_000L
 private const val HUD_TIMEOUT_MS = 900L
 private const val THIRDS = 3

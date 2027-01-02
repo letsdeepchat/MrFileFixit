@@ -36,6 +36,14 @@ class SponsorshipTest {
     }
 
     @Test
+    fun `the demo brand comes from one config with its bundled logo`() {
+        assertEquals(Sponsorship.DEMO_SPONSOR_NAME, Sponsorship.demoSponsor.name)
+        assertEquals("lokira_labs", Sponsorship.demoSponsor.logoKey)
+        assertTrue(Sponsorship.demoSponsor.active)
+        assertNull(Sponsorship.activeLaunchSponsor)
+    }
+
+    @Test
     fun `the contact is a plain email address, not a link`() {
         assertEquals("deepakchaudhari705@gmail.com", Sponsorship.CONTACT_EMAIL)
         assertTrue("://" !in Sponsorship.CONTACT_EMAIL)

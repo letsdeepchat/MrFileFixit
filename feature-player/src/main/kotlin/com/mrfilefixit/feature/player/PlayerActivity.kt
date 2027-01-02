@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.OpenableColumns
 import android.view.WindowManager
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -19,6 +20,8 @@ import androidx.compose.runtime.setValue
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.lifecycleScope
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
@@ -30,6 +33,9 @@ import com.mrfilefixit.core.domain.viewer.ViewableKind
 import com.mrfilefixit.core.ui.theme.MffTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Plays a video or music file handed over by "Open with" (or by the viewer), entirely offline. The file is read
@@ -46,20 +52,25 @@ class PlayerActivity : ComponentActivity() {
     private var controller: ListenableFuture<MediaController>? = null
     private var isVideo by mutableStateOf(false)
     private var orientation by mutableStateOf(OrientationMode.AUTO)
+    private var audioOnly by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         isOpen = true
         enableEdgeToEdge()
+        audioOnly = holder.audioOnlyVideo
         if (savedInstanceState == null) play(intent, replace = true)
-        isVideo = savedInstanceState?.getBoolean(KEY_VIDEO) ?: isVideo
+        isVideo = savedInstanceState?.getBoolean(KEY_VIDEO) ?: (isVideo || audioOnly)
         orientation = savedInstanceState?.getString(KEY_ORIENTATION)
             ?.let { name -> OrientationMode.entries.firstOrNull { it.name == name } } ?: orientation
         setContent {
             val player = holder.player
             val state = rememberPlayerUiState(player)
-            val video = isVideo || state.hasVideo
+            val video = (isVideo || state.hasVideo) && !audioOnly
             LaunchedEffect(video, state.isPlaying) { applyWindow(video, state.isPlaying) }
+            val subtitleFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+                uri?.let(::addSubtitle)
+            }
             val addSongs = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
                 val items = uris.map { mediaItem(it, contentResolver.getType(it)) }
                 if (items.isNotEmpty()) {
@@ -72,15 +83,27 @@ class PlayerActivity : ComponentActivity() {
                     VideoPlayerScreen(
                         state,
                         VideoHost(
+                            holder = holder,
                             onBack = ::finish,
                             orientation = orientation,
                             onOrientation = ::setOrientationMode,
                             brightness = ::currentBrightness,
                             onBrightness = ::setBrightness,
+                            onScreenshot = ::screenshot,
+                            onPlayAsAudio = { switchAudioOnly(true) },
+                            onLoadSubtitle = { subtitleFile.launch(SUBTITLE_TYPES) },
                         ),
                     )
                 } else {
-                    AudioPlayerScreen(state, onBack = ::finish, onAddSongs = { addSongs.launch(arrayOf("audio/*")) })
+                    AudioPlayerScreen(
+                        state,
+                        AudioHost(
+                            holder = holder,
+                            onBack = ::finish,
+                            onAddSongs = { addSongs.launch(arrayOf("audio/*")) },
+                            onReturnToVideo = if (audioOnly) ({ switchAudioOnly(false) }) else null,
+                        ),
+                    )
                 }
             }
         }
@@ -100,8 +123,9 @@ class PlayerActivity : ComponentActivity() {
     }
 
     override fun onStop() {
-        // A video stops when its screen goes away (not on rotation); music keeps playing.
-        if ((isVideo || holder.player.videoSize.width > 0) && !isChangingConfigurations) holder.player.pause()
+        // A video stops when its screen goes away (not on rotation); music and "Play as audio" keep playing.
+        val showingVideo = (isVideo || holder.player.videoSize.width > 0) && !audioOnly
+        if (showingVideo && !isChangingConfigurations) holder.player.pause()
         controller?.let(MediaController::releaseFuture)
         controller = null
         super.onStop()
@@ -115,7 +139,7 @@ class PlayerActivity : ComponentActivity() {
 
     override fun onDestroy() {
         isOpen = false
-        if (isFinishing && (isVideo || !holder.player.isPlaying)) holder.release()
+        if (isFinishing && ((isVideo && !audioOnly) || !holder.player.isPlaying)) holder.release()
         super.onDestroy()
     }
 
@@ -130,6 +154,7 @@ class PlayerActivity : ComponentActivity() {
         val items = uris.map { mediaItem(it, mime ?: contentResolver.getType(it)) }
         isVideo = ViewableKind.detect(mime ?: contentResolver.getType(uris.first()), displayName(uris.first())) ==
             ViewableKind.VIDEO
+        if (replace) switchAudioOnly(false)
         val player = holder.player
         if (replace) player.setMediaItems(items) else player.addMediaItems(items)
         player.prepare()
@@ -154,6 +179,67 @@ class PlayerActivity : ComponentActivity() {
         }.getOrNull()
     } else {
         uri.lastPathSegment
+    }
+
+    /** "Play as audio": turns the picture track off (or back on) and switches between the video and music layouts. */
+    private fun switchAudioOnly(on: Boolean) {
+        audioOnly = on
+        holder.audioOnlyVideo = on
+        val player = holder.player
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+            .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, on)
+            .build()
+        if (on) {
+            setOrientationMode(OrientationMode.AUTO)
+            Toast.makeText(this, R.string.player_audio_mode_on, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    /** Adds an .srt, .vtt, .ass or .ssa file as a subtitle track of the current video and turns it on. */
+    private fun addSubtitle(uri: Uri) {
+        val name = displayName(uri).orEmpty()
+        val mime = subtitleMime(name)
+        if (mime == null) {
+            Toast.makeText(this, R.string.player_subtitles_unsupported, Toast.LENGTH_LONG).show()
+            return
+        }
+        val player = holder.player
+        val current = player.currentMediaItem ?: return
+        val subtitle = MediaItem.SubtitleConfiguration.Builder(uri)
+            .setMimeType(mime)
+            .setLabel(name.substringBeforeLast('.'))
+            .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
+            .build()
+        val existing = current.localConfiguration?.subtitleConfigurations.orEmpty()
+        val updated = current.buildUpon().setSubtitleConfigurations(existing + subtitle).build()
+        val index = player.currentMediaItemIndex
+        val position = player.currentPosition
+        val wasPlaying = player.playWhenReady
+        player.replaceMediaItem(index, updated)
+        // Subtitles are read when the item is prepared: prepare it again at the same place.
+        player.seekTo(index, position)
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
+            .build()
+        player.prepare()
+        player.playWhenReady = wasPlaying
+        Toast.makeText(this, R.string.player_subtitles_added, Toast.LENGTH_SHORT).show()
+    }
+
+    /** Saves the frame on screen to Pictures/Mr File Fixit, decoded from the file at the current position. */
+    private fun screenshot() {
+        val player = holder.player
+        val uri = player.currentMediaItem?.localConfiguration?.uri ?: return
+        val positionUs = player.currentPosition * US_PER_MS
+        val title = displayName(uri)?.substringBeforeLast('.') ?: "video"
+        lifecycleScope.launch {
+            val saved = withContext(Dispatchers.IO) { FrameCapture.save(this@PlayerActivity, uri, positionUs, title) }
+            Toast.makeText(
+                this@PlayerActivity,
+                if (saved) R.string.player_screenshot_saved else R.string.player_screenshot_failed,
+                Toast.LENGTH_SHORT,
+            ).show()
+        }
     }
 
     private fun applyWindow(video: Boolean, playing: Boolean) {
@@ -201,6 +287,10 @@ class PlayerActivity : ComponentActivity() {
             private set
 
         private const val KEY_VIDEO = "video"
+        private const val US_PER_MS = 1000L
+
+        /** Any file: subtitle files often come with no or a wrong MIME type, so the extension decides. */
+        private val SUBTITLE_TYPES = arrayOf("*/*")
         private const val MIN_BRIGHTNESS = 0.01f
         private const val KEY_ORIENTATION = "orientation"
         private const val DEFAULT_BRIGHTNESS = 0.5f
