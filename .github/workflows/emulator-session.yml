@@ -82,6 +82,8 @@ jobs:
   phone-apk:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -102,3 +104,12 @@ jobs:
         with:
           name: phone-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+      # A private draft release (not public, no tag until published) so the APK can be fetched where artifacts cannot.
+      - name: Attach the APK to a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk MrFileFixit-1.4.1-vc26-player-fix-debug.apk
+          gh release create "test-apk-${{ github.run_id }}" --draft --target "${{ github.sha }}" \
+            --title "Test APK (draft, temporary)" --notes "Temporary test build, delete after download." \
+            MrFileFixit-1.4.1-vc26-player-fix-debug.apk
