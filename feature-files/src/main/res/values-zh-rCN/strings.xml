@@ -181,4 +181,5 @@
     <plurals name="files_failed">
         <item quantity="other">%1$d 项失败</item>
     </plurals>
+    <string name="files_trim">剪辑</string>
 </resources>

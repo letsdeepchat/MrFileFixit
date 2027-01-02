@@ -32,7 +32,6 @@ import androidx.compose.material.icons.automirrored.filled.CompareArrows
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.OpenInFull
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -134,7 +133,7 @@ fun BeforeAfterCard(
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
                 val modes = if (sameShape) CompareMode.entries else listOf(CompareMode.BEFORE, CompareMode.AFTER)
                 modes.forEach { m ->
-                    FilterChip(
+                    BrandChip(
                         selected = effectiveMode == m,
                         onClick = { mode = m },
                         label = { Text(modeLabel(m)) },
@@ -382,7 +381,7 @@ fun ImageLightbox(
                             if (allowSlider) CompareMode.entries else listOf(CompareMode.BEFORE, CompareMode.AFTER)
                         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
                             modes.forEach { m ->
-                                FilterChip(
+                                BrandChip(
                                     selected = mode == m,
                                     onClick = { mode = m },
                                     label = { Text(modeLabel(m), maxLines = 1, overflow = TextOverflow.Ellipsis) },

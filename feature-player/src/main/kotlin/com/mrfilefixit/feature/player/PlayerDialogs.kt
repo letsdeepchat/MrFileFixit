@@ -25,7 +25,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -58,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.util.UnstableApi
+import com.mrfilefixit.core.ui.components.BrandChip
 import com.mrfilefixit.core.ui.theme.Dimens
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -101,7 +101,7 @@ internal fun SpeedDialog(holder: PlayerHolder, state: PlayerUiState, video: Bool
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
                     quick.forEach { speed ->
-                        FilterChip(
+                        BrandChip(
                             selected = value == speed,
                             onClick = {
                                 value = speed
@@ -155,7 +155,7 @@ internal fun EqualizerDialog(effects: AudioEffects, onDismiss: () -> Unit) {
                     Text(stringResource(R.string.player_equalizer_presets), style = MaterialTheme.typography.labelLarge)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
                         effects.presets.forEachIndexed { index, name ->
-                            FilterChip(
+                            BrandChip(
                                 selected = effects.preset == index,
                                 onClick = { effects.usePreset(index) },
                                 label = { Text(name) },

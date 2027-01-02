@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -38,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -53,6 +55,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mrfilefixit.app.R
 import com.mrfilefixit.app.navigation.MoreTool
+import com.mrfilefixit.app.navigation.TopLevelDestination
 import com.mrfilefixit.app.recent.LocalRecentServices
 import com.mrfilefixit.app.recent.RecentSection
 import com.mrfilefixit.app.settings.LanguageMenuButton
@@ -68,8 +71,14 @@ import com.mrfilefixit.feature.files.manager.FileManagerHero
 import com.mrfilefixit.feature.files.manager.FileManagerRoute
 import kotlinx.coroutines.Dispatchers
 
-/** The tools grid under the File Manager card: players and viewers first, then Resume and Exam forms. */
+/**
+ * The tools grid under the File Manager card, in the owner's order: Scan, Images and PDF (the same screens as the
+ * bottom tabs), the two players, then the rest.
+ */
 enum class HomeTool(val icon: ImageVector, @StringRes val label: Int, @StringRes val body: Int) {
+    SCAN(TopLevelDestination.SCAN.icon, R.string.nav_scan, R.string.home_scan_body),
+    IMAGE(TopLevelDestination.IMAGE.icon, R.string.nav_image_short, R.string.home_image_body),
+    PDF(TopLevelDestination.PDF.icon, R.string.nav_pdf_short, R.string.home_pdf_body),
     VIDEO(Icons.Filled.VideoLibrary, R.string.home_video_title, R.string.home_video_body),
     MUSIC(Icons.Filled.LibraryMusic, R.string.home_music_title, R.string.home_music_body),
     VIEWER(Icons.Filled.FileOpen, R.string.more_viewer_title, R.string.more_viewer_body),
@@ -80,7 +89,7 @@ enum class HomeTool(val icon: ImageVector, @StringRes val label: Int, @StringRes
 
 /**
  * Home: the File Manager card (live storage bar and category shortcuts) first, then the tools grid, Recent Changes
- * and Support. Scan, Images and PDF stay on their own bottom tabs.
+ * and Support. Scan, Images and PDF are in the grid too and open their own bottom tabs.
  */
 @Suppress("LongParameterList")
 @Composable
@@ -239,7 +248,11 @@ private fun ToolCard(
     }
 }
 
-/** A compact tool tile for the two-column grid: badge, title and a two-line description. */
+/**
+ * A compact tool tile: badge, title and a two-line description. Every tile has exactly the same height, whatever its
+ * text: room for the badge, one title line and two description lines, growing with the font size. A title that needs
+ * two lines takes its second line from the description, which then ends with an ellipsis.
+ */
 @Composable
 private fun ToolTile(
     icon: ImageVector,
@@ -250,6 +263,7 @@ private fun ToolTile(
 ) {
     val colors = MaterialTheme.colorScheme
     val interaction = remember { MutableInteractionSource() }
+    val textHeight = with(LocalDensity.current) { TILE_TEXT_SP.sp.toDp() }
     OutlinedCard(
         onClick = onClick,
         interactionSource = interaction,
@@ -258,24 +272,32 @@ private fun ToolTile(
         colors = CardDefaults.outlinedCardColors(containerColor = colors.surfaceContainer),
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = TILE_HEIGHT.dp),
+            .height(TILE_FIXED.dp + textHeight),
     ) {
-        Column(Modifier.padding(Dimens.SectionPadding), verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
-            IconBadge(icon, pressSource = interaction)
+        Column(Modifier.padding(Dimens.SpaceM), verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
+            IconBadge(icon, pressSource = interaction, size = TILE_BADGE.dp)
             Text(title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(
                 body,
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant,
-                maxLines = 3,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
             )
         }
     }
 }
 
 private const val TILE_MIN = 150
-private const val TILE_HEIGHT = 150
+
+private const val TILE_BADGE = 48
+
+/** Padding, badge and gaps of a tile; the text below it scales with the font size. */
+private const val TILE_FIXED = 98
+
+/** One 20 sp title line and two 16 sp description lines, with a little air. */
+private const val TILE_TEXT_SP = 54
 
 @AllPreviews
 @Composable

@@ -27,7 +27,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddPhotoAlternate
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.LinkOff
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -63,6 +62,7 @@ import com.mrfilefixit.core.domain.job.JobState
 import com.mrfilefixit.core.domain.scan.asSource
 import com.mrfilefixit.core.ui.R as CoreR
 import com.mrfilefixit.core.ui.components.BeforeAfterCard
+import com.mrfilefixit.core.ui.components.BrandChip
 import com.mrfilefixit.core.ui.components.CenteredEmptyState
 import com.mrfilefixit.core.ui.components.CropBox
 import com.mrfilefixit.core.ui.components.ErrorCard
@@ -418,7 +418,7 @@ private fun ResizeOptions(state: ImageToolUiState, actions: ImageToolActions, mo
             horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
             verticalArrangement = Arrangement.spacedBy(Dimens.SpaceXs),
         ) {
-            FilterChip(
+            BrandChip(
                 selected = o.presetId == null,
                 onClick = {
                     actions.onResize(ResizeEdit.Custom)
@@ -432,7 +432,7 @@ private fun ResizeOptions(state: ImageToolUiState, actions: ImageToolActions, mo
             state.presets.forEach { preset ->
                 val label = presetLabel(preset)
                 val size = stringResource(R.string.image_size_px, preset.width, preset.height)
-                FilterChip(
+                BrandChip(
                     selected = preset.id == o.presetId,
                     onClick = { actions.onResize(ResizeEdit.Preset(preset)) },
                     label = { Text("$label · $size") },
@@ -622,7 +622,7 @@ internal fun FormatChips(
         verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
     ) {
         ImageFormat.entries.forEach { format ->
-            FilterChip(
+            BrandChip(
                 selected = !pdf && format == o.format,
                 onClick = { actions.onOptions { it.copy(format = format, toPdf = false) } },
                 label = { Text(format.displayName()) },
@@ -632,7 +632,7 @@ internal fun FormatChips(
             )
         }
         if (offerPdf) {
-            FilterChip(
+            BrandChip(
                 selected = pdf,
                 onClick = { actions.onOptions { it.copy(toPdf = true) } },
                 label = { Text(stringResource(R.string.image_format_pdf)) },
@@ -658,7 +658,7 @@ internal fun <T> ChipRow(values: List<T>, selected: T, label: @Composable (T) ->
         verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
     ) {
         values.forEach { value ->
-            FilterChip(
+            BrandChip(
                 selected = value == selected,
                 onClick = { onSelect(value) },
                 label = { Text(label(value)) },

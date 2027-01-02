@@ -1,10 +1,6 @@
 package com.mrfilefixit.feature.files.manager
 
-import android.annotation.SuppressLint
-import android.content.ContentUris
 import android.content.Context
-import android.net.Uri
-import android.provider.MediaStore
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -20,7 +16,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
@@ -28,9 +23,7 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -39,11 +32,13 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import com.mrfilefixit.core.domain.dispatchers.DispatcherProvider
+import androidx.navigation.toRoute
+import com.mrfilefixit.core.ui.components.BrandChip
 import com.mrfilefixit.core.ui.components.ToolScaffold
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.feature.files.R
@@ -55,126 +50,95 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 
 /** The Video & Music library: [audio] picks the tab it opens on. */
 @Serializable
 data class MediaLibraryRoute(val audio: Boolean = false)
 
-/** One video or song in the library. */
-data class MediaEntry(val uri: Uri, val item: FileItem, val folder: String)
-
 enum class LibraryView { ALL, FOLDERS, RECENT }
 
 data class LibraryUiState(
-    val hasAccess: Boolean = false,
-    val loading: Boolean = false,
-    val audio: Boolean = false,
+    val hasAccess: Boolean,
+    val audio: Boolean,
     val view: LibraryView = LibraryView.FOLDERS,
-    val entries: List<MediaEntry> = emptyList(),
+    /** Null until the first read finished, which shows as loading rather than as an empty library. */
+    val shelf: MediaShelf? = null,
     val openFolder: String? = null,
 ) {
-    /** Folder name to its items, folders by name. */
-    val folders: List<Pair<String, List<MediaEntry>>>
-        get() = entries.groupBy { it.folder }.toList().sortedWith { a, b -> FileRules.naturalCompare(a.first, b.first) }
+    val folders: List<Pair<String, List<MediaEntry>>> get() = shelf?.folders.orEmpty()
 
     val shown: List<MediaEntry>
         get() = when {
-            openFolder != null -> entries.filter { it.folder == openFolder }
-                .sortedWith { a, b -> FileRules.naturalCompare(a.item.name, b.item.name) }
-            view == LibraryView.RECENT -> entries.sortedByDescending { it.item.modifiedMillis }.take(RECENT_COUNT)
-            else -> entries.sortedWith { a, b -> FileRules.naturalCompare(a.item.name, b.item.name) }
+            openFolder != null -> folders.firstOrNull { it.first == openFolder }?.second.orEmpty()
+            view == LibraryView.RECENT -> shelf?.recent.orEmpty()
+            else -> shelf?.all.orEmpty()
         }
-
-    private companion object {
-        const val RECENT_COUNT = 100
-    }
 }
 
-/** Every video or song MediaStore knows about (the app has all-files access while this is shown). */
+/**
+ * The library screen's state. Access and the tab are read before the first frame is drawn, so a phone that has
+ * granted access never sees the "turn on access" message flash by, and the kept [MediaIndex] shows at once.
+ */
 @HiltViewModel
 class MediaLibraryViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val dispatchers: DispatcherProvider,
+    private val index: MediaIndex,
+    savedState: SavedStateHandle,
 ) : ViewModel() {
-    private val mutableState = MutableStateFlow(LibraryUiState())
+    private val mutableState = MutableStateFlow(
+        savedState.toRoute<MediaLibraryRoute>().audio.let { audio ->
+            LibraryUiState(
+                hasAccess = StorageAccess.granted(context),
+                audio = audio,
+                shelf = index.shelf(audio).value,
+            )
+        },
+    )
     val state: StateFlow<LibraryUiState> = mutableState.asStateFlow()
 
-    fun start(audio: Boolean, granted: Boolean) {
-        val changed = audio != mutableState.value.audio || granted != mutableState.value.hasAccess
-        mutableState.update { it.copy(audio = audio, hasAccess = granted) }
-        if (granted && (changed || mutableState.value.entries.isEmpty())) load()
+    init {
+        listOf(true, false).forEach { audio ->
+            viewModelScope.launch {
+                index.shelf(audio).collect { shelf ->
+                    mutableState.update { if (it.audio == audio) it.copy(shelf = shelf) else it }
+                }
+            }
+        }
+    }
+
+    /** On every return to the screen: access may have changed in Settings, and files may have been added. */
+    fun onResume() {
+        mutableState.update { it.copy(hasAccess = StorageAccess.granted(context)) }
+        refresh()
     }
 
     fun onTab(audio: Boolean) {
-        mutableState.update { it.copy(audio = audio, openFolder = null, entries = emptyList()) }
-        load()
+        mutableState.update { it.copy(audio = audio, openFolder = null, shelf = index.shelf(audio).value) }
+        refresh()
     }
 
     fun onView(view: LibraryView) = mutableState.update { it.copy(view = view, openFolder = null) }
 
     fun onFolder(folder: String?) = mutableState.update { it.copy(openFolder = folder) }
 
-    private fun load() {
+    private fun refresh() {
         val audio = mutableState.value.audio
-        viewModelScope.launch {
-            mutableState.update { it.copy(loading = true) }
-            val entries = withContext(dispatchers.io) { query(audio) }
-            mutableState.update { it.copy(entries = entries, loading = false) }
-        }
-    }
-
-    // Lint misses the close: every cursor here is closed by use {}.
-    @SuppressLint("Recycle")
-    private fun query(audio: Boolean): List<MediaEntry> {
-        val collection = if (audio) {
-            MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
-        } else {
-            MediaStore.Video.Media.EXTERNAL_CONTENT_URI
-        }
-        val projection = arrayOf(
-            MediaStore.MediaColumns._ID,
-            MediaStore.MediaColumns.DATA,
-            MediaStore.MediaColumns.DISPLAY_NAME,
-            MediaStore.MediaColumns.SIZE,
-            MediaStore.MediaColumns.DATE_MODIFIED,
-        )
-        val out = mutableListOf<MediaEntry>()
-        runCatching {
-            context.contentResolver.query(collection, projection, "${MediaStore.MediaColumns.SIZE} > 0", null, null)
-                ?.use { c ->
-                    while (c.moveToNext() && out.size < LIMIT) {
-                        val path = c.getString(1) ?: continue
-                        val name = c.getString(2) ?: path.substringAfterLast('/')
-                        val item = FileItem(path, name, false, c.getLong(COL_SIZE), c.getLong(COL_DATE) * MS_PER_SECOND)
-                        val folder = path.substringBeforeLast('/').substringAfterLast('/')
-                        out += MediaEntry(ContentUris.withAppendedId(collection, c.getLong(0)), item, folder)
-                    }
-                }
-        }
-        return out
-    }
-
-    private companion object {
-        const val LIMIT = 10_000
-        const val MS_PER_SECOND = 1000L
+        viewModelScope.launch { index.refresh(audio) }
     }
 }
 
 @Composable
 fun MediaLibraryScreen(
-    route: MediaLibraryRoute,
     onBack: () -> Unit,
     onOpenFileManager: () -> Unit,
     viewModel: MediaLibraryViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    var first by rememberSaveable { mutableStateOf(true) }
+    val scope = rememberCoroutineScope()
     LifecycleResumeEffect(Unit) {
-        viewModel.start(if (first) route.audio else viewModel.state.value.audio, StorageAccess.granted(context))
-        first = false
+        viewModel.onResume()
         onPauseOrDispose {}
     }
     BackHandler(enabled = state.openFolder != null) { viewModel.onFolder(null) }
@@ -208,7 +172,7 @@ fun MediaLibraryScreen(
                     horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
                 ) {
                     LibraryView.entries.forEach { view ->
-                        FilterChip(
+                        BrandChip(
                             selected = state.view == view,
                             onClick = { viewModel.onView(view) },
                             label = { Text(stringResource(view.label)) },
@@ -217,10 +181,13 @@ fun MediaLibraryScreen(
                 }
             }
             when {
-                state.loading && state.entries.isEmpty() -> Box(Modifier.fillMaxSize(), Alignment.Center) {
+                state.shelf == null -> Box(Modifier.fillMaxSize(), Alignment.Center) {
                     CircularProgressIndicator()
                 }
-                state.entries.isEmpty() -> Box(Modifier.fillMaxSize().padding(Dimens.SpaceL), Alignment.Center) {
+                state.shelf?.all.isNullOrEmpty() -> Box(
+                    Modifier.fillMaxSize().padding(Dimens.SpaceL),
+                    Alignment.Center,
+                ) {
                     Text(
                         stringResource(if (state.audio) R.string.library_no_music else R.string.library_no_videos),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -263,14 +230,16 @@ fun MediaLibraryScreen(
                                 item = entry.item,
                                 selected = false,
                                 starred = false,
+                                durationMs = entry.durationMs,
                                 onClick = {
-                                    val index = shown.indexOf(entry)
-                                    FileOpener.play(
-                                        context,
-                                        shown.map(MediaEntry::uri),
-                                        index,
-                                        if (state.audio) "audio/*" else "video/*",
-                                    )
+                                    val mime = if (state.audio) "audio/*" else "video/*"
+                                    scope.launch {
+                                        FileOpener.play(context, shown.map(MediaEntry::uri), shown.indexOf(entry), mime)
+                                    }
+                                },
+                                trim = {
+                                    val mime = if (state.audio) "audio/*" else "video/*"
+                                    FileOpener.trim(context, entry.uri, mime)
                                 },
                                 onLongClick = {},
                             )
@@ -303,6 +272,3 @@ private val LibraryView.label: Int
         LibraryView.FOLDERS -> R.string.library_folders
         LibraryView.RECENT -> R.string.library_recent
     }
-
-private const val COL_SIZE = 3
-private const val COL_DATE = 4

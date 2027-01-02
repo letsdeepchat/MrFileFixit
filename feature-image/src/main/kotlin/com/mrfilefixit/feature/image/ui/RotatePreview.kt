@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Flip
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,6 +19,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Constraints
+import com.mrfilefixit.core.ui.components.BrandChip
 import com.mrfilefixit.core.ui.theme.Dimens
 import com.mrfilefixit.feature.image.R
 import kotlin.math.abs
@@ -112,14 +112,14 @@ internal fun RotateChoices(options: ImageOptions, onOptions: ((ImageOptions) -> 
         verticalArrangement = Arrangement.spacedBy(Dimens.SpaceS),
     ) {
         ANGLES.forEach { angle ->
-            FilterChip(
+            BrandChip(
                 selected = options.degrees == angle,
                 onClick = { onOptions { it.copy(degrees = if (it.degrees == angle) 0 else angle) } },
                 label = { Text("$angle°") },
                 modifier = Modifier.heightIn(min = Dimens.MinTouchTarget),
             )
         }
-        FilterChip(
+        BrandChip(
             selected = options.mirror,
             onClick = { onOptions { it.copy(mirror = !it.mirror) } },
             label = { Text(stringResource(R.string.image_rotate_mirror)) },
@@ -128,7 +128,7 @@ internal fun RotateChoices(options: ImageOptions, onOptions: ((ImageOptions) -> 
         )
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceS)) {
-        FilterChip(
+        BrandChip(
             selected = options.flipVertical,
             onClick = { onOptions { it.copy(flipVertical = !it.flipVertical) } },
             label = { Text(stringResource(R.string.image_rotate_flip_vertical)) },

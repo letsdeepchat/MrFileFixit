@@ -1,6 +1,7 @@
 package com.mrfilefixit.core.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -20,8 +21,6 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
@@ -33,12 +32,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.mrfilefixit.core.ui.preview.FontScalePreviews
 import com.mrfilefixit.core.ui.preview.ThemePreviews
 import com.mrfilefixit.core.ui.theme.Dimens
+import com.mrfilefixit.core.ui.theme.LocalBrandColors
 import com.mrfilefixit.core.ui.theme.MffTheme
 
 /**
@@ -92,12 +93,16 @@ private fun ChoiceTile(
     enabled: Boolean = true,
 ) {
     val colors = MaterialTheme.colorScheme
+    val brand = LocalBrandColors.current
+    val shape = RoundedCornerShape(Dimens.ButtonCorner)
     Surface(
-        shape = RoundedCornerShape(Dimens.ButtonCorner),
-        color = if (selected) colors.secondaryContainer else colors.surfaceContainerLow,
-        contentColor = if (selected) colors.onSecondaryContainer else colors.onSurface,
-        border = BorderStroke(1.dp, if (selected) colors.secondary else colors.outlineVariant),
+        shape = shape,
+        color = if (selected) Color.Transparent else colors.surfaceContainerLow,
+        contentColor = if (selected) brand.onButton else colors.onSurface,
+        border = if (selected) null else BorderStroke(1.dp, colors.outlineVariant),
         modifier = modifier
+            // Selected: the logo gradient, like every primary button.
+            .then(if (selected) Modifier.background(brand.buttonBrush, shape) else Modifier)
             .heightIn(min = Dimens.MinTouchTarget)
             .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick),
     ) {
@@ -121,13 +126,21 @@ fun <T> SegmentedChoice(
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val brand = LocalBrandColors.current
     SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth()) {
         options.forEachIndexed { index, option ->
+            val shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size)
             SegmentedButton(
                 selected = option == selected,
                 onClick = { onSelect(option) },
-                shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
-                modifier = Modifier.heightIn(min = Dimens.MinTouchTarget),
+                shape = shape,
+                colors = SegmentedButtonDefaults.colors(
+                    activeContainerColor = Color.Transparent,
+                    activeContentColor = brand.onButton,
+                ),
+                modifier = Modifier
+                    .heightIn(min = Dimens.MinTouchTarget)
+                    .then(if (option == selected) Modifier.background(brand.buttonBrush, shape) else Modifier),
             ) { Text(label(option), textAlign = TextAlign.Center) }
         }
     }
@@ -149,7 +162,7 @@ fun <T> PillRow(
     ) {
         items(options, key = { it.toString() }) { option ->
             val isSelected = option == selected
-            FilterChip(
+            BrandChip(
                 selected = isSelected,
                 onClick = { onSelect(option) },
                 label = { Text(label(option)) },
@@ -158,11 +171,6 @@ fun <T> PillRow(
                 } else {
                     null
                 },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                ),
                 modifier = Modifier.heightIn(min = Dimens.MinTouchTarget),
             )
         }

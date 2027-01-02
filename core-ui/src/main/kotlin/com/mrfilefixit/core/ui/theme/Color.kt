@@ -64,6 +64,15 @@ internal val OnBrandBlueContainerLight = Color(0xFF00194A)
 internal val BrandBlueContainerDark = Color(0xFF1F4A93)
 internal val OnBrandBlueContainerDark = Color(0xFFDAE5FF)
 
+/*
+ * The violet between the blue and the pink of the logo, for tonal buttons, selected rows and small tags. Without it
+ * they fell back to Material's default lavender grey. Contrast: light 11:1, dark 8:1.
+ */
+internal val BrandVioletContainerLight = Color(0xFFEADFF8)
+internal val OnBrandVioletContainerLight = Color(0xFF2E1A52)
+internal val BrandVioletContainerDark = Color(0xFF453272)
+internal val OnBrandVioletContainerDark = Color(0xFFEBDFFF)
+
 private val Slate40 = Color(0xFF545F71)
 private val Slate80 = Color(0xFFBCC7DC)
 private val Saffron40 = Color(0xFF8B5000)
@@ -94,6 +103,8 @@ internal val LightColors = lightColorScheme(
     onPrimaryContainer = OnBrandBlueContainerLight,
     inversePrimary = BrandBlueOnDark,
     secondary = Slate40,
+    secondaryContainer = BrandVioletContainerLight,
+    onSecondaryContainer = OnBrandVioletContainerLight,
     tertiary = Saffron40,
     background = LightPage,
     onBackground = LightOnSurface,
@@ -129,6 +140,8 @@ internal val DarkColors = darkColorScheme(
     onPrimaryContainer = OnBrandBlueContainerDark,
     inversePrimary = BrandBlue,
     secondary = Slate80,
+    secondaryContainer = BrandVioletContainerDark,
+    onSecondaryContainer = OnBrandVioletContainerDark,
     tertiary = Saffron80,
     background = Surface0,
     surface = Surface0,

@@ -143,21 +143,14 @@
     <string name="saved_share">分享</string>
     <!-- More tab -->
     <string name="more_title">更多</string>
-    <string name="more_tools">工具</string>
-    <string name="more_player_title">视频和音乐播放器</string>
-    <string name="more_player_body">离线播放视频和歌曲，支持手势、倍速和后台播放</string>
     <string name="more_viewer_title">文件查看器</string>
     <string name="more_viewer_body">打开 PDF、Word、PowerPoint、Excel、文本、图片或 ZIP 文件</string>
-    <string name="more_files">你的文件</string>
-    <string name="more_support_help">支持与帮助</string>
-    <string name="more_recent_body">你最近保存或分享的所有内容</string>
     <string name="more_folder_title">已保存文件的文件夹</string>
     <string name="more_folder_body">你保存的文件会放到 %1$s。可在文件管理应用中打开。</string>
     <string name="more_folder_body_legacy">在此 Android 版本上，每次保存时由你选择文件夹。</string>
     <string name="more_folder_not_opened">无法从这里打开文件夹。请在“文件”应用中前往 %1$s。</string>
     <string name="more_folder_copy_path">复制路径</string>
     <string name="more_folder_path_copied">已复制路径</string>
-    <string name="more_support_body">自愿支持与赞助</string>
     <string name="more_help_body">常见问题解答和使用引导</string>
     <string name="more_settings_body">主题、语言和隐私</string>
     <!-- Become a Sponsor -->
@@ -223,4 +216,16 @@
     <string name="home_video_body">按文件夹浏览所有视频，支持倍速、字幕和音轨</string>
     <string name="home_music_title">音乐播放器</string>
     <string name="home_music_body">按文件夹播放歌曲，支持均衡器、睡眠定时和后台播放</string>
+    <string name="home_scan_body">将文档扫描为 PDF 并复制文字</string>
+    <string name="home_image_body">调整尺寸、裁剪、转换和压缩图片</string>
+    <string name="home_pdf_body">合并、拆分、压缩、加密等</string>
+    <string name="more_appearance">设置与外观</string>
+    <string name="more_default_app">默认应用</string>
+    <string name="more_app_info">应用信息</string>
+    <string name="more_sponsor_body">赞助等级与联系方式</string>
+    <string name="more_share_title">分享应用</string>
+    <string name="more_share_body">把 Google Play 链接发给朋友</string>
+    <string name="more_share_text">Mr File Fixit：免费离线工具，处理照片、PDF、扫描、视频和音乐。%1$s</string>
+    <string name="more_rate_title">评分与反馈</string>
+    <string name="more_about_title">关于 Mr File Fixit</string>
 </resources>

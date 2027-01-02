@@ -131,11 +131,11 @@ data object HelpRoute
 @Serializable
 data object PrivacyPolicyRoute
 
-/** Resume & Biodata, opened from More (and Home). Used to be a tab; it is the same screen. */
+/** Resume & Biodata, opened from Home. Used to be a tab; it is the same screen. */
 @Serializable
 data object ResumeHubRoute
 
-/** Exam forms (picker and exam flow), opened from More (and Home). Used to be a tab; it is the same screen. */
+/** Exam forms (picker and exam flow), opened from Home. Used to be a tab; it is the same screen. */
 @Serializable
 data object ExamsRoute
 
@@ -160,7 +160,7 @@ enum class TopLevelDestination(
     @StringRes val label: Int,
     @StringRes val shortLabel: Int,
 ) {
-    // Priority order, also used for the swipe order: the three core tools, then More (Resume, Exams, Support, Help).
+    // Priority order, also used for the swipe order: the three core tools, then More.
     HOME(Icons.Filled.Home, R.string.nav_home, R.string.nav_home),
     SCAN(Icons.Filled.DocumentScanner, R.string.nav_scan, R.string.nav_scan),
     IMAGE(Icons.Filled.Image, R.string.nav_image, R.string.nav_image_short),
@@ -168,7 +168,7 @@ enum class TopLevelDestination(
     MORE(Icons.Filled.GridView, R.string.nav_more, R.string.nav_more),
 }
 
-/** Tools that are screens of their own rather than tabs (they live under More). */
+/** Tools that are screens of their own rather than tabs (opened from Home). */
 enum class MoreTool(val icon: ImageVector, @StringRes val label: Int) {
     RESUME(Icons.Filled.Description, R.string.nav_resume),
     EXAM(Icons.Filled.Badge, R.string.nav_exam),
@@ -458,6 +458,10 @@ private fun MainTabs(
             TopLevelDestination.HOME -> HomeScreen(
                 onOpen = { tool ->
                     when (tool) {
+                        // The same tab as in the bottom bar, so Back returns to Home as it does from there.
+                        HomeTool.SCAN -> scope.showTab(pagerState, TopLevelDestination.SCAN.ordinal)
+                        HomeTool.IMAGE -> scope.showTab(pagerState, TopLevelDestination.IMAGE.ordinal)
+                        HomeTool.PDF -> scope.showTab(pagerState, TopLevelDestination.PDF.ordinal)
                         HomeTool.VIDEO -> navController.navigate(
                             MediaLibraryRoute(audio = false),
                         ) { launchSingleTop = true }
@@ -481,11 +485,12 @@ private fun MainTabs(
             TopLevelDestination.IMAGE -> ImageTab(onOpenOcr = { navController.openOcr() })
             TopLevelDestination.SCAN -> ScanTab(onOpenOcr = { navController.openOcr(it) })
             TopLevelDestination.MORE -> MoreScreen(
-                onOpenTool = { navController.openMoreTool(it) },
                 onOpenSupport = { navController.navigate(SupportRoute) { launchSingleTop = true } }
                     .takeIf { SUPPORT_ENABLED },
+                onOpenSponsor = { navController.navigate(SponsorRoute) { launchSingleTop = true } }
+                    .takeIf { SUPPORT_ENABLED },
                 onOpenHelp = { navController.navigate(HelpRoute) { launchSingleTop = true } },
-                onOpenRecentHistory = { navController.navigate(RecentHistoryRoute) { launchSingleTop = true } },
+                onOpenPrivacyPolicy = { navController.navigate(PrivacyPolicyRoute) { launchSingleTop = true } },
                 onOpenSettings = { navController.navigate(SettingsRoute) { launchSingleTop = true } },
             )
         }
@@ -519,8 +524,8 @@ private fun HomeDialogs(active: Boolean, ratingPromptDue: Boolean, onRatingAnswe
 }
 
 /**
- * The bar item to highlight: the pager's tab, or the tab a pushed screen belongs to. Everything that lives under More
- * (Resume, Exams, Support and Sponsor, Help, Recent Changes) keeps More highlighted, also when opened from Home.
+ * The bar item to highlight: the pager's tab, or the tab a pushed screen belongs to. Settings, Support, Sponsor, Help
+ * and the privacy policy belong to More; the tools on Home (Resume, Exams, ZIP, players, File Manager) to Home.
  */
 private fun selectedTab(destination: NavDestination?, pagerState: PagerState): TopLevelDestination? = when {
     destination == null || destination.hasRoute(MainTabsRoute::class) ->
@@ -528,22 +533,28 @@ private fun selectedTab(destination: NavDestination?, pagerState: PagerState): T
     destination.hasRoute(ImageRoute::class) -> TopLevelDestination.IMAGE
     destination.hasRoute(PdfRoute::class) -> TopLevelDestination.PDF
     moreRoutes.any { destination.hasRoute(it) } -> TopLevelDestination.MORE
-    destination.hasRoute(SettingsRoute::class) -> TopLevelDestination.HOME
-    destination.hasRoute(FileManagerRoute::class) -> TopLevelDestination.HOME
-    destination.hasRoute(MediaLibraryRoute::class) -> TopLevelDestination.HOME
+    homeRoutes.any { destination.hasRoute(it) } -> TopLevelDestination.HOME
     else -> TopLevelDestination.entries[pagerState.currentPage]
 }
 
 /** Screens that belong to the More tab. */
 private val moreRoutes = listOf(
-    ResumeHubRoute::class,
-    ExamsRoute::class,
+    SettingsRoute::class,
     SupportRoute::class,
     SponsorRoute::class,
     HelpRoute::class,
+    PrivacyPolicyRoute::class,
+)
+
+/** Screens opened from the Home grid and its Recent changes. */
+private val homeRoutes = listOf(
+    ResumeHubRoute::class,
+    ExamsRoute::class,
+    ZipRoute::class,
+    FileManagerRoute::class,
+    MediaLibraryRoute::class,
     RecentHistoryRoute::class,
     RecentFileRoute::class,
-    ZipRoute::class,
 )
 
 /** The tool on screen, so files saved or shared from it are tagged in Recent Changes. Null outside the tools. */

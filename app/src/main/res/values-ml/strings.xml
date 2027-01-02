@@ -143,21 +143,14 @@
     <string name="saved_share">ഷെയർ ചെയ്യുക</string>
     <!-- More tab -->
     <string name="more_title">കൂടുതൽ</string>
-    <string name="more_tools">ടൂളുകൾ</string>
-    <string name="more_player_title">വീഡിയോ, സംഗീത പ്ലെയർ</string>
-    <string name="more_player_body">ആംഗ്യങ്ങൾ, വേഗത, പശ്ചാത്തല സംഗീതം എന്നിവയോടെ വീഡിയോകളും പാട്ടുകളും ഓഫ്‌ലൈനായി പ്ലേ ചെയ്യുക</string>
     <string name="more_viewer_title">ഫയൽ വ്യൂവർ</string>
     <string name="more_viewer_body">PDF, Word, PowerPoint, Excel, ടെക്സ്റ്റ്, ചിത്രം അല്ലെങ്കിൽ ZIP ഫയൽ തുറക്കുക</string>
-    <string name="more_files">നിങ്ങളുടെ ഫയലുകൾ</string>
-    <string name="more_support_help">പിന്തുണയും സഹായവും</string>
-    <string name="more_recent_body">നിങ്ങൾ അടുത്തിടെ സേവ് ചെയ്തതോ ഷെയർ ചെയ്തതോ ആയ എല്ലാം</string>
     <string name="more_folder_title">സേവ് ചെയ്ത ഫയലുകളുടെ ഫോൾഡർ</string>
     <string name="more_folder_body">നിങ്ങൾ സേവ് ചെയ്യുന്ന ഫയലുകൾ %1$s-ൽ എത്തും. അത് നിങ്ങളുടെ Files ആപ്പിൽ തുറക്കുക.</string>
     <string name="more_folder_body_legacy">ഈ Android പതിപ്പിൽ ഓരോ തവണ സേവ് ചെയ്യുമ്പോഴും ഫോൾഡർ നിങ്ങൾ തിരഞ്ഞെടുക്കും.</string>
     <string name="more_folder_not_opened">ഇവിടെ നിന്ന് ഫോൾഡർ തുറക്കാനായില്ല. നിങ്ങളുടെ Files ആപ്പിൽ %1$s എന്നതിലേക്ക് പോകുക.</string>
     <string name="more_folder_copy_path">പാത്ത് പകർത്തുക</string>
     <string name="more_folder_path_copied">പാത്ത് പകർത്തി</string>
-    <string name="more_support_body">ഐച്ഛിക പിന്തുണയും സ്പോൺസർഷിപ്പും</string>
     <string name="more_help_body">സാധാരണ ചോദ്യങ്ങൾക്കുള്ള ഉത്തരങ്ങളും വാക്ക്ത്രൂവും</string>
     <string name="more_settings_body">തീം, ഭാഷ, സ്വകാര്യത</string>
     <!-- Become a Sponsor -->
@@ -223,4 +216,16 @@
     <string name="home_video_body">ഫോൾഡർ തിരിച്ച് എല്ലാ വീഡിയോകളും, വേഗത, സബ്ടൈറ്റിൽ, ഓഡിയോ ട്രാക്കുകൾ സഹിതം</string>
     <string name="home_music_title">മ്യൂസിക് പ്ലെയർ</string>
     <string name="home_music_body">ഫോൾഡർ തിരിച്ച് പാട്ടുകൾ, ഇക്വലൈസർ, സ്ലീപ്പ് ടൈമർ, ബാക്ക്ഗ്രൗണ്ട് പ്ലേ സഹിതം</string>
+    <string name="home_scan_body">രേഖകൾ PDF ആയി സ്കാൻ ചെയ്ത് ടെക്സ്റ്റ് പകർത്തുക</string>
+    <string name="home_image_body">ചിത്രങ്ങളുടെ വലുപ്പം മാറ്റുക, ക്രോപ്പ് ചെയ്യുക, മാറ്റുക, കംപ്രസ് ചെയ്യുക</string>
+    <string name="home_pdf_body">ലയിപ്പിക്കുക, വിഭജിക്കുക, കംപ്രസ് ചെയ്യുക, സംരക്ഷിക്കുക എന്നിവയും മറ്റും</string>
+    <string name="more_appearance">ക്രമീകരണങ്ങളും രൂപവും</string>
+    <string name="more_default_app">ഡിഫോൾട്ട് ആപ്പ്</string>
+    <string name="more_app_info">ആപ്പ് വിവരം</string>
+    <string name="more_sponsor_body">സ്പോൺസർ തലങ്ങളും ബന്ധപ്പെടാനുള്ള വഴിയും</string>
+    <string name="more_share_title">ആപ്പ് പങ്കിടുക</string>
+    <string name="more_share_body">സുഹൃത്തിന് Google Play ലിങ്ക് അയയ്ക്കുക</string>
+    <string name="more_share_text">Mr File Fixit: ഫോട്ടോ, PDF, സ്കാൻ, വീഡിയോ, സംഗീതം എന്നിവയ്ക്കുള്ള സൗജന്യ ഓഫ്‌ലൈൻ ടൂളുകൾ. %1$s</string>
+    <string name="more_rate_title">റേറ്റ് ചെയ്ത് അഭിപ്രായം അയയ്ക്കുക</string>
+    <string name="more_about_title">Mr File Fixit-നെ കുറിച്ച്</string>
 </resources>

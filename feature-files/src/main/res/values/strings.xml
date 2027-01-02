@@ -198,4 +198,5 @@
         <item quantity="one">%1$d failed</item>
         <item quantity="other">%1$d failed</item>
     </plurals>
+    <string name="files_trim">Trim</string>
 </resources>

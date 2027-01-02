@@ -181,4 +181,5 @@
     <plurals name="files_failed">
         <item quantity="other">%1$d개 실패</item>
     </plurals>
+    <string name="files_trim">자르기</string>
 </resources>

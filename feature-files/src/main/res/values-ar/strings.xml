@@ -266,4 +266,5 @@
         <item quantity="many">فشل %1$d</item>
         <item quantity="other">فشل %1$d</item>
     </plurals>
+    <string name="files_trim">قص المقطع</string>
 </resources>

@@ -198,4 +198,5 @@
         <item quantity="one">%1$d പരാജയപ്പെട്ടു</item>
         <item quantity="other">%1$d പരാജയപ്പെട്ടു</item>
     </plurals>
+    <string name="files_trim">ട്രിം ചെയ്യുക</string>
 </resources>

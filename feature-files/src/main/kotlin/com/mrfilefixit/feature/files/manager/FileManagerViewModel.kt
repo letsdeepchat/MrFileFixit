@@ -1,8 +1,13 @@
 package com.mrfilefixit.feature.files.manager
 
+import android.content.Context
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
+import com.mrfilefixit.core.domain.dispatchers.DispatcherProvider
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -14,6 +19,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Where the File Manager is. */
 sealed interface Place {
@@ -69,14 +75,6 @@ data class ManagerUiState(
     val place: Place get() = stack.last()
     val selecting: Boolean get() = selection.isNotEmpty()
 
-    /** Items in the chosen order (MediaStore lists such as Recent keep their newest-first order). */
-    val sorted: List<FileItem>
-        get() = when (place) {
-            Place.Recent -> items
-            is Place.Category -> if (sort == SortOrder()) items else items.sortedWith(FileRules.comparator(sort))
-            else -> items.sortedWith(FileRules.comparator(sort))
-        }
-
     /** Paste is offered only inside a real folder that is not one of the files being pasted. */
     val canPasteHere: Boolean
         get() {
@@ -88,6 +86,13 @@ data class ManagerUiState(
     override fun toString(): String = "ManagerUiState(place=${place::class.simpleName}, items=${items.size})"
 }
 
+/** Items in the chosen order; MediaStore lists such as Recent keep their newest-first order. */
+internal fun arrange(items: List<FileItem>, place: Place, sort: SortOrder): List<FileItem> = when {
+    place == Place.Recent -> items
+    place is Place.Category && sort == SortOrder() -> items
+    else -> items.sortedWith(FileRules.comparator(sort))
+}
+
 @HiltViewModel
 @Suppress("TooManyFunctions") // One screen, many small user actions.
 class FileManagerViewModel @Inject constructor(
@@ -95,12 +100,24 @@ class FileManagerViewModel @Inject constructor(
     private val store: ManagerStore,
     private val safe: SafeFolder,
     private val archives: ArchiveActions,
+    private val dispatchers: DispatcherProvider,
+    @ApplicationContext context: Context,
+    savedState: SavedStateHandle,
 ) : ViewModel() {
-    private val mutableState = MutableStateFlow(ManagerUiState())
+    // Access and the first place are known before the first frame, so neither the access page nor the File Manager
+    // home flashes by on the way to a category opened from Home.
+    private val mutableState = MutableStateFlow(
+        ManagerUiState(
+            hasAccess = StorageAccess.granted(context),
+            stack = listOfNotNull(Place.Home, startPlace(savedState.toRoute<FileManagerRoute>())),
+            loading = true,
+        ),
+    )
     val state: StateFlow<ManagerUiState> = mutableState.asStateFlow()
     private val eventChannel = Channel<ManagerEvent>(Channel.BUFFERED)
     val events: Flow<ManagerEvent> = eventChannel.receiveAsFlow()
     private var loadJob: Job? = null
+    private var started = false
 
     init {
         viewModelScope.launch {
@@ -108,18 +125,33 @@ class FileManagerViewModel @Inject constructor(
                 Triple(starred, sort, hidden)
             }
                 .collect { (starred, sort, hidden) ->
-                    val hiddenChanged = hidden != mutableState.value.showHidden
+                    val before = mutableState.value
                     mutableState.update { it.copy(starred = starred, sort = sort, showHidden = hidden) }
-                    if (hiddenChanged || mutableState.value.place == Place.Starred) reload()
+                    val now = mutableState.value
+                    if (hidden != before.showHidden || sort != before.sort || now.place == Place.Starred) reload()
                 }
         }
         viewModelScope.launch { mutableState.update { it.copy(safeHasPin = safe.hasPin()) } }
     }
 
+    private fun startPlace(route: FileManagerRoute): Place? {
+        val category = FileCategory.entries.firstOrNull { it.name == route.category }
+        return when (category) {
+            null -> null
+            FileCategory.DOWNLOADS -> Place.Folder(repository.downloadsDir, repository.primaryRoot)
+            else -> Place.Category(category)
+        }
+    }
+
     /** Called on start and whenever the screen comes back (the user may have just granted access). */
     fun onAccessChecked(granted: Boolean) {
-        val changed = granted != mutableState.value.hasAccess
-        mutableState.update { it.copy(hasAccess = granted, volumes = repository.volumes()) }
+        val changed = granted != mutableState.value.hasAccess || !started
+        started = true
+        mutableState.update { it.copy(hasAccess = granted) }
+        viewModelScope.launch {
+            val volumes = withContext(dispatchers.io) { repository.volumes() }
+            mutableState.update { it.copy(volumes = volumes) }
+        }
         if (granted && (changed || mutableState.value.place == Place.Home)) reload()
     }
 
@@ -187,9 +219,8 @@ class FileManagerViewModel @Inject constructor(
                 Place.Home -> {
                     val summaries = repository.summaries()
                     val recent = repository.recent(limit = RECENT_PREVIEW)
-                    mutableState.update {
-                        it.copy(summaries = summaries, recentPreview = recent, volumes = repository.volumes())
-                    }
+                    val volumes = withContext(dispatchers.io) { repository.volumes() }
+                    mutableState.update { it.copy(summaries = summaries, recentPreview = recent, volumes = volumes) }
                 }
                 is Place.Category -> setItems(repository.category(place.category))
                 is Place.Folder -> setItems(repository.list(place.path, s.showHidden))
@@ -202,7 +233,12 @@ class FileManagerViewModel @Inject constructor(
         }
     }
 
-    private fun setItems(items: List<FileItem>) = mutableState.update { it.copy(items = items) }
+    /** Sorts off the main thread: a folder can hold thousands of files. */
+    private suspend fun setItems(items: List<FileItem>) {
+        val now = mutableState.value
+        val sorted = withContext(dispatchers.default) { arrange(items, now.place, now.sort) }
+        mutableState.update { it.copy(items = sorted) }
+    }
 
     fun onQuery(text: String) {
         mutableState.update { it.copy(query = text) }

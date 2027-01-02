@@ -198,4 +198,5 @@
         <item quantity="one">%1$d தோல்வியடைந்தது</item>
         <item quantity="other">%1$d தோல்வியடைந்தது</item>
     </plurals>
+    <string name="files_trim">டிரிம் செய்</string>
 </resources>

@@ -29,6 +29,7 @@ import androidx.compose.material.icons.automirrored.filled.TextSnippet
 import androidx.compose.material.icons.filled.Android
 import androidx.compose.material.icons.filled.AudioFile
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Folder
@@ -40,6 +41,7 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.VideoFile
 import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -205,8 +207,11 @@ internal fun FileRow(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
+    durationMs: Long = 0,
+    trim: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
+    val length = if (durationMs > 0) DateUtils.formatElapsedTime(durationMs / MS_PER_SECOND) else ""
     val details = if (item.isDirectory) {
         if (item.childCount >= 0) {
             pluralStringResource(R.plurals.files_items, item.childCount, item.childCount)
@@ -258,7 +263,7 @@ internal fun FileRow(
                 overflow = TextOverflow.MiddleEllipsis,
             )
             Text(
-                listOf(details, date).filter(String::isNotEmpty).joinToString(" · "),
+                listOf(length, details, date).filter(String::isNotEmpty).joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -271,6 +276,16 @@ internal fun FileRow(
                 tint = STAR_GOLD,
                 modifier = Modifier.size(18.dp),
             )
+        }
+        if (trim != null) {
+            IconButton(onClick = trim) {
+                Icon(
+                    Icons.Filled.ContentCut,
+                    contentDescription = stringResource(R.string.files_trim),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
         }
     }
 }
@@ -343,6 +358,7 @@ internal fun BusyBar(progress: Float, modifier: Modifier = Modifier) {
     )
 }
 
+private const val MS_PER_SECOND = 1000L
 private val ROW_HEIGHT = 64.dp
 private val BAR_HEIGHT = 10.dp
 private const val BADGE_ALPHA = 0.14f

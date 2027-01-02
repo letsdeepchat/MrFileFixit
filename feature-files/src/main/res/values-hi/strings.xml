@@ -198,4 +198,5 @@
         <item quantity="one">%1$d विफल</item>
         <item quantity="other">%1$d विफल</item>
     </plurals>
+    <string name="files_trim">काटें (ट्रिम)</string>
 </resources>

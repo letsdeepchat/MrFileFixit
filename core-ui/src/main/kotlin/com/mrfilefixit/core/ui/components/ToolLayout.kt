@@ -160,7 +160,10 @@ fun CenteredEmptyState(modifier: Modifier = Modifier, content: @Composable Colum
     }
 }
 
-/** Dashed tap-to-upload card used as the primary call to action before any file is picked. */
+/**
+ * Dashed tap-to-upload card used as the primary call to action before any file is picked: the soft logo gradient
+ * (the icon-badge blend) inside a dashed border of the strong one.
+ */
 @Composable
 fun UploadDropZone(
     title: String,
@@ -169,18 +172,18 @@ fun UploadDropZone(
     modifier: Modifier = Modifier,
     icon: ImageVector = Icons.Filled.UploadFile,
 ) {
-    val outline = MaterialTheme.colorScheme.outline
+    val brand = LocalBrandColors.current
     val shape = RoundedCornerShape(Dimens.CardCorner)
     Column(
         modifier = modifier
             .widthIn(max = Dimens.CardMaxWidth)
             .fillMaxWidth()
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .background(brand.badgeBrush)
             .drawBehind {
                 val dash = PathEffect.dashPathEffect(floatArrayOf(DASH.dp.toPx(), GAP.dp.toPx()))
                 drawRoundRect(
-                    color = outline,
+                    brush = brand.buttonBrush,
                     style = Stroke(width = STROKE.dp.toPx(), pathEffect = dash),
                     cornerRadius = CornerRadius(Dimens.CardCorner.toPx()),
                 )
@@ -191,12 +194,24 @@ fun UploadDropZone(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
     ) {
-        IconBadge(icon)
-        Text(title, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+        // The strong gradient here: the badge's own soft blend would vanish on this background.
+        Box(
+            Modifier
+                .size(Dimens.IconBadge)
+                .clip(CircleShape)
+                .background(brand.buttonBrush),
+            contentAlignment = Alignment.Center,
+        ) { Icon(icon, contentDescription = null, tint = brand.onButton) }
+        Text(
+            title,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center,
+        )
         Text(
             subtitle,
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = brand.onBadge,
             textAlign = TextAlign.Center,
         )
     }
@@ -318,7 +333,7 @@ fun SectionHeader(text: String, modifier: Modifier = Modifier) {
 
 private const val DASH = 8
 private const val GAP = 6
-private const val STROKE = 1.5f
+private const val STROKE = 2f
 private const val BAR_ELEVATION = 3
 
 @ThemePreviews

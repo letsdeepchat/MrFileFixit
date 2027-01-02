@@ -33,6 +33,7 @@ import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material.icons.filled.Delete
@@ -89,6 +90,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
 import com.mrfilefixit.core.ui.components.IconBadge
 import com.mrfilefixit.core.ui.components.PrimaryActionButton
 import com.mrfilefixit.core.ui.components.SectionCard
@@ -100,34 +102,17 @@ import java.io.File
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
-/**
- * The File Manager, opened from Home. [category] or [folder] opens straight into a category or folder (Home's quick
- * shortcuts); [place] "starred", "safe" or "recent" opens that collection.
- */
+/** The File Manager, opened from Home. [category] (a [FileCategory] name) opens straight into that category. */
 @Serializable
-data class FileManagerRoute(val category: String? = null, val folder: String? = null, val place: String? = null)
+data class FileManagerRoute(val category: String? = null)
 
 @Composable
-fun FileManagerScreen(route: FileManagerRoute, onBack: () -> Unit, viewModel: FileManagerViewModel = hiltViewModel()) {
+fun FileManagerScreen(onBack: () -> Unit, viewModel: FileManagerViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    var started by rememberSaveable { mutableStateOf(false) }
     LifecycleResumeEffect(Unit) {
         viewModel.onAccessChecked(StorageAccess.granted(context))
         onPauseOrDispose {}
-    }
-    LaunchedEffect(state.hasAccess) {
-        if (!state.hasAccess || started) return@LaunchedEffect
-        started = true
-        route.category
-            ?.let { name -> FileCategory.entries.firstOrNull { it.name == name } }
-            ?.let(viewModel::openCategory)
-        route.folder?.let { viewModel.openFolder(if (it == ROOT) viewModel.primaryRoot else it) }
-        when (route.place) {
-            PLACE_STARRED -> viewModel.open(Place.Starred)
-            PLACE_SAFE -> viewModel.open(Place.Safe)
-            PLACE_RECENT -> viewModel.open(Place.Recent)
-        }
     }
     BackHandler { if (!viewModel.back()) onBack() }
     val snackbar = remember { SnackbarHostState() }
@@ -486,7 +471,7 @@ private fun FileList(state: ManagerUiState, viewModel: FileManagerViewModel, sna
                     modifier = Modifier.padding(horizontal = Dimens.ScreenPadding, vertical = Dimens.SpaceS),
                 )
             }
-            val items = state.sorted
+            val items = state.items
             when {
                 state.loading && items.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator()
@@ -588,6 +573,19 @@ private fun SelectionActions(
                     text = { Text(stringResource(R.string.files_details)) },
                     onClick = { pick { onDialog(ManagerDialog.Details(item)) } },
                 )
+                if ((item.kind == FileKind.AUDIO || item.kind == FileKind.VIDEO) && !inSafe) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.files_trim)) },
+                        leadingIcon = { Icon(Icons.Filled.ContentCut, null) },
+                        onClick = {
+                            pick {
+                                viewModel.clearSelection()
+                                FileOpener.trim(context, item)
+                            }
+                        },
+                        modifier = Modifier.testTag("files_trim"),
+                    )
+                }
                 if (item.kind == FileKind.ARCHIVE && item.extension == "zip" && !inSafe) {
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.files_extract_here)) },
@@ -833,11 +831,11 @@ private fun openItem(
         item.isDirectory ->
             viewModel.openFolder(item.path, (state.place as? Place.Folder)?.root ?: viewModel.primaryRoot)
         item.kind == FileKind.AUDIO || item.kind == FileKind.VIDEO -> {
-            val siblings = state.sorted.filter { it.kind == item.kind }.ifEmpty { listOf(item) }
-            val uris = siblings.mapNotNull { FileOpener.uriFor(context, it.path) }
-            val start = siblings.indexOfFirst { it.path == item.path }.coerceAtLeast(0)
-            if (!FileOpener.play(context, uris, start.coerceAtMost(uris.lastIndex), FileRules.mimeOf(item.name))) {
-                Toast.makeText(context, R.string.files_cannot_open, Toast.LENGTH_SHORT).show()
+            val siblings = state.items.filter { it.kind == item.kind }.ifEmpty { listOf(item) }
+            viewModel.viewModelScope.launch {
+                if (!FileOpener.playFiles(context, siblings, item)) {
+                    Toast.makeText(context, R.string.files_cannot_open, Toast.LENGTH_SHORT).show()
+                }
             }
         }
         else -> if (!FileOpener.open(context, item)) {
@@ -864,10 +862,6 @@ private fun ManagerEvent.message(resources: android.content.res.Resources): Stri
     }
 }
 
-const val ROOT = "root"
-const val PLACE_STARRED = "starred"
-const val PLACE_SAFE = "safe"
-const val PLACE_RECENT = "recent"
 private val TILE_MIN = 150.dp
 private val TILE_HEIGHT = 112.dp
 private val DIVIDER_INSET = 72.dp

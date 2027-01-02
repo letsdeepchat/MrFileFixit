@@ -32,9 +32,13 @@ data class SortOrder(val field: SortField = SortField.NAME, val ascending: Boole
 /** Pure rules of the File Manager, kept free of Android so they are unit tested on the JVM. */
 object FileRules {
     private val IMAGES = setOf("jpg", "jpeg", "png", "webp", "gif", "bmp", "heic", "heif", "avif", "svg")
-    private val VIDEOS = setOf("mp4", "mkv", "webm", "3gp", "mov", "avi", "m4v", "ts", "flv", "wmv", "mpg", "mpeg")
+    private val VIDEOS = setOf(
+        "mp4", "mkv", "webm", "3gp", "mov", "avi", "m4v", "ts", "flv", "wmv", "mpg", "mpeg", "m2ts",
+        "mts",
+    )
     private val AUDIO = setOf(
-        "mp3", "m4a", "aac", "flac", "wav", "ogg", "oga", "opus", "amr", "wma", "mka", "ac3", "mid", "midi",
+        "mp3", "m4a", "aac", "flac", "wav", "ogg", "oga", "opus", "amr", "wma", "mka", "ac3", "eac3", "ec3", "dts",
+        "mid", "midi",
     )
     private val DOCUMENTS =
         setOf("doc", "docx", "ppt", "pptx", "xls", "xlsx", "odt", "ods", "odp", "rtf", "csv", "epub")
@@ -73,7 +77,10 @@ object FileRules {
         "3gp" -> "video/3gpp"
         "mov" -> "video/quicktime"
         "avi" -> "video/x-msvideo"
-        "ts" -> "video/mp2t"
+        "ts", "m2ts", "mts" -> "video/mp2t"
+        "flv" -> "video/x-flv"
+        "wmv" -> "video/x-ms-wmv"
+        "mpg", "mpeg" -> "video/mpeg"
         "mp3" -> "audio/mpeg"
         "m4a" -> "audio/mp4"
         "aac" -> "audio/aac"
@@ -82,6 +89,12 @@ object FileRules {
         "ogg", "oga" -> "audio/ogg"
         "opus" -> "audio/opus"
         "amr" -> "audio/amr"
+        "ac3" -> "audio/ac3"
+        "eac3", "ec3" -> "audio/eac3"
+        "dts" -> "audio/vnd.dts"
+        "mka" -> "audio/x-matroska"
+        "wma" -> "audio/x-ms-wma"
+        "mid", "midi" -> "audio/midi"
         "pdf" -> "application/pdf"
         "doc" -> "application/msword"
         "docx" -> "application/vnd.openxmlformats-officedocument.wordprocessingml.document"

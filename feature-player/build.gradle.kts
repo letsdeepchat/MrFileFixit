@@ -16,5 +16,7 @@ dependencies {
     implementation(libs.androidx.media3.ui.compose)
     // Only its SubtitleView, which draws styled subtitles (SRT, SSA/ASS, PGS, VobSub, WebVTT) over the video.
     implementation(libs.androidx.media3.ui)
+    // The trim tool: cuts videos and songs on the phone, copying the stream without re-encoding where it can.
+    implementation(libs.androidx.media3.transformer)
     implementation(libs.androidx.activity.compose)
 }

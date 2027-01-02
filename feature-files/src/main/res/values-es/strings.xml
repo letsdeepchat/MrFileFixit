@@ -215,4 +215,5 @@
         <item quantity="many">%1$d fallaron</item>
         <item quantity="other">%1$d fallaron</item>
     </plurals>
+    <string name="files_trim">Recortar</string>
 </resources>

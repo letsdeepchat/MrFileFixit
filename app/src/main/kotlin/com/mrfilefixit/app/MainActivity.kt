@@ -12,6 +12,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import com.mrfilefixit.app.locale.AppLocale
 import com.mrfilefixit.app.navigation.MffApp
 import com.mrfilefixit.app.recent.LocalRecentServices
@@ -19,13 +20,20 @@ import com.mrfilefixit.app.support.LaunchSponsorCredit
 import com.mrfilefixit.app.theme.ThemeBoot
 import com.mrfilefixit.app.viewer.OpenRequest
 import com.mrfilefixit.core.ui.theme.MffTheme
+import com.mrfilefixit.feature.files.manager.MediaIndex
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
+
+    @Inject
+    lateinit var mediaIndex: MediaIndex
 
     /** A file the viewer handed over for Image tools or PDF tools; cleared once the shell has opened it. */
     private val openRequest = MutableStateFlow<OpenRequest?>(null)
@@ -45,6 +53,11 @@ class MainActivity : ComponentActivity() {
         val bootTheme = ThemeBoot.read(this)
         ThemeBoot.paintWindow(this, bootTheme)
         enableEdgeToEdge()
+        // After Home's first frames: read the video and music library ahead, so the players open instantly.
+        lifecycleScope.launch {
+            delay(LIBRARY_WARM_DELAY_MS)
+            mediaIndex.warm()
+        }
         setContent {
             val prefs by viewModel.preferences.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
             val loaded by viewModel.preferencesLoaded.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
@@ -73,5 +86,9 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         OpenRequest.from(intent)?.let { openRequest.value = it }
+    }
+
+    private companion object {
+        const val LIBRARY_WARM_DELAY_MS = 800L
     }
 }
