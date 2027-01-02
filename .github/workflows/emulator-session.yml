@@ -16,6 +16,10 @@ concurrency:
 jobs:
   emulator:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [video, files]
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -52,7 +56,7 @@ jobs:
           cores: 4
           ram-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim
-          script: bash .github/emu/session_video.sh app/build/outputs/apk/debug/app-debug.apk files out; bash .github/emu/session_extra.sh app/build/outputs/apk/debug/app-debug.apk files out2; cat out2/results.txt >> out/results.txt; rm out2/results.txt; cp -r out2/. out/ || true
+          script: bash .github/emu/session_${{ matrix.part }}.sh app/build/outputs/apk/debug/app-debug.apk files out || true
       - name: Results
         if: always()
         run: |
@@ -64,5 +68,5 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: emu-out
+          name: emu-out-${{ matrix.part }}
           path: out

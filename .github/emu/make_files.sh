@@ -12,7 +12,7 @@ A="-f lavfi -i sine=frequency=440:sample_rate=48000:duration=180"
 A2="-f lavfi -i sine=frequency=660:sample_rate=48000:duration=180"
 ff $V $A $A2 -map 0:v -map 1:a -map 2:a -c:v libx264 -pix_fmt yuv420p -c:a aac \
   -metadata:s:a:0 language=eng -metadata:s:a:1 language=hin "$m/v01_two_audio.mp4"
-printf '1\n00:00:00,500 --> 00:00:50,000\nExternal subtitle works\n' > "$m/v01_two_audio.srt"
+printf '1\n00:00:00,500 --> 00:03:00,000\nExternal subtitle works\n' > "$m/v01_two_audio.srt"
 # External "Open with" checks: MKV, ZIP and PDF as well.
 ff -i "$m/v01_two_audio.mp4" -map 0 -c copy "$m/v02_matroska.mkv"
 (cd "$m" && zip -q e01_bundle.zip a03_tone.mp3 v01_two_audio.srt)

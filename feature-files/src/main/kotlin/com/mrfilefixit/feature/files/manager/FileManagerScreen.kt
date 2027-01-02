@@ -73,13 +73,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -707,27 +711,33 @@ private fun ManagerDialogs(
     }
 }
 
+/** Asks for a name. Opens ready to type with the name selected, but not its extension, so typing keeps that. */
 @Composable
 private fun NameDialog(title: Int, initial: String, onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
-    var text by rememberSaveable { mutableStateOf(initial) }
-    val valid = FileRules.sanitizeName(text) != null
+    var field by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        val dot = initial.lastIndexOf('.')
+        mutableStateOf(TextFieldValue(initial, TextRange(0, if (dot > 0) dot else initial.length)))
+    }
+    val valid = FileRules.sanitizeName(field.text) != null
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(title)) },
         text = {
             OutlinedTextField(
-                value = text,
-                onValueChange = { text = it },
+                value = field,
+                onValueChange = { field = it },
                 singleLine = true,
                 label = { Text(stringResource(R.string.files_name)) },
-                modifier = Modifier.testTag("files_name_field"),
+                modifier = Modifier.focusRequester(focus).testTag("files_name_field"),
             )
         },
         confirmButton = {
             TextButton(
                 onClick = {
                     onDismiss()
-                    onConfirm(text)
+                    onConfirm(field.text)
                 },
                 enabled = valid,
                 modifier = Modifier.testTag("files_name_ok"),
