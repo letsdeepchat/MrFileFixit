@@ -47,7 +47,8 @@ import kotlinx.coroutines.withContext
 
 /**
  * The More tab: the tools that left the navigation bar (Resume & Biodata, Exam forms), ZIP tools, the video and music
- * player and the file viewer, your files (Recent Changes and where saved files go), and support and help. Every row keeps a 56 dp target and its icon plays the press animation.
+ * player and the file viewer, your files (Recent Changes and where saved files go), and support and help. Every row
+ * keeps a 56 dp target and its icon plays the press animation.
  * Tapping "Saved files folder" opens Download/Mr File Fixit in a file manager ([SavedFolderOpener]); if the phone has
  * no app that takes it, a snackbar shows the path with a Copy action.
  */
