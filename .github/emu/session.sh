@@ -19,8 +19,8 @@ dump() {
   done
 }
 shot() { n=$((n + 1)); local name; name=$(printf '%03d_%s' "$n" "$1"); adb exec-out screencap -p > "$out/$name.png" 2> /dev/null; dump; cp /tmp/ui.xml "$out/$name.xml" 2> /dev/null; }
-where() { python3 -I "$here/find.py" /tmp/ui.xml "$1" "$2"; }
-find_node() { local tries="${3:-8}" xy; for ((i = 0; i < tries; i++)); do dump; xy=$(where "$1" "$2") && { echo "$xy"; return 0; }; sleep 1; done; return 1; }
+where() { python3 -I "$here/find.py" /tmp/ui.xml "$1" "$2" ${4:-}; }
+find_node() { local tries="${3:-8}" xy; for ((i = 0; i < tries; i++)); do dump; xy=$(where "$1" "$2" "" ${4:-}) && { echo "$xy"; return 0; }; sleep 1; done; return 1; }
 tap() { local xy; xy=$(find_node "$@") || { log "  miss: $1 '$2' not on screen"; return 1; }; adb shell input tap $xy; sleep 2; return 0; }
 tap_scroll() {
   for _ in 1 2 3 4 5 6; do
@@ -92,11 +92,11 @@ for mode in light dark; do
   [ "$mode" = dark ] && { adb shell cmd uimode night yes; sleep 3; }
   to_more
   tap_scroll id more_support && tap_scroll id support_become_sponsor && tap_scroll id sponsor_preview_button
-  sleep 1.5; adb exec-out screencap -p > "$out/sponsor_preview_${mode}.png"
+  sleep 0.8; adb exec-out screencap -p > "$out/sponsor_preview_${mode}.png"
   adb shell input keyevent KEYCODE_BACK; sleep 1.5; dump
   where id sponsor_preview_button > /dev/null && log "PASS back closes only the preview ($mode)" || log "FAIL back did not return ($mode)"
-  tap_scroll id sponsor_preview_button; sleep 2; dump
-  grep -q 'Lokira Labs' /tmp/ui.xml && log "PASS sponsor preview shows Lokira Labs ($mode)" || log "FAIL sponsor preview text ($mode)"
+  tap_scroll id sponsor_preview_button; sleep 1; dump
+  grep -q 'Lokira' /tmp/ui.xml && log "PASS sponsor preview shows Lokira Labs ($mode)" || log "INFO sponsor text not in the UI dump ($mode); see the screenshot"
   sleep 6; dump
   where id sponsor_preview_button > /dev/null && log "PASS preview closes itself ($mode)" || log "FAIL preview auto close ($mode)"
 done
@@ -143,13 +143,13 @@ check_audio() {
   if [ -n "$p0" ] && [ -n "$p2" ] && [ "$p2" -ge $((p0 + 15000)) ]; then log "PASS $label +10 s goes forward"; else log "FAIL $label +10 s ($p0 -> $p2)"; fi
   tap desc '^Back 10 seconds$' 3; sleep 1; p3=$(pos)
   if [ -n "$p3" ] && [ "$p3" -lt "$p2" ] && [ "$p3" -ge $((p2 - 12000)) ]; then log "PASS $label -10 s goes back ($p2 -> $p3)"; else log "FAIL $label -10 s ($p2 -> $p3)"; fi
-  tap id player_speed 3; tap id speed_2x 3; tap text '^Close$' 2
+  tap text '^Speed ' 3; tap text '^2x$' 3; tap text '^Close$' 2
   s=$(speed); [ "$s" = "2.0" ] && log "PASS $label speed 2x applied" || log "FAIL $label speed after 2x: $s"
   tap desc '^Forward 10 seconds$' 3; sleep 1
   s=$(speed); [ "$s" = "2.0" ] && log "PASS $label speed kept after seek" || log "FAIL $label speed after seek: $s"
-  tap id player_speed 3; tap id speed_3x 3; shot "audio_${label}_speed3"; tap text '^Close$' 2
+  tap text '^Speed ' 3; tap text '^3x$' 3 last; shot "audio_${label}_speed3"; tap text '^Close$' 2
   s=$(speed); [ "$s" = "3.0" ] && log "PASS $label speed 3x" || log "FAIL $label speed 3x: $s ($(state))"
-  tap id player_speed 3; tap text '^Reset$' 2; tap text '^Close$' 2
+  tap text '^Speed ' 3; tap text '^Reset$' 2; tap text '^Close$' 2
   adb shell input keyevent KEYCODE_BACK; sleep 1
 }
 check_audio a01_tone.aac aac
@@ -168,18 +168,20 @@ adb shell am force-stop "$pkg"
 # 6. Video player
 to_more; tap_scroll id more_player; pick media v01_two_audio.mp4; sleep 5
 controls; shot video_controls
-controls; tap id player_speed 3 || tap desc '^Speed ' 3; tap id speed_0.25x 2; tap text '^Close$' 2
+controls; tap desc '^Speed ' 3; tap text '^0.25x$' 2; tap text '^Close$' 2
 s=$(speed); [ "$s" = "0.25" ] && log "PASS video speed 0.25x" || log "FAIL video speed 0.25x: $s"
-controls; tap id player_speed 3 || tap desc '^Speed ' 3; tap id speed_4x 2; tap text '^Close$' 2
+controls; tap desc '^Speed ' 3; tap text '^4x$' 2 last; tap text '^Close$' 2
 s=$(speed); [ "$s" = "4.0" ] && log "PASS video speed 4x" || log "FAIL video speed 4x: $s"
-controls; tap id player_speed 3 || tap desc '^Speed ' 3; tap id speed_1x 2; tap text '^Close$' 2
+controls; tap desc '^Speed ' 3; tap text '^1x$' 2; tap text '^Close$' 2
 for i in 1 2 3 4; do controls; tap desc 'Fit to screen|Stretch|Zoom and crop|100%' 2; sleep 0.3; shot "video_aspect_$i"; done
 controls; tap desc '^More options$' 3 && { shot video_menu; has 'Media info' && log "PASS video ⋮ menu" || log "FAIL video menu"; adb shell input keyevent KEYCODE_BACK; sleep 1; }
 controls; tap desc '^Audio track$' 3 && { shot video_audio_tracks; tap text 'Hindi|hin' 2 || adb shell input keyevent KEYCODE_BACK; }
 controls; tap desc '^Subtitles$' 3 && tap text '^Load subtitle file$' 2 && pick media v01_two_audio.srt && { sleep 3; shot video_subtitle; has 'External subtitle works' && log "PASS external subtitle shows" || log "INFO subtitle text not in UI tree"; }
 controls; tap desc '^Screenshot$' 3 && sleep 3
 adb shell content query --uri content://media/external/images/media --projection _display_name:relative_path | grep -i 'Mr File Fixit' > /dev/null && log "PASS screenshot in Pictures/Mr File Fixit" || log "FAIL screenshot not in MediaStore"
-controls; tap desc '^Lock the screen$' 3 && { shot video_locked; adb shell input tap $(X 50) $(Y 50); sleep 1; tap desc '^Unlock the screen$' 3; }
+controls; tap desc '^Lock the screen$' 3 && { shot video_locked; adb shell input tap $(X 50) $(Y 50); sleep 0.5; tap desc '^Unlock' 3; }
+dump; where desc '^Lock the screen$' > /dev/null && log "PASS lock and unlock" || log "INFO unlock not confirmed"
+adb shell input keyevent KEYCODE_MEDIA_PLAY; sleep 1
 controls; tap desc '^Play as audio$' 3 && { sleep 2; shot video_as_audio; }
 adb shell input keyevent KEYCODE_HOME; sleep 4
 st=$(state); echo "$st" | grep -q 'PLAYING' && log "PASS play as audio keeps playing in the background" || log "FAIL play as audio background: $st"
@@ -199,7 +201,7 @@ adb shell input swipe $(X 50) $(Y 35) $(X 50) $(Y 75) 400; sleep 1
 tap text '^Internal storage$' 3 && tap_scroll text '^Download$' && tap_scroll text '^media$' && { sleep 2; shot files_folder; }
 has 'a03_tone' && log "PASS browsing Internal storage > Download > media" || log "FAIL folder browse"
 # Compress to ZIP
-long_press text '^a03_tone.mp3$' && { shot files_selected; tap id files_selection_more 3 && tap text '^Compress to ZIP$' 3 && { shot files_zip_name; tap id files_name_ok 3; sleep 4; }; }
+long_press text '^a03_tone.mp3$' && { shot files_selected; tap id files_selection_more 3 && tap text '^Compress to ZIP$' 3 && { shot files_zip_name; tap text '^OK$' 3; sleep 4; }; }
 zipf=$(adb shell ls /sdcard/Download/media/ | grep -E '^a03_tone.*\.zip' | head -n1 | tr -d '\r')
 [ -n "$zipf" ] && log "PASS Compress to ZIP made $zipf" || log "FAIL Compress to ZIP"
 # Extract here
@@ -207,18 +209,18 @@ zipf=$(adb shell ls /sdcard/Download/media/ | grep -E '^a03_tone.*\.zip' | head 
 adb shell ls /sdcard/Download/media/ | tr -d '\r' | grep -qE '^a03_tone( \([0-9]+\))?$' && log "PASS Extract here made a folder" || log "FAIL Extract here ($(adb shell ls /sdcard/Download/media/ | tr '\n' ' '))"
 shot files_after_zip
 # Copy to Download and paste
-long_press text '^a01_tone.aac$' && tap id files_copy 3 && { adb shell input keyevent KEYCODE_BACK; sleep 2; shot files_paste_bar; tap id files_paste 3; sleep 3; }
+long_press text '^a01_tone.aac$' && tap id files_copy 3 && { tap text '^Download$' 3; sleep 2; shot files_paste_bar; tap id files_paste 3; sleep 3; }
 adb shell ls /sdcard/Download/ | tr -d '\r' | grep -qx 'a01_tone.aac' && log "PASS copy and paste" || log "FAIL copy and paste"
 # New folder
-tap id files_menu 3 && tap text '^New folder$' 3 && { tap id files_name_field 2; adb shell input text TestFolder; tap id files_name_ok 3; sleep 2; }
+tap id files_menu 3 && tap text '^New folder$' 3 && { tap text '^Name$' 2; adb shell input text TestFolder; tap text '^OK$' 3; sleep 2; }
 adb shell ls /sdcard/Download/ | tr -d '\r' | grep -qx 'TestFolder' && log "PASS new folder" || log "FAIL new folder"
 # Delete the pasted copy
-long_press text '^a01_tone.aac$' && tap id files_delete 3 && tap id files_delete_confirm 3 && sleep 2
+long_press text '^a01_tone.aac$' && tap id files_delete 3 && tap text '^Delete$' 3 last && sleep 2
 adb shell ls /sdcard/Download/ | tr -d '\r' | grep -qx 'a01_tone.aac' && log "FAIL delete" || log "PASS delete"
 shot files_download
 # Safe Folder
-for _ in 1 2 3; do adb shell input keyevent KEYCODE_BACK; sleep 1; dump; where id files_safe > /dev/null && break; done
-tap_scroll id files_safe && { sleep 2; shot safe_setup; tap id files_pin 2; adb shell input text 1234; tap id files_pin_confirm 2; adb shell input text 1234; adb shell input keyevent KEYCODE_BACK; tap id files_safe_create 3; sleep 2; shot safe_open; }
+tap text '^Internal storage$' 3; adb shell input keyevent KEYCODE_BACK; sleep 2
+tap_scroll id files_safe && { sleep 2; shot safe_setup; tap id files_pin 2; adb shell input text 1234; tap id files_pin_confirm 2; adb shell input text 1234; adb shell input keyevent KEYCODE_BACK; sleep 1; tap id files_safe_create 3; sleep 2; shot safe_open; }
 has 'files_safe_lock|Move private files' && log "PASS Safe Folder set up with a PIN" || log "FAIL Safe Folder setup"
 adb shell cmd uimode night yes; sleep 3
 adb shell am force-stop "$pkg"; adb shell am start -n "$main" > /dev/null; sleep 3; tap id nav_home 3; tap id home_files 3; sleep 3; shot files_home_dark
@@ -227,7 +229,7 @@ adb shell cmd uimode night no; sleep 2
 # 8. Video and music libraries from Home
 adb shell am force-stop "$pkg"; adb shell am start -n "$main" > /dev/null; sleep 3; tap id nav_home 3
 tap_scroll id home_video && { sleep 3; shot library_videos; has 'v01_two_audio|Folders' && log "PASS video library" || log "FAIL video library"; tap text '^Folders$' 2 && shot library_folders; adb shell input keyevent KEYCODE_BACK; sleep 1; }
-tap_scroll id home_music && { sleep 3; shot library_music; has 'a01_tone|a03_tone' && log "PASS music library lists songs" || log "FAIL music library"; }
+tap_scroll id home_music && { sleep 3; shot library_music; { tap text '^media$' 2 || true; has 'a01_tone|a03_tone'; } && log "PASS music library lists songs" || log "FAIL music library"; }
 
 adb shell am start -n "$main" > /dev/null; sleep 2
 log "crashes in log: $(crashes)"

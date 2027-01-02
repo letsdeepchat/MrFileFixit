@@ -4,6 +4,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 path, kind, value = sys.argv[1:4]
+last = len(sys.argv) > 4 and sys.argv[4] == "last"
+found = None
 try:
     root = ET.parse(path).getroot()
 except (ET.ParseError, OSError):
@@ -16,6 +18,9 @@ for node in root.iter("node"):
     if hit:
         x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds", "")))
         if x2 > x1 and y2 > y1:
-            print((x1 + x2) // 2, (y1 + y2) // 2)
-            sys.exit(0)
-sys.exit(1)
+            found = ((x1 + x2) // 2, (y1 + y2) // 2)
+            if not last:
+                break
+if found is None:
+    sys.exit(1)
+print(*found)
