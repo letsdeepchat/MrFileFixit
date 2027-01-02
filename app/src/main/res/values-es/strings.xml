@@ -192,6 +192,13 @@
     <string name="sponsor_copy_email">Copiar correo</string>
     <string name="sponsor_email_copied">Dirección de correo copiada</string>
     <string name="sponsor_no_email_app">No se encontró una app de correo. Se copió la dirección.</string>
+    <string name="sponsor_preview_title">Mira cómo se verá tu marca</string>
+    <string name="sponsor_preview_body">Previsualiza una pantalla de inicio de ejemplo con el crédito de un patrocinador, tal como la verían las personas al abrir la app. %1$s es un nombre de ejemplo usado solo en esta demostración.</string>
+    <string name="sponsor_preview_button">Previsualizar experiencia de patrocinio</string>
+    <string name="sponsor_preview_badge">Vista previa de demostración</string>
+    <string name="sponsor_preview_close">Cerrar vista previa</string>
+    <string name="sponsor_preview_returning">Vuelve automáticamente a Hazte patrocinador</string>
+    <string name="sponsor_preview_tagline">Herramientas de archivos gratuitas que funcionan sin conexión</string>
     <!-- Help: sponsorship and privacy -->
     <string name="help_sponsor_section">Patrocinio y privacidad</string>
     <string name="faq_sponsor_q">¿Cómo puedo ser patrocinador?</string>

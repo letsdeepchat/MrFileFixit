@@ -192,6 +192,13 @@
     <string name="sponsor_copy_email">ഇമെയിൽ പകർത്തുക</string>
     <string name="sponsor_email_copied">ഇമെയിൽ വിലാസം പകർത്തി</string>
     <string name="sponsor_no_email_app">ഇമെയിൽ ആപ്പ് കണ്ടെത്തിയില്ല, അതിനാൽ വിലാസം പകർത്തി.</string>
+    <string name="sponsor_preview_title">നിങ്ങളുടെ ബ്രാൻഡ് എങ്ങനെ കാണപ്പെടുമെന്ന് നോക്കൂ</string>
+    <string name="sponsor_preview_body">ആപ്പ് തുറക്കുമ്പോൾ ആളുകൾ കാണുന്ന സ്പോൺസർ ക്രെഡിറ്റുള്ള ഒരു സാമ്പിൾ ലോഞ്ച് സ്ക്രീൻ കാണുക. %1$s ഈ ഡെമോയിൽ മാത്രം ഉപയോഗിക്കുന്ന ഒരു സാമ്പിൾ പേരാണ്.</string>
+    <string name="sponsor_preview_button">സ്പോൺസർ അനുഭവം പ്രിവ്യൂ ചെയ്യുക</string>
+    <string name="sponsor_preview_badge">ഡെമോ പ്രിവ്യൂ</string>
+    <string name="sponsor_preview_close">പ്രിവ്യൂ അടയ്ക്കുക</string>
+    <string name="sponsor_preview_returning">സ്വയമേവ സ്പോൺസർ ആകുക പേജിലേക്ക് മടങ്ങും</string>
+    <string name="sponsor_preview_tagline">ഓഫ്‌ലൈനായി പ്രവർത്തിക്കുന്ന സൗജന്യ ഫയൽ ടൂളുകൾ</string>
     <!-- Help: sponsorship and privacy -->
     <string name="help_sponsor_section">സ്പോൺസർഷിപ്പും സ്വകാര്യതയും</string>
     <string name="faq_sponsor_q">എനിക്ക് എങ്ങനെ സ്പോൺസർ ആകാം?</string>

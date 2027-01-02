@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Launch window (AndroidX SplashScreen, API 26+). Shows the current app logo (splash_logo: the launcher icon's
+        wand on the brand gradient) on the page colour, which follows light and dark through window_background. After
+        installSplashScreen() in MainActivity the activity switches to Theme.MrFileFixit.
+        The real launch screen is sponsor-free on purpose: see SponsorSlot for how a sponsor credit would be added.
+    -->
+    <style name="Theme.MrFileFixit.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/window_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.MrFileFixit</item>
+    </style>
+</resources>

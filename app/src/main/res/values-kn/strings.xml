@@ -192,6 +192,13 @@
     <string name="sponsor_copy_email">ಇಮೇಲ್ ನಕಲಿಸಿ</string>
     <string name="sponsor_email_copied">ಇಮೇಲ್ ವಿಳಾಸ ನಕಲಿಸಲಾಗಿದೆ</string>
     <string name="sponsor_no_email_app">ಇಮೇಲ್ ಆ್ಯಪ್ ಸಿಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ವಿಳಾಸವನ್ನು ನಕಲಿಸಲಾಗಿದೆ.</string>
+    <string name="sponsor_preview_title">ನಿಮ್ಮ ಬ್ರ್ಯಾಂಡ್ ಹೇಗೆ ಕಾಣುತ್ತದೆ ಎಂದು ನೋಡಿ</string>
+    <string name="sponsor_preview_body">ಆ್ಯಪ್ ತೆರೆಯುವಾಗ ಜನರು ನೋಡುವ ಪ್ರಾಯೋಜಕ ಕ್ರೆಡಿಟ್ ಇರುವ ಮಾದರಿ ಲಾಂಚ್ ಪರದೆಯನ್ನು ನೋಡಿ. %1$s ಈ ಡೆಮೊದಲ್ಲಿ ಮಾತ್ರ ಬಳಸಿದ ಮಾದರಿ ಹೆಸರು.</string>
+    <string name="sponsor_preview_button">ಪ್ರಾಯೋಜಕ ಅನುಭವವನ್ನು ಪೂರ್ವವೀಕ್ಷಿಸಿ</string>
+    <string name="sponsor_preview_badge">ಡೆಮೊ ಪೂರ್ವವೀಕ್ಷಣೆ</string>
+    <string name="sponsor_preview_close">ಪೂರ್ವವೀಕ್ಷಣೆ ಮುಚ್ಚಿ</string>
+    <string name="sponsor_preview_returning">ತಾನಾಗಿಯೇ ಪ್ರಾಯೋಜಕರಾಗಿ ಪುಟಕ್ಕೆ ಹಿಂತಿರುಗುತ್ತದೆ</string>
+    <string name="sponsor_preview_tagline">ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುವ ಉಚಿತ ಫೈಲ್ ಉಪಕರಣಗಳು</string>
     <!-- Help: sponsorship and privacy -->
     <string name="help_sponsor_section">ಪ್ರಾಯೋಜಕತ್ವ ಮತ್ತು ಗೌಪ್ಯತೆ</string>
     <string name="faq_sponsor_q">ನಾನು ಪ್ರಾಯೋಜಕರಾಗುವುದು ಹೇಗೆ?</string>

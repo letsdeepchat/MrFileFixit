@@ -10,10 +10,12 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mrfilefixit.app.locale.AppLocale
 import com.mrfilefixit.app.navigation.MffApp
 import com.mrfilefixit.app.recent.LocalRecentServices
+import com.mrfilefixit.app.support.LaunchSponsorCredit
 import com.mrfilefixit.app.theme.ThemeBoot
 import com.mrfilefixit.app.viewer.OpenRequest
 import com.mrfilefixit.core.ui.theme.MffTheme
@@ -34,6 +36,8 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // The launch screen shows the app logo (Theme.MrFileFixit.Starting), then hands over to Theme.MrFileFixit.
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) openRequest.value = OpenRequest.from(intent)
         // The theme shown last time (Light on a fresh install) until the saved settings are read, so the first frame
@@ -59,6 +63,8 @@ class MainActivity : ComponentActivity() {
                         openRequest = request,
                         onOpenRequestHandled = { openRequest.value = null },
                     )
+                    // Sponsor launch credit slot: draws nothing while Sponsorship.launchSponsor is null.
+                    LaunchSponsorCredit()
                 }
             }
         }

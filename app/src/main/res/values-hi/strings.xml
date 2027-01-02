@@ -193,6 +193,13 @@
     <string name="sponsor_copy_email">ईमेल कॉपी करें</string>
     <string name="sponsor_email_copied">ईमेल पता कॉपी हो गया</string>
     <string name="sponsor_no_email_app">कोई ईमेल ऐप नहीं मिला। इसलिए पता कॉपी कर दिया गया है।</string>
+    <string name="sponsor_preview_title">देखें आपका ब्रांड कैसा दिखेगा</string>
+    <string name="sponsor_preview_body">ऐप खोलते समय लोगों को दिखने वाली प्रायोजक क्रेडिट वाली एक नमूना लॉन्च स्क्रीन देखें। %1$s केवल इस डेमो में इस्तेमाल किया गया एक नमूना नाम है।</string>
+    <string name="sponsor_preview_button">प्रायोजक अनुभव देखें</string>
+    <string name="sponsor_preview_badge">डेमो प्रीव्यू</string>
+    <string name="sponsor_preview_close">प्रीव्यू बंद करें</string>
+    <string name="sponsor_preview_returning">अपने आप प्रायोजक बनें पर लौट आएगा</string>
+    <string name="sponsor_preview_tagline">ऑफ़लाइन काम करने वाले मुफ़्त फ़ाइल टूल</string>
     <!-- Help: sponsorship and privacy -->
     <string name="help_sponsor_section">स्पॉन्सरशिप और प्राइवेसी</string>
     <string name="faq_sponsor_q">मैं स्पॉन्सर कैसे बन सकता/सकती हूँ?</string>

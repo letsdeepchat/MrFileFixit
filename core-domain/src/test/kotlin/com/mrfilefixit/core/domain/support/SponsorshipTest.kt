@@ -1,6 +1,8 @@
 package com.mrfilefixit.core.domain.support
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNotEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -19,6 +21,18 @@ class SponsorshipTest {
     @Test
     fun `no sponsor is made up`() {
         assertTrue(Sponsorship.currentSponsors.isEmpty())
+    }
+
+    @Test
+    fun `the real launch screen has no sponsor yet`() {
+        assertNull(Sponsorship.launchSponsor)
+    }
+
+    @Test
+    fun `the demo sponsor is Lokira Labs and never a real sponsor`() {
+        assertEquals("Lokira Labs", Sponsorship.DEMO_SPONSOR_NAME)
+        assertTrue(Sponsorship.currentSponsors.none { it.name == Sponsorship.DEMO_SPONSOR_NAME })
+        assertNotEquals(Sponsorship.DEMO_SPONSOR_NAME, Sponsorship.launchSponsor?.name)
     }
 
     @Test

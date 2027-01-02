@@ -192,6 +192,13 @@
     <string name="sponsor_copy_email">மின்னஞ்சலை நகலெடு</string>
     <string name="sponsor_email_copied">மின்னஞ்சல் முகவரி நகலெடுக்கப்பட்டது</string>
     <string name="sponsor_no_email_app">மின்னஞ்சல் ஆப் கிடைக்கவில்லை, எனவே முகவரி நகலெடுக்கப்பட்டது.</string>
+    <string name="sponsor_preview_title">உங்கள் பிராண்ட் எப்படித் தெரியும் என்று பாருங்கள்</string>
+    <string name="sponsor_preview_body">ஆப்பைத் திறக்கும்போது மக்கள் காணும் ஸ்பான்சர் குறிப்புடன் கூடிய மாதிரி தொடக்கத் திரையைப் பாருங்கள். %1$s இந்த டெமோவில் மட்டும் பயன்படுத்தப்படும் மாதிரிப் பெயர்.</string>
+    <string name="sponsor_preview_button">ஸ்பான்சர் அனுபவத்தை முன்னோட்டமிடு</string>
+    <string name="sponsor_preview_badge">டெமோ முன்னோட்டம்</string>
+    <string name="sponsor_preview_close">முன்னோட்டத்தை மூடு</string>
+    <string name="sponsor_preview_returning">தானாகவே ஸ்பான்சர் ஆகுங்கள் பக்கத்துக்குத் திரும்பும்</string>
+    <string name="sponsor_preview_tagline">ஆஃப்லைனில் இயங்கும் இலவச கோப்புக் கருவிகள்</string>
     <!-- Help: sponsorship and privacy -->
     <string name="help_sponsor_section">ஸ்பான்சர்ஷிப் மற்றும் தனியுரிமை</string>
     <string name="faq_sponsor_q">நான் எப்படி ஸ்பான்சர் ஆகலாம்?</string>

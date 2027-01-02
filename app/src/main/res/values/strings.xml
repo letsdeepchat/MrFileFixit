@@ -216,6 +216,14 @@
     <string name="sponsor_copy_email">Copy email</string>
     <string name="sponsor_email_copied">Email address copied</string>
     <string name="sponsor_no_email_app">No email app found. The address was copied instead.</string>
+    <!-- Become a Sponsor: "Preview sponsor experience" demo -->
+    <string name="sponsor_preview_title">See how your brand appears</string>
+    <string name="sponsor_preview_body">Preview a sample launch screen with a sponsor credit, the way people would see it when they open the app. %1$s is a sample name used only in this demo.</string>
+    <string name="sponsor_preview_button">Preview sponsor experience</string>
+    <string name="sponsor_preview_badge">Demo preview</string>
+    <string name="sponsor_preview_close">Close preview</string>
+    <string name="sponsor_preview_returning">Returns to Become a sponsor automatically</string>
+    <string name="sponsor_preview_tagline">Free file tools that work offline</string>
     <!-- Help: sponsorship and privacy -->
     <string name="help_sponsor_section">Sponsorship and privacy</string>
     <string name="faq_sponsor_q">How can I become a sponsor?</string>

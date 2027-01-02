@@ -192,6 +192,13 @@
     <string name="sponsor_copy_email">ఇమెయిల్ కాపీ చేయి</string>
     <string name="sponsor_email_copied">ఇమెయిల్ చిరునామా కాపీ చేయబడింది</string>
     <string name="sponsor_no_email_app">ఇమెయిల్ యాప్ కనబడలేదు, కాబట్టి చిరునామా కాపీ చేయబడింది.</string>
+    <string name="sponsor_preview_title">మీ బ్రాండ్ ఎలా కనిపిస్తుందో చూడండి</string>
+    <string name="sponsor_preview_body">యాప్ తెరిచినప్పుడు వ్యక్తులు చూసే స్పాన్సర్ క్రెడిట్‌తో కూడిన నమూనా లాంచ్ స్క్రీన్‌ను చూడండి. %1$s ఈ డెమోలో మాత్రమే ఉపయోగించిన నమూనా పేరు.</string>
+    <string name="sponsor_preview_button">స్పాన్సర్ అనుభవాన్ని ప్రివ్యూ చేయండి</string>
+    <string name="sponsor_preview_badge">డెమో ప్రివ్యూ</string>
+    <string name="sponsor_preview_close">ప్రివ్యూ మూసివేయండి</string>
+    <string name="sponsor_preview_returning">ఆటోమేటిక్‌గా స్పాన్సర్ అవ్వండి పేజీకి తిరిగి వెళ్తుంది</string>
+    <string name="sponsor_preview_tagline">ఆఫ్‌లైన్‌లో పనిచేసే ఉచిత ఫైల్ టూల్స్</string>
     <!-- Help: sponsorship and privacy -->
     <string name="help_sponsor_section">స్పాన్సర్‌షిప్ మరియు గోప్యత</string>
     <string name="faq_sponsor_q">నేను స్పాన్సర్ ఎలా అవ్వగలను?</string>
