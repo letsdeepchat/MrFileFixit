@@ -148,6 +148,10 @@
     <!-- More tab -->
     <string name="more_title">المزيد</string>
     <string name="more_tools">الأدوات</string>
+    <string name="more_player_title">مشغّل الفيديو والموسيقى</string>
+    <string name="more_player_body">شغّل الفيديو والأغاني دون إنترنت، مع الإيماءات والسرعة والتشغيل في الخلفية</string>
+    <string name="more_viewer_title">عارض الملفات</string>
+    <string name="more_viewer_body">افتح ملف PDF أو Word أو PowerPoint أو Excel أو نص أو صورة أو ZIP</string>
     <string name="more_files">ملفاتك</string>
     <string name="more_support_help">الدعم والمساعدة</string>
     <string name="more_recent_body">كل ما حفظته أو شاركته مؤخرًا</string>

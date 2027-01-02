@@ -148,6 +148,10 @@
     <!-- More tab -->
     <string name="more_title">Más</string>
     <string name="more_tools">Herramientas</string>
+    <string name="more_player_title">Reproductor de vídeo y música</string>
+    <string name="more_player_body">Reproduce vídeos y canciones sin conexión, con gestos, velocidad y música en segundo plano</string>
+    <string name="more_viewer_title">Visor de archivos</string>
+    <string name="more_viewer_body">Abre un archivo PDF, Word, PowerPoint, Excel, de texto, imagen o ZIP</string>
     <string name="more_files">Tus archivos</string>
     <string name="more_support_help">Apoyo y ayuda</string>
     <string name="more_recent_body">Todo lo que guardaste o compartiste últimamente</string>

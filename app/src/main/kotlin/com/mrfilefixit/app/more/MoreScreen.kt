@@ -12,8 +12,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
+import androidx.compose.material.icons.filled.FileOpen
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material3.SnackbarDuration
@@ -44,8 +46,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * The More tab: the tools that left the navigation bar (Resume & Biodata, Exam forms), your files (Recent Changes and
- * where saved files go), and support and help. Every row keeps a 56 dp target and its icon plays the press animation.
+ * The More tab: the tools that left the navigation bar (Resume & Biodata, Exam forms), ZIP tools, the video and music
+ * player and the file viewer, your files (Recent Changes and where saved files go), and support and help. Every row
+ * keeps a 56 dp target and its icon plays the press animation.
  * Tapping "Saved files folder" opens Download/Mr File Fixit in a file manager ([SavedFolderOpener]); if the phone has
  * no app that takes it, a snackbar shows the path with a Copy action.
  */
@@ -97,6 +100,20 @@ internal fun MoreScreen(
                     body = stringResource(FilesR.string.zip_body),
                     onClick = { onOpenTool(MoreTool.ZIP) },
                     modifier = Modifier.testTag("more_zip"),
+                )
+                NavigationRow(
+                    icon = Icons.Filled.PlayCircle,
+                    title = stringResource(R.string.more_player_title),
+                    body = stringResource(R.string.more_player_body),
+                    onClick = rememberOpenFileAction(OpenFileTypes.MEDIA),
+                    modifier = Modifier.testTag("more_player"),
+                )
+                NavigationRow(
+                    icon = Icons.Filled.FileOpen,
+                    title = stringResource(R.string.more_viewer_title),
+                    body = stringResource(R.string.more_viewer_body),
+                    onClick = rememberOpenFileAction(OpenFileTypes.DOCUMENTS),
+                    modifier = Modifier.testTag("more_viewer"),
                 )
 
                 SectionHeader(stringResource(R.string.more_files), Modifier.padding(top = Dimens.SpaceM))

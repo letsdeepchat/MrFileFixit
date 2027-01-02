@@ -148,6 +148,10 @@
     <!-- More tab -->
     <string name="more_title">കൂടുതൽ</string>
     <string name="more_tools">ടൂളുകൾ</string>
+    <string name="more_player_title">വീഡിയോ, സംഗീത പ്ലെയർ</string>
+    <string name="more_player_body">ആംഗ്യങ്ങൾ, വേഗത, പശ്ചാത്തല സംഗീതം എന്നിവയോടെ വീഡിയോകളും പാട്ടുകളും ഓഫ്‌ലൈനായി പ്ലേ ചെയ്യുക</string>
+    <string name="more_viewer_title">ഫയൽ വ്യൂവർ</string>
+    <string name="more_viewer_body">PDF, Word, PowerPoint, Excel, ടെക്സ്റ്റ്, ചിത്രം അല്ലെങ്കിൽ ZIP ഫയൽ തുറക്കുക</string>
     <string name="more_files">നിങ്ങളുടെ ഫയലുകൾ</string>
     <string name="more_support_help">പിന്തുണയും സഹായവും</string>
     <string name="more_recent_body">നിങ്ങൾ അടുത്തിടെ സേവ് ചെയ്തതോ ഷെയർ ചെയ്തതോ ആയ എല്ലാം</string>

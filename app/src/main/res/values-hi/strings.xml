@@ -149,6 +149,10 @@
     <!-- More tab -->
     <string name="more_title">और</string>
     <string name="more_tools">टूल</string>
+    <string name="more_player_title">वीडियो और म्यूज़िक प्लेयर</string>
+    <string name="more_player_body">वीडियो और गाने ऑफ़लाइन चलाएँ, जेस्चर, स्पीड और बैकग्राउंड म्यूज़िक के साथ</string>
+    <string name="more_viewer_title">फ़ाइल व्यूअर</string>
+    <string name="more_viewer_body">PDF, Word, PowerPoint, Excel, टेक्स्ट, इमेज या ZIP फ़ाइल खोलें</string>
     <string name="more_files">आपकी फ़ाइलें</string>
     <string name="more_support_help">सहयोग और मदद</string>
     <string name="more_recent_body">हाल में सेव या शेयर की गई सभी फ़ाइलें</string>

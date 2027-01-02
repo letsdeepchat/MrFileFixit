@@ -148,6 +148,10 @@
     <!-- More tab -->
     <string name="more_title">更多</string>
     <string name="more_tools">工具</string>
+    <string name="more_player_title">视频和音乐播放器</string>
+    <string name="more_player_body">离线播放视频和歌曲，支持手势、倍速和后台播放</string>
+    <string name="more_viewer_title">文件查看器</string>
+    <string name="more_viewer_body">打开 PDF、Word、PowerPoint、Excel、文本、图片或 ZIP 文件</string>
     <string name="more_files">你的文件</string>
     <string name="more_support_help">支持与帮助</string>
     <string name="more_recent_body">你最近保存或分享的所有内容</string>
