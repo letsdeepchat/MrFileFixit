@@ -62,8 +62,8 @@ internal class TrimJob(
     val audioTrack: TrackSelectionOverride?,
 )
 
-/** A finished trim: the new file, its name, and its type for opening it. */
-internal class Trimmed(val uri: Uri, val name: String, val mime: String)
+/** A finished trim: the new file, its name, its type for opening it, and the phone's folder it went to. */
+internal class Trimmed(val uri: Uri, val name: String, val mime: String, val directory: String)
 
 /**
  * Saves the chosen part of a song or video as a new file, entirely on the phone. In order of preference:

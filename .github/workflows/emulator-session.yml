@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [diag]
+        part: [atrim, vtrim, diag]
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -35,7 +35,8 @@ jobs:
           pkill -f KotlinCompileDaemon || true
       - name: Make test files
         run: |
-          for _ in 1 2 3; do sudo timeout 150 apt-get update -qq && sudo timeout 200 apt-get install -y -qq ffmpeg imagemagick zip > /dev/null && break; done
+          O="-o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 -o Acquire::Retries=5"
+          for _ in 1 2 3 4; do command -v convert ffprobe zip > /dev/null 2>&1 && ffprobe -version > /dev/null 2>&1 && break; sudo timeout 240 apt-get $O update -qq; sudo timeout 420 apt-get $O install -y -qq --no-install-recommends ffmpeg imagemagick zip > /dev/null; sudo dpkg --configure -a; done
           ffmpeg -version | head -1
           bash .github/emu/make_files.sh files
       - name: Free disk space

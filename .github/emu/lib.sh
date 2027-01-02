@@ -99,7 +99,7 @@ seeks() {
 }
 controls_any() { key pause; sleep 1; dump; where desc '^Forward 10 seconds$' > /dev/null || { adb shell input tap $(X 50) $(Y 30); sleep 1; }; }
 # The newest trimmed copies, pulled for ffprobe on the runner.
-pull_trims() { mkdir -p "$out/trims"; for d in Music Movies; do adb pull "/sdcard/$d/Mr File Fixit" "$out/trims/$d" > /dev/null 2>&1; done; }
+pull_trims() { mkdir -p "$out/trims"; for d in Music Movies Download; do adb pull "/sdcard/$d/Mr File Fixit" "$out/trims/$d" > /dev/null 2>&1; done; }
 probe_trims() {
   find "$out/trims" -type f | sort | while read -r f; do
     d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"); c=$(ffprobe -v error -show_entries stream=codec_name -of csv=p=0 "$f" | tr '\n' '+')

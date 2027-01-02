@@ -120,7 +120,8 @@ internal fun TrimScreen(state: PlayerUiState, player: ExoPlayer, video: Boolean,
         onDispose {
             player.isScrubbingModeEnabled = false
             player.pauseAtEndOfMediaItems = false
-            player.pause()
+            // "Open" on the saved copy has already started that one: leave it playing.
+            if (player.currentMediaItem?.localConfiguration?.uri == uri) player.pause()
         }
     }
     val chosen = range
@@ -128,7 +129,8 @@ internal fun TrimScreen(state: PlayerUiState, player: ExoPlayer, video: Boolean,
         if (!looping || chosen == null) return@LaunchedEffect
         if (player.currentPosition !in chosen.startMs until chosen.endMs) player.seekTo(chosen.startMs)
         player.play()
-        while (true) {
+        // Asked again each time: a stop pauses the player just before this loop is cancelled.
+        while (looping) {
             // Paused by reaching the end of the file, or past the chosen end: round again.
             val stopped = !player.playWhenReady
             if (player.currentPosition >= chosen.endMs || stopped) {
@@ -254,7 +256,6 @@ internal fun TrimScreen(state: PlayerUiState, player: ExoPlayer, video: Boolean,
     }
     SavingDialog(
         saving = saving,
-        video = video,
         onCancel = {
             work?.cancel()
             saving = null
@@ -430,7 +431,7 @@ private fun TimeDialog(title: String, value: Long, onDismiss: () -> Unit, onSet:
 }
 
 @Composable
-private fun SavingDialog(saving: Saving?, video: Boolean, onCancel: () -> Unit, onDismiss: () -> Unit) {
+private fun SavingDialog(saving: Saving?, onCancel: () -> Unit, onDismiss: () -> Unit) {
     val context = LocalContext.current
     when (saving) {
         null -> Unit
@@ -461,9 +462,12 @@ private fun SavingDialog(saving: Saving?, video: Boolean, onCancel: () -> Unit, 
             onDismissRequest = onDismiss,
             title = { Text(stringResource(R.string.trim_saved)) },
             text = {
-                val folder = if (video) "Movies" else "Music"
                 Text(
-                    stringResource(R.string.trim_saved_to, saving.file.name, "$folder/${TrimStore.FOLDER}"),
+                    stringResource(
+                        R.string.trim_saved_to,
+                        saving.file.name,
+                        "${saving.file.directory}/${TrimStore.FOLDER}",
+                    ),
                     modifier = Modifier.testTag("trim_saved"),
                 )
             },

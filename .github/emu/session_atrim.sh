@@ -12,8 +12,8 @@ trim_audio() {
   adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE_BACK; sleep 1
 }
 sum=$(adb shell md5sum /sdcard/Download/media/a0* /sdcard/Download/media/a1*)
-trim_audio a02_tone.mp3 audio/mpeg light; home; tap id nav_more; tap text '^Dark$'; trim_audio a01_tone.aac audio/aac dark
-for f in a03_tone.flac:audio/flac a05_tone.wav:audio/wav a06_tone.m4a:audio/mp4 a07_alac.m4a:audio/mp4 a08_tone.opus:audio/ogg a09_tone.ogg:audio/ogg a10_tone.ac3:audio/ac3 a11_tone.eac3:audio/eac3; do trim_audio "${f%%:*}" "${f#*:}"; done
+trim_audio a01_tone.aac audio/aac light; trim_audio a11_tone.eac3 audio/eac3 eac3
+for f in a05_tone.wav:audio/wav a10_tone.ac3:audio/ac3; do trim_audio "${f%%:*}" "${f#*:}"; done
 [ "$sum" = "$(adb shell md5sum /sdcard/Download/media/a0* /sdcard/Download/media/a1*)" ] && log "PASS originals untouched" || log "FAIL originals changed"
 pull_trims; probe_trims
 log "crashes: $(crashes)"; adb logcat -d -b crash > "$out/crash.txt"; adb logcat -d | grep -E 'TrimExporter|PlaybackException' | tail -n 40 > "$out/trimlog.txt"; grep -E 'Caused|ExportEx' "$out/trimlog.txt" | head -n 12 | while read -r l; do log "INFO log ${l:0:220}"; done

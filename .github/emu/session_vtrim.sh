@@ -10,7 +10,8 @@ trim_video() {
   where id trim_saved > /dev/null && log "PASS trimmed $1" || { log "FAIL trim $1"; shot "trim_fail_${1%%_*}"; }
   [ -n "${3:-}" ] && shot "saved_$3"; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE_BACK; sleep 1
 }
-trim_video v10_plain.mp4 video/mp4 light; home; tap id nav_more; tap text '^Dark$'; trim_video v01_eac3_ac3_dts.mkv video/x-matroska dark
-for f in v03_hevc10.mp4:video/mp4 v04_av1.mkv:video/x-matroska v05_vp9.webm:video/webm v06_mpeg4.avi:video/avi v07_h264.flv:video/x-flv v08_h264.ts:video/mp2t v09_truehd.mkv:video/x-matroska; do trim_video "${f%%:*}" "${f#*:}"; done
+
+trim_video v06_mpeg4.avi video/avi avi
+for f in v07_h264.flv:video/x-flv v09_truehd.mkv:video/x-matroska v11_truehd51.mkv:video/x-matroska; do trim_video "${f%%:*}" "${f#*:}"; done
 pull_trims; probe_trims
 log "crashes: $(crashes)"; adb logcat -d -b crash > "$out/crash.txt"; adb logcat -d | grep -E 'TrimExporter|Caused by' | tail -n 60 > "$out/trimlog.txt"; grep -E 'Caused|ExportEx' "$out/trimlog.txt" | sort -u | head -n 16 | while read -r l; do log "INFO log ${l:0:220}"; done

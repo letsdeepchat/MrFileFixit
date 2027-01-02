@@ -33,7 +33,8 @@ internal object TrimPreview {
     fun frames(context: Context, uri: Uri, durationMs: Long, check: () -> Unit, onFrame: (Int, Bitmap) -> Unit) {
         val retriever = MediaMetadataRetriever()
         try {
-            retriever.setDataSource(context, uri)
+            // Android reports a container it cannot read (FLV and some AVI files) as a plain RuntimeException.
+            if (runCatching { retriever.setDataSource(context, uri) }.isFailure) return
             for (i in 0 until FRAMES) {
                 check()
                 val time = durationMs * US_PER_MS * (2 * i + 1) / (2 * FRAMES)
