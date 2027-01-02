@@ -222,4 +222,9 @@
     <string name="settings_default_viewer_body">ಆ್ಯಪ್ ಮಾಹಿತಿ ತೆರೆಯುತ್ತದೆ. \"ಡೀಫಾಲ್ಟ್ ಆಗಿ ತೆರೆಯಿರಿ\" ಆಯ್ಕೆಮಾಡಿ, ಅಥವಾ ಮುಂದಿನ ಬಾರಿ PDF, ದಾಖಲೆ, ವೀಡಿಯೊ ಅಥವಾ ಹಾಡಿಗೆ ಯಾವ ಆ್ಯಪ್ ಎಂದು Android ಕೇಳಿದಾಗ \"ಯಾವಾಗಲೂ\" ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
     <string name="settings_licences_title">ಮುಕ್ತ ಮೂಲ ಪರವಾನಗಿಗಳು</string>
     <string name="settings_licences_body">ಈ ಆ್ಯಪ್ ಬಳಸಿರುವ ಸಾಫ್ಟ್‌ವೇರ್ ಮತ್ತು ಅದರ ಮೂಲ ಎಲ್ಲಿ ಸಿಗುತ್ತದೆ.</string>
+    <string name="home_tools_title">ಪರಿಕರಗಳು</string>
+    <string name="home_video_title">ವೀಡಿಯೊ ಪ್ಲೇಯರ್</string>
+    <string name="home_video_body">ಫೋಲ್ಡರ್ ಪ್ರಕಾರ ಎಲ್ಲಾ ವೀಡಿಯೊಗಳು, ವೇಗ, ಉಪಶೀರ್ಷಿಕೆ ಮತ್ತು ಆಡಿಯೊ ಟ್ರ್ಯಾಕ್‌ಗಳೊಂದಿಗೆ</string>
+    <string name="home_music_title">ಸಂಗೀತ ಪ್ಲೇಯರ್</string>
+    <string name="home_music_body">ಫೋಲ್ಡರ್ ಪ್ರಕಾರ ಹಾಡುಗಳು, ಈಕ್ವಲೈಸರ್, ಸ್ಲೀಪ್ ಟೈಮರ್ ಮತ್ತು ಹಿನ್ನೆಲೆ ಪ್ಲೇಯೊಂದಿಗೆ</string>
 </resources>

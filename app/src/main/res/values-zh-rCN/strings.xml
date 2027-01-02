@@ -222,4 +222,9 @@
     <string name="settings_default_viewer_body">将打开应用信息。选择“默认打开”，或在下次 Android 询问用什么应用打开 PDF、文档、视频或歌曲时点按“始终”。</string>
     <string name="settings_licences_title">开源许可</string>
     <string name="settings_licences_body">本应用使用的软件及其源代码获取方式。</string>
+    <string name="home_tools_title">工具</string>
+    <string name="home_video_title">视频播放器</string>
+    <string name="home_video_body">按文件夹浏览所有视频，支持倍速、字幕和音轨</string>
+    <string name="home_music_title">音乐播放器</string>
+    <string name="home_music_body">按文件夹播放歌曲，支持均衡器、睡眠定时和后台播放</string>
 </resources>

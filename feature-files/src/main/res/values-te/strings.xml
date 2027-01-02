@@ -64,4 +64,138 @@
     <string name="viewer_preparing">పత్రం మీ ఫోన్‌లోనే చూడటానికి సిద్ధమవుతోంది</string>
     <string name="viewer_converted_note">పేజీలుగా చూపబడింది. సంక్లిష్ట లేఅవుట్‌లు Office కంటే సరళంగా కనిపించవచ్చు.</string>
     <string name="viewer_text_truncated">మొదటి 2 MB మాత్రమే చూపబడింది.</string>
+    <string name="files_title">ఫైల్ మేనేజర్</string>
+    <string name="files_internal">అంతర్గత నిల్వ</string>
+    <string name="files_access_title">మీ ఫైల్‌లకు యాక్సెస్ అనుమతించండి</string>
+    <string name="files_access_body">పూర్తి ఫైల్ మేనేజర్‌లా ఫోల్డర్‌లను చూడటానికి, కాపీ, తరలించడం, తొలగించడానికి Mr File Fixit కోసం అన్ని ఫైల్‌ల యాక్సెస్‌ను ఆన్ చేయమని Android అడుగుతుంది.</string>
+    <string name="files_access_privacy">మీ ఫైల్‌లు ఈ పరికరంలోనే ఉంటాయి. ఏదీ అప్‌లోడ్ కాదు.</string>
+    <string name="files_access_button">సెట్టింగ్‌లను తెరవండి</string>
+    <string name="files_search">వెతకండి</string>
+    <string name="files_search_hint">పేరుతో ఫైల్‌లను వెతకండి</string>
+    <string name="files_no_results">మీ శోధనకు సరిపోలే ఫైల్‌లు లేవు</string>
+    <string name="files_categories">వర్గాలు</string>
+    <string name="files_collections">సేకరణలు</string>
+    <string name="files_starred">నక్షత్రం గుర్తు పెట్టినవి</string>
+    <string name="files_starred_empty">ఇక్కడ త్వరగా కనుగొనడానికి ఫైల్‌లకు నక్షత్రం పెట్టండి</string>
+    <string name="files_safe">సురక్షిత ఫోల్డర్</string>
+    <string name="files_safe_empty">ప్రైవేట్ ఫైల్‌లను మీ PIN తో లాక్ చేయడానికి ఇక్కడికి తరలించండి</string>
+    <string name="files_safe_note">ఇక్కడి ఫైల్‌లు ఇతర యాప్‌లు మరియు గ్యాలరీ నుండి దాచబడతాయి.</string>
+    <string name="files_safe_about">సురక్షిత ఫోల్డర్ 4 నుండి 8 అంకెల PIN తో ఫైల్‌లను యాప్ లోపల లాక్ చేసి ఉంచుతుంది.</string>
+    <string name="files_safe_setup">PIN సృష్టించండి</string>
+    <string name="files_safe_unlock">మీ PIN నమోదు చేయండి</string>
+    <string name="files_safe_create">సురక్షిత ఫోల్డర్ సృష్టించండి</string>
+    <string name="files_safe_open">అన్‌లాక్ చేయండి</string>
+    <string name="files_safe_biometric">వేలిముద్ర లేదా ముఖంతో కూడా అన్‌లాక్ చేయండి</string>
+    <string name="files_safe_use_biometric">వేలిముద్ర లేదా ముఖం ఉపయోగించండి</string>
+    <string name="files_safe_use_pin">PIN ఉపయోగించండి</string>
+    <string name="files_pin">PIN</string>
+    <string name="files_pin_confirm">PIN నిర్ధారించండి</string>
+    <string name="files_pin_rule">4 నుండి 8 అంకెలు</string>
+    <string name="files_wrong_pin">తప్పు PIN</string>
+    <string name="files_recent">ఇటీవలివి</string>
+    <string name="files_recent_files">ఇటీవలి ఫైల్‌లు</string>
+    <string name="files_empty">ఈ ఫోల్డర్ ఖాళీగా ఉంది</string>
+    <string name="files_sort">క్రమబద్ధీకరించండి</string>
+    <string name="files_sort_name">పేరు</string>
+    <string name="files_sort_date">తేదీ</string>
+    <string name="files_sort_size">పరిమాణం</string>
+    <string name="files_sort_type">రకం</string>
+    <string name="files_sort_ascending">ఆరోహణ</string>
+    <string name="files_sort_descending">అవరోహణ</string>
+    <string name="files_more">మరిన్ని ఎంపికలు</string>
+    <string name="files_new_folder">కొత్త ఫోల్డర్</string>
+    <string name="files_select_all">అన్నీ ఎంచుకోండి</string>
+    <string name="files_show_hidden">దాచిన ఫైల్‌లను చూపించండి</string>
+    <string name="files_share">షేర్ చేయండి</string>
+    <string name="files_copy">కాపీ చేయండి</string>
+    <string name="files_move">తరలించండి</string>
+    <string name="files_delete">తొలగించండి</string>
+    <string name="files_delete_body">తొలగించిన ఫైల్‌లను తిరిగి పొందలేరు.</string>
+    <string name="files_star">నక్షత్రం జోడించండి</string>
+    <string name="files_unstar">నక్షత్రం తీసివేయండి</string>
+    <string name="files_rename">పేరు మార్చండి</string>
+    <string name="files_rename_failed">పేరు మార్చలేకపోయాం. ఆ పేరుతో ఫైల్ ఇప్పటికే ఉండవచ్చు.</string>
+    <string name="files_folder_failed">ఫోల్డర్ సృష్టించలేకపోయాం</string>
+    <string name="files_details">వివరాలు</string>
+    <string name="files_extract_here">ఇక్కడ ఎక్స్‌ట్రాక్ట్ చేయండి</string>
+    <string name="files_compress">ZIP గా కుదించండి</string>
+    <string name="files_done_zip">ZIP సృష్టించబడింది</string>
+    <string name="files_to_safe">సురక్షిత ఫోల్డర్‌కు తరలించండి</string>
+    <string name="files_out_of_safe">సురక్షిత ఫోల్డర్ నుండి బయటకు తరలించండి</string>
+    <string name="files_cancel">రద్దు చేయండి</string>
+    <string name="files_paste_here">ఇక్కడ పేస్ట్ చేయండి</string>
+    <string name="files_name">పేరు</string>
+    <string name="files_ok">సరే</string>
+    <string name="files_location">స్థానం</string>
+    <string name="files_size">పరిమాణం</string>
+    <string name="files_type">రకం</string>
+    <string name="files_modified">సవరించబడింది</string>
+    <string name="files_cannot_open">ఈ ఫైల్‌ను తెరవగల యాప్ లేదు</string>
+    <string name="files_open_with">దీనితో తెరవండి</string>
+    <string name="files_cat_images">చిత్రాలు</string>
+    <string name="files_cat_videos">వీడియోలు</string>
+    <string name="files_cat_audio">ఆడియో</string>
+    <string name="files_cat_documents">పత్రాలు</string>
+    <string name="files_cat_downloads">డౌన్‌లోడ్‌లు</string>
+    <string name="files_cat_apks">APK లు</string>
+    <string name="files_cat_archives">ఆర్కైవ్‌లు</string>
+    <string name="files_storage_used">%2$s లో %1$s ఉపయోగించబడింది</string>
+    <string name="files_storage_free">%1$s ఖాళీ</string>
+    <string name="library_title">మీడియా లైబ్రరీ</string>
+    <string name="library_videos">వీడియోలు</string>
+    <string name="library_music">సంగీతం</string>
+    <string name="library_no_videos">ఈ పరికరంలో ఇంకా వీడియోలు లేవు</string>
+    <string name="library_no_music">ఈ పరికరంలో ఇంకా సంగీతం లేదు</string>
+    <string name="library_needs_access">ఈ పరికరంలోని వీడియోలు మరియు సంగీతం చూపించడానికి యాక్సెస్ అనుమతించండి.</string>
+    <string name="library_all">అన్నీ</string>
+    <string name="library_folders">ఫోల్డర్‌లు</string>
+    <string name="library_recent">ఇటీవలివి</string>
+    <plurals name="files_items">
+        <item quantity="one">%1$d అంశాలు</item>
+        <item quantity="other">%1$d అంశాలు</item>
+    </plurals>
+    <plurals name="files_selected">
+        <item quantity="one">%1$d ఎంచుకోబడింది</item>
+        <item quantity="other">%1$d ఎంచుకోబడింది</item>
+    </plurals>
+    <plurals name="files_moving">
+        <item quantity="one">%1$d అంశాలను తరలిస్తోంది</item>
+        <item quantity="other">%1$d అంశాలను తరలిస్తోంది</item>
+    </plurals>
+    <plurals name="files_copying">
+        <item quantity="one">%1$d అంశాలను కాపీ చేస్తోంది</item>
+        <item quantity="other">%1$d అంశాలను కాపీ చేస్తోంది</item>
+    </plurals>
+    <plurals name="files_delete_title">
+        <item quantity="one">%1$d అంశాలను తొలగించాలా?</item>
+        <item quantity="other">%1$d అంశాలను తొలగించాలా?</item>
+    </plurals>
+    <plurals name="files_done_copy">
+        <item quantity="one">%1$d అంశాలు కాపీ అయ్యాయి</item>
+        <item quantity="other">%1$d అంశాలు కాపీ అయ్యాయి</item>
+    </plurals>
+    <plurals name="files_done_move">
+        <item quantity="one">%1$d అంశాలు తరలించబడ్డాయి</item>
+        <item quantity="other">%1$d అంశాలు తరలించబడ్డాయి</item>
+    </plurals>
+    <plurals name="files_done_delete">
+        <item quantity="one">%1$d అంశాలు తొలగించబడ్డాయి</item>
+        <item quantity="other">%1$d అంశాలు తొలగించబడ్డాయి</item>
+    </plurals>
+    <plurals name="files_done_safe_in">
+        <item quantity="one">%1$d అంశాలు సురక్షిత ఫోల్డర్‌కు తరలించబడ్డాయి</item>
+        <item quantity="other">%1$d అంశాలు సురక్షిత ఫోల్డర్‌కు తరలించబడ్డాయి</item>
+    </plurals>
+    <plurals name="files_done_safe_out">
+        <item quantity="one">%1$d అంశాలు సురక్షిత ఫోల్డర్ నుండి బయటకు తరలించబడ్డాయి</item>
+        <item quantity="other">%1$d అంశాలు సురక్షిత ఫోల్డర్ నుండి బయటకు తరలించబడ్డాయి</item>
+    </plurals>
+    <plurals name="files_done_unzip">
+        <item quantity="one">%1$d ఫైల్‌లు ఎక్స్‌ట్రాక్ట్ అయ్యాయి</item>
+        <item quantity="other">%1$d ఫైల్‌లు ఎక్స్‌ట్రాక్ట్ అయ్యాయి</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="one">%1$d విఫలమైంది</item>
+        <item quantity="other">%1$d విఫలమైంది</item>
+    </plurals>
 </resources>

@@ -222,4 +222,9 @@
     <string name="settings_default_viewer_body">ஆப் தகவல் திறக்கும். \"இயல்பாகத் திற\" என்பதைத் தேர்வுசெய்யவும், அல்லது அடுத்த முறை PDF, ஆவணம், வீடியோ அல்லது பாடலுக்கு எந்த ஆப் என Android கேட்கும்போது \"எப்போதும்\" என்பதைத் தட்டவும்.</string>
     <string name="settings_licences_title">திறந்த மூல உரிமங்கள்</string>
     <string name="settings_licences_body">இந்த ஆப் உருவாக்கப்பட்ட மென்பொருள், அதன் மூலக் குறியீடு எங்கே கிடைக்கும்.</string>
+    <string name="home_tools_title">கருவிகள்</string>
+    <string name="home_video_title">வீடியோ பிளேயர்</string>
+    <string name="home_video_body">கோப்புறை வாரியாக அனைத்து வீடியோக்களும், வேகம், வசனங்கள், ஆடியோ டிராக்குகளுடன்</string>
+    <string name="home_music_title">இசை பிளேயர்</string>
+    <string name="home_music_body">கோப்புறை வாரியாகப் பாடல்கள், ஈக்வலைசர், தூக்க டைமர், பின்னணி இயக்கத்துடன்</string>
 </resources>

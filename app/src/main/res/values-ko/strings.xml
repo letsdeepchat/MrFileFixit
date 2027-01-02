@@ -222,4 +222,9 @@
     <string name="settings_default_viewer_body">앱 정보가 열립니다. \"기본으로 열기\"를 선택하거나, 다음에 Android가 PDF, 문서, 동영상 또는 노래를 열 앱을 물을 때 \"항상\"을 누르세요.</string>
     <string name="settings_licences_title">오픈소스 라이선스</string>
     <string name="settings_licences_body">이 앱에 사용된 소프트웨어와 소스를 받는 곳.</string>
+    <string name="home_tools_title">도구</string>
+    <string name="home_video_title">동영상 플레이어</string>
+    <string name="home_video_body">폴더별 모든 동영상, 속도, 자막, 오디오 트랙 지원</string>
+    <string name="home_music_title">음악 플레이어</string>
+    <string name="home_music_body">폴더별 노래, 이퀄라이저, 수면 타이머, 백그라운드 재생 지원</string>
 </resources>

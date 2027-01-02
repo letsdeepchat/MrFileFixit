@@ -222,4 +222,9 @@
     <string name="settings_default_viewer_body">ആപ്പ് വിവരം തുറക്കും. \"ഡിഫോൾട്ടായി തുറക്കുക\" തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ അടുത്ത തവണ PDF, ഡോക്യുമെന്റ്, വീഡിയോ അല്ലെങ്കിൽ പാട്ട് ഏത് ആപ്പിൽ എന്ന് Android ചോദിക്കുമ്പോൾ \"എപ്പോഴും\" ടാപ്പ് ചെയ്യുക.</string>
     <string name="settings_licences_title">ഓപ്പൺ സോഴ്സ് ലൈസൻസുകൾ</string>
     <string name="settings_licences_body">ഈ ആപ്പിൽ ഉപയോഗിച്ച സോഫ്റ്റ്‌വെയറും അതിന്റെ സോഴ്സ് എവിടെ ലഭിക്കുമെന്നും.</string>
+    <string name="home_tools_title">ടൂളുകൾ</string>
+    <string name="home_video_title">വീഡിയോ പ്ലെയർ</string>
+    <string name="home_video_body">ഫോൾഡർ തിരിച്ച് എല്ലാ വീഡിയോകളും, വേഗത, സബ്ടൈറ്റിൽ, ഓഡിയോ ട്രാക്കുകൾ സഹിതം</string>
+    <string name="home_music_title">മ്യൂസിക് പ്ലെയർ</string>
+    <string name="home_music_body">ഫോൾഡർ തിരിച്ച് പാട്ടുകൾ, ഇക്വലൈസർ, സ്ലീപ്പ് ടൈമർ, ബാക്ക്ഗ്രൗണ്ട് പ്ലേ സഹിതം</string>
 </resources>

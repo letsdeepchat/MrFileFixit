@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Fingerprint or face unlock for the Safe Folder, if the user turns it on; the PIN always works too. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <application>
+        <!--
+          File Manager sharing and opening: serves a file the user picked in the File Manager to the app's own
+          viewer / player or to the share sheet, one URI and one read grant at a time. Not exported.
+        -->
+        <provider
+            android:name=".manager.ManagerFileProvider"
+            android:authorities="${applicationId}.manager"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/manager_file_paths" />
+        </provider>
+    </application>
+</manifest>

@@ -222,4 +222,9 @@
     <string name="settings_default_viewer_body">Abre la información de la app. Elige \"Abrir de forma predeterminada\" o toca \"Siempre\" la próxima vez que Android pregunte con qué app abrir un PDF, documento, vídeo o canción.</string>
     <string name="settings_licences_title">Licencias de código abierto</string>
     <string name="settings_licences_body">El software con el que está hecha esta app y dónde obtener su código fuente.</string>
+    <string name="home_tools_title">Herramientas</string>
+    <string name="home_video_title">Reproductor de video</string>
+    <string name="home_video_body">Todos los videos por carpeta, con velocidad, subtítulos y pistas de audio</string>
+    <string name="home_music_title">Reproductor de música</string>
+    <string name="home_music_body">Canciones por carpeta, con ecualizador, temporizador y reproducción en segundo plano</string>
 </resources>

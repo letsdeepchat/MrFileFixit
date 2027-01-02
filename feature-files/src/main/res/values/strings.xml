@@ -64,4 +64,138 @@
     <string name="viewer_preparing">Preparing the document for viewing, on your phone</string>
     <string name="viewer_converted_note">Shown as pages. Complex layouts may look simpler than in Office.</string>
     <string name="viewer_text_truncated">Only the first 2 MB is shown.</string>
+    <string name="files_title">File Manager</string>
+    <string name="files_internal">Internal storage</string>
+    <string name="files_access_title">Allow access to your files</string>
+    <string name="files_access_body">To browse folders, copy, move and delete files like a full file manager, Android asks you to turn on All files access for Mr File Fixit.</string>
+    <string name="files_access_privacy">Your files stay on this device. Nothing is uploaded.</string>
+    <string name="files_access_button">Open settings</string>
+    <string name="files_search">Search</string>
+    <string name="files_search_hint">Search files by name</string>
+    <string name="files_no_results">No files match your search</string>
+    <string name="files_categories">Categories</string>
+    <string name="files_collections">Collections</string>
+    <string name="files_starred">Starred</string>
+    <string name="files_starred_empty">Star files to find them here quickly</string>
+    <string name="files_safe">Safe Folder</string>
+    <string name="files_safe_empty">Move private files here to lock them behind your PIN</string>
+    <string name="files_safe_note">Files here are hidden from other apps and the gallery.</string>
+    <string name="files_safe_about">Safe Folder keeps files inside the app, locked with a PIN of 4 to 8 digits.</string>
+    <string name="files_safe_setup">Create a PIN</string>
+    <string name="files_safe_unlock">Enter your PIN</string>
+    <string name="files_safe_create">Create Safe Folder</string>
+    <string name="files_safe_open">Unlock</string>
+    <string name="files_safe_biometric">Also unlock with fingerprint or face</string>
+    <string name="files_safe_use_biometric">Use fingerprint or face</string>
+    <string name="files_safe_use_pin">Use PIN</string>
+    <string name="files_pin">PIN</string>
+    <string name="files_pin_confirm">Confirm PIN</string>
+    <string name="files_pin_rule">4 to 8 digits</string>
+    <string name="files_wrong_pin">Wrong PIN</string>
+    <string name="files_recent">Recent</string>
+    <string name="files_recent_files">Recent files</string>
+    <string name="files_empty">This folder is empty</string>
+    <string name="files_sort">Sort</string>
+    <string name="files_sort_name">Name</string>
+    <string name="files_sort_date">Date</string>
+    <string name="files_sort_size">Size</string>
+    <string name="files_sort_type">Type</string>
+    <string name="files_sort_ascending">Ascending</string>
+    <string name="files_sort_descending">Descending</string>
+    <string name="files_more">More options</string>
+    <string name="files_new_folder">New folder</string>
+    <string name="files_select_all">Select all</string>
+    <string name="files_show_hidden">Show hidden files</string>
+    <string name="files_share">Share</string>
+    <string name="files_copy">Copy</string>
+    <string name="files_move">Move</string>
+    <string name="files_delete">Delete</string>
+    <string name="files_delete_body">Deleted files cannot be recovered.</string>
+    <string name="files_star">Add star</string>
+    <string name="files_unstar">Remove star</string>
+    <string name="files_rename">Rename</string>
+    <string name="files_rename_failed">Could not rename. A file with that name may already exist.</string>
+    <string name="files_folder_failed">Could not create the folder</string>
+    <string name="files_details">Details</string>
+    <string name="files_extract_here">Extract here</string>
+    <string name="files_compress">Compress to ZIP</string>
+    <string name="files_done_zip">ZIP created</string>
+    <string name="files_to_safe">Move to Safe Folder</string>
+    <string name="files_out_of_safe">Move out of Safe Folder</string>
+    <string name="files_cancel">Cancel</string>
+    <string name="files_paste_here">Paste here</string>
+    <string name="files_name">Name</string>
+    <string name="files_ok">OK</string>
+    <string name="files_location">Location</string>
+    <string name="files_size">Size</string>
+    <string name="files_type">Type</string>
+    <string name="files_modified">Modified</string>
+    <string name="files_cannot_open">No app can open this file</string>
+    <string name="files_open_with">Open with</string>
+    <string name="files_cat_images">Images</string>
+    <string name="files_cat_videos">Videos</string>
+    <string name="files_cat_audio">Audio</string>
+    <string name="files_cat_documents">Documents</string>
+    <string name="files_cat_downloads">Downloads</string>
+    <string name="files_cat_apks">APKs</string>
+    <string name="files_cat_archives">Archives</string>
+    <string name="files_storage_used">%1$s of %2$s used</string>
+    <string name="files_storage_free">%1$s free</string>
+    <string name="library_title">Media library</string>
+    <string name="library_videos">Videos</string>
+    <string name="library_music">Music</string>
+    <string name="library_no_videos">No videos on this device yet</string>
+    <string name="library_no_music">No music on this device yet</string>
+    <string name="library_needs_access">Allow access to show the videos and music on this device.</string>
+    <string name="library_all">All</string>
+    <string name="library_folders">Folders</string>
+    <string name="library_recent">Recent</string>
+    <plurals name="files_items">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <plurals name="files_selected">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <plurals name="files_moving">
+        <item quantity="one">Moving %1$d item</item>
+        <item quantity="other">Moving %1$d items</item>
+    </plurals>
+    <plurals name="files_copying">
+        <item quantity="one">Copying %1$d item</item>
+        <item quantity="other">Copying %1$d items</item>
+    </plurals>
+    <plurals name="files_delete_title">
+        <item quantity="one">Delete %1$d item?</item>
+        <item quantity="other">Delete %1$d items?</item>
+    </plurals>
+    <plurals name="files_done_copy">
+        <item quantity="one">Copied %1$d item</item>
+        <item quantity="other">Copied %1$d items</item>
+    </plurals>
+    <plurals name="files_done_move">
+        <item quantity="one">Moved %1$d item</item>
+        <item quantity="other">Moved %1$d items</item>
+    </plurals>
+    <plurals name="files_done_delete">
+        <item quantity="one">Deleted %1$d item</item>
+        <item quantity="other">Deleted %1$d items</item>
+    </plurals>
+    <plurals name="files_done_safe_in">
+        <item quantity="one">Moved %1$d item into Safe Folder</item>
+        <item quantity="other">Moved %1$d items into Safe Folder</item>
+    </plurals>
+    <plurals name="files_done_safe_out">
+        <item quantity="one">Moved %1$d item out of Safe Folder</item>
+        <item quantity="other">Moved %1$d items out of Safe Folder</item>
+    </plurals>
+    <plurals name="files_done_unzip">
+        <item quantity="one">Extracted %1$d file</item>
+        <item quantity="other">Extracted %1$d files</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="one">%1$d failed</item>
+        <item quantity="other">%1$d failed</item>
+    </plurals>
 </resources>

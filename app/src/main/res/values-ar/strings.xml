@@ -222,4 +222,9 @@
     <string name="settings_default_viewer_body">يفتح معلومات التطبيق. اختر \"الفتح تلقائيًا\"، أو انقر \"دائمًا\" في المرة القادمة التي يسألك فيها Android عن التطبيق الذي يفتح ملف PDF أو مستندًا أو فيديو أو أغنية.</string>
     <string name="settings_licences_title">تراخيص المصادر المفتوحة</string>
     <string name="settings_licences_body">البرامج التي بُني بها هذا التطبيق ومكان الحصول على مصدرها.</string>
+    <string name="home_tools_title">الأدوات</string>
+    <string name="home_video_title">مشغل الفيديو</string>
+    <string name="home_video_body">كل الفيديوهات حسب المجلد مع السرعة والترجمة والمسارات الصوتية</string>
+    <string name="home_music_title">مشغل الموسيقى</string>
+    <string name="home_music_body">الأغاني حسب المجلد مع المعادل ومؤقت النوم والتشغيل في الخلفية</string>
 </resources>

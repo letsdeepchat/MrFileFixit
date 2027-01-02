@@ -64,4 +64,138 @@
     <string name="viewer_preparing">ഡോക്യുമെന്റ് നിങ്ങളുടെ ഫോണിൽ തന്നെ കാണാൻ തയ്യാറാക്കുന്നു</string>
     <string name="viewer_converted_note">പേജുകളായി കാണിക്കുന്നു. സങ്കീർണ്ണ ലേഔട്ടുകൾ Office-നേക്കാൾ ലളിതമായി തോന്നാം.</string>
     <string name="viewer_text_truncated">ആദ്യത്തെ 2 MB മാത്രമേ കാണിക്കുന്നുള്ളൂ.</string>
+    <string name="files_title">ഫയൽ മാനേജർ</string>
+    <string name="files_internal">ആന്തരിക സംഭരണം</string>
+    <string name="files_access_title">നിങ്ങളുടെ ഫയലുകളിലേക്ക് ആക്സസ് അനുവദിക്കുക</string>
+    <string name="files_access_body">ഒരു പൂർണ്ണ ഫയൽ മാനേജർ പോലെ ഫോൾഡറുകൾ ബ്രൗസ് ചെയ്യാനും പകർത്താനും നീക്കാനും ഇല്ലാതാക്കാനും Mr File Fixit-ന് എല്ലാ ഫയൽ ആക്സസും ഓണാക്കാൻ Android ആവശ്യപ്പെടുന്നു.</string>
+    <string name="files_access_privacy">നിങ്ങളുടെ ഫയലുകൾ ഈ ഉപകരണത്തിൽ തന്നെ നിൽക്കും. ഒന്നും അപ്‌ലോഡ് ചെയ്യില്ല.</string>
+    <string name="files_access_button">ക്രമീകരണങ്ങൾ തുറക്കുക</string>
+    <string name="files_search">തിരയുക</string>
+    <string name="files_search_hint">പേര് ഉപയോഗിച്ച് ഫയലുകൾ തിരയുക</string>
+    <string name="files_no_results">നിങ്ങളുടെ തിരയലുമായി പൊരുത്തപ്പെടുന്ന ഫയലുകളില്ല</string>
+    <string name="files_categories">വിഭാഗങ്ങൾ</string>
+    <string name="files_collections">ശേഖരങ്ങൾ</string>
+    <string name="files_starred">നക്ഷത്രമിട്ടവ</string>
+    <string name="files_starred_empty">ഇവിടെ വേഗത്തിൽ കണ്ടെത്താൻ ഫയലുകൾക്ക് നക്ഷത്രമിടുക</string>
+    <string name="files_safe">സുരക്ഷിത ഫോൾഡർ</string>
+    <string name="files_safe_empty">സ്വകാര്യ ഫയലുകൾ PIN ഉപയോഗിച്ച് ലോക്ക് ചെയ്യാൻ ഇവിടേക്ക് നീക്കുക</string>
+    <string name="files_safe_note">ഇവിടെയുള്ള ഫയലുകൾ മറ്റ് ആപ്പുകളിൽ നിന്നും ഗാലറിയിൽ നിന്നും മറഞ്ഞിരിക്കും.</string>
+    <string name="files_safe_about">സുരക്ഷിത ഫോൾഡർ 4 മുതൽ 8 അക്ക PIN ഉപയോഗിച്ച് ലോക്ക് ചെയ്ത് ഫയലുകൾ ആപ്പിനുള്ളിൽ സൂക്ഷിക്കുന്നു.</string>
+    <string name="files_safe_setup">ഒരു PIN സൃഷ്ടിക്കുക</string>
+    <string name="files_safe_unlock">നിങ്ങളുടെ PIN നൽകുക</string>
+    <string name="files_safe_create">സുരക്ഷിത ഫോൾഡർ സൃഷ്ടിക്കുക</string>
+    <string name="files_safe_open">അൺലോക്ക് ചെയ്യുക</string>
+    <string name="files_safe_biometric">വിരലടയാളം അല്ലെങ്കിൽ മുഖം ഉപയോഗിച്ചും അൺലോക്ക് ചെയ്യുക</string>
+    <string name="files_safe_use_biometric">വിരലടയാളം അല്ലെങ്കിൽ മുഖം ഉപയോഗിക്കുക</string>
+    <string name="files_safe_use_pin">PIN ഉപയോഗിക്കുക</string>
+    <string name="files_pin">PIN</string>
+    <string name="files_pin_confirm">PIN സ്ഥിരീകരിക്കുക</string>
+    <string name="files_pin_rule">4 മുതൽ 8 അക്കങ്ങൾ</string>
+    <string name="files_wrong_pin">തെറ്റായ PIN</string>
+    <string name="files_recent">സമീപകാലം</string>
+    <string name="files_recent_files">സമീപകാല ഫയലുകൾ</string>
+    <string name="files_empty">ഈ ഫോൾഡർ ശൂന്യമാണ്</string>
+    <string name="files_sort">അടുക്കുക</string>
+    <string name="files_sort_name">പേര്</string>
+    <string name="files_sort_date">തീയതി</string>
+    <string name="files_sort_size">വലുപ്പം</string>
+    <string name="files_sort_type">തരം</string>
+    <string name="files_sort_ascending">ആരോഹണം</string>
+    <string name="files_sort_descending">അവരോഹണം</string>
+    <string name="files_more">കൂടുതൽ ഓപ്ഷനുകൾ</string>
+    <string name="files_new_folder">പുതിയ ഫോൾഡർ</string>
+    <string name="files_select_all">എല്ലാം തിരഞ്ഞെടുക്കുക</string>
+    <string name="files_show_hidden">മറച്ച ഫയലുകൾ കാണിക്കുക</string>
+    <string name="files_share">പങ്കിടുക</string>
+    <string name="files_copy">പകർത്തുക</string>
+    <string name="files_move">നീക്കുക</string>
+    <string name="files_delete">ഇല്ലാതാക്കുക</string>
+    <string name="files_delete_body">ഇല്ലാതാക്കിയ ഫയലുകൾ വീണ്ടെടുക്കാനാവില്ല.</string>
+    <string name="files_star">നക്ഷത്രം ചേർക്കുക</string>
+    <string name="files_unstar">നക്ഷത്രം നീക്കുക</string>
+    <string name="files_rename">പേരുമാറ്റുക</string>
+    <string name="files_rename_failed">പേരുമാറ്റാനായില്ല. ആ പേരിൽ ഒരു ഫയൽ ഇതിനകം ഉണ്ടായേക്കാം.</string>
+    <string name="files_folder_failed">ഫോൾഡർ സൃഷ്ടിക്കാനായില്ല</string>
+    <string name="files_details">വിശദാംശങ്ങൾ</string>
+    <string name="files_extract_here">ഇവിടെ എക്‌സ്‌ട്രാക്റ്റ് ചെയ്യുക</string>
+    <string name="files_compress">ZIP ആയി കംപ്രസ് ചെയ്യുക</string>
+    <string name="files_done_zip">ZIP സൃഷ്ടിച്ചു</string>
+    <string name="files_to_safe">സുരക്ഷിത ഫോൾഡറിലേക്ക് നീക്കുക</string>
+    <string name="files_out_of_safe">സുരക്ഷിത ഫോൾഡറിൽ നിന്ന് പുറത്തേക്ക് നീക്കുക</string>
+    <string name="files_cancel">റദ്ദാക്കുക</string>
+    <string name="files_paste_here">ഇവിടെ ഒട്ടിക്കുക</string>
+    <string name="files_name">പേര്</string>
+    <string name="files_ok">ശരി</string>
+    <string name="files_location">സ്ഥാനം</string>
+    <string name="files_size">വലുപ്പം</string>
+    <string name="files_type">തരം</string>
+    <string name="files_modified">മാറ്റം വരുത്തിയത്</string>
+    <string name="files_cannot_open">ഈ ഫയൽ തുറക്കാൻ ഒരു ആപ്പുമില്ല</string>
+    <string name="files_open_with">ഇതുപയോഗിച്ച് തുറക്കുക</string>
+    <string name="files_cat_images">ചിത്രങ്ങൾ</string>
+    <string name="files_cat_videos">വീഡിയോകൾ</string>
+    <string name="files_cat_audio">ഓഡിയോ</string>
+    <string name="files_cat_documents">ഡോക്യുമെന്റുകൾ</string>
+    <string name="files_cat_downloads">ഡൗൺലോഡുകൾ</string>
+    <string name="files_cat_apks">APK-കൾ</string>
+    <string name="files_cat_archives">ആർക്കൈവുകൾ</string>
+    <string name="files_storage_used">%2$s-ൽ %1$s ഉപയോഗിച്ചു</string>
+    <string name="files_storage_free">%1$s ശൂന്യം</string>
+    <string name="library_title">മീഡിയ ലൈബ്രറി</string>
+    <string name="library_videos">വീഡിയോകൾ</string>
+    <string name="library_music">സംഗീതം</string>
+    <string name="library_no_videos">ഈ ഉപകരണത്തിൽ ഇതുവരെ വീഡിയോകളില്ല</string>
+    <string name="library_no_music">ഈ ഉപകരണത്തിൽ ഇതുവരെ സംഗീതമില്ല</string>
+    <string name="library_needs_access">ഈ ഉപകരണത്തിലെ വീഡിയോകളും സംഗീതവും കാണിക്കാൻ ആക്സസ് അനുവദിക്കുക.</string>
+    <string name="library_all">എല്ലാം</string>
+    <string name="library_folders">ഫോൾഡറുകൾ</string>
+    <string name="library_recent">സമീപകാലം</string>
+    <plurals name="files_items">
+        <item quantity="one">%1$d ഇനങ്ങൾ</item>
+        <item quantity="other">%1$d ഇനങ്ങൾ</item>
+    </plurals>
+    <plurals name="files_selected">
+        <item quantity="one">%1$d തിരഞ്ഞെടുത്തു</item>
+        <item quantity="other">%1$d തിരഞ്ഞെടുത്തു</item>
+    </plurals>
+    <plurals name="files_moving">
+        <item quantity="one">%1$d ഇനങ്ങൾ നീക്കുന്നു</item>
+        <item quantity="other">%1$d ഇനങ്ങൾ നീക്കുന്നു</item>
+    </plurals>
+    <plurals name="files_copying">
+        <item quantity="one">%1$d ഇനങ്ങൾ പകർത്തുന്നു</item>
+        <item quantity="other">%1$d ഇനങ്ങൾ പകർത്തുന്നു</item>
+    </plurals>
+    <plurals name="files_delete_title">
+        <item quantity="one">%1$d ഇനങ്ങൾ ഇല്ലാതാക്കണോ?</item>
+        <item quantity="other">%1$d ഇനങ്ങൾ ഇല്ലാതാക്കണോ?</item>
+    </plurals>
+    <plurals name="files_done_copy">
+        <item quantity="one">%1$d ഇനങ്ങൾ പകർത്തി</item>
+        <item quantity="other">%1$d ഇനങ്ങൾ പകർത്തി</item>
+    </plurals>
+    <plurals name="files_done_move">
+        <item quantity="one">%1$d ഇനങ്ങൾ നീക്കി</item>
+        <item quantity="other">%1$d ഇനങ്ങൾ നീക്കി</item>
+    </plurals>
+    <plurals name="files_done_delete">
+        <item quantity="one">%1$d ഇനങ്ങൾ ഇല്ലാതാക്കി</item>
+        <item quantity="other">%1$d ഇനങ്ങൾ ഇല്ലാതാക്കി</item>
+    </plurals>
+    <plurals name="files_done_safe_in">
+        <item quantity="one">%1$d ഇനങ്ങൾ സുരക്ഷിത ഫോൾഡറിലേക്ക് നീക്കി</item>
+        <item quantity="other">%1$d ഇനങ്ങൾ സുരക്ഷിത ഫോൾഡറിലേക്ക് നീക്കി</item>
+    </plurals>
+    <plurals name="files_done_safe_out">
+        <item quantity="one">%1$d ഇനങ്ങൾ സുരക്ഷിത ഫോൾഡറിൽ നിന്ന് പുറത്തേക്ക് നീക്കി</item>
+        <item quantity="other">%1$d ഇനങ്ങൾ സുരക്ഷിത ഫോൾഡറിൽ നിന്ന് പുറത്തേക്ക് നീക്കി</item>
+    </plurals>
+    <plurals name="files_done_unzip">
+        <item quantity="one">%1$d ഫയലുകൾ എക്‌സ്‌ട്രാക്റ്റ് ചെയ്തു</item>
+        <item quantity="other">%1$d ഫയലുകൾ എക്‌സ്‌ട്രാക്റ്റ് ചെയ്തു</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="one">%1$d പരാജയപ്പെട്ടു</item>
+        <item quantity="other">%1$d പരാജയപ്പെട്ടു</item>
+    </plurals>
 </resources>

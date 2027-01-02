@@ -249,4 +249,9 @@
     <string name="settings_default_viewer_body">Opens App info. Choose \"Open by default\", or tap \"Always\" the next time Android asks which app to use for a PDF, document, video or song.</string>
     <string name="settings_licences_title">Open-source licences</string>
     <string name="settings_licences_body">Software this app is built with, and where to get its source.</string>
+    <string name="home_tools_title">Tools</string>
+    <string name="home_video_title">Video Player</string>
+    <string name="home_video_body">Every video by folder, with speed, subtitles and audio tracks</string>
+    <string name="home_music_title">Music Player</string>
+    <string name="home_music_body">Songs by folder, with equalizer, sleep timer and background play</string>
 </resources>

@@ -59,4 +59,126 @@
     <string name="viewer_preparing">正在手机上准备文档以便查看</string>
     <string name="viewer_converted_note">以页面形式显示。复杂版式可能比 Office 中简单。</string>
     <string name="viewer_text_truncated">仅显示前 2 MB。</string>
+    <string name="files_title">文件管理器</string>
+    <string name="files_internal">内部存储</string>
+    <string name="files_access_title">允许访问您的文件</string>
+    <string name="files_access_body">要像完整的文件管理器一样浏览文件夹、复制、移动和删除文件，Android 需要您为 Mr File Fixit 开启所有文件访问权限。</string>
+    <string name="files_access_privacy">您的文件保留在此设备上，不会上传任何内容。</string>
+    <string name="files_access_button">打开设置</string>
+    <string name="files_search">搜索</string>
+    <string name="files_search_hint">按名称搜索文件</string>
+    <string name="files_no_results">没有与搜索匹配的文件</string>
+    <string name="files_categories">分类</string>
+    <string name="files_collections">收藏</string>
+    <string name="files_starred">已加星标</string>
+    <string name="files_starred_empty">为文件加星标，即可在这里快速找到</string>
+    <string name="files_safe">安全文件夹</string>
+    <string name="files_safe_empty">将私密文件移到这里，用 PIN 锁定</string>
+    <string name="files_safe_note">这里的文件对其他应用和图库隐藏。</string>
+    <string name="files_safe_about">安全文件夹将文件保存在应用内，并用 4 到 8 位 PIN 锁定。</string>
+    <string name="files_safe_setup">创建 PIN</string>
+    <string name="files_safe_unlock">输入 PIN</string>
+    <string name="files_safe_create">创建安全文件夹</string>
+    <string name="files_safe_open">解锁</string>
+    <string name="files_safe_biometric">也可用指纹或面部解锁</string>
+    <string name="files_safe_use_biometric">使用指纹或面部</string>
+    <string name="files_safe_use_pin">使用 PIN</string>
+    <string name="files_pin">PIN</string>
+    <string name="files_pin_confirm">确认 PIN</string>
+    <string name="files_pin_rule">4 到 8 位数字</string>
+    <string name="files_wrong_pin">PIN 错误</string>
+    <string name="files_recent">最近</string>
+    <string name="files_recent_files">最近的文件</string>
+    <string name="files_empty">此文件夹为空</string>
+    <string name="files_sort">排序</string>
+    <string name="files_sort_name">名称</string>
+    <string name="files_sort_date">日期</string>
+    <string name="files_sort_size">大小</string>
+    <string name="files_sort_type">类型</string>
+    <string name="files_sort_ascending">升序</string>
+    <string name="files_sort_descending">降序</string>
+    <string name="files_more">更多选项</string>
+    <string name="files_new_folder">新建文件夹</string>
+    <string name="files_select_all">全选</string>
+    <string name="files_show_hidden">显示隐藏文件</string>
+    <string name="files_share">分享</string>
+    <string name="files_copy">复制</string>
+    <string name="files_move">移动</string>
+    <string name="files_delete">删除</string>
+    <string name="files_delete_body">删除的文件无法恢复。</string>
+    <string name="files_star">加星标</string>
+    <string name="files_unstar">取消星标</string>
+    <string name="files_rename">重命名</string>
+    <string name="files_rename_failed">无法重命名，可能已存在同名文件。</string>
+    <string name="files_folder_failed">无法创建文件夹</string>
+    <string name="files_details">详情</string>
+    <string name="files_extract_here">解压到此处</string>
+    <string name="files_compress">压缩为 ZIP</string>
+    <string name="files_done_zip">ZIP 已创建</string>
+    <string name="files_to_safe">移到安全文件夹</string>
+    <string name="files_out_of_safe">移出安全文件夹</string>
+    <string name="files_cancel">取消</string>
+    <string name="files_paste_here">粘贴到此处</string>
+    <string name="files_name">名称</string>
+    <string name="files_ok">确定</string>
+    <string name="files_location">位置</string>
+    <string name="files_size">大小</string>
+    <string name="files_type">类型</string>
+    <string name="files_modified">修改时间</string>
+    <string name="files_cannot_open">没有可打开此文件的应用</string>
+    <string name="files_open_with">打开方式</string>
+    <string name="files_cat_images">图片</string>
+    <string name="files_cat_videos">视频</string>
+    <string name="files_cat_audio">音频</string>
+    <string name="files_cat_documents">文档</string>
+    <string name="files_cat_downloads">下载</string>
+    <string name="files_cat_apks">APK</string>
+    <string name="files_cat_archives">压缩包</string>
+    <string name="files_storage_used">已用 %1$s / 共 %2$s</string>
+    <string name="files_storage_free">剩余 %1$s</string>
+    <string name="library_title">媒体库</string>
+    <string name="library_videos">视频</string>
+    <string name="library_music">音乐</string>
+    <string name="library_no_videos">此设备上还没有视频</string>
+    <string name="library_no_music">此设备上还没有音乐</string>
+    <string name="library_needs_access">允许访问以显示此设备上的视频和音乐。</string>
+    <string name="library_all">全部</string>
+    <string name="library_folders">文件夹</string>
+    <string name="library_recent">最近</string>
+    <plurals name="files_items">
+        <item quantity="other">%1$d 项</item>
+    </plurals>
+    <plurals name="files_selected">
+        <item quantity="other">已选择 %1$d 项</item>
+    </plurals>
+    <plurals name="files_moving">
+        <item quantity="other">正在移动 %1$d 项</item>
+    </plurals>
+    <plurals name="files_copying">
+        <item quantity="other">正在复制 %1$d 项</item>
+    </plurals>
+    <plurals name="files_delete_title">
+        <item quantity="other">删除 %1$d 项？</item>
+    </plurals>
+    <plurals name="files_done_copy">
+        <item quantity="other">已复制 %1$d 项</item>
+    </plurals>
+    <plurals name="files_done_move">
+        <item quantity="other">已移动 %1$d 项</item>
+    </plurals>
+    <plurals name="files_done_delete">
+        <item quantity="other">已删除 %1$d 项</item>
+    </plurals>
+    <plurals name="files_done_safe_in">
+        <item quantity="other">已将 %1$d 项移入安全文件夹</item>
+    </plurals>
+    <plurals name="files_done_safe_out">
+        <item quantity="other">已将 %1$d 项移出安全文件夹</item>
+    </plurals>
+    <plurals name="files_done_unzip">
+        <item quantity="other">已解压 %1$d 个文件</item>
+    </plurals>
+    <plurals name="files_failed">
+        <item quantity="other">%1$d 项失败</item>
+    </plurals>
 </resources>

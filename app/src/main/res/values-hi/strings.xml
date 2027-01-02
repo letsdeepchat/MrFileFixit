@@ -223,4 +223,9 @@
     <string name="settings_default_viewer_body">ऐप जानकारी खुलेगी। \"डिफ़ॉल्ट रूप से खोलें\" चुनें, या अगली बार Android पूछे कि PDF, दस्तावेज़, वीडियो या गाना किस ऐप से खोलें, तो \"हमेशा\" पर टैप करें।</string>
     <string name="settings_licences_title">ओपन-सोर्स लाइसेंस</string>
     <string name="settings_licences_body">इस ऐप में इस्तेमाल सॉफ़्टवेयर, और उसका सोर्स कहाँ मिलेगा।</string>
+    <string name="home_tools_title">टूल्स</string>
+    <string name="home_video_title">वीडियो प्लेयर</string>
+    <string name="home_video_body">फ़ोल्डर के अनुसार हर वीडियो, स्पीड, सबटाइटल और ऑडियो ट्रैक के साथ</string>
+    <string name="home_music_title">म्यूज़िक प्लेयर</string>
+    <string name="home_music_body">फ़ोल्डर के अनुसार गाने, इक्वलाइज़र, स्लीप टाइमर और बैकग्राउंड प्ले के साथ</string>
 </resources>
