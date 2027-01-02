@@ -52,7 +52,7 @@ jobs:
           cores: 4
           ram-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim
-          script: bash .github/emu/session_video.sh app/build/outputs/apk/debug/app-debug.apk files out || true
+          script: bash .github/emu/session_video.sh app/build/outputs/apk/debug/app-debug.apk files out; bash .github/emu/session_extra.sh app/build/outputs/apk/debug/app-debug.apk files out2; cp -r out2/. out/; cat out2/results.txt >> out/results.txt || true
       - name: Results
         if: always()
         run: |
