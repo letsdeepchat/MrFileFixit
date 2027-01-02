@@ -28,9 +28,15 @@ class PlaybackService : MediaSessionService() {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         session = MediaSession.Builder(this, holder.player).setSessionActivity(open).build()
+        holder.onNewPlayer = { player -> session?.player = player }
     }
 
-    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session
+    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? {
+        // The screen may have released the player this session was built with and made a new one since.
+        val current = holder.current
+        if (current != null && session?.player !== current) session?.player = current
+        return session
+    }
 
     /** Swiping the app away stops a paused or finished player; music that is playing keeps going. */
     override fun onTaskRemoved(rootIntent: Intent?) {
@@ -41,6 +47,7 @@ class PlaybackService : MediaSessionService() {
     }
 
     override fun onDestroy() {
+        holder.onNewPlayer = null
         session?.release()
         session = null
         // The player screen may still be open with a paused player; it releases the player itself when it closes.

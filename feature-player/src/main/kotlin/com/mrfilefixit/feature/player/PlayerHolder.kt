@@ -24,9 +24,22 @@ import javax.inject.Singleton
 class PlayerHolder @Inject constructor(@ApplicationContext private val context: Context) {
     private var instance: ExoPlayer? = null
 
+    /**
+     * Called with each newly built player. [PlaybackService] uses it to move its media session onto the new player:
+     * after the screen releases a paused player, the next file gets a fresh one, and without this the notification and
+     * lock-screen controls kept driving the released player (no controls, stale state).
+     */
+    var onNewPlayer: ((ExoPlayer) -> Unit)? = null
+
     val player: ExoPlayer
         @OptIn(UnstableApi::class)
-        get() = instance ?: build().also { instance = it }
+        get() = instance ?: build().also {
+            instance = it
+            onNewPlayer?.invoke(it)
+        }
+
+    /** The current player, or null when none is built; never builds one. */
+    val current: ExoPlayer? get() = instance
 
     val isCreated: Boolean get() = instance != null
 

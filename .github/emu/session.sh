@@ -72,12 +72,14 @@ back_to_more() {
 pick() {
   local folder="$1" file="$2"
   sleep 3
-  if ! find_node text "^${file}$" 2 > /dev/null; then
-    tap desc '^Show roots$' 6 || true
-    tap text '^Downloads?$' 6 || true
-    tap text "^${folder}$" 6 || true
+  # The picker opens on Recent or the last folder, in grid view with shortened names: match the name's start.
+  local start="^${file:0:10}"
+  if ! find_node text "$start" 3 > /dev/null; then
+    tap desc '^Show roots$' 4 || true
+    tap text '^Downloads?$' 4 || true
+    tap text "^${folder}$" 4 || true
   fi
-  tap_scroll text "^${file}$"
+  tap_scroll text "$start"
 }
 
 read -r W H <<< "$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -n1 | tr x ' ')"
@@ -86,6 +88,7 @@ Y() { echo $(($1 * H / 100)); }
 log "=== Mr File Fixit emulator session  (1.4.1 branch merged: ${MERGED_141:-unknown}, screen ${W}x${H})"
 adb shell getprop ro.build.version.release | sed 's/^/Android /' | tee -a "$out/results.txt"
 adb shell settings put global hide_error_dialogs 1
+adb shell settings put secure immersive_mode_confirmations confirmed
 for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $a 0; done
 sleep 30; dump
 adb install -r "$apk" > /dev/null && log "PASS install" || log "FAIL install"
@@ -221,13 +224,29 @@ tap_scroll id settings_licences && { shot licences; adb shell input keyevent KEY
 adb shell input keyevent KEYCODE_BACK; sleep 2
 tap id nav_more
 tap id more_zip && shot zip_tools && log "PASS ZIP tools opens"
-tap id zip_extract && { pick docs d07_archive.zip && { sleep 4; shot zip_listing; }; }
+tap text '^Extract$' && tap id upload_drop_zone && pick docs d07_archive && { sleep 4; shot zip_listing
+  grep -q 'readme.txt' /tmp/ui.xml && log "PASS ZIP listing shows the archive's files" || log "FAIL ZIP listing"
+  tap_scroll id zip_extract && { sleep 3; shot zip_folder_picker
+    tap text '^Use this folder$' 5 && tap text '^Allow$' 5; sleep 5; shot zip_extracted
+    adb shell ls /sdcard/Download/docs | tee -a "$out/results.txt"; }; }
+adb shell input keyevent KEYCODE_BACK; sleep 2
+tap id more_zip && tap text '^Create ZIP$' && tap id upload_drop_zone && pick docs d01_sample && { sleep 3; shot zip_create_ready
+  tap_scroll id zip_create && { sleep 4; shot zip_create_done; }; }
 back_to_more
 tap_scroll id more_support && shot support && {
   tap_scroll text 'sponsor' && shot sponsor_preview && log "PASS sponsor preview visible"; }
 adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE_BACK; sleep 1
 tap id nav_image; shot image_tab
-tap_scroll text '^Rotate$' && shot rotate_tool
+if tap_scroll text '^Rotate$' && tap id upload_drop_zone; then
+  sleep 3; shot photo_picker
+  tap desc '^Photo' 5 || tap text 'd06_photo' 3 || true
+  tap text '^Add' 3 || tap text '^Done$' 2 || true
+  sleep 3; shot rotate_picked
+  tap id image_rotate_mirror && { shot rotate_mirror; log "PASS Mirror option present"; }
+  tap id image_rotate_flip_vertical && shot rotate_flip
+  tap_scroll id image_run && { sleep 6; shot rotate_result; }
+  alive && log "PASS Rotate with Mirror ran" || log "FAIL app died in Rotate"
+else log "FAIL could not open Rotate with a photo"; fi
 
 log "--- crash buffer lines for the app: $(crashes)"
 adb logcat -d -b crash > "$out/crash.txt"
