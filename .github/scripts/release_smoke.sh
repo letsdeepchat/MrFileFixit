@@ -80,8 +80,7 @@ for tool in home_resume home_exam; do
   scroll_to "$tool"
   tap "$tool"
   alive "$tool"
-  # The button on screen, not the Back key: after a key press Android focuses the exam search field and opens the
-  # keyboard, and the next Back key would only close that.
+  # The button on screen, not the Back key: Exam forms can open with the keyboard up, and Back then closes only that.
   tap top_bar_back
 done
 tap home_settings
