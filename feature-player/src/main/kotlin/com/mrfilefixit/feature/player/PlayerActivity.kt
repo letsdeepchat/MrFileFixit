@@ -215,9 +215,11 @@ class PlayerActivity : ComponentActivity() {
         val index = player.currentMediaItemIndex
         val position = player.currentPosition
         val wasPlaying = player.playWhenReady
-        player.replaceMediaItem(index, updated)
-        // Subtitles are read when the item is prepared: prepare it again at the same place.
-        player.seekTo(index, position)
+        // replaceMediaItem keeps the open source when the video is the same file, which ignores new subtitles: put a
+        // new item beside the old one, move to it at the same place, then drop the old one.
+        player.addMediaItem(index + 1, updated)
+        player.seekTo(index + 1, position)
+        player.removeMediaItem(index)
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
             .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
             .build()
