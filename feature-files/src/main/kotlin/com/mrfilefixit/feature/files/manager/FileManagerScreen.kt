@@ -1,6 +1,8 @@
 package com.mrfilefixit.feature.files.manager
 
 import android.content.ActivityNotFoundException
+import android.text.format.DateFormat
+import android.text.format.Formatter
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -24,7 +26,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DriveFileMove
@@ -39,8 +40,8 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PhoneAndroid
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SdStorage
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
@@ -67,11 +68,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
@@ -114,7 +115,9 @@ fun FileManagerScreen(route: FileManagerRoute, onBack: () -> Unit, viewModel: Fi
     LaunchedEffect(state.hasAccess) {
         if (!state.hasAccess || started) return@LaunchedEffect
         started = true
-        route.category?.let { name -> FileCategory.entries.firstOrNull { it.name == name } }?.let(viewModel::openCategory)
+        route.category
+            ?.let { name -> FileCategory.entries.firstOrNull { it.name == name } }
+            ?.let(viewModel::openCategory)
         route.folder?.let { viewModel.openFolder(if (it == ROOT) viewModel.primaryRoot else it) }
         when (route.place) {
             PLACE_STARRED -> viewModel.open(Place.Starred)
@@ -173,7 +176,8 @@ private fun AccessGate(onBack: () -> Unit) {
                                 try {
                                     context.startActivity(StorageAccess.settingsIntent(context))
                                 } catch (_: ActivityNotFoundException) {
-                                    StorageAccess.settingsListIntent()?.let { runCatching { context.startActivity(it) } }
+                                    StorageAccess.settingsListIntent()
+                                        ?.let { runCatching { context.startActivity(it) } }
                                 }
                             } else {
                                 legacy.launch(StorageAccess.legacyPermissions)
@@ -243,12 +247,21 @@ private fun ManagerHome(
             }
             item(span = { GridItemSpan(maxLineSpan) }) { SectionHeader(stringResource(R.string.files_collections)) }
             item {
-                CollectionTile(Icons.Filled.Star, stringResource(R.string.files_starred), state.starred.size.toString()) {
+                CollectionTile(
+                    Icons.Filled.Star,
+                    stringResource(R.string.files_starred),
+                    state.starred.size.toString(),
+                ) {
                     viewModel.open(Place.Starred)
                 }
             }
             item {
-                CollectionTile(Icons.Filled.Lock, stringResource(R.string.files_safe), null, Modifier.testTag("files_safe")) {
+                CollectionTile(
+                    Icons.Filled.Lock,
+                    stringResource(R.string.files_safe),
+                    null,
+                    Modifier.testTag("files_safe"),
+                ) {
                     viewModel.open(Place.Safe)
                 }
             }
@@ -258,7 +271,9 @@ private fun ManagerHome(
                 }
             }
             if (state.recentPreview.isNotEmpty()) {
-                item(span = { GridItemSpan(maxLineSpan) }) { SectionHeader(stringResource(R.string.files_recent_files)) }
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    SectionHeader(stringResource(R.string.files_recent_files))
+                }
                 items(state.recentPreview.take(RECENT_ON_HOME), span = { GridItemSpan(maxLineSpan) }) { item ->
                     FileRow(
                         item = item,
@@ -334,7 +349,11 @@ private fun CollectionTile(
             Column(Modifier.weight(1f)) {
                 Text(label, style = MaterialTheme.typography.titleSmall, maxLines = 2)
                 detail?.let {
-                    Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
         }
@@ -475,7 +494,8 @@ private fun FileList(state: ManagerUiState, viewModel: FileManagerViewModel, sna
                     Text(
                         stringResource(
                             when (place) {
-                                is Place.Search -> if (state.query.isBlank()) R.string.files_search_hint else R.string.files_no_results
+                                is Place.Search ->
+                                    if (state.query.isBlank()) R.string.files_search_hint else R.string.files_no_results
                                 Place.Starred -> R.string.files_starred_empty
                                 Place.Safe -> R.string.files_safe_empty
                                 else -> R.string.files_empty
@@ -640,7 +660,11 @@ private fun Breadcrumbs(place: Place.Folder, state: ManagerUiState, viewModel: F
         parts.forEach { part ->
             path = "$path/$part"
             val target = path
-            Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(
+                Icons.Filled.ChevronRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             TextButton(onClick = { viewModel.openCrumb(target) }) { Text(part, maxLines = 1) }
         }
     }
@@ -719,9 +743,9 @@ private fun DetailsDialog(item: FileItem, onDismiss: () -> Unit) {
     val rows = listOfNotNull(
         R.string.files_name to item.name,
         R.string.files_location to (File(item.path).parent ?: ""),
-        if (item.isDirectory) null else R.string.files_size to android.text.format.Formatter.formatFileSize(context, item.sizeBytes),
+        if (item.isDirectory) null else R.string.files_size to Formatter.formatFileSize(context, item.sizeBytes),
         if (item.isDirectory) null else R.string.files_type to FileRules.mimeOf(item.name),
-        R.string.files_modified to android.text.format.DateFormat.getMediumDateFormat(context).format(item.modifiedMillis) +
+        R.string.files_modified to DateFormat.getMediumDateFormat(context).format(item.modifiedMillis) +
             " " + android.text.format.DateFormat.getTimeFormat(context).format(item.modifiedMillis),
     )
     AlertDialog(
@@ -796,7 +820,8 @@ private fun openItem(
     state: ManagerUiState,
 ) {
     when {
-        item.isDirectory -> viewModel.openFolder(item.path, (state.place as? Place.Folder)?.root ?: viewModel.primaryRoot)
+        item.isDirectory ->
+            viewModel.openFolder(item.path, (state.place as? Place.Folder)?.root ?: viewModel.primaryRoot)
         item.kind == FileKind.AUDIO || item.kind == FileKind.VIDEO -> {
             val siblings = state.sorted.filter { it.kind == item.kind }.ifEmpty { listOf(item) }
             val uris = siblings.mapNotNull { FileOpener.uriFor(context, it.path) }
@@ -828,7 +853,6 @@ private fun ManagerEvent.message(resources: android.content.res.Resources): Stri
         if (failed > 0) done + " " + resources.getQuantityString(R.plurals.files_failed, failed, failed) else done
     }
 }
-
 
 const val ROOT = "root"
 const val PLACE_STARRED = "starred"

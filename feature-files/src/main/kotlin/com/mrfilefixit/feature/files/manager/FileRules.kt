@@ -36,7 +36,8 @@ object FileRules {
     private val AUDIO = setOf(
         "mp3", "m4a", "aac", "flac", "wav", "ogg", "oga", "opus", "amr", "wma", "mka", "ac3", "mid", "midi",
     )
-    private val DOCUMENTS = setOf("doc", "docx", "ppt", "pptx", "xls", "xlsx", "odt", "ods", "odp", "rtf", "csv", "epub")
+    private val DOCUMENTS =
+        setOf("doc", "docx", "ppt", "pptx", "xls", "xlsx", "odt", "ods", "odp", "rtf", "csv", "epub")
     private val TEXT = setOf("txt", "md", "log", "json", "xml", "html", "htm", "srt", "vtt")
     private val ARCHIVES = setOf("zip", "rar", "7z", "tar", "gz", "tgz", "bz2", "xz")
 
@@ -147,7 +148,8 @@ object FileRules {
             SortField.NAME -> Comparator { a, b -> naturalCompare(a.name, b.name) }
             SortField.DATE -> compareBy { it.modifiedMillis }
             SortField.SIZE -> compareBy { if (it.isDirectory) it.childCount.toLong() else it.sizeBytes }
-            SortField.TYPE -> compareBy<FileItem> { it.extension }.thenComparator { a, b -> naturalCompare(a.name, b.name) }
+            SortField.TYPE -> compareBy<FileItem> { it.extension }
+                .thenComparator { a, b -> naturalCompare(a.name, b.name) }
         }
         val directed = if (order.ascending) byField else byField.reversed()
         return compareByDescending<FileItem> { it.isDirectory }.then(directed)

@@ -89,6 +89,7 @@ data class ManagerUiState(
 }
 
 @HiltViewModel
+@Suppress("TooManyFunctions") // One screen, many small user actions.
 class FileManagerViewModel @Inject constructor(
     private val repository: FileRepository,
     private val store: ManagerStore,
@@ -103,7 +104,9 @@ class FileManagerViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            combine(store.starred, store.sort, store.showHidden) { starred, sort, hidden -> Triple(starred, sort, hidden) }
+            combine(store.starred, store.sort, store.showHidden) { starred, sort, hidden ->
+                Triple(starred, sort, hidden)
+            }
                 .collect { (starred, sort, hidden) ->
                     val hiddenChanged = hidden != mutableState.value.showHidden
                     mutableState.update { it.copy(starred = starred, sort = sort, showHidden = hidden) }
@@ -121,7 +124,9 @@ class FileManagerViewModel @Inject constructor(
     }
 
     fun open(place: Place) {
-        mutableState.update { it.copy(stack = it.stack + place, selection = emptySet(), query = "", items = emptyList()) }
+        mutableState.update {
+            it.copy(stack = it.stack + place, selection = emptySet(), query = "", items = emptyList())
+        }
         reload()
     }
 
@@ -326,7 +331,10 @@ class FileManagerViewModel @Inject constructor(
     }
 
     private fun rootOf(path: String): String =
-        mutableState.value.volumes.map { it.path }.filter { FileRules.isSameOrInside(path, it) }.maxByOrNull { it.length }
+        mutableState.value.volumes
+            .map { it.path }
+            .filter { FileRules.isSameOrInside(path, it) }
+            .maxByOrNull { it.length }
             ?: repository.primaryRoot
 
     val primaryRoot: String get() = repository.primaryRoot

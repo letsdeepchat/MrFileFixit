@@ -10,12 +10,8 @@
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">చిత్రాలు</string>
     <string name="nav_settings">సెట్టింగ్‌లు</string>
-    <string name="home_title">మీరు ఏమి సరిచేయాలనుకుంటున్నారు?</string>
     <string name="home_offline_note">అంతా మీ ఫోన్‌లోనే నడుస్తుంది. మీ ఫైల్‌లు ఎప్పుడూ అప్‌లోడ్ కావు.</string>
     <string name="home_exam_body">పరీక్ష నియమాల ప్రకారం ఫోటో మరియు సంతకం పరిమాణం మార్చి కంప్రెస్ చేయండి</string>
-    <string name="home_pdf_body">విలీనం, విభజన, కంప్రెస్, రక్షణ మరియు మరిన్ని</string>
-    <string name="home_image_body">చిత్రాల పరిమాణం మార్చండి, కత్తిరించండి, మార్చండి, కంప్రెస్ చేయండి</string>
-    <string name="home_scan_body">పత్రాలను PDFగా స్కాన్ చేసి వచనాన్ని కాపీ చేయండి</string>
     <string name="home_resume_body">15 టెంప్లేట్‌లతో ATS రెజ్యూమ్‌లు PDF, Word లేదా PowerPointగా, అలాగే వివాహ మరియు పోర్ట్‌ఫోలియో బయోడేటా</string>
     <string name="settings_theme">థీమ్</string>
     <string name="settings_theme_system">సిస్టమ్ డిఫాల్ట్</string>

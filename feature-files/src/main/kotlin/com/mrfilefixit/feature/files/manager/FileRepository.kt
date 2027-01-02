@@ -1,5 +1,6 @@
 package com.mrfilefixit.feature.files.manager
 
+import android.annotation.SuppressLint
 import android.content.ContentUris
 import android.content.Context
 import android.media.MediaScannerConnection
@@ -216,6 +217,8 @@ class FileRepository @Inject constructor(
     }
 
     /** The MediaStore content URI for a media file, for the player's queue; null when it is not indexed. */
+    // Lint misses the close: every cursor here is closed by use {}.
+    @SuppressLint("Recycle")
     suspend fun mediaUri(path: String, video: Boolean): Uri? = withContext(dispatchers.io) {
         val collection = if (video) {
             MediaStore.Video.Media.EXTERNAL_CONTENT_URI
@@ -235,12 +238,18 @@ class FileRepository @Inject constructor(
 
     private class Selection(val where: String, val args: Array<String>)
 
+    private fun mediaType(type: Int) =
+        Selection("${MediaStore.Files.FileColumns.MEDIA_TYPE} = ?", arrayOf(type.toString()))
+
+    /** Android/data and Android/obb belong to other apps; the walk skips them. */
+    private fun isAppPrivate(dir: File): Boolean =
+        dir.absolutePath.endsWith("/Android/data") || dir.absolutePath.endsWith("/Android/obb")
+
     private fun selectionFor(category: FileCategory): Selection {
-        val media = MediaStore.Files.FileColumns.MEDIA_TYPE
         return when (category) {
-            FileCategory.IMAGES -> Selection("$media = ?", arrayOf(MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE.toString()))
-            FileCategory.VIDEOS -> Selection("$media = ?", arrayOf(MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO.toString()))
-            FileCategory.AUDIO -> Selection("$media = ?", arrayOf(MediaStore.Files.FileColumns.MEDIA_TYPE_AUDIO.toString()))
+            FileCategory.IMAGES -> mediaType(MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE)
+            FileCategory.VIDEOS -> mediaType(MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO)
+            FileCategory.AUDIO -> mediaType(MediaStore.Files.FileColumns.MEDIA_TYPE_AUDIO)
             FileCategory.DOCUMENTS -> extensions(FileRules.documentExtensions)
             FileCategory.APKS -> extensions(setOf("apk"))
             FileCategory.ARCHIVES -> extensions(FileRules.archiveExtensions)
@@ -253,6 +262,8 @@ class FileRepository @Inject constructor(
         return Selection(exts.joinToString(" OR ") { "$name LIKE ?" }, exts.map { "%.$it" }.toTypedArray())
     }
 
+    // Lint misses the close: every cursor here is closed by use {}.
+    @SuppressLint("Recycle")
     private fun query(selection: Selection, limit: Int): List<FileItem> {
         val projection = arrayOf(
             MediaStore.MediaColumns.DATA,
@@ -272,7 +283,7 @@ class FileRepository @Inject constructor(
                 while (c.moveToNext() && out.size < limit) {
                     val path = c.getString(0) ?: continue
                     val name = c.getString(1) ?: path.substringAfterLast('/')
-                    out += FileItem(path, name, false, c.getLong(2), c.getLong(3) * MS_PER_SECOND)
+                    out += FileItem(path, name, false, c.getLong(COL_SIZE), c.getLong(COL_DATE) * MS_PER_SECOND)
                 }
             }
         }
@@ -309,8 +320,7 @@ class FileRepository @Inject constructor(
                 visited++
                 if (child.name.startsWith('.')) continue
                 if (child.isDirectory) {
-                    if (child.absolutePath.endsWith("/Android/data") || child.absolutePath.endsWith("/Android/obb")) continue
-                    stack.add(child)
+                    if (!isAppPrivate(child)) stack.add(child)
                     if (includeDirs && match(child)) out += child.toItem(countChildren = false)
                 } else if (match(child)) {
                     out += child.toItem(countChildren = false)
@@ -338,5 +348,7 @@ class FileRepository @Inject constructor(
         private const val RECENT_DAYS = 30
         private const val SECONDS_PER_DAY = 86_400L
         private const val MS_PER_SECOND = 1000L
+        private const val COL_SIZE = 2
+        private const val COL_DATE = 3
     }
 }

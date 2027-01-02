@@ -70,7 +70,10 @@ fun FileManagerHero(onOpen: (FileManagerRoute) -> Unit, modifier: Modifier = Mod
             .testTag("home_files"),
         verticalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
+        ) {
             Box(
                 Modifier
                     .size(HERO_BADGE.dp)
@@ -165,7 +168,8 @@ private fun HeroCategory(category: FileCategory, onBrand: Color, modifier: Modif
     }
 }
 
-private val HERO_CATEGORIES = listOf(FileCategory.IMAGES, FileCategory.VIDEOS, FileCategory.AUDIO, FileCategory.DOCUMENTS)
+private val HERO_CATEGORIES =
+    listOf(FileCategory.IMAGES, FileCategory.VIDEOS, FileCategory.AUDIO, FileCategory.DOCUMENTS)
 private const val HERO_BADGE = 44
 private const val BAR_DP = 8
 private const val GLASS = 0.2f

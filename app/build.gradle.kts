@@ -14,8 +14,8 @@ android {
 
     defaultConfig {
         applicationId = "com.mrfilefixit.app"
-        versionCode = 27
-        versionName = "1.4.2"
+        versionCode = 28
+        versionName = "1.5.0"
         // The optional UPI / PayPal support screen, in every build including Play. There is no Play Billing, so the
         // listing carries no "In-app purchases" label. -Pmff.donations=false leaves the screen out.
         val donations = providers.gradleProperty("mff.donations").orNull?.toBooleanStrict() ?: true

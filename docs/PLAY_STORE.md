@@ -36,11 +36,21 @@ Signing in the console so Google holds the app signing key.
 | --- | --- |
 | `ACCESS_NETWORK_STATE` (merged from ML Kit and WorkManager) | Only reads whether a network exists. It cannot send anything. |
 | `READ_MEDIA_IMAGES`, `READ_MEDIA_VISUAL_USER_SELECTED` (Android 13+), `READ_EXTERNAL_STORAGE` (Android 12 and older) | Asked with Android's own dialog before the photo picker opens, so App info shows photo access and users can choose limited or full access. |
+| `MANAGE_EXTERNAL_STORAGE` (Android 11+), `WRITE_EXTERNAL_STORAGE` (Android 10 and older) | The File Manager on Home: browse, copy, move, rename and delete any file, like Google Files. The user turns it on in system settings; nothing else in the app needs it. |
 
 Removed on purpose: `INTERNET`, `CAMERA`, `ACCESS_MEDIA_LOCATION`, `FOREGROUND_SERVICE` (and its `DATA_SYNC` / `MEDIA_PROCESSING` types),
-`POST_NOTIFICATIONS`, `WRITE_EXTERNAL_STORAGE`, `MANAGE_EXTERNAL_STORAGE`, `READ_MEDIA_VIDEO`, `READ_MEDIA_AUDIO`,
+`POST_NOTIFICATIONS`, `READ_MEDIA_VIDEO`, `READ_MEDIA_AUDIO`,
 `com.android.vending.BILLING` and `AD_ID`. Without `INTERNET` the app cannot open a network connection at all. CI
 fails if any of them reappears in the merged manifest.
+
+### All files access declaration
+
+Needed from 1.5.0, which declares `MANAGE_EXTERNAL_STORAGE` for the File Manager. Play Console asks for it under
+App content > All files access (Permission declaration). Pick "File manager" as the core use case and explain that
+users browse, copy, move, rename, delete, zip and unzip files across their storage on the device, with nothing
+uploaded. Attach a short video of the File Manager. Risk: Google can refuse the declaration if it decides file
+management is not the app's core purpose. If it does, drop the permission and ship the File Manager with SAF folder
+picks only (the Safe Folder, categories through MediaStore and ZIP tools still work).
 
 ### Photo and Video Permissions declaration
 

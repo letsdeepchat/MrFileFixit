@@ -10,12 +10,8 @@
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">Imágenes</string>
     <string name="nav_settings">Ajustes</string>
-    <string name="home_title">¿Qué quieres arreglar?</string>
     <string name="home_offline_note">Todo funciona en tu teléfono. Tus archivos nunca se suben.</string>
     <string name="home_exam_body">Cambia el tamaño y comprime la foto y la firma según las reglas del examen</string>
-    <string name="home_pdf_body">Une, divide, comprime, protege y más</string>
-    <string name="home_image_body">Cambia el tamaño, recorta, convierte y comprime imágenes</string>
-    <string name="home_scan_body">Escanea documentos a PDF y copia texto</string>
     <string name="home_resume_body">Currículums ATS con 15 plantillas en PDF, Word o PowerPoint, además de biodata matrimonial y de portafolio</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_theme_system">Predeterminado del sistema</string>

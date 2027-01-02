@@ -108,6 +108,7 @@ internal fun SpeedDialog(holder: PlayerHolder, state: PlayerUiState, video: Bool
                                 holder.setSpeed(speed)
                             },
                             label = { Text(formatSpeed(speed)) },
+                            modifier = Modifier.testTag("speed_${formatSpeed(speed)}"),
                         )
                     }
                 }
@@ -259,7 +260,7 @@ internal fun SleepTimerDialog(timer: SleepTimer, onDismiss: () -> Unit) {
                 }
                 SleepTimer.PRESETS.forEach { minutes ->
                     val label = pluralStringResource(R.plurals.player_sleep_minutes, minutes, minutes)
-                    Choice(label, selected = false) {
+                    Choice(label, selected = (state as? SleepState.At)?.minutes == minutes) {
                         timer.start(minutes)
                         onDismiss()
                     }

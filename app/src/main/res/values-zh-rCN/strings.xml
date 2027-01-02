@@ -10,12 +10,8 @@
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">图片</string>
     <string name="nav_settings">设置</string>
-    <string name="home_title">你想修复什么？</string>
     <string name="home_offline_note">一切都在你的手机上运行。你的文件从不上传。</string>
     <string name="home_exam_body">按考试规定调整照片和签名的尺寸并压缩</string>
-    <string name="home_pdf_body">合并、拆分、压缩、加密等</string>
-    <string name="home_image_body">调整尺寸、裁剪、转换和压缩图片</string>
-    <string name="home_scan_body">将文档扫描为 PDF 并复制文字</string>
     <string name="home_resume_body">15 个模板的 ATS 简历，可导出 PDF、Word 或 PowerPoint，另有婚恋和作品集个人资料</string>
     <string name="settings_theme">主题</string>
     <string name="settings_theme_system">跟随系统</string>

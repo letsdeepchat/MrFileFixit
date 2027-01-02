@@ -20,8 +20,8 @@ import kotlinx.coroutines.launch
 sealed interface SleepState {
     data object Off : SleepState
 
-    /** Pauses when [endsAtElapsed] (SystemClock.elapsedRealtime) is reached. */
-    data class At(val endsAtElapsed: Long) : SleepState
+    /** Pauses when [endsAtElapsed] (SystemClock.elapsedRealtime) is reached; [minutes] is what the user picked. */
+    data class At(val endsAtElapsed: Long, val minutes: Int = 0) : SleepState
 
     /** Pauses when the current song or video ends. */
     data object EndOfTrack : SleepState
@@ -41,7 +41,7 @@ class SleepTimer(private val player: () -> ExoPlayer?) {
     fun start(minutes: Int) {
         cancel()
         val ends = SystemClock.elapsedRealtime() + minutes * MS_PER_MINUTE
-        _state.value = SleepState.At(ends)
+        _state.value = SleepState.At(ends, minutes)
         job = scope.launch {
             while (isActive && SystemClock.elapsedRealtime() < ends) delay(TICK_MS)
             player()?.pause()

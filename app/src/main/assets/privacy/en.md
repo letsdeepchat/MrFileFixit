@@ -12,6 +12,8 @@ Mr File Fixit ("the app") is a free offline file tool. This policy explains what
 
 Only the files, photos and scans you pick. Files come in through Android's own file picker. Before the photo picker opens, Android asks whether the app may see your photos; on Android 14 and later you can allow only the photos you select. Whatever you answer, the app opens only the photos you tap, and you can change the permission at any time in your phone's Settings.
 
+The File Manager on Home works only if you turn on All files access for it in Android's settings. It then lists, opens, copies, moves, renames and deletes files on your phone's storage only when you ask, and it sends none of them anywhere. Files you put in the Safe Folder are moved into the app's private storage and locked with your PIN. You can turn All files access off at any time in your phone's Settings; the rest of the app keeps working without it.
+
 ## Where it is processed
 
 On your device only. The app does not upload, store on a server or share your files, and it has no accounts, ads, analytics or tracking of its own.

@@ -10,12 +10,8 @@
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">ചിത്രങ്ങൾ</string>
     <string name="nav_settings">ക്രമീകരണങ്ങൾ</string>
-    <string name="home_title">എന്താണ് ശരിയാക്കേണ്ടത്?</string>
     <string name="home_offline_note">എല്ലാം നിങ്ങളുടെ ഫോണിൽ തന്നെ പ്രവർത്തിക്കുന്നു. നിങ്ങളുടെ ഫയലുകൾ ഒരിക്കലും അപ്‌ലോഡ് ചെയ്യില്ല.</string>
     <string name="home_exam_body">പരീക്ഷാ നിയമങ്ങൾക്കനുസരിച്ച് ഫോട്ടോയുടെയും ഒപ്പിന്റെയും വലുപ്പം മാറ്റി കംപ്രസ് ചെയ്യുക</string>
-    <string name="home_pdf_body">ലയിപ്പിക്കുക, വിഭജിക്കുക, കംപ്രസ് ചെയ്യുക, സംരക്ഷിക്കുക എന്നിവയും മറ്റും</string>
-    <string name="home_image_body">ചിത്രങ്ങളുടെ വലുപ്പം മാറ്റുക, ക്രോപ്പ് ചെയ്യുക, മാറ്റുക, കംപ്രസ് ചെയ്യുക</string>
-    <string name="home_scan_body">രേഖകൾ PDF ആയി സ്കാൻ ചെയ്ത് ടെക്സ്റ്റ് പകർത്തുക</string>
     <string name="home_resume_body">15 ടെംപ്ലേറ്റുകളിൽ ATS റെസ്യൂമെകൾ PDF, Word അല്ലെങ്കിൽ PowerPoint ആയി, ഒപ്പം വിവാഹ, പോർട്ട്ഫോളിയോ ബയോഡാറ്റയും</string>
     <string name="settings_theme">തീം</string>
     <string name="settings_theme_system">സിസ്റ്റം ഡിഫോൾട്ട്</string>

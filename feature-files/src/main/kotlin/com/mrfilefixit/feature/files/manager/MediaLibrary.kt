@@ -1,5 +1,6 @@
 package com.mrfilefixit.feature.files.manager
 
+import android.annotation.SuppressLint
 import android.content.ContentUris
 import android.content.Context
 import android.net.Uri
@@ -26,7 +27,6 @@ import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -125,6 +125,8 @@ class MediaLibraryViewModel @Inject constructor(
         }
     }
 
+    // Lint misses the close: every cursor here is closed by use {}.
+    @SuppressLint("Recycle")
     private fun query(audio: Boolean): List<MediaEntry> {
         val collection = if (audio) {
             MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
@@ -145,7 +147,7 @@ class MediaLibraryViewModel @Inject constructor(
                     while (c.moveToNext() && out.size < LIMIT) {
                         val path = c.getString(1) ?: continue
                         val name = c.getString(2) ?: path.substringAfterLast('/')
-                        val item = FileItem(path, name, false, c.getLong(3), c.getLong(4) * MS_PER_SECOND)
+                        val item = FileItem(path, name, false, c.getLong(COL_SIZE), c.getLong(COL_DATE) * MS_PER_SECOND)
                         val folder = path.substringBeforeLast('/').substringAfterLast('/')
                         out += MediaEntry(ContentUris.withAppendedId(collection, c.getLong(0)), item, folder)
                     }
@@ -237,7 +239,12 @@ fun MediaLibraryScreen(
                         ) {
                             KindBadge(Icons.Filled.Folder, FileKind.FOLDER.tint)
                             Column(Modifier.weight(1f)) {
-                                Text(folder, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(
+                                    folder,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
                                 Text(
                                     pluralStringResource(R.plurals.files_items, entries.size, entries.size),
                                     style = MaterialTheme.typography.bodySmall,
@@ -296,3 +303,6 @@ private val LibraryView.label: Int
         LibraryView.FOLDERS -> R.string.library_folders
         LibraryView.RECENT -> R.string.library_recent
     }
+
+private const val COL_SIZE = 3
+private const val COL_DATE = 4

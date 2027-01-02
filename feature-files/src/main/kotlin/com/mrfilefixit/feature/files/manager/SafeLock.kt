@@ -60,8 +60,9 @@ internal fun SafeLock(state: ManagerUiState, viewModel: FileManagerViewModel) {
     var confirm by rememberSaveable { mutableStateOf("") }
     var useBiometric by rememberSaveable { mutableStateOf(false) }
     val canBiometric = Biometrics.available(context)
+    val promptTitle = stringResource(R.string.files_safe)
     val unlockWithBiometric = {
-        Biometrics.prompt(context, context.getString(R.string.files_safe), onSuccess = viewModel::unlockedSafe)
+        Biometrics.prompt(context, promptTitle, onSuccess = viewModel::unlockedSafe)
     }
     LaunchedEffect(state.safeHasPin) {
         if (state.safeHasPin && canBiometric && viewModel.biometricEnabled()) unlockWithBiometric()
@@ -90,7 +91,9 @@ internal fun SafeLock(state: ManagerUiState, viewModel: FileManagerViewModel) {
                     )
                     PinField(pin, R.string.files_pin, Modifier.testTag("files_pin")) { pin = it }
                     if (!state.safeHasPin) {
-                        PinField(confirm, R.string.files_pin_confirm, Modifier.testTag("files_pin_confirm")) { confirm = it }
+                        PinField(confirm, R.string.files_pin_confirm, Modifier.testTag("files_pin_confirm")) {
+                            confirm = it
+                        }
                         if (canBiometric) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,

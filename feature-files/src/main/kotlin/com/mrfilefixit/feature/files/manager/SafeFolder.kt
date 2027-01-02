@@ -104,6 +104,9 @@ object PinHasher {
     private const val ITERATIONS = 120_000
     private const val KEY_BITS = 256
     private const val SALT_BYTES = 16
+    private const val HASH_PARTS = 3
+    private const val MIN_PIN = 4
+    private const val MAX_PIN = 8
 
     fun hash(pin: String, salt: ByteArray = ByteArray(SALT_BYTES).also { SecureRandom().nextBytes(it) }): String {
         val encoder = Base64.getEncoder()
@@ -112,7 +115,7 @@ object PinHasher {
 
     fun verify(pin: String, stored: String): Boolean {
         val parts = stored.split(':')
-        if (parts.size != 3 || parts[0] != "v1") return false
+        if (parts.size != HASH_PARTS || parts[0] != "v1") return false
         val decoder = Base64.getDecoder()
         val salt = runCatching { decoder.decode(parts[1]) }.getOrNull() ?: return false
         val expected = runCatching { decoder.decode(parts[2]) }.getOrNull() ?: return false
@@ -120,7 +123,7 @@ object PinHasher {
     }
 
     /** 4 to 8 digits. */
-    fun isValid(pin: String): Boolean = pin.length in 4..8 && pin.all(Char::isDigit)
+    fun isValid(pin: String): Boolean = pin.length in MIN_PIN..MAX_PIN && pin.all(Char::isDigit)
 
     private fun derive(pin: String, salt: ByteArray): ByteArray {
         val spec = PBEKeySpec(pin.toCharArray(), salt, ITERATIONS, KEY_BITS)

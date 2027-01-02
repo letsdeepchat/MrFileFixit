@@ -55,7 +55,8 @@ class ArchiveActions @Inject constructor(private val dispatchers: DispatcherProv
                 val headers = zip.fileHeaders
                 val limits = ArchiveLimits()
                 // Zip-bomb guard on the declared sizes; ZIP tools also checks every entry while it streams.
-                if (headers.size > limits.maxEntries || headers.sumOf { it.uncompressedSize } > limits.maxExtractedBytes) {
+                val tooMany = headers.size > limits.maxEntries
+                if (tooMany || headers.sumOf { it.uncompressedSize } > limits.maxExtractedBytes) {
                     return@withContext OperationResult(0, 1, emptyList())
                 }
                 out.mkdirs()

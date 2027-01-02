@@ -52,15 +52,19 @@
         android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" tools:node="remove" />
 
-    <!-- No write or all-files access: output goes through MediaStore, FileProvider or "Save as". -->
+    <!--
+      File Manager (Home): All files access on Android 11+, which the user turns on in system settings, and write
+      access up to Android 10. The owner chose this over SAF so browsing, copy, move and delete work like Google
+      Files; it needs the "All files access" declaration in Play Console. Every other tool still saves through
+      MediaStore, FileProvider or "Save as". CI allows only these two and fails on any other broad permission.
+    -->
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-        tools:ignore="ScopedStorage"
-        tools:node="remove" />
+        android:maxSdkVersion="29"
+        tools:ignore="ScopedStorage" />
     <uses-permission
         android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
-        tools:ignore="ScopedStorage"
-        tools:node="remove" />
+        tools:ignore="ScopedStorage" />
     <!--
       No video or audio permission: the player only opens files the user hands over through "Open with" or the
       system file picker, which grant access to that one file.
@@ -79,6 +83,7 @@
     <application
         android:name=".MffApplication"
         android:allowBackup="false"
+        android:requestLegacyExternalStorage="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"

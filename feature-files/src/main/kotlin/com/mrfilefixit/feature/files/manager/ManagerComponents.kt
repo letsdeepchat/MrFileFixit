@@ -268,7 +268,7 @@ internal fun FileRow(
             Icon(
                 Icons.Filled.Star,
                 contentDescription = stringResource(R.string.files_starred),
-                tint = Color(0xFFF2B01E),
+                tint = STAR_GOLD,
                 modifier = Modifier.size(18.dp),
             )
         }
@@ -347,3 +347,5 @@ private val ROW_HEIGHT = 64.dp
 private val BAR_HEIGHT = 10.dp
 private const val BADGE_ALPHA = 0.14f
 private const val ICON_SHARE = 0.55f
+
+private val STAR_GOLD = Color(0xFFF2B01E)

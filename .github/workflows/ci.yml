@@ -86,8 +86,14 @@ jobs:
           test -n "$manifests"
           for manifest in $manifests; do
             echo "Checking $manifest"
-            if grep -E 'WRITE_EXTERNAL_STORAGE|MANAGE_EXTERNAL_STORAGE|READ_MEDIA_VIDEO|READ_MEDIA_AUDIO' "$manifest"; then
+            # The File Manager may hold All files access and, up to Android 10, write access; nothing broader.
+            if grep -E 'READ_MEDIA_VIDEO|READ_MEDIA_AUDIO' "$manifest"; then
               echo "Broad storage permission found in merged manifest" >&2
+              exit 1
+            fi
+            if grep -q 'WRITE_EXTERNAL_STORAGE' "$manifest" &&
+              ! grep -A2 'WRITE_EXTERNAL_STORAGE' "$manifest" | grep -q 'maxSdkVersion="29"'; then
+              echo "WRITE_EXTERNAL_STORAGE must stop at Android 10 (maxSdkVersion 29)" >&2
               exit 1
             fi
             # Least privilege: the Play services scanner and the system camera need no camera permission, and photo

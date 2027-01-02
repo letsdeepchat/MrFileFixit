@@ -10,12 +10,8 @@
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">ಚಿತ್ರಗಳು</string>
     <string name="nav_settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
-    <string name="home_title">ನೀವು ಏನನ್ನು ಸರಿಪಡಿಸಬೇಕು?</string>
     <string name="home_offline_note">ಎಲ್ಲವೂ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ. ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಎಂದಿಗೂ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.</string>
     <string name="home_exam_body">ಪರೀಕ್ಷಾ ನಿಯಮಗಳಿಗೆ ತಕ್ಕಂತೆ ಫೋಟೋ ಮತ್ತು ಸಹಿಯ ಗಾತ್ರ ಬದಲಿಸಿ ಸಂಕುಚಿಸಿ</string>
-    <string name="home_pdf_body">ವಿಲೀನ, ವಿಭಜನೆ, ಸಂಕುಚನ, ರಕ್ಷಣೆ ಮತ್ತು ಇನ್ನಷ್ಟು</string>
-    <string name="home_image_body">ಚಿತ್ರಗಳ ಗಾತ್ರ ಬದಲಿಸಿ, ಕ್ರಾಪ್ ಮಾಡಿ, ಪರಿವರ್ತಿಸಿ ಮತ್ತು ಸಂಕುಚಿಸಿ</string>
-    <string name="home_scan_body">ದಾಖಲೆಗಳನ್ನು PDF ಆಗಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಪಠ್ಯವನ್ನು ನಕಲಿಸಿ</string>
     <string name="home_resume_body">15 ಟೆಂಪ್ಲೇಟ್‌ಗಳ ATS ರೆಸ್ಯೂಮ್‌ಗಳು PDF, Word ಅಥವಾ PowerPoint ಆಗಿ, ಜೊತೆಗೆ ಮದುವೆ ಮತ್ತು ಪೋರ್ಟ್‌ಫೋಲಿಯೋ ಬಯೋಡೇಟಾ</string>
     <string name="settings_theme">ಥೀಮ್</string>
     <string name="settings_theme_system">ಸಿಸ್ಟಮ್ ಡೀಫಾಲ್ಟ್</string>

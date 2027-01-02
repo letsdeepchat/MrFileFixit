@@ -70,6 +70,8 @@ import com.mrfilefixit.app.help.HelpScreen
 import com.mrfilefixit.app.home.HomeScreen
 import com.mrfilefixit.app.home.HomeTool
 import com.mrfilefixit.app.more.MoreScreen
+import com.mrfilefixit.app.more.OpenFileTypes
+import com.mrfilefixit.app.more.rememberOpenFileAction
 import com.mrfilefixit.app.rating.RatingDialog
 import com.mrfilefixit.app.rating.openPlayListing
 import com.mrfilefixit.app.recent.LocalRecentServices
@@ -92,6 +94,9 @@ import com.mrfilefixit.core.ui.share.findActivity
 import com.mrfilefixit.core.ui.theme.LocalBrandColors
 import com.mrfilefixit.feature.exam.ui.ExamListDetail
 import com.mrfilefixit.feature.files.R as FilesR
+import com.mrfilefixit.feature.files.manager.FileManagerRoute
+import com.mrfilefixit.feature.files.manager.MediaLibraryRoute
+import com.mrfilefixit.feature.files.manager.fileManagerScreens
 import com.mrfilefixit.feature.files.zip.ZipRoute
 import com.mrfilefixit.feature.files.zip.zipScreen
 import com.mrfilefixit.feature.image.ui.ImageRoute
@@ -353,6 +358,10 @@ private fun AppShell(
                 pdfScreen(onOpenOcr = { navController.openOcr() }, onExit = { navController.popBackStack() })
                 ocrScreen(onBack = { navController.popBackStack() })
                 zipScreen(onBack = { navController.popBackStack() })
+                fileManagerScreens(
+                    onBack = { navController.popBackStack() },
+                    onOpenFileManager = { navController.navigate(FileManagerRoute()) { launchSingleTop = true } },
+                )
                 composable<SettingsRoute> {
                     SettingsScreen(
                         onBack = { navController.popBackStack() },
@@ -443,18 +452,25 @@ private fun MainTabs(
         ratingPromptDue = ratingPromptDue && pagerState.settledPage == TopLevelDestination.HOME.ordinal,
         onRatingAnswered = onRatingAnswered,
     )
+    val openViewer = rememberOpenFileAction(OpenFileTypes.DOCUMENTS)
     SwipeableTabs(pagerState, trackers) { page ->
         when (TopLevelDestination.entries[page]) {
             TopLevelDestination.HOME -> HomeScreen(
                 onOpen = { tool ->
                     when (tool) {
-                        HomeTool.SCAN -> scope.showTab(pagerState, TopLevelDestination.SCAN.ordinal)
-                        HomeTool.IMAGE -> scope.showTab(pagerState, TopLevelDestination.IMAGE.ordinal)
-                        HomeTool.PDF -> scope.showTab(pagerState, TopLevelDestination.PDF.ordinal)
+                        HomeTool.VIDEO -> navController.navigate(
+                            MediaLibraryRoute(audio = false),
+                        ) { launchSingleTop = true }
+                        HomeTool.MUSIC -> navController.navigate(
+                            MediaLibraryRoute(audio = true),
+                        ) { launchSingleTop = true }
+                        HomeTool.VIEWER -> openViewer()
+                        HomeTool.ZIP -> navController.openMoreTool(MoreTool.ZIP)
                         HomeTool.RESUME -> navController.openMoreTool(MoreTool.RESUME)
                         HomeTool.EXAM -> navController.openMoreTool(MoreTool.EXAM)
                     }
                 },
+                onOpenFiles = { route -> navController.navigate(route) { launchSingleTop = true } },
                 onOpenSettings = { navController.navigate(SettingsRoute) { launchSingleTop = true } },
                 onOpenSupport = { navController.navigate(SupportRoute) { launchSingleTop = true } }
                     .takeIf { SUPPORT_ENABLED },
@@ -513,6 +529,8 @@ private fun selectedTab(destination: NavDestination?, pagerState: PagerState): T
     destination.hasRoute(PdfRoute::class) -> TopLevelDestination.PDF
     moreRoutes.any { destination.hasRoute(it) } -> TopLevelDestination.MORE
     destination.hasRoute(SettingsRoute::class) -> TopLevelDestination.HOME
+    destination.hasRoute(FileManagerRoute::class) -> TopLevelDestination.HOME
+    destination.hasRoute(MediaLibraryRoute::class) -> TopLevelDestination.HOME
     else -> TopLevelDestination.entries[pagerState.currentPage]
 }
 

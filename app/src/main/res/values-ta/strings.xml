@@ -10,12 +10,8 @@
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">படங்கள்</string>
     <string name="nav_settings">அமைப்புகள்</string>
-    <string name="home_title">எதைச் சரிசெய்ய வேண்டும்?</string>
     <string name="home_offline_note">அனைத்தும் உங்கள் போனிலேயே இயங்கும். உங்கள் கோப்புகள் ஒருபோதும் பதிவேற்றப்படாது.</string>
     <string name="home_exam_body">தேர்வு விதிகளுக்கு ஏற்ப புகைப்படம் மற்றும் கையொப்பத்தின் அளவை மாற்றிச் சுருக்கவும்</string>
-    <string name="home_pdf_body">இணைத்தல், பிரித்தல், சுருக்குதல், பாதுகாத்தல் மற்றும் பல</string>
-    <string name="home_image_body">படங்களின் அளவை மாற்றவும், செதுக்கவும், மாற்றவும், சுருக்கவும்</string>
-    <string name="home_scan_body">ஆவணங்களை PDF ஆக ஸ்கேன் செய்து உரையை நகலெடுக்கவும்</string>
     <string name="home_resume_body">15 டெம்ப்ளேட்களில் ATS ரெஸ்யூமேக்கள் PDF, Word அல்லது PowerPoint ஆக, திருமண மற்றும் போர்ட்ஃபோலியோ பயோடேட்டாவும்</string>
     <string name="settings_theme">தீம்</string>
     <string name="settings_theme_system">சிஸ்டம் இயல்புநிலை</string>

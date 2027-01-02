@@ -10,12 +10,8 @@
     <string name="nav_pdf_short">PDF</string>
     <string name="nav_image_short">이미지</string>
     <string name="nav_settings">설정</string>
-    <string name="home_title">무엇을 고칠까요?</string>
     <string name="home_offline_note">모든 작업이 휴대폰에서 실행됩니다. 파일은 절대 업로드되지 않습니다.</string>
     <string name="home_exam_body">시험 규정에 맞게 사진과 서명의 크기를 조정하고 압축</string>
-    <string name="home_pdf_body">병합, 분할, 압축, 보호 등</string>
-    <string name="home_image_body">이미지 크기 조정, 자르기, 변환 및 압축</string>
-    <string name="home_scan_body">문서를 PDF로 스캔하고 텍스트 복사</string>
     <string name="home_resume_body">15가지 템플릿의 ATS 이력서를 PDF, Word 또는 PowerPoint로, 결혼용·포트폴리오 바이오데이터도</string>
     <string name="settings_theme">테마</string>
     <string name="settings_theme_system">시스템 기본값</string>
