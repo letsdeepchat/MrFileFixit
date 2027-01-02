@@ -103,6 +103,6 @@ pull_trims() { mkdir -p "$out/trims"; for d in Music Movies Download; do adb pul
 probe_trims() {
   find "$out/trims" -type f | sort | while read -r f; do
     d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"); c=$(ffprobe -v error -show_entries stream=codec_name -of csv=p=0 "$f" | tr '\n' '+')
-    e=$(ffmpeg -v error -i "$f" -f null - 2>&1 | wc -l); log "INFO trimmed $(basename "$f") $d s $c decode errors: $e"
+    e=$(ffmpeg -nostdin -v error -i "$f" -f null - 2>&1 | wc -l); log "INFO trimmed $(basename "$f") $d s $c decode errors: $e"
   done
 }

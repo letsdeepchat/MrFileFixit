@@ -16,6 +16,7 @@ import androidx.media3.extractor.ExtractorOutput
 import androidx.media3.extractor.ExtractorsFactory
 import androidx.media3.extractor.PositionHolder
 import androidx.media3.extractor.SeekMap
+import androidx.media3.extractor.flv.FlvExtractor
 import androidx.media3.extractor.text.SubtitleParser
 import androidx.media3.extractor.ts.Ac3Extractor
 import androidx.media3.extractor.ts.Ac3Reader
@@ -129,16 +130,22 @@ internal class SeekableAc3Extractor : Extractor {
     }
 }
 
-/** [inner] with Media3's AC3 extractor swapped for the seekable one; every setting is passed through. */
+/** [inner] with Media3's AC3 and FLV extractors swapped for the seekable ones; every setting is passed through. */
 @OptIn(UnstableApi::class, ExperimentalApi::class)
-internal class Ac3SeekingExtractors(private var inner: ExtractorsFactory) : ExtractorsFactory {
+internal class SeekingExtractors(private var inner: ExtractorsFactory) : ExtractorsFactory {
     override fun createExtractors(): Array<Extractor> = swap(inner.createExtractors())
 
     override fun createExtractors(uri: Uri, responseHeaders: Map<String, List<String>>): Array<Extractor> =
         swap(inner.createExtractors(uri, responseHeaders))
 
     private fun swap(all: Array<Extractor>) =
-        Array(all.size) { if (all[it] is Ac3Extractor) SeekableAc3Extractor() else all[it] }
+        Array(all.size) {
+            when (all[it]) {
+                is Ac3Extractor -> SeekableAc3Extractor()
+                is FlvExtractor -> SeekableFlvExtractor()
+                else -> all[it]
+            }
+        }
 
     @Deprecated("Passed through for Media3, which still calls it.")
     @Suppress("DEPRECATION")

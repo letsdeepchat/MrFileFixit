@@ -310,7 +310,7 @@ class PlayerHolder @Inject constructor(@ApplicationContext private val context: 
 
 /** Media3's extractors, set up so that every music file can seek: see [SeekableAc3Extractor]. */
 @OptIn(UnstableApi::class)
-internal fun playerExtractors(): ExtractorsFactory = Ac3SeekingExtractors(
+internal fun playerExtractors(): ExtractorsFactory = SeekingExtractors(
     DefaultExtractorsFactory()
         .setConstantBitrateSeekingEnabled(true)
         .setConstantBitrateSeekingAlwaysEnabled(true),
