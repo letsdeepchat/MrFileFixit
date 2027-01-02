@@ -4,11 +4,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotFocused
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mrfilefixit.app.help.HelpScreen
 import com.mrfilefixit.app.navigation.MffApp
@@ -102,6 +106,21 @@ class AppShellTest {
     }
 
     @Test
+    fun examFormsNeverOpenWithTheSearchFieldFocused() {
+        launch()
+        // The second visit is the one that used to open the keyboard: the exam list is already loaded by then.
+        repeat(2) {
+            rule.onNodeWithTag("home_grid").performScrollToNode(hasTestTag("home_exam"))
+            rule.onNodeWithTag("home_exam").performClick()
+            rule.waitUntil(LOAD_MS) { rule.onAllNodesWithTag("exam_search").fetchSemanticsNodes().isNotEmpty() }
+            rule.waitForIdle()
+            rule.onNodeWithTag("exam_search").assertIsNotFocused()
+            pressBack()
+            rule.onNodeWithTag("home").assertIsDisplayed()
+        }
+    }
+
+    @Test
     fun helpAnswersOpenAndCloseOnTap() {
         rule.setContent { MffTheme { HelpScreen(onBack = {}, onShowWalkthrough = {}) } }
         val answer = text(R.string.faq_scan_a)
@@ -114,3 +133,4 @@ class AppShellTest {
 }
 
 private const val WALKTHROUGH_STEPS = 7
+private const val LOAD_MS = 10_000L

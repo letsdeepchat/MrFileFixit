@@ -121,7 +121,8 @@ fun HomeScreen(
             columns = GridCells.Adaptive(minSize = TILE_MIN.dp),
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding),
+                .padding(padding)
+                .testTag("home_grid"),
             contentPadding = PaddingValues(Dimens.ScreenPadding),
             horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
             verticalArrangement = Arrangement.spacedBy(Dimens.SpaceM),

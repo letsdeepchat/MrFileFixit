@@ -80,8 +80,9 @@ for tool in home_resume home_exam; do
   scroll_to "$tool"
   tap "$tool"
   alive "$tool"
-  # The button on screen, not the Back key: Exam forms can open with the keyboard up, and Back then closes only that.
-  tap top_bar_back
+  # One Back must be enough: Exam forms once opened with the keyboard up, which used up the first one.
+  adb shell input keyevent KEYCODE_BACK
+  sleep 2
 done
 tap home_settings
 alive "settings"
